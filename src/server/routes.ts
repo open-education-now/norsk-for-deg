@@ -88,6 +88,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
         username: z.string().trim().min(2).max(40).regex(/^[\p{L}\p{N}._-]+$/u, 'Nur Buchstaben, Zahlen, Punkt, Unter- und Bindestrich'),
         password: z.string().min(8, 'Mindestens 8 Zeichen').max(200),
         displayName: z.string().trim().min(1).max(60),
+        // language chosen on the first start (0.17.0) becomes the account default
+        uiLanguage: z.enum(['de', 'en']).optional(),
       }),
     );
     if (db.get('SELECT id FROM users WHERE username = ?', body.username)) throw new HttpError(409, 'Dieser Benutzername ist bereits vergeben.', 'username_taken');
@@ -97,7 +99,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       // The first account becomes admin (user management)
       db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, body.username, hashPassword(body.password), now, hasUsers ? 0 : 1);
       db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, 'Leben und Arbeiten in Norwegen', ?, ?)", id, body.displayName, now, now);
-      db.run('INSERT INTO user_settings (user_id, updated_at) VALUES (?, ?)', id, now);
+      db.run('INSERT INTO user_settings (user_id, updated_at, ui_language) VALUES (?, ?, ?)', id, now, body.uiLanguage ?? 'de');
     });
     const s = createAuthSession(db, id, config.SESSION_TTL_DAYS);
     ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));
@@ -125,7 +127,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const s = db.get<Record<string, string | number>>('SELECT * FROM user_settings WHERE user_id = ?', user.id);
     return {
       user,
-      profile: p ? { displayName: p.display_name, targetLevel: p.target_level, goal: p.goal, profession: p.profession, interests: json.parse(p.interests, []), onboarded: Boolean(p.onboarded_at) } : null,
+      profile: p ? { displayName: p.display_name, targetLevel: p.target_level, goal: p.goal, profession: p.profession, interests: json.parse(p.interests, []), onboarded: Boolean(p.onboarded_at), tourDone: Boolean(p.tour_done_at) } : null,
       settings: s
         ? {
             aiMode: s.ai_mode,
@@ -233,6 +235,14 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       }
       db.run('UPDATE profiles SET onboarded_at = COALESCE(onboarded_at, ?) WHERE user_id = ?', now, user.id);
     });
+    return { ok: true };
+  });
+
+  // ───────────── App tour (0.17.0) ─────────────
+  // done: true after the tour (finished or skipped), false = show it again (settings)
+  r.post('/api/tour', async ({ user, body }) => {
+    const b = await body(z.object({ done: z.boolean() }));
+    db.run('UPDATE profiles SET tour_done_at = ?, updated_at = ? WHERE user_id = ?', b.done ? nowIso() : null, nowIso(), user.id);
     return { ok: true };
   });
 

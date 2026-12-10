@@ -398,4 +398,12 @@ ALTER TABLE vocabulary ADD COLUMN antonyms TEXT NOT NULL DEFAULT '[]';`,
     // Own column because tutor_language is restricted to de/mixed/no by CHECK; the fixed choice is kept.
     sql: `ALTER TABLE user_settings ADD COLUMN tutor_language_auto INTEGER NOT NULL DEFAULT 0;`,
   },
+  {
+    id: 11,
+    name: 'app_tour',
+    // Short app tour after the welcome flow (0.17.0). Accounts that already completed the welcome flow have
+    // been using the app for a while – they do not get the tour (it can be started again in the settings).
+    sql: `ALTER TABLE profiles ADD COLUMN tour_done_at TEXT;
+UPDATE profiles SET tour_done_at = onboarded_at WHERE onboarded_at IS NOT NULL;`,
+  },
 ];

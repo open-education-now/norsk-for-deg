@@ -19,6 +19,30 @@ export const LANG_LABELS: Record<Lang, string> = { de: 'Deutsch', en: 'English' 
 export const SESSION_LANG_KEY = 'norsk.lang';
 /** Last known default language of the account – for the sign-in page before login. */
 export const DEFAULT_LANG_KEY = 'norsk.defaultLang';
+/** Language chosen on the first start of this device (0.17.0). */
+export const LANG_CHOSEN_KEY = 'norsk.langChosen';
+
+/**
+ * Was a language already chosen on this device? Devices that already know an account language count as chosen
+ * (existing users do not see the language page).
+ */
+export function langChosen(): boolean {
+  try {
+    return window.localStorage.getItem(LANG_CHOSEN_KEY) === '1' || isLang(window.localStorage.getItem(DEFAULT_LANG_KEY));
+  } catch {
+    return true;
+  }
+}
+
+/** Remembers the language chosen on the first start (also as the default for the sign-in page). */
+export function markLangChosen(lang: Lang): void {
+  try {
+    window.localStorage.setItem(LANG_CHOSEN_KEY, '1');
+    window.localStorage.setItem(DEFAULT_LANG_KEY, lang);
+  } catch {
+    /* storage not available – then the page appears again next time */
+  }
+}
 
 let current: Lang = 'de';
 

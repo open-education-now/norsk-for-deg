@@ -19,6 +19,8 @@ before(async () => {
   page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto(app.base);
+  // 0.17.0: first start of the device – choose the language before the sign-in
+  await page.getByTestId('choose-lang-de').click();
   await page.getByRole('heading', { name: 'Konto anlegen' }).waitFor();
   await page.getByLabel('Anzeigename').fill('Kari');
   await page.getByLabel('Benutzername').fill('kari');
@@ -26,6 +28,8 @@ before(async () => {
   await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
   await page.getByRole('button', { name: 'Überspringen' }).click();
   await page.getByText('Heute lernen').waitFor();
+  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
+  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
 });
 after(async () => {
   await browser?.close();

@@ -62,6 +62,8 @@ after(async () => {
 
 test('AI tutor: answer with correction is shown, no blank page', async () => {
   await page.goto(app.base);
+  // 0.17.0: first start of the device – choose the language before the sign-in
+  await page.getByTestId('choose-lang-de').click();
   await page.getByRole('heading', { name: 'Konto anlegen' }).waitFor();
   await page.getByLabel('Anzeigename').fill('Maxim');
   await page.getByLabel('Benutzername').fill('maxim');
@@ -70,6 +72,8 @@ test('AI tutor: answer with correction is shown, no blank page', async () => {
   // skip the welcome flow
   await page.getByRole('button', { name: 'Überspringen' }).click();
   await page.getByText('Heute lernen').waitFor();
+  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
+  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
 
   await page.goto(`${app.base}/tutor`);
   await page.getByRole('button', { name: 'Neues Gespräch' }).first().click();

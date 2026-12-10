@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 – 2026-12-10
+
+- **Language choice on the first start:** after the start animation the app asks for the language – **Deutsch** or **English**, each with its flag and labelled in its own language. Then the sign-in page appears in the chosen language. When a new account is created, the choice becomes its default language. In the HTML version and the phone app the page comes before the welcome questions. Devices that already know an account language do not see the page; the language can still be changed at any time with the flag at the top right or in the settings.
+- **App tour for new accounts:** after the welcome questions the overview shows a short tour (8–9 steps, about one minute): learn today, learning path, vocabulary, practise, AI tutor (only with AI), progress, language/design/settings. The respective area is highlighted – on the PC in the sidebar, on phones in the bottom bar („More“ for areas in the menu). Back/next, „Skip“, ✕ or Esc end it; it appears only once per account. **Settings → Profile & goal → „Watch the app tour again“** starts it again.
+- Existing accounts do not get the tour (database migration 11 marks accounts that already completed the welcome flow as „tour seen“; the HTML version treats older data the same way).
+- Tests: registration with language, tour state (`POST /api/tour`), migration 11, HTML version (tour state, older data); browser tests for the language page, the whole tour on the PC (highlight next to the menu item) and the English first start on a phone (highlight on „More“, Esc ends the tour, account language English). All existing browser tests choose the language and skip the tour.
+
 ## 0.16.6 – 2026-12-10
 
 - **iPhone/iPad: keyboard dictation instead of the app's microphone.** The workaround from 0.16.5 was not reliable enough on the iPhone (recognition stopped again after two tasks) – the Safari bug ([WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)) cannot be worked around completely from a web app. Now iPhone/iPad use Apple's **keyboard dictation** by default, which is not affected by the bug:

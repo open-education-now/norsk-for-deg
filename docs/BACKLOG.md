@@ -1,6 +1,6 @@
 # Backlog & implementation status
 
-As of 2026-12-10 · version 0.16.6
+As of 2026-12-10 · version 0.17.0
 Legend: ✅ implemented and tested · 🟡 partial / with deviation · ⏳ open (stays in the backlog)
 
 The IDs refer to the original requirements catalogue (German, not part of this repository).
@@ -21,7 +21,7 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 | --- | --- | --- | --- |
 | UX-01 | P0 | ✅ | Palette from the catalogue + high-contrast variants (≥ 4.5:1 calculated). Inter/Manrope are used if installed locally (no web fonts embedded), otherwise the system font. |
 | UX-02 | P0 | ✅ | Sidebar in groups (learn, practise, apply, evaluate; settings at the bottom) with counters for due cards and open mistakes; on phones a bottom bar with 4 main destinations + „more“ (0.12.0); back button on every page (0.15.6); lint checks that every menu entry has a route. |
-| UX-03 | P0 | ✅ | Dashboard with next lesson, due cards, time choice, recommendation, daily goal and streak, real values and empty states; daily notice when vocabulary is due (0.16.1). Welcome flow on first start. Study session in focus mode without sidebar, with „previous exercise“ (0.16.1). |
+| UX-03 | P0 | ✅ | Dashboard with next lesson, due cards, time choice, recommendation, daily goal and streak, real values and empty states; daily notice when vocabulary is due (0.16.1). Language choice on the first start of a device (0.17.0), welcome flow, then a short app tour with highlighted menu items (0.17.0, once per account, again via the settings). Study session in focus mode without sidebar, with „previous exercise“ (0.16.1). |
 | UX-04 | P0 | 🟡 | Contrast re-measured in 0.12.0: text ≥ 4.5:1 in light and dark, input borders ≥ 3:1, smallest font 12 px, menu items on phones ≥ 44 px. Keyboard operation (all exercises via click/Enter, multiple choice and cards with 1–4), visible focus, semantic elements, ARIA, `lang="nb"`, audio never automatic, click alternative instead of drag and drop. No formal WCAG 2.2 audit carried out. |
 | UX-05 | P1 | ✅ | Dark mode, font size, reduced animations ✅. Interface German/English ✅ (0.10.0), learning content in English too (0.15.0, without German leftovers for non-German speakers since 0.15.2/0.16.1). AI tutor and all AI explanations in the interface language ✅ (0.10.1). Context-aware tutor as a sidebar in the study session ✅ (0.13.0): knows the current exercise, reveals no solution before the answer (check + repair). |
 

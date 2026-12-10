@@ -1,15 +1,17 @@
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { configureServerTts } from './lib/tts.ts';
-import { ApiError, get, onUnauthorized, post } from './lib/api.ts';
+import { ApiError, get, onUnauthorized, post, put } from './lib/api.ts';
 import { matchPath, navigate, usePath } from './lib/router.tsx';
 import { AppContext, type Me } from './app-context.ts';
 import { Layout } from './components/Layout.tsx';
 import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
 import { LangContext } from './components/LanguageSwitch.tsx';
-import { DEFAULT_LANG_KEY, initialLang, isLang, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
+import { DEFAULT_LANG_KEY, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
 import { setContentName } from './i18n/content.ts';
 import { Spinner, ErrorBlock } from './components/ui.tsx';
 import { LoginPage } from './pages/Login.tsx';
+import { LanguageChoicePage } from './pages/LanguageChoice.tsx';
+import { Tour, TOUR_RESTART_EVENT } from './components/Tour.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
 import { PathPage } from './pages/Path.tsx';
 import { LessonPage } from './pages/Lesson.tsx';
@@ -84,6 +86,25 @@ export function App() {
     setLangState(next);
   }, []);
   const langCtx = useMemo(() => ({ lang, setLang }), [lang, setLang]);
+  // First start of this device (0.17.0): choose the language before the sign-in / welcome flow
+  const [chosen, setChosen] = useState(langChosen);
+  const chooseLang = useCallback(
+    (next: Lang) => {
+      markLangChosen(next);
+      setLang(next);
+      setChosen(true);
+      // HTML version/phone app: there is no registration – the choice becomes the account default directly
+      if (me?.mode === 'local' && me.settings) void put('/api/settings', { ...me.settings, uiLanguage: next }).catch(() => undefined);
+    },
+    [setLang, me],
+  );
+  // App tour after the welcome flow (0.17.0) – once, on the overview; the settings can start it again
+  const [tourClosed, setTourClosed] = useState(false);
+  useEffect(() => {
+    const again = (): void => setTourClosed(false);
+    window.addEventListener(TOUR_RESTART_EVENT, again);
+    return () => window.removeEventListener(TOUR_RESTART_EVENT, again);
+  }, []);
 
   const refreshMe = useCallback(async () => {
     try {
@@ -144,6 +165,8 @@ export function App() {
     if (needsOnboarding && !path.startsWith('/willkommen') && !path.startsWith('/einstufung')) navigate('/willkommen', { replace: true });
   }, [needsOnboarding, path]);
 
+  const showTour = Boolean(me?.profile?.onboarded) && me?.profile?.tourDone === false && path === '/' && !tourClosed;
+
   // The splash animation always sits in the same place so that it does not restart
   // or abort when switching from „loading“ to „signed in“.
   return (
@@ -156,7 +179,10 @@ export function App() {
   function renderContent(): ReactElement {
     if (state === 'loading') return <div className="mx-auto max-w-md p-10"><Spinner label={t('{name} wird geladen …', { name: PRODUCT_NAME })} /></div>;
     if (state === 'error') return <div className="mx-auto max-w-md p-10"><ErrorBlock error={error ?? new ApiError(0, t('Server nicht erreichbar.'), 'network')} onRetry={() => void refreshMe()} /></div>;
+    if (state === 'anon' && !chosen) return <LanguageChoicePage onChoose={chooseLang} />;
     if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
+    // HTML version/phone app: no sign-in – the language page comes before the welcome flow
+    if (!chosen && me?.mode === 'local' && needsOnboarding) return <LanguageChoicePage onChoose={chooseLang} />;
     let page: ReactElement = <NotFoundPage />;
     for (const [pattern, render] of ROUTES) {
       const params = matchPath(pattern, path);
@@ -169,6 +195,15 @@ export function App() {
       <AppContext.Provider value={ctx}>
         {/* Switching language reloads the page so that learning content arrives in the new language (i18n/content.ts) */}
         <Layout path={path}><Fragment key={lang}>{page}</Fragment></Layout>
+        {showTour ? (
+          <Tour
+            key={lang}
+            onClose={() => {
+              setTourClosed(true);
+              void refreshMe();
+            }}
+          />
+        ) : null}
       </AppContext.Provider>
     );
   }

@@ -32,7 +32,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
     setBusy(true);
     setError('');
     try {
-      if (mode === 'register') await post('/api/auth/register', { username, password, displayName: displayName || username });
+      if (mode === 'register') await post('/api/auth/register', { username, password, displayName: displayName || username, uiLanguage: getLang() });
       else await post('/api/auth/login', { username, password });
       onDone();
     } catch (err) {

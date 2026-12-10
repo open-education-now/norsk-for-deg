@@ -144,7 +144,7 @@ export function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
-        <Card className="p-6">
+        <Card className="p-6" data-tour="today">
           <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
           <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
           <StartSession defaultMinutes={data.defaultMinutes} />

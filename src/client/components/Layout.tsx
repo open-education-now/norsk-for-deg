@@ -146,7 +146,7 @@ function NavList({ path, counts, large, onNavigate }: { path: string; counts: Co
   return (
     <nav aria-label={t("Hauptnavigation")} className="space-y-5">
       {NAV_GROUPS.map((g) => (
-        <div key={g.label}>
+        <div key={g.label} data-tour={`group-${g.label}`}>
           {/* Group heading emphasised (0.14.2): bold, accent colour, divider; as a heading for screen readers */}
           <h2 className="mb-1.5 flex items-center gap-2 px-3 text-[0.8rem] font-bold tracking-[0.12em] text-fjord-strong uppercase dark:text-sage">
             <span>{t(g.label)}</span>

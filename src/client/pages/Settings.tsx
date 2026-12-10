@@ -1,6 +1,6 @@
 /** Settings: profile, learning, AI mode & budget, appearance, export, deletion (TECH-06, DATA-03, UX-05). */
 import { useState, type FormEvent } from 'react';
-import { LuDownload, LuSave, LuTrash2, LuUpload } from 'react-icons/lu';
+import { LuCompass, LuDownload, LuSave, LuTrash2, LuUpload } from 'react-icons/lu';
 import { useApp, type Settings } from '../app-context.ts';
 import { downloadFile, errorMessage, post, put } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -11,6 +11,8 @@ import { VoiceSettings } from '../components/VoiceSettings.tsx';
 import { PhoneAppCard } from '../components/PhoneAppCard.tsx';
 import { LANG_LABELS, LANGS, locale, t, translated, type Lang } from '../i18n/index.ts';
 import { useLang } from '../components/LanguageSwitch.tsx';
+import { TOUR_RESTART_EVENT } from '../components/Tour.tsx';
+import { navigate } from '../lib/router.tsx';
 
 const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
 
@@ -119,6 +121,23 @@ export function SettingsPage() {
             <Saved msg={msgP} />
             <Button type="submit" icon={LuSave}>{t("Profil speichern")}</Button>
           </form>
+          {/* App tour (0.17.0) again */}
+          <div className="mt-6 border-t border-line pt-4 dark:border-night-line">
+            <p className="mb-2 text-sm text-forest-soft dark:text-night-muted">{t("Die kurze Tour zeigt dir noch einmal, wo du was findest.")}</p>
+            <Button
+              variant="secondary"
+              icon={LuCompass}
+              onClick={() => {
+                void post('/api/tour', { done: false })
+                  .then(() => refreshMe())
+                  .then(() => {
+                    window.dispatchEvent(new Event(TOUR_RESTART_EVENT));
+                    navigate('/');
+                  })
+                  .catch((err: unknown) => setMsgP({ tone: 'danger', text: errorMessage(err) }));
+              }}
+            >{t("App-Tour noch einmal ansehen")}</Button>
+          </div>
         </Card>
 
         <Card id="s-lernen" className="scroll-mt-28">

@@ -234,3 +234,21 @@ test('HTML version: reading questions include the reading text of the lesson (0.
   }
   assert.ok(found, 'Lesefrage gefunden');
 });
+
+test('HTML version (0.17.0): app tour once for new data, not for older data that already did the welcome flow', () => {
+  const fresh = new LocalBackend(emptyData());
+  const me = (b: LocalBackend) => b.handle('GET', '/api/me', undefined).data as { profile: { tourDone: boolean; onboarded: boolean } };
+  assert.equal(me(fresh).profile.tourDone, false);
+  fresh.handle('POST', '/api/onboarding', { skip: true });
+  fresh.handle('PUT', '/api/profile', { displayName: 'Kari', targetLevel: 'B1', goal: '', profession: '', interests: [] });
+  assert.equal(me(fresh).profile.tourDone, false, 'saving the profile keeps the tour state');
+  fresh.handle('POST', '/api/tour', { done: true });
+  assert.equal(me(fresh).profile.tourDone, true);
+  fresh.handle('POST', '/api/tour', { done: false });
+  assert.equal(me(fresh).profile.tourDone, false);
+  // older data (before 0.17.0): no tour field, welcome flow done → no tour
+  const old = emptyData();
+  delete (old.profile as { tourDoneAt?: unknown }).tourDoneAt;
+  old.profile.onboardedAt = '2026-12-01T10:00:00Z';
+  assert.equal(me(new LocalBackend(old)).profile.tourDone, true);
+});

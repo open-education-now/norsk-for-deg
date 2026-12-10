@@ -32,9 +32,12 @@ test('HTML version starts without server and without sign-in', async () => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
-  // First start: skip the welcome flow
+  // 0.17.0: first start – choose the language, then skip the welcome flow
+  await page.getByTestId('choose-lang-de').click();
   await page.getByRole('button', { name: 'Überspringen' }).click();
   await page.getByText('Heute lernen').waitFor();
+  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
+  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
   assert.match(await page.locator('main').innerText(), /0 \/ 38/);
   assert.match(await page.locator('aside').innerText(), /HTML-Version/);
   assert.deepEqual(errors, []);

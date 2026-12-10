@@ -36,6 +36,10 @@ const shot = (name: string) => page.screenshot({ path: path.join(shots, `${name}
 
 test('First start: registration and empty dashboard without invented data', async () => {
   await page.goto(app.base);
+  // 0.17.0: first start of the device – choose the language before the sign-in
+  await page.getByTestId('choose-lang-en').waitFor();
+  await shot('00-language');
+  await page.getByTestId('choose-lang-de').click();
   await page.getByRole('heading', { name: 'Konto anlegen' }).waitFor();
   await shot('01-register');
   await page.getByLabel('Anzeigename').fill('Maxim');
@@ -53,6 +57,29 @@ test('First start: registration and empty dashboard without invented data', asyn
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await page.getByRole('heading', { name: /Maxim/ }).waitFor();
   await page.getByText('Heute lernen').waitFor();
+  // 0.17.0: app tour after the welcome flow – step by step, the menu item is highlighted
+  const tour = page.getByTestId('app-tour');
+  await tour.getByRole('heading', { name: 'Willkommen bei Norsk for Deg!' }).waitFor();
+  await shot('02a-tour-start');
+  await tour.getByRole('button', { name: 'Tour starten' }).click();
+  await tour.getByRole('heading', { name: 'Heute lernen' }).waitFor();
+  await tour.getByRole('button', { name: 'Weiter' }).click();
+  await tour.getByRole('heading', { name: 'Lernpfad' }).waitFor();
+  await page.waitForTimeout(300);
+  const ring = await tour.locator('div.ring-3').boundingBox();
+  const navItem = await page.locator('aside a[href="/pfad"]').boundingBox();
+  assert.ok(ring && navItem && Math.abs(ring.x + 6 - navItem.x) < 2 && Math.abs(ring.y + 6 - navItem.y) < 2, `highlight around the menu item: ${JSON.stringify({ ring, navItem })}`);
+  await shot('02b-tour-path');
+  for (let i = 0; i < 10 && (await tour.getByRole('button', { name: 'Tour beenden' }).count()) === 0; i++) await tour.getByRole('button', { name: 'Weiter' }).click();
+  await tour.getByRole('heading', { name: 'Los geht’s!' }).waitFor();
+  await tour.getByRole('button', { name: 'Tour beenden' }).click();
+  await tour.waitFor({ state: 'detached' });
+  const me = (await (await page.request.get(`${app.base}/api/me`)).json()) as { profile: { tourDone: boolean }; settings: { uiLanguage: string } };
+  assert.equal(me.profile.tourDone, true);
+  assert.equal(me.settings.uiLanguage, 'de');
+  await page.reload();
+  await page.getByText('Heute lernen').waitFor();
+  assert.equal(await page.getByTestId('app-tour').count(), 0, 'the tour only appears once');
   const text = await page.locator('main').innerText();
   assert.match(text, /0 \/ 38/);
   assert.match(text, /0 Min\./);
@@ -215,4 +242,36 @@ test('Placement test: without prior knowledge it ends after A0 and unlocks nothi
   await shot('09-placement-result');
   await page.getByRole('button', { name: 'Mit A0 starten' }).click();
   await page.getByText('Heute lernen').waitFor();
+});
+
+test('0.17.0: first start in English – sign-in and tour in English, account language English', async () => {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await p.goto(app.base);
+    await p.getByTestId('choose-lang-en').click();
+    await p.getByRole('heading', { name: 'Sign in' }).waitFor();
+    await p.getByRole('button', { name: 'Create new account' }).click();
+    await p.getByLabel('Display name').fill('Ingrid');
+    await p.getByLabel('Username').fill('ingrid');
+    await p.getByLabel('Password').fill('geheim123');
+    await p.getByRole('button', { name: /Create account and start/ }).click();
+    await p.getByRole('button', { name: 'Skip' }).click();
+    const tour = p.getByTestId('app-tour');
+    await tour.getByRole('heading', { name: 'Welcome to Norsk for Deg!' }).waitFor();
+    // on the phone: the step „Practise“ points to „More“ in the bottom bar
+    for (let i = 0; i < 5 && (await tour.getByRole('heading', { name: 'Practise' }).count()) === 0; i++) await tour.getByRole('button', { name: /Start tour|Next/ }).click();
+    await tour.getByRole('heading', { name: 'Practise' }).waitFor();
+    await p.waitForTimeout(300);
+    const ring = await tour.locator('div.ring-3').boundingBox();
+    const more = await p.getByRole('button', { name: 'Open menu' }).boundingBox();
+    assert.ok(ring && more && Math.abs(ring.x + 6 - more.x) < 2, `highlight around „More“: ${JSON.stringify({ ring, more })}`);
+    await p.screenshot({ path: path.join(shots, '02c-tour-phone-en.png') });
+    await p.keyboard.press('Escape');
+    await tour.waitFor({ state: 'detached' });
+    const me = (await (await p.request.get(`${app.base}/api/me`)).json()) as { profile: { tourDone: boolean }; settings: { uiLanguage: string } };
+    assert.equal(me.settings.uiLanguage, 'en', 'the language from the first start is the account default');
+    assert.equal(me.profile.tourDone, true, 'Esc ends the tour for good');
+  } finally {
+    await p.close();
+  }
 });

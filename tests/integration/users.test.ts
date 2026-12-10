@@ -77,11 +77,29 @@ test('Migration 3 makes the oldest account admin in an existing database; tool f
   }
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u2', 'spaeter', ?, '2026-02-01T00:00:00Z')", hashPassword('geheim123'));
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u1', 'erst', ?, '2026-01-01T00:00:00Z')", hashPassword('geheim123'));
-  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10, 11]);
   assert.deepEqual(listUsers(db).map((u) => [u.username, u.isAdmin]), [['erst', true], ['spaeter', false]]);
   resetPassword(db, 'SPAETER', 'NeuesPasswort1');
   assert.throws(() => deleteUser(db, 'erst', null), /letzte Admin/);
   deleteUser(db, 'spaeter', null);
   assert.deepEqual(listUsers(db).map((u) => u.username), ['erst']);
+  db.close();
+});
+
+test('Migration 11 (0.17.0): accounts that already did the welcome flow do not get the app tour', () => {
+  const db = new Db(':memory:');
+  db.exec('CREATE TABLE schema_migrations (id INTEGER PRIMARY KEY, name TEXT NOT NULL, applied_at TEXT NOT NULL)');
+  for (const m of migrations.filter((x) => x.id < 11)) {
+    db.exec(m.sql);
+    db.run('INSERT INTO schema_migrations (id, name, applied_at) VALUES (?, ?, ?)', m.id, m.name, '2026-01-01');
+  }
+  for (const [id, onboarded] of [['alt', '2026-12-01T10:00:00Z'], ['neu', null]] as const) {
+    db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, 'x', '2026-12-01T00:00:00Z')", id, id);
+    db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at, onboarded_at) VALUES (?, ?, 'Reisen', '2026-12-01', '2026-12-01', ?)", id, id, onboarded);
+  }
+  assert.deepEqual(migrate(db), [11]);
+  const tour = (id: string) => db.get<{ tour_done_at: string | null }>('SELECT tour_done_at FROM profiles WHERE user_id = ?', id)?.tour_done_at;
+  assert.equal(tour('alt'), '2026-12-01T10:00:00Z');
+  assert.equal(tour('neu'), null);
   db.close();
 });

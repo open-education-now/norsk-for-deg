@@ -44,6 +44,8 @@ test('Server voices: dialogue is played with two voices, speed applies, no voice
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(app.base);
+  // 0.17.0: first start of the device – choose the language before the sign-in
+  await page.getByTestId('choose-lang-de').click();
   await page.getByRole('heading', { name: 'Konto anlegen' }).waitFor();
   await page.getByLabel('Anzeigename').fill('Ohr');
   await page.getByLabel('Benutzername').fill('ohr');
@@ -52,6 +54,8 @@ test('Server voices: dialogue is played with two voices, speed applies, no voice
   // skip the welcome flow
   await page.getByRole('button', { name: 'Überspringen' }).click();
   await page.getByText('Heute lernen').waitFor();
+  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
+  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
 
   await page.goto(`${app.base}/hoeren/h-a1-01`);
   await page.getByRole('button', { name: 'Dialog abspielen' }).waitFor();

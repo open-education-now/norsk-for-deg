@@ -162,6 +162,11 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
 - 0.16.6: iPhone/iPad use the **keyboard dictation** by default (`keyboardDictation`/`appleMicMode` in `lib/stt.ts`,
   `useDictation` + `DictationHint` in `components/Speech.tsx`; used in the speak exercise, `MicSetup`, `TutorMic`).
   New microphone places must offer the dictation field on the iPhone too.
+- 0.17.0: language page on the first start of a device (`pages/LanguageChoice.tsx`, `langChosen`/`markLangChosen` in
+  `i18n/index.ts`; registration takes `uiLanguage`). App tour after the welcome flow (`components/Tour.tsx`, steps in
+  `TOUR_STEPS`, targets via `a[href]`/`data-tour`; `profiles.tour_done_at`, migration 11, `POST /api/tour`,
+  restart via `TOUR_RESTART_EVENT` in the settings). New main areas: add a tour step. E2E tests choose the language
+  (`choose-lang-de`) and skip the tour.
 - 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);
   `wantedIps` keeps earlier addresses in the certificate (max. 8).
 

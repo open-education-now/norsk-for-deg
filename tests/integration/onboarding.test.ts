@@ -105,3 +105,31 @@ test('Placement: cancel and other users\' tests', async () => {
   assert.equal((await c.post(`/api/placement/${t.id}/cancel`)).status, 200);
   assert.equal((await c.get('/api/placement')).data.test, null);
 });
+
+// ───────────── 0.17.0: language from the first start, app tour ─────────────
+
+test('Registration takes over the language chosen on the first start', async () => {
+  const en = new Client(app.base);
+  const r = await en.post('/api/auth/register', { username: 'ingrid', password: 'geheim123', displayName: 'Ingrid', uiLanguage: 'en' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal((await en.get('/api/me')).data.settings.uiLanguage, 'en');
+  const de = new Client(app.base);
+  await de.post('/api/auth/register', { username: 'ohne', password: 'geheim123', displayName: 'Ohne' });
+  assert.equal((await de.get('/api/me')).data.settings.uiLanguage, 'de', 'without a choice German as before');
+  const bad = await new Client(app.base).post('/api/auth/register', { username: 'xx', password: 'geheim123', displayName: 'X', uiLanguage: 'fr' });
+  assert.equal(bad.status, 400);
+});
+
+test('App tour: open for a new account, done after finishing, can be started again', async () => {
+  const n = new Client(app.base);
+  await n.post('/api/auth/register', { username: 'tour', password: 'geheim123', displayName: 'Tour' });
+  assert.equal((await n.get('/api/me')).data.profile.tourDone, false);
+  await n.post('/api/onboarding', { skip: true });
+  assert.equal((await n.get('/api/me')).data.profile.tourDone, false, 'the welcome flow does not end the tour');
+  assert.equal((await n.post('/api/tour', { done: true })).status, 200);
+  assert.equal((await n.get('/api/me')).data.profile.tourDone, true);
+  assert.equal((await n.post('/api/tour', { done: false })).status, 200);
+  assert.equal((await n.get('/api/me')).data.profile.tourDone, false, 'settings: show the tour again');
+  assert.equal((await n.post('/api/tour', { done: 'ja' })).status, 400);
+  assert.equal((await new Client(app.base).post('/api/tour', { done: true })).status, 401);
+});

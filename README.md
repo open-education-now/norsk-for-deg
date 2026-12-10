@@ -13,13 +13,13 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.16.6 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.17.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
 
-- **Getting started**: a short welcome flow (goal, interests, daily goal) and a placement test that skips known
-  levels – can be undone in the settings.
+- **Getting started**: language choice (German/English), a short welcome flow (goal, interests, daily goal), a
+  one-minute app tour and a placement test that skips known levels – can be undone in the settings.
 - **Daily goal and streak** on the overview, only from real learning data; a notice when vocabulary is due.
 - **Study sessions** with a time choice (5/15/30/60/90 min or custom): the planner combines due reviews,
   the next lesson, grammar and application. Pause, shorten, extend, swap exercises, browse back to earlier
@@ -72,7 +72,9 @@ npm run build
 npm start
 ```
 
-Then open **http://127.0.0.1:3000** in the browser and create a local account on the first start.
+Then open **http://127.0.0.1:3000** in the browser. On the first start of a device you choose the language
+(German or English), then create a local account; after a few welcome questions a short app tour shows the main
+areas (it can be watched again under Settings → Profile & goal).
 Database, migrations and learning content are set up automatically at start.
 
 On Windows you can simply double-click `start.bat` instead (installs, builds, starts and opens the browser).
