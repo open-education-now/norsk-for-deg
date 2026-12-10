@@ -6,6 +6,8 @@ import { EN_LEARNING } from '../../src/client/i18n/en-learning.ts';
 import { setLangValue } from '../../src/client/i18n/index.ts';
 import { loadContent } from '../../src/content/index.ts';
 import { SOLUTION_DE } from '../../src/content/solution-translations.ts';
+import { WRITING_MODELS } from '../../src/content/writing.ts';
+import { GUIDED_DIALOGUES } from '../../src/content/dialogues.ts';
 import { germanLeftover, isNorwegianSegment, quotedSegments } from '../../scripts/norwegian-text.ts';
 
 const [de, en] = Object.entries(EN_LEARNING).find(([k]) => !k.includes('Maxim')) ?? ['', ''];
@@ -32,7 +34,7 @@ test('personalised texts („Maxim“ → display name) are found', () => {
 
 test('Translations: Norwegian in „…“ stays, German sentences in „…“ are translated, only real content texts', () => {
   const c = loadContent();
-  const all = JSON.stringify([c.lessons, c.grammar, c.exercises, c.vocabulary, c.listening, c.speaking, c.norway, Object.values(SOLUTION_DE)]);
+  const all = JSON.stringify([c.lessons, c.grammar, c.exercises, c.vocabulary, c.listening, c.speaking, c.norway, Object.values(SOLUTION_DE), WRITING_MODELS, GUIDED_DIALOGUES]);
   for (const [k, v] of Object.entries(EN_LEARNING)) {
     for (const q of quotedSegments(k)) {
       // Norwegian stays unchanged; German in „…“ is translated – the English version is for non-German speakers (0.15.2)

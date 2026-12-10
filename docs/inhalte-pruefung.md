@@ -2,9 +2,9 @@
 
 *English note: this generated document lists all Norwegian content with the German translations used in the app. It is meant for a native-speaker review by someone who reads German, so it is intentionally written in German.*
 
-Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 12). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
+Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 13). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
 
-Umfang: 38 Lektionen, 839 Wörter, 22 Grammatikthemen, 631 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
+Umfang: 38 Lektionen, 839 Wörter, 22 Grammatikthemen, 1454 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
 
 ## Worauf bitte achten
 
@@ -3028,6 +3028,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-pronomen.1` *cloze* – ___ bor i Bergen. (wir) → **Vi**
 - `g-pronomen.2` *multiple_choice* – Wie sagt man „ihr“? \| de / ✓ dere / dem / vi → **dere**
 - `g-pronomen.3` *cloze* – Bilen er ny. ___ er rød. [Wortliste: Den, Det, Han] → **Den**
+- `g-pronomen.4` *cloze* – Ser du ___? Jeg står her. (mich) → **meg**
+- `g-pronomen.5` *cloze* – Jeg ringer ___ i morgen. (sie, eine Frau) → **henne**
+- `g-pronomen.6` *cloze* – Kan du hjelpe ___? (uns) → **oss**
+- `g-pronomen.7` *multiple_choice* – Huset er gammelt. ___ er fra 1920. \| Den / ✓ Det / Han / Hun → **Det**
+- `g-pronomen.8` *cloze* – Anna og Per bor i Bergen. ___ jobber på et sykehus. (sie, Plural) → **De**
+- `g-pronomen.9` *cloze* – Jeg kjenner ___ godt. (sie, Plural) [Wortliste: de, dem, dere] → **dem**
+- `g-pronomen.10` *multiple_choice* – Welches Pronomen passt? „___ heter Ola.“ (er) \| ✓ Han / Hun / Den / Det → **Han**
+- `g-pronomen.11` *error_detection* – Jeg liker de veldig godt → **falsch: „de“ → dem**
+- `g-pronomen.12` *translation* – DE→NO: Wir sehen dich morgen. → **Vi ser deg i morgen. \|\| I morgen ser vi deg.**
+- `g-pronomen.13` *translation* – DE→NO: Kennt ihr ihn? → **Kjenner dere ham? \|\| Kjenner dere han?**
+- `g-pronomen.14` *word_order* – Hun gir meg en bok („Sie gibt mir ein Buch.“) → **Hun gir meg en bok**
+- `g-pronomen.15` *cloze* – Bordet er nytt. ___ er av eik. [Wortliste: Den, Det, Han] → **Det**
 
 ### g-verb-presens · Verben in der Gegenwart (Präsens) (A0)
 
@@ -3049,6 +3061,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-verb-presens.1` *conjugation* – å bo (wohnen) → **Infinitiv: bo / å bo; Präsens: bor; Imperativ: bo**
 - `g-verb-presens.2` *cloze* – Hun ___ norsk. (snakke) → **snakker**
 - `g-verb-presens.3` *error_detection* – Han snakke norsk → **falsch: „snakke“ → snakker**
+- `g-verb-presens.4` *cloze* – Vi ___ i Trondheim. (bo) → **bor**
+- `g-verb-presens.5` *cloze* – Hva ___ du? (gjøre) → **gjør**
+- `g-verb-presens.6` *cloze* – Han ___ ikke svaret. (vite) → **vet**
+- `g-verb-presens.7` *cloze* – Hun ___ at det er kaldt. (si) → **sier**
+- `g-verb-presens.8` *cloze* – De ___ på kafé hver dag. (gå) → **går**
+- `g-verb-presens.9` *multiple_choice* – Präsens von „å være“? \| værer / ✓ er / var / vær → **er**
+- `g-verb-presens.10` *multiple_choice* – Präsens von „å spørre“? \| spørrer / ✓ spør / spurte / spørre → **spør**
+- `g-verb-presens.11` *error_detection* – Jeg drikke kaffe hver morgen → **falsch: „drikke“ → drikker**
+- `g-verb-presens.12` *error_detection* – Vi gjører lekser nå → **falsch: „gjører“ → gjør**
+- `g-verb-presens.13` *conjugation* – å lese (lesen) → **Infinitiv: lese / å lese; Präsens: leser; Imperativ: les**
+- `g-verb-presens.14` *translation* – DE→NO: Er arbeitet in Oslo. → **Han jobber i Oslo. \|\| Han arbeider i Oslo.**
+- `g-verb-presens.15` *translation* – DE→NO: Ich verstehe das. → **Jeg forstår det. \|\| Det forstår jeg.**
 
 ### g-negasjon · Verneinen mit „ikke“ (nicht) (A0)
 
@@ -3069,6 +3093,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-negasjon.1` *word_order* – Jeg forstår ikke norsk („Ich verstehe kein Norwegisch.“) → **Jeg forstår ikke norsk**
 - `g-negasjon.2` *error_detection* – Jeg ikke snakker norsk → **falsch: „ikke“ → snakker ikke**
 - `g-negasjon.3` *translation* – DE→NO: Ich habe keine Zeit. → **Jeg har ikke tid. \|\| Jeg har ingen tid.**
+- `g-negasjon.4` *cloze* – Jeg snakker ___ fransk. (nicht) → **ikke**
+- `g-negasjon.5` *word_order* – Hun bor ikke i Oslo („Sie wohnt nicht in Oslo.“) → **Hun bor ikke i Oslo**
+- `g-negasjon.6` *word_order* – Vi har ikke bil („Wir haben kein Auto.“) → **Vi har ikke bil**
+- `g-negasjon.7` *error_detection* – Jeg snakker nei norsk → **falsch: „nei“ → ikke**
+- `g-negasjon.8` *multiple_choice* – Welcher Satz ist richtig? \| Jeg ikke vet. / ✓ Jeg vet ikke. / Ikke jeg vet. / Jeg vet ikke ikke. → **Jeg vet ikke.**
+- `g-negasjon.9` *multiple_choice* – Welcher Satz ist richtig? \| ✓ I dag jobber jeg ikke. / I dag ikke jobber jeg. / I dag jeg jobber ikke. / I dag jeg ikke jobber. → **I dag jobber jeg ikke.**
+- `g-negasjon.10` *translation* – DE→NO: Das ist nicht teuer. → **Det er ikke dyrt.**
+- `g-negasjon.11` *translation* – DE→NO: Ich trinke keinen Kaffee. → **Jeg drikker ikke kaffe. \|\| Jeg drikker ingen kaffe.**
+- `g-negasjon.12` *cloze* – Jeg kan ___ komme i dag. (nicht) → **ikke**
+- `g-negasjon.13` *word_order* – Jeg forstår ikke spørsmålet („Ich verstehe die Frage nicht.“) → **Jeg forstår ikke spørsmålet**
+- `g-negasjon.14` *error_detection* – Han kommer ikke, og jeg kommer ikke også → **falsch: „også“ → heller**
+- `g-negasjon.15` *cloze* – Hun er ___ hjemme nå. (nicht) → **ikke**
 
 ### g-genus · en, ei, et – das Geschlecht der Nomen (Genus) (A1)
 
@@ -3089,6 +3125,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-genus.1` *multiple_choice* – ___ bord (Tisch) \| en / ei / ✓ et → **et**
 - `g-genus.2` *cloze* – Jeg har ___ leilighet i Oslo. [Wortliste: en, ei, et] → **en**
 - `g-genus.3` *multiple_choice* – Welche Form ist in Bokmål ebenfalls korrekt für „ei jente“? \| et jente / ✓ en jente / jente ei / ein jente → **en jente**
+- `g-genus.4` *multiple_choice* – ___ hus (Haus) \| en / ei / ✓ et → **et**
+- `g-genus.5` *multiple_choice* – ___ stol (Stuhl) \| ✓ en / ei / et → **en**
+- `g-genus.6` *multiple_choice* – ___ eple (Apfel) \| en / ei / ✓ et → **et**
+- `g-genus.7` *multiple_choice* – ___ jente (Mädchen) \| et / ✓ ei / den → **ei**
+- `g-genus.8` *cloze* – Jeg kjøper ___ avis. → **ei / en**
+- `g-genus.9` *cloze* – Vi har ___ barn. (ein) → **et / ett**
+- `g-genus.10` *cloze* – Det er ___ fin dag. → **en**
+- `g-genus.11` *cloze* – Hun bor i ___ stort hus. → **et**
+- `g-genus.12` *error_detection* – Jeg har et bil → **falsch: „et“ → en**
+- `g-genus.13` *error_detection* – Han spiser en eple → **falsch: „en“ → et**
+- `g-genus.14` *multiple_choice* – Welches Wort ist ein et-Wort? \| bok / ✓ hus / stol / dør → **hus**
+- `g-genus.15` *translation* – DE→NO: Ich habe ein Fahrrad. → **Jeg har en sykkel.**
 
 ### g-bestemt · „der/die/das“ als Endung: bilen, huset (bestimmte Form) (A1)
 
@@ -3109,6 +3157,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-bestemt.1` *noun_inflection* – by (Stadt) → **unbestimmt Singular: en by; bestimmt Singular: byen; unbestimmt Plural: byer; bestimmt Plural: byene**
 - `g-bestemt.2` *cloze* – Jeg ser ___. (das Haus) → **huset**
 - `g-bestemt.3` *translation* – DE→NO: Die Tür ist neu. → **Døra er ny. \|\| Døren er ny.**
+- `g-bestemt.4` *cloze* – Hvor er ___? (das Auto) → **bilen**
+- `g-bestemt.5` *cloze* – ___ er kald. (die Suppe) → **Suppa / Suppen**
+- `g-bestemt.6` *cloze* – Jeg liker ___. (das Wetter) → **været**
+- `g-bestemt.7` *multiple_choice* – Bestimmte Form von „et eple“? \| eplen / ✓ eplet / epla / epler → **eplet**
+- `g-bestemt.8` *multiple_choice* – Bestimmte Form von „en stol“? \| stolet / ✓ stolen / stola / stoler → **stolen**
+- `g-bestemt.9` *multiple_choice* – Bestimmte Form von „ei bok“? \| bokka / ✓ boka / boket / bøker → **boka**
+- `g-bestemt.10` *noun_inflection* – en gutt (Junge) → **unbestimmt Singular: en gutt; bestimmt Singular: gutten; unbestimmt Plural: gutter; bestimmt Plural: guttene**
+- `g-bestemt.11` *noun_inflection* – et hus (Haus) → **unbestimmt Singular: et hus; bestimmt Singular: huset; unbestimmt Plural: hus; bestimmt Plural: husene**
+- `g-bestemt.12` *error_detection* – Jeg ser huse → **falsch: „huse“ → huset**
+- `g-bestemt.13` *translation* – DE→NO: Der Kaffee ist heiß. → **Kaffen er varm. \|\| Kaffen er het.**
+- `g-bestemt.14` *translation* – DE→NO: Die Stadt ist schön. → **Byen er fin. \|\| Byen er vakker. \|\| Byen er pen.**
+- `g-bestemt.15` *cloze* – Kan du åpne ___? (das Fenster) → **vinduet**
 
 ### g-plural · Mehrzahl der Nomen (Plural) (A1)
 
@@ -3129,6 +3189,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-plural.1` *noun_inflection* – bok (Buch) → **unbestimmt Singular: ei bok / en bok; bestimmt Singular: boka / boken; unbestimmt Plural: bøker; bestimmt Plural: bøkene**
 - `g-plural.2` *multiple_choice* – Unbestimmter Plural von „et barn“? \| barner / ✓ barn / barna / barnen → **barn**
 - `g-plural.3` *cloze* – Vi har tre ___. (bil) → **biler**
+- `g-plural.4` *cloze* – Jeg har to ___. (jente) → **jenter**
+- `g-plural.5` *cloze* – Hvor er ___? (die Schlüssel – nøkkel) → **nøklene**
+- `g-plural.6` *cloze* – Vi kjøper tre ___. (eple) → **epler**
+- `g-plural.7` *cloze* – ___ er dyre. (die Häuser) → **Husene**
+- `g-plural.8` *multiple_choice* – Unbestimmter Plural von „en mann“? \| manner / ✓ menn / mennene / mannen → **menn**
+- `g-plural.9` *multiple_choice* – Bestimmter Plural von „en bil“? \| bilen / biler / ✓ bilene / bilet → **bilene**
+- `g-plural.10` *multiple_choice* – Unbestimmter Plural von „et hus“? \| huser / ✓ hus / husene / huset → **hus**
+- `g-plural.11` *noun_inflection* – en dag (Tag) → **unbestimmt Singular: en dag; bestimmt Singular: dagen; unbestimmt Plural: dager; bestimmt Plural: dagene**
+- `g-plural.12` *noun_inflection* – et bord (Tisch) → **unbestimmt Singular: et bord; bestimmt Singular: bordet; unbestimmt Plural: bord; bestimmt Plural: bordene**
+- `g-plural.13` *error_detection* – Jeg har tre barner → **falsch: „barner“ → barn**
+- `g-plural.14` *translation* – DE→NO: Die Kinder spielen. → **Barna leker. \|\| Barnene leker.**
+- `g-plural.15` *translation* – DE→NO: Ich habe zwei Brüder. → **Jeg har to brødre.**
 
 ### g-adjektiv · Eigenschaftswörter: stor, stort, store (Adjektive) (A1)
 
@@ -3149,6 +3221,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-adjektiv.1` *multiple_choice* – et ___ hus (groß) \| stor / ✓ stort / store → **stort**
 - `g-adjektiv.2` *cloze* – to ___ biler (groß) → **store**
 - `g-adjektiv.3` *cloze* – et ___ hus (klein) → **lite**
+- `g-adjektiv.4` *cloze* – Vi har et ___ hus. (stor) → **stort**
+- `g-adjektiv.5` *cloze* – Hun har en ___ jakke. (ny) → **ny**
+- `g-adjektiv.6` *cloze* – De kjøper ___ sko. (ny, Plural) → **nye**
+- `g-adjektiv.7` *cloze* – Det er et ___ eple. (rød) → **rødt**
+- `g-adjektiv.8` *cloze* – Den ___ bilen er min. (gammel) → **gamle**
+- `g-adjektiv.9` *multiple_choice* – Welche Form? „et ___ rom“ (klein) \| liten / ✓ lite / små / lille → **lite**
+- `g-adjektiv.10` *multiple_choice* – Welche Form? „to ___ barn“ (klein) \| liten / lite / ✓ små / lille → **små**
+- `g-adjektiv.11` *multiple_choice* – Welche Form? „den ___ gutten“ (klein) \| liten / lite / små / ✓ lille → **lille**
+- `g-adjektiv.12` *error_detection* – Huset er stor → **falsch: „stor“ → stort**
+- `g-adjektiv.13` *error_detection* – Vi har to fin katter → **falsch: „fin“ → fine**
+- `g-adjektiv.14` *translation* – DE→NO: Das Wetter ist schön. → **Været er fint. \|\| Været er pent.**
+- `g-adjektiv.15` *translation* – DE→NO: Ich habe ein neues Handy. → **Jeg har en ny mobil. \|\| Jeg har en ny telefon. \|\| Jeg har en ny mobiltelefon.**
 
 ### g-possessiv · min, din, sin – wem gehört was? (Possessivpronomen) (A1)
 
@@ -3169,6 +3253,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-possessiv.1` *multiple_choice* – huset ___ (mein) \| min / ✓ mitt / mine / mi → **mitt**
 - `g-possessiv.2` *cloze* – Bilene ___ er nye. (meine) → **mine**
 - `g-possessiv.3` *word_order* – Huset vårt er gammelt („Unser Haus ist alt.“) → **Huset vårt er gammelt**
+- `g-possessiv.4` *cloze* – Dette er bilen ___. (mein) → **min**
+- `g-possessiv.5` *cloze* – Hvor er boka ___? (dein) → **di / din**
+- `g-possessiv.6` *cloze* – Huset ___ er stort. (unser) → **vårt**
+- `g-possessiv.7` *cloze* – Barna ___ er fem og sju. (mein) → **mine**
+- `g-possessiv.8` *multiple_choice* – Welche Form? „huset ___“ (mein) \| min / mi / ✓ mitt / mine → **mitt**
+- `g-possessiv.9` *multiple_choice* – Ola vasker bilen ___. (sein eigenes Auto) \| hans / ✓ sin / sitt / sine → **sin**
+- `g-possessiv.10` *multiple_choice* – Kari liker bilen ___. (Olas Auto) \| sin / ✓ hans / hennes / sitt → **hans**
+- `g-possessiv.11` *error_detection* – Dette er huset min → **falsch: „min“ → mitt**
+- `g-possessiv.12` *error_detection* – Vennene mitt kommer i kveld → **falsch: „mitt“ → mine**
+- `g-possessiv.13` *translation* – DE→NO: Das ist meine Wohnung. → **Dette er leiligheten min. \|\| Det er leiligheten min. \|\| Dette er min leilighet. \|\| Det er min leilighet.**
+- `g-possessiv.14` *translation* – DE→NO: Wo ist dein Telefon? → **Hvor er telefonen din? \|\| Hvor er mobilen din? \|\| Hvor er din telefon? \|\| Hvor er din mobil?**
+- `g-possessiv.15` *word_order* – Han besøker søsteren sin („Er besucht seine (eigene) Schwester.“) → **Han besøker søsteren sin**
 
 ### g-preposisjoner · „i“ oder „på“? (Präpositionen) (A1)
 
@@ -3189,6 +3285,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-preposisjoner.1` *cloze* – Jeg bor ___ Oslo og jobber ___ et kontor. [Wortliste: i, på, til] → **i \| på**
 - `g-preposisjoner.2` *multiple_choice* – „Ich bin auf der Arbeit.“ → Jeg er ___ jobb. \| i / ✓ på / til / med → **på**
 - `g-preposisjoner.3` *multiple_choice* – „Wir gehen ins Kino.“ → Vi går ___ kino. \| i / ✓ på / til / inn → **på**
+- `g-preposisjoner.4` *cloze* – Jeg bor ___ Norge. → **i**
+- `g-preposisjoner.5` *cloze* – Hun jobber ___ et sykehus. → **på**
+- `g-preposisjoner.6` *cloze* – Barna er ___ skolen. → **på**
+- `g-preposisjoner.7` *cloze* – Vi bor ___ Bergen. → **i**
+- `g-preposisjoner.8` *cloze* – Han er ___ jobb. → **på**
+- `g-preposisjoner.9` *cloze* – Boka ligger ___ bordet. → **på**
+- `g-preposisjoner.10` *cloze* – Melken står ___ kjøleskapet. → **i**
+- `g-preposisjoner.11` *multiple_choice* – Vi bor ___ Svalbard. \| i / ✓ på / til → **på**
+- `g-preposisjoner.12` *multiple_choice* – Jeg er født ___ 1990. \| ✓ i / på / til → **i**
+- `g-preposisjoner.13` *error_detection* – Hun studerer i universitetet → **falsch: „i“ → på**
+- `g-preposisjoner.14` *translation* – DE→NO: Meine Schwester wohnt in Schweden. → **Søsteren min bor i Sverige. \|\| Min søster bor i Sverige.**
+- `g-preposisjoner.15` *translation* – DE→NO: Er ist im Büro. → **Han er på kontoret.**
 
 ### g-modalverb · kan, må, vil, skal – Hilfsverben (Modalverben) (A1)
 
@@ -3209,6 +3317,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-modalverb.1` *cloze* – Jeg kan ___ litt norsk. (snakke) → **snakke**
 - `g-modalverb.2` *word_order* – Jeg vil bo i Norge („Ich will in Norwegen wohnen.“) → **Jeg vil bo i Norge**
 - `g-modalverb.3` *translation* – DE→NO: Kannst du mir helfen? → **Kan du hjelpe meg?**
+- `g-modalverb.4` *cloze* – Jeg ___ snakke litt norsk. (können) → **kan**
+- `g-modalverb.5` *cloze* – Du ___ komme klokka åtte. (müssen) → **må**
+- `g-modalverb.6` *cloze* – Hun ___ bli lege. (möchte/will) → **vil**
+- `g-modalverb.7` *cloze* – Du ___ ta medisinen. (solltest) → **bør**
+- `g-modalverb.8` *error_detection* – Jeg må jobbet i dag → **falsch: „jobbet“ → jobbe**
+- `g-modalverb.9` *error_detection* – Vi vil reiser til Spania → **falsch: „reiser“ → reise**
+- `g-modalverb.10` *multiple_choice* – Welche Form? „Kan du ___ meg?“ \| hjelper / ✓ hjelpe / å hjelpe / hjalp → **hjelpe**
+- `g-modalverb.11` *multiple_choice* – „Ich muss gehen.“ \| ✓ Jeg må gå. / Jeg må å gå. / Jeg må går. / Jeg må gikk. → **Jeg må gå.**
+- `g-modalverb.12` *word_order* – Kan du hjelpe meg („Kannst du mir helfen?“) → **Kan du hjelpe meg**
+- `g-modalverb.13` *word_order* – Jeg vil ikke vente („Ich will nicht warten.“) → **Jeg vil ikke vente**
+- `g-modalverb.14` *translation* – DE→NO: Ich kann heute nicht kommen. → **Jeg kan ikke komme i dag. \|\| I dag kan jeg ikke komme.**
+- `g-modalverb.15` *translation* – DE→NO: Wir müssen jetzt gehen. → **Vi må gå nå. \|\| Nå må vi gå.**
 
 ### g-v2 · Das Verb steht an 2. Stelle (V2-Regel) (A1)
 
@@ -3229,6 +3349,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-v2.1` *word_order* – I morgen går jeg på jobb („Morgen gehe ich zur Arbeit.“) → **I morgen går jeg på jobb \|\| Jeg går på jobb i morgen**
 - `g-v2.2` *error_detection* – Nå jeg spiser frokost → **falsch: „jeg“ → spiser (Nå spiser jeg frokost)**
 - `g-v2.3` *translation* – DE→NO: Heute arbeite ich nicht. → **I dag jobber jeg ikke. \|\| Jeg jobber ikke i dag.**
+- `g-v2.4` *word_order* – I dag spiser vi fisk („Heute essen wir Fisch.“) → **I dag spiser vi fisk \|\| vi spiser fisk i dag**
+- `g-v2.5` *word_order* – Om morgenen drikker jeg kaffe („Morgens trinke ich Kaffee.“) → **Om morgenen drikker jeg kaffe \|\| jeg drikker kaffe om morgenen**
+- `g-v2.6` *word_order* – Etterpå går vi hjem („Danach gehen wir nach Hause.“) → **Etterpå går vi hjem \|\| vi går hjem etterpå**
+- `g-v2.7` *multiple_choice* – Welcher Satz ist richtig? \| I morgen jeg reiser til Oslo. / ✓ I morgen reiser jeg til Oslo. / I morgen reiser til Oslo jeg. / Reiser i morgen jeg til Oslo. → **I morgen reiser jeg til Oslo.**
+- `g-v2.8` *multiple_choice* – Welcher Satz ist richtig? \| Nå jeg er trøtt. / ✓ Nå er jeg trøtt. / Nå trøtt er jeg. / Er nå jeg trøtt. → **Nå er jeg trøtt.**
+- `g-v2.9` *cloze* – På lørdag ___ ___ på kino. [Wortliste: vi, går] → **går \| vi**
+- `g-v2.10` *cloze* – Hver dag ___ ___ bussen. [Wortliste: hun, tar] → **tar \| hun**
+- `g-v2.11` *translation* – DE→NO: Morgen arbeite ich nicht. → **I morgen jobber jeg ikke. \|\| Jeg jobber ikke i morgen. \|\| I morgen arbeider jeg ikke. \|\| Jeg arbeider ikke i morgen.**
+- `g-v2.12` *translation* – DE→NO: Danach trinken wir Tee. → **Etterpå drikker vi te. \|\| Vi drikker te etterpå. \|\| Så drikker vi te.**
+- `g-v2.13` *word_order* – Derfor tar vi toget („Deshalb nehmen wir den Zug.“) → **Derfor tar vi toget \|\| vi tar toget derfor \|\| vi tar derfor toget**
+- `g-v2.14` *multiple_choice* – „I dag ___ …“ – was steht an 2. Stelle? \| jeg / ✓ spiser / ikke / fisk → **spiser**
+- `g-v2.15` *word_order* – Klokka ti legger hun seg („Um zehn geht sie ins Bett.“) → **Klokka ti legger hun seg \|\| hun legger seg klokka ti**
 
 ### g-sporsmal · Fragen stellen (A1)
 
@@ -3249,6 +3381,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-sporsmal.1` *word_order* – Hvorfor lærer du norsk („Warum lernst du Norwegisch?“) → **Hvorfor lærer du norsk**
 - `g-sporsmal.2` *cloze* – ___ mye koster det? → **Hvor**
 - `g-sporsmal.3` *translation* – DE→NO: Wohnst du in Oslo? → **Bor du i Oslo?**
+- `g-sporsmal.4` *word_order* – Hvor jobber søsteren din („Wo arbeitet deine Schwester?“) → **Hvor jobber søsteren din**
+- `g-sporsmal.5` *word_order* – Snakker du engelsk („Sprichst du Englisch?“) → **Snakker du engelsk**
+- `g-sporsmal.6` *word_order* – Hva heter læreren („Wie heißt der Lehrer?“) → **Hva heter læreren**
+- `g-sporsmal.7` *cloze* – ___ kommer du fra? (woher) → **Hvor**
+- `g-sporsmal.8` *cloze* – ___ koster billetten? → **Hva / Hvor mye**
+- `g-sporsmal.9` *cloze* – ___ er klokka? → **Hva / Hvor mye**
+- `g-sporsmal.10` *cloze* – ___ begynner kurset? (wann) → **Når**
+- `g-sporsmal.11` *multiple_choice* – Welche Wortstellung hat eine Ja/Nein-Frage? „Hast du Zeit?“ \| Du har tid? / ✓ Har du tid? / Tid du har? / Har tid du? → **Har du tid?**
+- `g-sporsmal.12` *multiple_choice* – „warum“ heißt … \| ✓ hvorfor / hvordan / hvem / hvilken → **hvorfor**
+- `g-sporsmal.13` *translation* – DE→NO: Wer ist das? → **Hvem er det? \|\| Hvem er dette?**
+- `g-sporsmal.14` *translation* – DE→NO: Wie geht es dir? → **Hvordan går det? \|\| Hvordan har du det?**
+- `g-sporsmal.15` *translation* – DE→NO: Wann fährt der Zug? → **Når går toget?**
 
 ### g-perfektum · Vergangenheit mit „har“: har jobbet (Perfekt, Vorschau A2) (A2)
 
@@ -3269,6 +3413,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-perfektum.1` *conjugation* – å jobbe (arbeiten) → **Präsens: jobber; Präteritum: jobbet; Perfekt: har jobbet**
 - `g-perfektum.2` *error_detection* – Jeg har jobbe i dag → **falsch: „jobbe“ → jobbet**
 - `g-perfektum.3` *translation* – DE→NO: Hast du gegessen? → **Har du spist?**
+- `g-perfektum.4` *cloze* – Jeg har ___ i Norge i tre år. (bo) → **bodd**
+- `g-perfektum.5` *cloze* – Har du ___ filmen? (se) → **sett**
+- `g-perfektum.6` *cloze* – Vi har ___ middag. (spise) → **spist**
+- `g-perfektum.7` *cloze* – Hun har ___ hele dagen. (jobbe) → **jobbet / jobba**
+- `g-perfektum.8` *cloze* – De har ___ til Spania. (reise) → **reist**
+- `g-perfektum.9` *multiple_choice* – Partizip von „å skrive“? \| skrivet / ✓ skrevet / skrevte / skriv → **skrevet**
+- `g-perfektum.10` *multiple_choice* – Partizip von „å gjøre“? \| gjørt / ✓ gjort / gjorde / gjøret → **gjort**
+- `g-perfektum.11` *multiple_choice* – Partizip von „å drikke“? \| drikkte / ✓ drukket / drakk / drikker → **drukket**
+- `g-perfektum.12` *error_detection* – Jeg har spiste frokost → **falsch: „spiste“ → spist**
+- `g-perfektum.13` *error_detection* – Jeg har lese boka → **falsch: „lese“ → lest**
+- `g-perfektum.14` *translation* – DE→NO: Ich habe das Buch gelesen. → **Jeg har lest boka. \|\| Jeg har lest boken.**
+- `g-perfektum.15` *translation* – DE→NO: Hast du gegessen? → **Har du spist?**
 
 ### g-leddsetning · Sätze mit fordi, at, hvis (Nebensätze, Vorschau A2) (A2)
 
@@ -3288,6 +3444,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 
 - `g-leddsetning.1` *word_order* – Jeg lærer norsk fordi jeg vil bo i Norge („Ich lerne Norwegisch, weil ich in Norwegen wohnen will.“) → **Jeg lærer norsk fordi jeg vil bo i Norge**
 - `g-leddsetning.2` *multiple_choice* – Welcher Nebensatz ist richtig? („…, dass er heute nicht kommt.“) \| … at han kommer ikke i dag. / … at ikke han kommer i dag. / ✓ … at han ikke kommer i dag. / … at han kommer i dag ikke. → **… at han ikke kommer i dag.**
+- `g-leddsetning.3` *cloze* – Jeg kommer ikke, ___ jeg er syk. (weil) → **fordi**
+- `g-leddsetning.4` *cloze* – Hun sier ___ hun er trøtt. (dass) → **at**
+- `g-leddsetning.5` *cloze* – ___ det regner, blir vi hjemme. (wenn) → **Hvis / Om / Dersom**
+- `g-leddsetning.6` *word_order* – Jeg tror at han ikke kommer („Ich glaube, dass er nicht kommt.“) → **Jeg tror at han ikke kommer**
+- `g-leddsetning.7` *word_order* – Hun er glad fordi hun har ferie („Sie ist froh, weil sie Urlaub hat.“) → **Hun er glad fordi hun har ferie**
+- `g-leddsetning.8` *multiple_choice* – Welcher Nebensatz ist richtig? \| … hvis du kan ikke komme. / ✓ … hvis du ikke kan komme. / … hvis ikke du kan komme. / … hvis kan du ikke komme. → **… hvis du ikke kan komme.**
+- `g-leddsetning.9` *multiple_choice* – Welcher Satz ist richtig? \| Jeg vet at hun bor ikke her. / ✓ Jeg vet at hun ikke bor her. / Jeg vet at ikke hun bor her. / Jeg vet at bor hun ikke her. → **Jeg vet at hun ikke bor her.**
+- `g-leddsetning.10` *cloze* – Hun sier at hun ___ ___ tid. [Wortliste: har, ikke] → **ikke \| har**
+- `g-leddsetning.11` *cloze* – Han er sur fordi han ___ ___ fått svar. [Wortliste: har, ikke] → **ikke \| har**
+- `g-leddsetning.12` *translation* – DE→NO: Ich weiß, dass du recht hast. → **Jeg vet at du har rett.**
+- `g-leddsetning.13` *translation* – DE→NO: Wenn du Zeit hast, komm! → **Hvis du har tid, kom! \|\| Om du har tid, kom! \|\| Dersom du har tid, kom!**
+- `g-leddsetning.14` *word_order* – Når jeg er ferdig ringer jeg deg („Wenn ich fertig bin, rufe ich dich an.“) → **Når jeg er ferdig ringer jeg deg \|\| jeg ringer deg når jeg er ferdig**
 
 ### g-preteritum · Erzählen, was passiert ist (Präteritum) (A2)
 
@@ -3311,6 +3479,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-preteritum.3` *cloze* – I fjor ___ vi i Tyskland. [Wortliste: bor, bodde, har bodd] → **bodde**
 - `g-preteritum.4` *multiple_choice* – Was ist richtig? „Ich wohne seit drei Jahren in Oslo.“ \| Jeg bodde i Oslo i tre år. / ✓ Jeg har bodd i Oslo i tre år. / Jeg bor i Oslo for tre år. / Jeg bodde i Oslo for tre år siden. → **Jeg har bodd i Oslo i tre år.**
 - `g-preteritum.5` *error_detection* – I går har jeg spist fisk → **falsch: „har“ → spiste (I går spiste jeg fisk)**
+- `g-preteritum.6` *cloze* – I går ___ jeg til Bergen. (reise) → **reiste**
+- `g-preteritum.7` *cloze* – Vi ___ pizza i går. (spise) → **spiste**
+- `g-preteritum.8` *cloze* – Hun ___ hele helgen. (jobbe) → **jobbet / jobba**
+- `g-preteritum.9` *cloze* – I fjor ___ de i Tromsø. (bo) → **bodde**
+- `g-preteritum.10` *cloze* – Jeg ___ en lang e-post. (skrive) → **skrev**
+- `g-preteritum.11` *cloze* – Han ___ hjem klokka fem. (gå) → **gikk**
+- `g-preteritum.12` *multiple_choice* – Präteritum von „å være“? \| ✓ var / vært / være / er → **var**
+- `g-preteritum.13` *multiple_choice* – Präteritum von „å få“? \| fått / ✓ fikk / fåtte / får → **fikk**
+- `g-preteritum.14` *multiple_choice* – Präteritum von „å si“? \| ✓ sa / sagt / sier / sidde → **sa**
+- `g-preteritum.15` *error_detection* – I går kjøpe jeg en jakke → **falsch: „kjøpe“ → kjøpte**
+- `g-preteritum.16` *translation* – DE→NO: Gestern war ich müde. → **I går var jeg trøtt. \|\| Jeg var trøtt i går. \|\| I går var jeg sliten. \|\| Jeg var sliten i går.**
+- `g-preteritum.17` *translation* – DE→NO: Wir sahen einen Film. → **Vi så en film. \|\| Vi så på en film.**
 
 ### g-refleksiv · Verben mit „seg“: sich freuen, sich setzen (reflexive Verben) (A2)
 
@@ -3333,6 +3513,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-refleksiv.2` *cloze* – I dag føler jeg ___ mye bedre. [Wortliste: meg, seg, jeg] → **meg**
 - `g-refleksiv.3` *translation* – DE→NO: Wir heiraten im Sommer. → **Vi gifter oss i sommer. \|\| Vi skal gifte oss i sommer.**
 - `g-refleksiv.4` *error_detection* – Han setter meg ved vinduet → **falsch: „meg“ → seg**
+- `g-refleksiv.5` *cloze* – Han setter ___ ved bordet. → **seg**
+- `g-refleksiv.6` *cloze* – Jeg gleder ___ til ferien. → **meg**
+- `g-refleksiv.7` *cloze* – Vi må skynde ___. → **oss**
+- `g-refleksiv.8` *cloze* – Har dere lagt ___? → **dere**
+- `g-refleksiv.9` *cloze* – De vasker ___ før middag. → **seg**
+- `g-refleksiv.10` *multiple_choice* – Du må ikke bekymre ___. \| seg / ✓ deg / meg / dere → **deg**
+- `g-refleksiv.11` *multiple_choice* – Hun føler ___ bedre i dag. \| henne / ✓ seg / sin / hun → **seg**
+- `g-refleksiv.12` *error_detection* – Jeg setter seg her → **falsch: „seg“ → meg**
+- `g-refleksiv.13` *error_detection* – Vi gleder seg til konserten → **falsch: „seg“ → oss**
+- `g-refleksiv.14` *translation* – DE→NO: Wir freuen uns auf den Sommer. → **Vi gleder oss til sommeren.**
+- `g-refleksiv.15` *translation* – DE→NO: Setz dich! → **Sett deg! \|\| Sett deg ned!**
+- `g-refleksiv.16` *word_order* – Han barberer seg hver morgen („Er rasiert sich jeden Morgen.“) → **Han barberer seg hver morgen \|\| hver morgen barberer han seg**
 
 ### g-komparasjon · Vergleichen: større, størst (Steigerung) (A2)
 
@@ -3355,6 +3547,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-komparasjon.2` *cloze* – Det er den ___ dagen i år. [Wortliste: bedre, best, beste] → **beste**
 - `g-komparasjon.3` *translation* – DE→NO: Norwegen ist größer als Deutschland. → **Norge er større enn Tyskland.**
 - `g-komparasjon.4` *multiple_choice* – Welche Form ist richtig? \| ✓ mer praktisk / praktiskere / praktiskest / mer praktiskere → **mer praktisk**
+- `g-komparasjon.5` *cloze* – Oslo er ___ enn Bergen. (stor) → **større**
+- `g-komparasjon.6` *cloze* – Denne jakka er ___ enn den andre. (billig) → **billigere**
+- `g-komparasjon.7` *cloze* – Hun er den ___ i klassen. (ung, Superlativ) → **yngste**
+- `g-komparasjon.8` *cloze* – Det er ___ i dag enn i går. (kald) → **kaldere**
+- `g-komparasjon.9` *cloze* – Han løper like fort ___ meg. → **som**
+- `g-komparasjon.10` *cloze* – Kari er høyere ___ Per. → **enn**
+- `g-komparasjon.11` *multiple_choice* – Komparativ von „god“? \| godere / ✓ bedre / best / mer god → **bedre**
+- `g-komparasjon.12` *multiple_choice* – Superlativ von „liten“? \| ✓ minst / mindre / litenest / lillest → **minst**
+- `g-komparasjon.13` *multiple_choice* – Komparativ von „praktisk“? \| praktiskere / ✓ mer praktisk / mest praktisk / praktiskest → **mer praktisk**
+- `g-komparasjon.14` *error_detection* – Bergen er mindre som Oslo → **falsch: „som“ → enn**
+- `g-komparasjon.15` *translation* – DE→NO: Mein Bruder ist älter als ich. → **Broren min er eldre enn meg. \|\| Broren min er eldre enn jeg. \|\| Min bror er eldre enn meg. \|\| Min bror er eldre enn jeg.**
+- `g-komparasjon.16` *translation* – DE→NO: Heute ist es wärmer als gestern. → **I dag er det varmere enn i går. \|\| Det er varmere i dag enn i går.**
 
 ### g-framtid · Über die Zukunft sprechen (A2)
 
@@ -3375,6 +3579,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-framtid.1` *cloze* – Det ___ til å regne i kveld. [Wortliste: skal, kommer, vil] → **kommer**
 - `g-framtid.2` *cloze* – Vi ___ flytte til Oslo i august. [Wortliste: skal, kommer, blir] → **skal**
 - `g-framtid.3` *translation* – DE→NO: Ich werde morgen arbeiten (Plan). → **Jeg skal jobbe i morgen. \|\| I morgen skal jeg jobbe. \|\| Jeg skal arbeide i morgen. \|\| I morgen skal jeg arbeide.**
+- `g-framtid.4` *cloze* – I morgen ___ jeg til tannlegen. (Plan) → **skal**
+- `g-framtid.5` *cloze* – Det ___ til å regne i kveld. (Vorhersage) → **kommer**
+- `g-framtid.6` *cloze* – Neste år ___ vi flytte til Bergen. (Plan) → **skal**
+- `g-framtid.7` *multiple_choice* – Vorhersage: „Du wirst es mögen.“ \| Du skal like det. / ✓ Du kommer til å like det. / Du likte det. / Du har likt det. → **Du kommer til å like det.**
+- `g-framtid.8` *multiple_choice* – Fester Termin: „Der Zug fährt um acht.“ \| ✓ Toget går klokka åtte. / Toget gikk klokka åtte. / Toget har gått klokka åtte. / Toget gå klokka åtte. → **Toget går klokka åtte.**
+- `g-framtid.9` *word_order* – Vi skal besøke mormor i helgen („Wir besuchen am Wochenende Oma (geplant).“) → **Vi skal besøke mormor i helgen \|\| i helgen skal vi besøke mormor**
+- `g-framtid.10` *word_order* – Det kommer til å bli kaldt („Es wird kalt werden.“) → **Det kommer til å bli kaldt**
+- `g-framtid.11` *error_detection* – Jeg skal reiser til Oslo → **falsch: „reiser“ → reise**
+- `g-framtid.12` *error_detection* – Det kommer til regne → **falsch: „til“ → til å**
+- `g-framtid.13` *translation* – DE→NO: Ich werde morgen arbeiten. (Plan) → **Jeg skal jobbe i morgen. \|\| I morgen skal jeg jobbe. \|\| Jeg skal arbeide i morgen. \|\| I morgen skal jeg arbeide.**
+- `g-framtid.14` *translation* – DE→NO: Was machst du am Wochenende? (Plan) → **Hva skal du gjøre i helgen?**
+- `g-framtid.15` *cloze* – Hva ___ du gjøre i sommer? → **skal**
 
 ### g-relativ · Sätze mit „som“: der Mann, der … (Relativsätze) (B1)
 
@@ -3396,6 +3612,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-relativ.1` *cloze* – Kvinnen ___ bor ved siden av, er lege. [Wortliste: som, hvem, der] → **som**
 - `g-relativ.2` *word_order* – Det er byen som jeg kommer fra („Das ist die Stadt, aus der ich komme.“) → **Det er byen som jeg kommer fra**
 - `g-relativ.3` *multiple_choice* – Wo darf „som“ wegfallen? \| Mannen som ringte, var hyggelig. / ✓ Filmen som vi så, var lang. / Barna som leker ute, er glade. / Bussen som går til sentrum, er full. → **Filmen som vi så, var lang.**
+- `g-relativ.4` *cloze* – Mannen ___ bor ved siden av, er lege. → **som**
+- `g-relativ.5` *cloze* – Boka ___ jeg leser, er spennende. → **som**
+- `g-relativ.6` *multiple_choice* – Kann „som“ wegfallen? „Filmen (som) vi så, var lang.“ \| ✓ Ja / Nein → **Ja**
+- `g-relativ.7` *multiple_choice* – Kann „som“ wegfallen? „Kvinnen (som) står der, er sjefen min.“ \| Ja / ✓ Nein → **Nein**
+- `g-relativ.8` *word_order* – Jeg har en venn som bor i Tromsø („Ich habe einen Freund, der in Tromsø wohnt.“) → **Jeg har en venn som bor i Tromsø**
+- `g-relativ.9` *word_order* – Det er huset som vi vil kjøpe („Das ist das Haus, das wir kaufen wollen.“) → **Det er huset som vi vil kjøpe**
+- `g-relativ.10` *error_detection* – Bilen hvem står der er min → **falsch: „hvem“ → som**
+- `g-relativ.11` *cloze* – Dette er kollegaen ___ jeg fortalte deg om. [Wortliste: som, hvem, hva] → **som**
+- `g-relativ.12` *cloze* – Det var en dag ___ jeg aldri glemmer. → **som**
+- `g-relativ.13` *translation* – DE→NO: Das ist die Frau, die hier arbeitet. → **Det er kvinnen som jobber her. \|\| Dette er kvinnen som jobber her. \|\| Det er damen som jobber her. \|\| Det er kvinnen som arbeider her. \|\| Dette er kvinnen som arbeider her.**
+- `g-relativ.14` *translation* – DE→NO: Ich suche das Buch, das ich gekauft habe. → **Jeg leter etter boka som jeg har kjøpt. \|\| Jeg leter etter boka jeg har kjøpt. \|\| Jeg leter etter boken som jeg har kjøpt. \|\| Jeg leter etter boken jeg har kjøpt.**
+- `g-relativ.15` *multiple_choice* – Im Relativsatz steht „ikke“ … \| nach dem Verb / ✓ vor dem Verb / am Satzende / gar nicht → **vor dem Verb**
 
 ### g-passiv · Wenn etwas gemacht wird: „blir sendt“ (Passiv) (B1)
 
@@ -3416,6 +3644,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-passiv.1` *cloze* – Skjemaet må ___ ut. [Wortliste: fylle, fylles, fylt] → **fylles**
 - `g-passiv.2` *cloze* – Veien ___ stengt i går. [Wortliste: blir, ble, blitt] → **ble**
 - `g-passiv.3` *translation* – NO→DE: Butikken åpnes klokka ti. → **Das Geschäft wird um zehn geöffnet. \|\| Der Laden wird um zehn geöffnet. \|\| Das Geschäft öffnet um zehn. \|\| Der Laden öffnet um zehn. \|\| Das Geschäft öffnet um zehn Uhr. \|\| Der Laden öffnet um zehn Uhr. \|\| Das Geschäft wird um zehn Uhr geöffnet.**
+- `g-passiv.4` *cloze* – Butikken ___ klokka ni. (åpne, s-Passiv) → **åpnes**
+- `g-passiv.5` *cloze* – Søknaden må ___ innen fredag. (sende, s-Passiv) → **sendes**
+- `g-passiv.6` *cloze* – Huset ble ___ i 1950. (bygge) → **bygget / bygd**
+- `g-passiv.7` *cloze* – Brevet ___ sendt i går. (bli, Präteritum) → **ble**
+- `g-passiv.8` *multiple_choice* – Welcher Satz ist Passiv? \| Han sender brevet. / ✓ Brevet blir sendt. / Han har sendt brevet. / Han skal sende brevet. → **Brevet blir sendt.**
+- `g-passiv.9` *multiple_choice* – „Hier wird nicht geraucht.“ \| ✓ Her røykes det ikke. / Her blir røykt ikke. / Her røyker ikke. / Her er røykt ikke. → **Her røykes det ikke.**
+- `g-passiv.10` *error_detection* – Bilen ble reparere i går → **falsch: „reparere“ → reparert**
+- `g-passiv.11` *error_detection* – Skjemaet må fylle ut → **falsch: „fylle“ → fylles**
+- `g-passiv.12` *word_order* – Møtet blir holdt i morgen („Die Besprechung wird morgen abgehalten.“) → **Møtet blir holdt i morgen \|\| i morgen blir møtet holdt**
+- `g-passiv.13` *translation* – DE→NO: Das Paket wurde gestern geliefert. → **Pakken ble levert i går. \|\| I går ble pakken levert.**
+- `g-passiv.14` *translation* – DE→NO: Die Tür wird geschlossen. → **Døra blir stengt. \|\| Døra stenges. \|\| Døren blir stengt. \|\| Døren stenges. \|\| Døra blir lukket. \|\| Døra lukkes. \|\| Døren blir lukket. \|\| Døren lukkes.**
+- `g-passiv.15` *cloze* – Det ___ mye kaffe i Norge. (drikke, s-Passiv) → **drikkes**
 
 ### g-indirekte-tale · Wiedergeben, was jemand gesagt hat (indirekte Rede) (B1)
 
@@ -3437,6 +3677,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-indirekte-tale.1` *cloze* – Han spurte ___ jeg hadde tid. [Wortliste: om, hvis, at] → **om**
 - `g-indirekte-tale.2` *word_order* – Hun sa at hun ikke kunne komme („Sie sagte, sie könne nicht kommen.“) → **Hun sa at hun ikke kunne komme**
 - `g-indirekte-tale.3` *translation* – DE→NO: Er sagte, dass er müde war. → **Han sa at han var trøtt. \|\| Han sa at han var sliten. \|\| Han sa han var trøtt. \|\| Han sa han var sliten.**
+- `g-indirekte-tale.4` *cloze* – Hun sa ___ hun var syk. → **at**
+- `g-indirekte-tale.5` *cloze* – Han spurte ___ jeg ville komme. → **om**
+- `g-indirekte-tale.6` *cloze* – Jeg lurer på ___ han bor. (wo) → **hvor**
+- `g-indirekte-tale.7` *multiple_choice* – „Kommer du?“, spurte hun. → Hun spurte … \| ✓ om jeg kom / at jeg kom / hvis jeg kom / kommer jeg → **om jeg kom**
+- `g-indirekte-tale.8` *multiple_choice* – „Hvor bor du?“, spurte han. → Han spurte … \| ✓ hvor jeg bodde / hvor bodde jeg / om jeg bodde / at jeg bodde → **hvor jeg bodde**
+- `g-indirekte-tale.9` *word_order* – Hun sa at hun ikke kunne komme („Sie sagte, dass sie nicht kommen könne.“) → **Hun sa at hun ikke kunne komme**
+- `g-indirekte-tale.10` *word_order* – Han spurte om vi hadde tid („Er fragte, ob wir Zeit hätten.“) → **Han spurte om vi hadde tid**
+- `g-indirekte-tale.11` *error_detection* – Hun spurte at jeg var ferdig → **falsch: „at“ → om**
+- `g-indirekte-tale.12` *error_detection* – Jeg vet ikke hvis hun kommer → **falsch: „hvis“ → om**
+- `g-indirekte-tale.13` *translation* – DE→NO: Er sagt, dass er müde ist. → **Han sier at han er trøtt. \|\| Han sier at han er sliten.**
+- `g-indirekte-tale.14` *translation* – DE→NO: Sie fragt, ob du kommst. → **Hun spør om du kommer.**
+- `g-indirekte-tale.15` *cloze* – Hun fortalte at hun ___ flyttet til Bergen. (hatte) → **hadde**
 
 ### g-hypotetisk · „Wenn ich …, würde ich …“ (Konditional) (B2)
 
@@ -3457,6 +3709,18 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-hypotetisk.1` *cloze* – Hvis jeg ___ mer penger, ville jeg kjøpt en hytte. [Wortliste: har, hadde, ville] → **hadde**
 - `g-hypotetisk.2` *word_order* – Hvis vi hadde mer tid ville vi reist til Lofoten („Wenn wir mehr Zeit hätten, würden wir nach Lofoten reisen.“) → **Hvis vi hadde mer tid ville vi reist til Lofoten**
 - `g-hypotetisk.3` *translation* – DE→NO: Es wäre besser, mit der Chefin zu sprechen. → **Det ville vært bedre å snakke med sjefen. \|\| Det hadde vært bedre å snakke med sjefen. \|\| Det kunne vært bedre å snakke med sjefen. \|\| Det ville ha vært bedre å snakke med sjefen. \|\| Det ville vært bedre å snakke med lederen. \|\| Det hadde vært bedre å snakke med lederen.**
+- `g-hypotetisk.4` *cloze* – Hvis jeg ___ penger, ville jeg reise. (haben) → **hadde**
+- `g-hypotetisk.5` *cloze* – Hvis jeg var deg, ___ jeg ta jobben. → **ville**
+- `g-hypotetisk.6` *cloze* – Hvis det ___ sol i morgen, går vi på tur. → **er / blir**
+- `g-hypotetisk.7` *cloze* – Hvis vi hadde ___ det, ville vi ha kommet. (vite) → **visst**
+- `g-hypotetisk.8` *cloze* – Hvis du hadde ringt, ___ jeg ha hjulpet deg. → **ville / kunne**
+- `g-hypotetisk.9` *multiple_choice* – Irreale Gegenwart: „Wenn ich Zeit hätte, …“ \| Hvis jeg har tid, … / ✓ Hvis jeg hadde tid, … / Hvis jeg hadde hatt tid, … / Hvis jeg får tid, … → **Hvis jeg hadde tid, …**
+- `g-hypotetisk.10` *multiple_choice* – Irreale Vergangenheit: „Wenn ich es gewusst hätte, …“ \| Hvis jeg visste det, … / ✓ Hvis jeg hadde visst det, … / Hvis jeg vet det, … / Hvis jeg har visst det, … → **Hvis jeg hadde visst det, …**
+- `g-hypotetisk.11` *error_detection* – Hvis jeg har mer tid ville jeg lære spansk → **falsch: „har“ → hadde**
+- `g-hypotetisk.12` *error_detection* – Hvis hun hadde komme ville vi ha spist sammen → **falsch: „komme“ → kommet**
+- `g-hypotetisk.13` *translation* – DE→NO: Wenn ich reich wäre, würde ich ein Haus kaufen. → **Hvis jeg var rik, ville jeg kjøpe et hus. \|\| Hvis jeg var rik, ville jeg kjøpt et hus. \|\| Om jeg var rik, ville jeg kjøpe et hus. \|\| Om jeg var rik, ville jeg kjøpt et hus. \|\| Dersom jeg var rik, ville jeg kjøpe et hus.**
+- `g-hypotetisk.14` *translation* – DE→NO: Ich würde gern kommen. → **Jeg vil gjerne komme. \|\| Jeg ville gjerne komme.**
+- `g-hypotetisk.15` *word_order* – Hvis jeg hadde tid ville jeg hjelpe deg („Wenn ich Zeit hätte, würde ich dir helfen.“) → **Hvis jeg hadde tid ville jeg hjelpe deg \|\| jeg ville hjelpe deg hvis jeg hadde tid**
 
 ## Hörtexte
 
@@ -3908,4 +4172,443 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Nachfragen | Unnskyld, kan du gjenta det? | Entschuldigung, kannst du das wiederholen? |
 | Nachfragen | Kan du snakke litt saktere? | Kannst du etwas langsamer sprechen? |
 | Nachfragen | Betyr det at jeg må komme tilbake? | Heißt das, dass ich wiederkommen muss? |
+
+## Schreibaufgaben (Mustertexte)
+
+### presentasjon (A1)
+
+*Stell dich in 3–5 Sätzen vor.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg heter Anna. Jeg kommer fra Tyskland, men nå bor jeg i Bergen. Jeg jobber som ingeniør. På fritiden liker jeg å gå på tur og lage mat.
+
+Übersetzung: Hallo! Ich heiße Anna. Ich komme aus Deutschland, aber jetzt wohne ich in Bergen. Ich arbeite als Ingenieurin. In meiner Freizeit wandere ich gern und koche gern.
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg heter … | Ich heiße … |
+| Jeg kommer fra … | Ich komme aus … |
+| Jeg bor i … | Ich wohne in … |
+| Jeg jobber som … | Ich arbeite als … |
+
+### dagen-min (A1)
+
+*Beschreibe deinen Tagesablauf.*
+
+- [ ] Mustertext geprüft
+
+> Jeg står opp klokka sju. Først dusjer jeg, og så spiser jeg frokost. Klokka åtte tar jeg bussen til jobben. Jeg jobber til klokka fire. Om kvelden lager jeg middag og ser på TV. Klokka elleve legger jeg meg.
+
+Übersetzung: Ich stehe um sieben auf. Zuerst dusche ich, und dann frühstücke ich. Um acht nehme ich den Bus zur Arbeit. Ich arbeite bis vier Uhr. Abends koche ich und sehe fern. Um elf gehe ich ins Bett.
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg står opp klokka … | Ich stehe um … auf |
+| Først … så … | Zuerst … dann … |
+| Om kvelden … | Abends … |
+| Jeg legger meg klokka … | Ich gehe um … ins Bett |
+
+### familien-min (A1)
+
+*Schreibe über deine Familie.*
+
+- [ ] Mustertext geprüft
+
+> Jeg har en liten familie. Jeg er gift, og vi har to barn. Sønnen vår heter Jonas og er åtte år gammel. Datteren vår heter Mia og er fem. Foreldrene mine bor i Tyskland. Jeg har også en bror. Han bor i Berlin.
+
+Übersetzung: Ich habe eine kleine Familie. Ich bin verheiratet, und wir haben zwei Kinder. Unser Sohn heißt Jonas und ist acht Jahre alt. Unsere Tochter heißt Mia und ist fünf. Meine Eltern wohnen in Deutschland. Ich habe auch einen Bruder. Er wohnt in Berlin.
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg er gift / singel. | Ich bin verheiratet / Single. |
+| Vi har to barn. | Wir haben zwei Kinder. |
+| Han/Hun er … år gammel. | Er/Sie ist … Jahre alt. |
+| Foreldrene mine bor i … | Meine Eltern wohnen in … |
+
+### forsinket (A1)
+
+*Schreibe eine kurze Nachricht: Du kommst 10 Minuten später.*
+
+- [ ] Mustertext geprüft
+
+> Hei Kari! Beklager, bussen er forsinket. Jeg kommer ti minutter senere. Vi ses snart! Hilsen Anna
+
+Übersetzung: Hallo Kari! Entschuldige, der Bus hat Verspätung. Ich komme zehn Minuten später. Bis gleich! Gruß, Anna
+
+| Norwegisch | Deutsch |
+|---|---|
+| Beklager, … | Entschuldige, … |
+| Jeg kommer … minutter senere. | Ich komme … Minuten später. |
+| Vi ses snart! | Bis gleich! |
+| Hilsen … | Gruß … |
+
+### helgen (A2)
+
+*Erzähle im Präteritum, was du am letzten Wochenende gemacht hast.*
+
+- [ ] Mustertext geprüft
+
+> På lørdag sov jeg lenge. Etterpå gikk jeg en tur i parken med en venninne. Om kvelden lagde vi pizza og så en film. På søndag besøkte jeg foreldrene mine. Vi spiste middag sammen og snakket lenge. Det var en fin helg.
+
+Übersetzung: Am Samstag habe ich lange geschlafen. Danach bin ich mit einer Freundin im Park spazieren gegangen. Abends haben wir Pizza gemacht und einen Film gesehen. Am Sonntag habe ich meine Eltern besucht. Wir haben zusammen zu Abend gegessen und lange geredet. Es war ein schönes Wochenende.
+
+| Norwegisch | Deutsch |
+|---|---|
+| På lørdag … | Am Samstag … |
+| Etterpå … | Danach … |
+| Jeg besøkte … | Ich besuchte … |
+| Det var en fin helg. | Es war ein schönes Wochenende. |
+
+### visning (A2)
+
+*Schreibe eine Anfrage auf eine Wohnungsanzeige und bitte um einen Besichtigungstermin.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg så annonsen deres, og jeg er veldig interessert i leiligheten. Jeg heter Anna, jeg er 32 år og jobber som sykepleier. Jeg røyker ikke og har ingen dyr. Er leiligheten fortsatt ledig? Kan jeg komme på visning denne uken? Med vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo! Ich habe Ihre Anzeige gesehen und interessiere mich sehr für die Wohnung. Ich heiße Anna, bin 32 Jahre alt und arbeite als Krankenpflegerin. Ich rauche nicht und habe keine Haustiere. Ist die Wohnung noch frei? Kann ich diese Woche zu einer Besichtigung kommen? Mit freundlichen Grüßen, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg er interessert i leiligheten. | Ich interessiere mich für die Wohnung. |
+| Er leiligheten fortsatt ledig? | Ist die Wohnung noch frei? |
+| Kan jeg komme på visning? | Kann ich zur Besichtigung kommen? |
+| Med vennlig hilsen | Mit freundlichen Grüßen |
+
+### varmtvann (B1)
+
+*Schreibe deinem Vermieter: Das Warmwasser funktioniert nicht. Bitte um einen Reparaturtermin.*
+
+- [ ] Mustertext geprüft
+
+> Hei Ola, jeg skriver fordi det ikke er varmt vann i leiligheten min (Storgata 12, 2. etasje). Problemet begynte i går kveld, og det har ikke kommet varmt vann siden. Kan du sende en rørlegger så snart som mulig? Jeg er hjemme etter klokka fire alle hverdager. Takk på forhånd! Vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo Ola, ich schreibe, weil es in meiner Wohnung (Storgata 12, 2. Stock) kein warmes Wasser gibt. Das Problem hat gestern Abend angefangen, und seitdem kommt kein warmes Wasser mehr. Kannst du so bald wie möglich einen Installateur schicken? Ich bin an allen Werktagen ab vier Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg skriver fordi … | Ich schreibe, weil … |
+| … fungerer ikke. | … funktioniert nicht. |
+| så snart som mulig | so bald wie möglich |
+| Takk på forhånd! | Danke im Voraus! |
+
+### avlyse-lege (A2)
+
+*Sag einen Arzttermin per Nachricht ab und bitte um einen neuen Termin.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg har time hos dr. Berg på torsdag klokka ti, men dessverre kan jeg ikke komme. Kan jeg få en ny time neste uke? Jeg kan best om morgenen. Mvh Anna Schmidt, født 12.03.1990
+
+Übersetzung: Hallo! Ich habe am Donnerstag um zehn einen Termin bei Dr. Berg, kann aber leider nicht kommen. Kann ich nächste Woche einen neuen Termin bekommen? Am besten passt es mir morgens. MfG Anna Schmidt, geboren am 12.03.1990
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg har time hos … | Ich habe einen Termin bei … |
+| Dessverre kan jeg ikke komme. | Leider kann ich nicht kommen. |
+| Kan jeg få en ny time? | Kann ich einen neuen Termin bekommen? |
+| Mvh (med vennlig hilsen) | MfG (mit freundlichen Grüßen) |
+
+### hjemmekontor (B2)
+
+*Beschreibe Vor- und Nachteile von Homeoffice und begründe deine Meinung.*
+
+- [ ] Mustertext geprüft
+
+> Mange jobber hjemmefra i dag, og det har både fordeler og ulemper. En stor fordel er at man sparer tid fordi man ikke trenger å reise til kontoret. Dessuten kan man ofte jobbe mer konsentrert. På den andre siden kan det bli ensomt å sitte alene hele dagen, og det er vanskeligere å skille mellom jobb og fritid. Etter min mening er en blanding best: to eller tre dager hjemme og resten på kontoret. Da får man både ro og kontakt med kollegaene.
+
+Übersetzung: Viele arbeiten heute von zu Hause aus, und das hat sowohl Vor- als auch Nachteile. Ein großer Vorteil ist, dass man Zeit spart, weil man nicht ins Büro fahren muss. Außerdem kann man oft konzentrierter arbeiten. Andererseits kann es einsam werden, den ganzen Tag allein zu sitzen, und es ist schwieriger, Arbeit und Freizeit zu trennen. Meiner Meinung nach ist eine Mischung am besten: zwei oder drei Tage zu Hause und den Rest im Büro. Dann hat man sowohl Ruhe als auch Kontakt zu den Kollegen.
+
+| Norwegisch | Deutsch |
+|---|---|
+| En fordel er at … | Ein Vorteil ist, dass … |
+| En ulempe er at … | Ein Nachteil ist, dass … |
+| På den andre siden … | Andererseits … |
+| Etter min mening … | Meiner Meinung nach … |
+
+### soknad (B2)
+
+*Schreibe ein kurzes Anschreiben auf eine Stelle in deinem Beruf.*
+
+- [ ] Mustertext geprüft
+
+> Jeg viser til stillingsannonsen deres og søker herved stillingen som sykepleier ved medisinsk avdeling. Jeg er utdannet sykepleier fra Tyskland og har seks års erfaring fra et universitetssykehus. Jeg har norsk autorisasjon og har bestått norskprøven på B2-nivå. Jeg trives med å jobbe i team, og jeg er vant til å ta ansvar i travle situasjoner. Jeg ser frem til å høre fra dere og forteller gjerne mer i et intervju. Med vennlig hilsen Anna Schmidt
+
+Übersetzung: Ich beziehe mich auf Ihre Stellenanzeige und bewerbe mich hiermit um die Stelle als Krankenpflegerin in der medizinischen Abteilung. Ich bin in Deutschland ausgebildete Krankenpflegerin und habe sechs Jahre Erfahrung an einer Universitätsklinik. Ich habe die norwegische Zulassung und die Norwegischprüfung auf B2-Niveau bestanden. Ich arbeite gern im Team und bin es gewohnt, in hektischen Situationen Verantwortung zu übernehmen. Ich freue mich darauf, von Ihnen zu hören, und erzähle gern mehr in einem Vorstellungsgespräch. Mit freundlichen Grüßen, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg viser til annonsen … | Ich beziehe mich auf die Anzeige … |
+| Jeg søker herved stillingen som … | Hiermit bewerbe ich mich um die Stelle als … |
+| Jeg har … års erfaring med … | Ich habe … Jahre Erfahrung mit … |
+| Jeg ser frem til å høre fra dere. | Ich freue mich, von Ihnen zu hören. |
+
+### motereferat (B2)
+
+*Fasse eine Teambesprechung in einer E-Mail an deine Kollegen zusammen.*
+
+- [ ] Mustertext geprüft
+
+> Hei alle sammen, her er en kort oppsummering av møtet i dag. Vi ble enige om å flytte lanseringen av den nye nettsiden til 1. mars. Kari har ansvar for tekstene, og Per tar seg av testingen. Budsjettet ble godkjent uten endringer. Neste møte blir tirsdag 14. februar klokka ti. Gi beskjed hvis jeg har glemt noe! Hilsen Anna
+
+Übersetzung: Hallo zusammen, hier ist eine kurze Zusammenfassung der heutigen Besprechung. Wir haben uns darauf geeinigt, den Start der neuen Webseite auf den 1. März zu verschieben. Kari ist für die Texte zuständig, und Per kümmert sich um das Testen. Das Budget wurde ohne Änderungen genehmigt. Die nächste Besprechung ist am Dienstag, dem 14. Februar, um zehn Uhr. Sagt Bescheid, falls ich etwas vergessen habe! Gruß, Anna
+
+| Norwegisch | Deutsch |
+|---|---|
+| Her er en kort oppsummering av … | Hier ist eine kurze Zusammenfassung von … |
+| Vi ble enige om å … | Wir haben uns darauf geeinigt, … |
+| … har ansvar for … | … ist zuständig für … |
+| Gi beskjed hvis … | Sagt Bescheid, falls … |
+
+### ovn (B1)
+
+*Schreibe dem Vermieter eine E-Mail: Die Heizung im Schlafzimmer funktioniert nicht. Beschreibe das Problem und bitte um einen Termin.*
+
+- [ ] Mustertext geprüft
+
+> Hei, jeg leier leiligheten i Fjellveien 8. Jeg skriver fordi ovnen på soverommet ikke fungerer. Den har vært kald siden mandag, og det blir veldig kaldt om natten. Jeg har sjekket sikringen, men det hjalp ikke. Kan du eller en elektriker komme og se på den? Jeg er hjemme onsdag og torsdag etter klokka fem. Takk på forhånd! Vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo, ich miete die Wohnung im Fjellveien 8. Ich schreibe, weil der Heizkörper im Schlafzimmer nicht funktioniert. Er ist seit Montag kalt, und nachts wird es sehr kalt. Ich habe die Sicherung geprüft, aber das hat nicht geholfen. Kannst du oder ein Elektriker kommen und ihn dir ansehen? Ich bin Mittwoch und Donnerstag ab fünf Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg leier leiligheten i … | Ich miete die Wohnung in … |
+| … har vært kald siden … | … ist seit … kalt |
+| Kan du komme og se på den? | Kannst du kommen und ihn dir ansehen? |
+| Jeg er hjemme etter klokka … | Ich bin ab … Uhr zu Hause |
+
+### sykemelding (A2)
+
+*Schreibe deiner Chefin eine kurze Nachricht: Du bist krank und kommst heute nicht zur Arbeit.*
+
+- [ ] Mustertext geprüft
+
+> Hei Hanne! Jeg er dessverre syk i dag og har feber. Jeg kommer ikke på jobb. Jeg går til legen i morgen tidlig og sier fra igjen etterpå. Beklager! Hilsen Anna
+
+Übersetzung: Hallo Hanne! Ich bin heute leider krank und habe Fieber. Ich komme nicht zur Arbeit. Ich gehe morgen früh zum Arzt und melde mich danach wieder. Tut mir leid! Gruß, Anna
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg er dessverre syk. | Ich bin leider krank. |
+| Jeg har feber. | Ich habe Fieber. |
+| Jeg kommer ikke på jobb i dag. | Ich komme heute nicht zur Arbeit. |
+| Jeg sier fra i morgen. | Ich melde mich morgen. |
+
+### avlyse-tannlege (A2)
+
+*Schreibe der Zahnarztpraxis eine Nachricht: Du musst deinen Termin am Donnerstag absagen und möchtest einen neuen Termin.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg har time hos tannlegen på torsdag klokka to. Dessverre må jeg avlyse timen fordi jeg må jobbe. Har dere en ledig time neste uke? Jeg kan mandag eller onsdag. Vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo! Ich habe am Donnerstag um zwei einen Termin beim Zahnarzt. Leider muss ich den Termin absagen, weil ich arbeiten muss. Haben Sie nächste Woche einen freien Termin? Ich kann Montag oder Mittwoch. Freundliche Grüße, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg må avlyse timen. | Ich muss den Termin absagen. |
+| Har dere en ledig time? | Haben Sie einen freien Termin? |
+| Jeg kan mandag eller onsdag. | Ich kann Montag oder Mittwoch. |
+| Vennlig hilsen | Freundliche Grüße |
+
+### reklamasjon (B1)
+
+*Du hast online Kopfhörer bestellt, aber sie funktionieren nicht. Schreibe eine höfliche Reklamation an den Online-Shop.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg bestilte et par hodetelefoner i nettbutikken deres 3. mai (ordrenummer 45821). Dessverre fungerer de ikke: Lyden kommer bare på den ene siden. Jeg har prøvd med to forskjellige telefoner. Jeg ønsker derfor å returnere varen og få pengene tilbake, eventuelt et nytt par. Kan dere sende meg en returlapp? Med vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo! Ich habe am 3. Mai in Ihrem Onlineshop Kopfhörer bestellt (Bestellnummer 45821). Leider funktionieren sie nicht: Der Ton kommt nur auf einer Seite. Ich habe es mit zwei verschiedenen Telefonen versucht. Ich möchte die Ware deshalb zurückschicken und das Geld zurückbekommen, eventuell ein neues Paar. Können Sie mir einen Rücksendeschein schicken? Mit freundlichen Grüßen, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg bestilte … | Ich habe … bestellt |
+| Dessverre fungerer … ikke. | Leider funktioniert … nicht. |
+| Jeg ønsker å returnere varen. | Ich möchte die Ware zurückschicken. |
+| få pengene tilbake | das Geld zurückbekommen |
+
+### takk-for-sist (A2)
+
+*Schreibe deinen Gastgebern am nächsten Tag eine kurze Dankesnachricht für den schönen Abend („Takk for sist …“).*
+
+- [ ] Mustertext geprüft
+
+> Hei Ingrid og Lars! Takk for sist! Det var en veldig hyggelig kveld, og maten var nydelig. Takk for at dere inviterte meg. Neste gang er det min tur – dere må komme til meg! Klem fra Anna
+
+Übersetzung: Hallo Ingrid und Lars! Danke für den schönen Abend! Es war ein sehr netter Abend, und das Essen war köstlich. Danke, dass ihr mich eingeladen habt. Nächstes Mal bin ich dran – ihr müsst zu mir kommen! Liebe Grüße, Anna
+
+| Norwegisch | Deutsch |
+|---|---|
+| Takk for sist! | Danke für das letzte Mal! |
+| Det var en hyggelig kveld. | Es war ein netter Abend. |
+| Maten var nydelig. | Das Essen war köstlich. |
+| Neste gang er det min tur. | Nächstes Mal bin ich dran. |
+
+### hoytider (B1)
+
+*Vergleiche in 6–8 Sätzen einen deutschen Feiertag mit einem norwegischen (z. B. Weihnachten oder Nationalfeiertag).*
+
+- [ ] Mustertext geprüft
+
+> I Tyskland feirer vi julaften 24. desember, akkurat som i Norge. Men tradisjonene er litt forskjellige. I Tyskland spiser mange pølser med potetsalat, mens nordmenn ofte spiser ribbe eller pinnekjøtt. I begge land får barna gaver på julaften. I Norge går familien ofte rundt juletreet og synger, og det gjør vi vanligvis ikke i Tyskland. I Tyskland er julemarkedene veldig viktige, og de finnes i nesten alle byer. Jeg synes begge tradisjonene er koselige.
+
+Übersetzung: In Deutschland feiern wir Heiligabend am 24. Dezember, genau wie in Norwegen. Aber die Traditionen sind etwas unterschiedlich. In Deutschland essen viele Würstchen mit Kartoffelsalat, während Norweger oft Rippchen oder Pinnekjøtt essen. In beiden Ländern bekommen die Kinder an Heiligabend Geschenke. In Norwegen geht die Familie oft um den Weihnachtsbaum herum und singt, und das machen wir in Deutschland normalerweise nicht. In Deutschland sind die Weihnachtsmärkte sehr wichtig, und es gibt sie in fast allen Städten. Ich finde beide Traditionen gemütlich.
+
+| Norwegisch | Deutsch |
+|---|---|
+| akkurat som i Norge | genau wie in Norwegen |
+| …, mens … | …, während … |
+| I begge land … | In beiden Ländern … |
+| Jeg synes … er koselig. | Ich finde … gemütlich. |
+
+### brev-kommunen (B1)
+
+*Du hast einen Brief bekommen, verstehst aber nicht, welche Unterlagen du schicken sollst. Schreibe eine höfliche E-Mail und bitte um eine Erklärung.*
+
+- [ ] Mustertext geprüft
+
+> Hei! Jeg har fått et brev fra kommunen datert 2. mai (saksnummer 1188). I brevet står det at jeg må sende inn dokumentasjon, men jeg forstår ikke helt hvilke dokumenter dere trenger. Kan dere forklare hva jeg skal sende, og hva fristen er? Jeg snakker litt norsk, så jeg setter pris på en enkel forklaring. På forhånd takk. Med vennlig hilsen Anna Schmidt
+
+Übersetzung: Hallo! Ich habe einen Brief der Gemeinde vom 2. Mai bekommen (Aktenzeichen 1188). Im Brief steht, dass ich Unterlagen einreichen muss, aber ich verstehe nicht ganz, welche Dokumente Sie brauchen. Können Sie erklären, was ich schicken soll und was die Frist ist? Ich spreche etwas Norwegisch, deshalb wäre ich für eine einfache Erklärung dankbar. Vielen Dank im Voraus. Mit freundlichen Grüßen, Anna Schmidt
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg har fått et brev fra … | Ich habe einen Brief von … bekommen |
+| Jeg forstår ikke helt … | Ich verstehe nicht ganz … |
+| Hva er fristen? | Was ist die Frist? |
+| Jeg setter pris på … | Ich weiß … zu schätzen |
+
+## Geführte Dialoge (ohne KI)
+
+### kafe (A1)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Servitør | Hei! Hva skal det være? | Hallo! Was darf es sein? |
+| Antwort | Jeg vil gjerne ha en kaffe og et stykke kake. | Ich hätte gern einen Kaffee und ein Stück Kuchen. |
+| Antwort | Kan jeg få en kaffe og et kakestykke? | Kann ich einen Kaffee und ein Stück Kuchen bekommen? |
+| Servitør | Vil du ha melk i kaffen? | Möchtest du Milch in den Kaffee? |
+| Antwort | Ja takk, litt melk. | Ja, danke, ein bisschen Milch. |
+| Antwort | Ja, gjerne litt melk. | Ja, gern ein bisschen Milch. |
+| Servitør | Skal du sitte her eller ta det med? | Möchtest du hier sitzen oder es mitnehmen? |
+| Antwort | Jeg sitter her. | Ich sitze hier. |
+| Antwort | Jeg vil gjerne sitte her. | Ich möchte gern hier sitzen. |
+| Servitør | Det blir 89 kroner. | Das macht 89 Kronen. |
+| Antwort | Kan jeg betale med kort? | Kann ich mit Karte bezahlen? |
+| Antwort | Tar dere kort? | Nehmt ihr Karte? |
+| Servitør | Ja, selvfølgelig. Vær så god! | Ja, natürlich. Bitte schön! |
+| Antwort | Takk! Ha en fin dag! | Danke! Schönen Tag noch! |
+| Antwort | Tusen takk, ha det! | Vielen Dank, tschüss! |
+
+### butikk (A1)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Butikkansatt | Hei! Kan jeg hjelpe deg? | Hallo! Kann ich dir helfen? |
+| Antwort | Hvor står melken? | Wo steht die Milch? |
+| Antwort | Unnskyld, hvor finner jeg melk? | Entschuldigung, wo finde ich Milch? |
+| Butikkansatt | Melken står bakerst i butikken, ved kjøledisken. | Die Milch steht hinten im Laden, bei der Kühltheke. |
+| Antwort | Takk! Har dere ferskt brød? | Danke! Habt ihr frisches Brot? |
+| Antwort | Tusen takk. Hvor er brødet? | Vielen Dank. Wo ist das Brot? |
+| Butikkansatt | Var det alt? | War das alles? |
+| Antwort | Ja, og jeg trenger en pose. | Ja, und ich brauche eine Tüte. |
+| Antwort | Ja takk, og en pose, takk. | Ja, danke, und eine Tüte, bitte. |
+| Butikkansatt | Det blir 154 kroner. Har du medlemskort? | Das macht 154 Kronen. Hast du eine Mitgliedskarte? |
+| Antwort | Nei, det har jeg ikke. | Nein, die habe ich nicht. |
+| Antwort | Nei, jeg har ikke medlemskort. | Nein, ich habe keine Mitgliedskarte. |
+| Butikkansatt | Greit. Vil du ha kvitteringen? | Gut. Möchtest du den Kassenbon? |
+| Antwort | Ja takk. | Ja, danke. |
+| Antwort | Ja, gjerne. | Ja, gern. |
+
+### leilighet (A2)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Utleier | Velkommen! Dette er stua. Leiligheten er på 55 kvadratmeter. | Willkommen! Das ist das Wohnzimmer. Die Wohnung hat 55 Quadratmeter. |
+| Antwort | Hvor mye er husleia? | Wie hoch ist die Miete? |
+| Antwort | Hva koster leiligheten i måneden? | Was kostet die Wohnung im Monat? |
+| Utleier | Husleia er 12 000 kroner i måneden, inkludert strøm. | Die Miete beträgt 12 000 Kronen im Monat, inklusive Strom. |
+| Antwort | Hvor stort er depositumet? | Wie hoch ist die Kaution? |
+| Antwort | Må jeg betale depositum? | Muss ich eine Kaution bezahlen? |
+| Utleier | Depositumet er tre månedsleier. | Die Kaution beträgt drei Monatsmieten. |
+| Antwort | Når kan jeg flytte inn? | Wann kann ich einziehen? |
+| Antwort | Fra når er leiligheten ledig? | Ab wann ist die Wohnung frei? |
+| Utleier | Den er ledig fra 1. april. Har du noen andre spørsmål? | Sie ist ab dem 1. April frei. Hast du noch andere Fragen? |
+| Antwort | Er det lov å ha dyr? | Sind Haustiere erlaubt? |
+| Antwort | Kan jeg ha katt i leiligheten? | Darf ich in der Wohnung eine Katze haben? |
+| Utleier | Nei, dessverre ikke. Er du interessert? | Nein, leider nicht. Bist du interessiert? |
+| Antwort | Ja, jeg er interessert. Jeg gir beskjed i morgen. | Ja, ich bin interessiert. Ich gebe morgen Bescheid. |
+| Antwort | Ja, veldig. Jeg sier fra i morgen. | Ja, sehr. Ich melde mich morgen. |
+
+### lege (A2)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Lege | Hei, hva kan jeg hjelpe deg med i dag? | Hallo, wobei kann ich dir heute helfen? |
+| Antwort | Jeg har vondt i halsen og feber. | Ich habe Halsschmerzen und Fieber. |
+| Antwort | Jeg har feber, og halsen gjør vondt. | Ich habe Fieber, und der Hals tut weh. |
+| Lege | Hvor lenge har du hatt det sånn? | Wie lange geht es dir schon so? |
+| Antwort | I tre dager. | Seit drei Tagen. |
+| Antwort | Jeg har hatt det sånn i tre dager. | Es geht mir seit drei Tagen so. |
+| Lege | Har du hostet også? | Hast du auch gehustet? |
+| Antwort | Ja, litt, mest om natten. | Ja, ein bisschen, vor allem nachts. |
+| Antwort | Ja, litt. Det er verst om natten. | Ja, ein bisschen. Nachts ist es am schlimmsten. |
+| Lege | Jeg skal se i halsen din. Det ser ut som en halsbetennelse. | Ich schaue mir deinen Hals an. Es sieht nach einer Halsentzündung aus. |
+| Antwort | Trenger jeg medisin? | Brauche ich Medizin? |
+| Antwort | Må jeg ta noen medisiner? | Muss ich Medikamente nehmen? |
+| Lege | Jeg skriver ut en resept. Du bør hvile og drikke mye. Trenger du sykmelding? | Ich stelle dir ein Rezept aus. Du solltest dich ausruhen und viel trinken. Brauchst du eine Krankschreibung? |
+| Antwort | Ja takk, for tre dager. | Ja, danke, für drei Tage. |
+| Antwort | Ja, gjerne for tre dager. | Ja, gern für drei Tage. |
+
+### arbeidsplass (B1)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Kollega | Hei! Har du tid et øyeblikk? | Hallo! Hast du einen Moment Zeit? |
+| Antwort | Ja, jeg har noen minutter. Hva gjelder det? | Ja, ich habe ein paar Minuten. Worum geht es? |
+| Antwort | Ja da, hva gjelder det? | Ja, klar, worum geht es? |
+| Kollega | Kunden har ringt. De vil ha rapporten innen fredag i stedet for neste uke. | Der Kunde hat angerufen. Er will den Bericht bis Freitag statt nächste Woche. |
+| Antwort | Det blir trangt. Kan noen hjelpe meg? | Das wird knapp. Kann mir jemand helfen? |
+| Antwort | Det rekker jeg ikke alene. Kan noen hjelpe til? | Das schaffe ich allein nicht. Kann jemand mithelfen? |
+| Kollega | Jeg kan ta tabellene, hvis du skriver konklusjonen. | Ich kann die Tabellen übernehmen, wenn du das Fazit schreibst. |
+| Antwort | Det høres bra ut. Skal vi ta en status i morgen tidlig? | Das klingt gut. Sollen wir morgen früh den Stand besprechen? |
+| Antwort | Flott! La oss snakke om hvordan det går i morgen tidlig. | Super! Lass uns morgen früh besprechen, wie es läuft. |
+| Kollega | Klokka ni passer bra for meg. | Neun Uhr passt mir gut. |
+| Antwort | Klokka ni passer for meg også. Takk for hjelpen! | Neun Uhr passt mir auch. Danke für die Hilfe! |
+| Antwort | Supert, da sier vi klokka ni. Tusen takk! | Super, dann sagen wir neun Uhr. Vielen Dank! |
+
+### jobbintervju (B2)
+
+- [ ] Dialog geprüft
+
+| Wer | Norwegisch | Deutsch |
+|---|---|---|
+| Intervjuer | Velkommen! Kan du fortelle litt om deg selv? | Willkommen! Kannst du ein bisschen von dir erzählen? |
+| Antwort | Jeg heter Anna og er utdannet sykepleier. Jeg har jobbet seks år på et universitetssykehus i Tyskland. | Ich heiße Anna und bin ausgebildete Krankenpflegerin. Ich habe sechs Jahre an einer Universitätsklinik in Deutschland gearbeitet. |
+| Antwort | Jeg er ingeniør og har ti års erfaring fra byggebransjen. | Ich bin Ingenieur und habe zehn Jahre Erfahrung in der Baubranche. |
+| Intervjuer | Hvorfor søker du på denne stillingen? | Warum bewirbst du dich auf diese Stelle? |
+| Antwort | Jeg synes arbeidsoppgavene er spennende, og jeg ønsker å bygge en karriere i Norge. | Ich finde die Aufgaben spannend und möchte in Norwegen Karriere machen. |
+| Antwort | Stillingen passer godt til erfaringen min, og jeg vil gjerne bli en del av teamet deres. | Die Stelle passt gut zu meiner Erfahrung, und ich möchte gern Teil eures Teams werden. |
+| Intervjuer | Hva er dine sterkeste sider? | Was sind deine größten Stärken? |
+| Antwort | Jeg er strukturert og samarbeider godt. For eksempel ledet jeg et prosjekt med åtte kolleger. | Ich bin strukturiert und arbeite gut im Team. Zum Beispiel habe ich ein Projekt mit acht Kollegen geleitet. |
+| Antwort | Jeg er fleksibel og løsningsorientert, og jeg holder hodet kaldt når det er travelt. | Ich bin flexibel und lösungsorientiert, und ich behalte einen kühlen Kopf, wenn viel los ist. |
+| Intervjuer | Hvordan vil du beskrive norskkunnskapene dine? | Wie würdest du deine Norwegischkenntnisse beschreiben? |
+| Antwort | Jeg har bestått norskprøven på B2-nivå, og jeg fortsetter å lære hver dag. | Ich habe die Norwegischprüfung auf B2-Niveau bestanden und lerne jeden Tag weiter. |
+| Antwort | Jeg snakker norsk på B2-nivå og jobber med å bli enda bedre. | Ich spreche Norwegisch auf B2-Niveau und arbeite daran, noch besser zu werden. |
+| Intervjuer | Har du noen spørsmål til oss? | Hast du Fragen an uns? |
+| Antwort | Hvordan foregår opplæringen de første ukene? | Wie läuft die Einarbeitung in den ersten Wochen ab? |
+| Antwort | Får nye ansatte en fadder eller mentor? | Bekommen neue Mitarbeiter einen Paten oder Mentor? |
 

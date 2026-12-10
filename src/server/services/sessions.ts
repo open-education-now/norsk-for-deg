@@ -3,6 +3,7 @@
  * saved after every step. Pausing, resuming, shortening, extending and
  * swapping exercises are possible – without penalty for breaks.
  */
+import { FORMS_PRACTICE } from '../../content/form-drills.ts';
 import type { ErrorCategory, ExerciseType } from '../../domain/exercise-schema.ts';
 import { needsLessonReading, publicView, solutionDisplay } from '../../domain/grading.ts';
 import type { Rating } from '../../domain/fsrs.ts';
@@ -110,7 +111,7 @@ export function createSession(db: Db, userId: string, input: CreateSessionInput,
     ? { steps: input.exerciseIds.map((exerciseId) => ({ kind: 'exercise' as const, exerciseId, block: 'grammar' as const })), reasons: input.reasons ?? [] }
     : planSession(buildPlannerInput(db, userId, req, now));
   // Practice sets are deliberately short – no hint about „too little content“
-  if (input.mode === 'practice') plan.reasons = ['Übungsset: alle Aufgaben dieses Sets.'];
+  if (input.mode === 'practice') plan.reasons = [input.practiceId === FORMS_PRACTICE ? 'Formentraining: Wörter aus deinen Lektionen.' : 'Übungsset: alle Aufgaben dieses Sets.'];
   if (plan.steps.length === 0) throw new HttpError(422, plan.reasons.join(' ') || 'Für diese Auswahl gibt es gerade nichts zu lernen.', 'empty_plan');
   const id = newId();
   db.tx(() => {

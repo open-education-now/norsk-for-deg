@@ -4,13 +4,15 @@
  * Created editorially; a review by a Norwegian teacher is recommended.
  */
 import { exercises } from './builders.ts';
+import { GRAMMAR_BANK } from './grammar-bank.ts';
 import type { GrammarTopic } from './schema.ts';
 
 type RawTopic = Omit<GrammarTopic, 'exercises'> & { exercises: unknown[] };
 
 function topic(t: Omit<RawTopic, 'exercises'>, build: (x: ReturnType<typeof exercises>) => unknown[]): RawTopic {
   const x = exercises({ prefix: t.id, level: t.level, skillId: t.skillId, objective: t.title, grammarTopicId: t.id });
-  return { ...t, exercises: build(x) };
+  // 0.18.0: the grammar bank is appended after the existing exercises (IDs continue)
+  return { ...t, exercises: [...build(x), ...(GRAMMAR_BANK[t.id]?.(x) ?? [])] };
 }
 
 export const grammarTopicsPlus: RawTopic[] = [

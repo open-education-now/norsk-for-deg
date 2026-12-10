@@ -5,6 +5,7 @@
  * Persistence: IndexedDB (see storage.ts). AI functions are deliberately
  * disabled here because an API key would not be protected in the browser (TECH-03).
  */
+import { FORMS_PRACTICE, formsPracticeId } from '../../content/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
@@ -530,6 +531,14 @@ export class LocalBackend {
     if (req.mode === 'practice' || req.practiceId) {
       // Listening/speaking practice set: only these exercises
       const exclude = req.exclude ?? new Set<string>();
+      // Form training (0.18.0): words of all completed lessons plus the current one (as on the server)
+      if (req.practiceId === FORMS_PRACTICE) {
+        const done = this.completed();
+        const sets = new Set([...done, ...[this.nextLesson()?.id].filter((x): x is string => !!x)].map(formsPracticeId));
+        const pool = this.candidates((e) => !!e.practiceId && sets.has(e.practiceId) && !exclude.has(e.id));
+        if (!pool.length) fail(404, 'Das Formentraining startet, sobald du eine Lektion mit Substantiven, Verben oder Adjektiven begonnen hast.', 'not_found');
+        return { minutes: req.minutes, now, mode: 'grammar', dueCardIds: [], newCardIds: [], maxNewCards: 0, nextLesson: null, grammarPool: pool, applicationPool: [], errorWeights: this.errorWeights(now), masteryBySkill: this.masteryBySkill() };
+      }
       const pool = this.candidates((e) => e.practiceId === req.practiceId && !exclude.has(e.id));
       if (!req.practiceId || !content.exercises.some((e) => e.practiceId === req.practiceId)) fail(404, 'Dieses Übungsset gibt es nicht.', 'not_found');
       return { minutes: req.minutes, now, mode: 'grammar', dueCardIds: [], newCardIds: [], maxNewCards: 0, nextLesson: null, grammarPool: pool, applicationPool: [], errorWeights: this.errorWeights(now), masteryBySkill: this.masteryBySkill() };
@@ -676,6 +685,7 @@ export class LocalBackend {
     const mode = b.mode ?? 'mixed';
     const plan = planSession(this.plannerInput({ minutes: b.minutes, mode, ...(b.lessonId ? { lessonId: b.lessonId } : {}), ...(b.grammarTopicId ? { grammarTopicId: b.grammarTopicId } : {}), ...(b.practiceId ? { practiceId: b.practiceId } : {}), ...(b.focusCategories ? { focusCategories: b.focusCategories } : {}), ...(b.lessonScope ? { lessonScope: b.lessonScope } : {}), ...(b.skipIntro ? { skipIntro: true } : {}) }));
     if (plan.steps.length === 0) fail(422, plan.reasons.join(' ') || 'Für diese Auswahl gibt es gerade nichts zu lernen.', 'empty_plan');
+    if (mode === 'practice') plan.reasons = [b.practiceId === FORMS_PRACTICE ? 'Formentraining: Wörter aus deinen Lektionen.' : 'Übungsset: alle Aufgaben dieses Sets.'];
     if (existing) for (const s of this.data.sessions) if (s.status === 'active' || s.status === 'paused') s.status = 'abandoned';
     const s: Session = { id: newId(), status: 'active', mode, plannedMinutes: b.minutes, steps: plan.steps, results: {}, cursor: 0, activeSeconds: 0, reasons: plan.reasons, createdAt: nowIso(), updatedAt: nowIso(), completedAt: null };
     this.data.sessions.push(s);

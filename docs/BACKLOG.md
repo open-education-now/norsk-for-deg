@@ -1,6 +1,6 @@
 # Backlog & implementation status
 
-As of 2026-12-10 · version 0.17.3
+As of 2026-12-10 · version 0.18.0
 Legend: ✅ implemented and tested · 🟡 partial / with deviation · ⏳ open (stays in the backlog)
 
 The IDs refer to the original requirements catalogue (German, not part of this repository).
@@ -41,9 +41,9 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 | ID | Prio | Status | Note |
 | --- | --- | --- | --- |
 | V-01 | P0 | 🟡 | FSRS-5 (own, tested implementation instead of a library – see E-03), review history, rating labels, directions separate. |
-| V-02 | P0 | ✅ | Both directions, examples, gender, part of speech, forms. Read aloud ✅, dictation ✅, synonyms/antonyms ✅ (0.14.0, 83 words, `content/relations.ts`, migration 9). |
+| V-02 | P0 | ✅ | Both directions, examples, gender, part of speech, forms; form training generated from the forms (0.18.0, `content/form-drills.ts`, practice id `forms`). Read aloud ✅, dictation ✅, synonyms/antonyms ✅ (0.14.0, 83 words, `content/relations.ts`, migration 9). |
 | V-03 | P0 | ✅ | Search, topics, notes, own words, adoption from the tutor (with confirmation), duplicate detection, adoption by click from reading texts, CSV export and import (0.14.0, `domain/csv-import.ts`, also in the HTML version). |
-| G-01 | P0 | ✅ | 22 topics (articles, gender, plural, pronouns, possessives, present, preterite, perfect, future, V2, subordinate clauses, relative clauses, reported speech, passive, conditional, adjectives/comparison, reflexive verbs, prepositions, modal verbs, questions, negation) with search and mastery. With AI every practice run creates 10 new exercises (0.16.1). |
+| G-01 | P0 | ✅ | 22 topics (articles, gender, plural, pronouns, possessives, present, preterite, perfect, future, V2, subordinate clauses, relative clauses, reported speech, passive, conditional, adjectives/comparison, reflexive verbs, prepositions, modal verbs, questions, negation) with search and mastery. With AI every practice run creates 10 new exercises (0.16.1). Grammar bank since 0.18.0: 12 more fixed exercises per topic (15–17 per topic, `content/grammar-bank.ts`) – also enough variety without AI. |
 | G-02 | P0 | ✅ | Contrastive explanations; tutor mistakes lead to „matching exercise“ (10 AI exercises on the topic if the matching lesson is unlocked, 0.16.1). |
 | G-03 | P0 | 🟡 | Bokmål variants (a/en ending, ei/en, sju/syv …) accepted. Content versioned (CONTENT_VERSION, upsert, deactivation instead of deletion); corrections in the source code, no editorial UI. |
 
@@ -62,9 +62,9 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 | ID | Status | Note |
 | --- | --- | --- |
 | H-01 | ✅ | 13 dialogues A0–C1, speech output via Piper on your own PC (11 open-source voices, matched to names and gender) or device voices, speed, sentence repetition, optional transcript/translation, comprehension questions, dictations. P2 dialects/podcasts ⏳. |
-| S-01, S-02 | ✅ | Browser speech recognition (nb-NO). Consent with privacy notice, can be withdrawn; repeat aloud (no pronunciation score), guided/free dialogues, exam simulation, error analysis via conversation review; text fallback without microphone. Since 0.16.6 keyboard dictation by default on iPhone/iPad (text field + instructions; the app microphone with the 0.16.5 workaround stays selectable). 0.16.5 workaround for WebKit bug 321436 on iPhone/iPad (spoken cue „Jetzt du.“ before every further recording, recordings are never cut; other browsers: stop after 2 s of silence, own end if the browser reports none) – tested with test doubles, not yet on a real iPhone. Only in a secure context (127.0.0.1/https) – network mode offers https with a local certificate on its own port 3443. |
+| S-01, S-02 | ✅ | Browser speech recognition (nb-NO). Consent with privacy notice, can be withdrawn; repeat aloud (no pronunciation score), guided/free dialogues (guided dialogues also without AI since 0.18.0, `content/dialogues.ts`), exam simulation, error analysis via conversation review; text fallback without microphone. Since 0.16.6 keyboard dictation by default on iPhone/iPad (text field + instructions; the app microphone with the 0.16.5 workaround stays selectable). 0.16.5 workaround for WebKit bug 321436 on iPhone/iPad (spoken cue „Jetzt du.“ before every further recording, recordings are never cut; other browsers: stop after 2 s of silence, own end if the browser reports none) – tested with test doubles, not yet on a real iPhone. Only in a secure context (127.0.0.1/https) – network mode offers https with a local certificate on its own port 3443. |
 | L-01 | ✅ | 38 lesson reading texts (dialogues with speaker names), clickable words (lemma, meaning, forms, adding to the dictionary, AI meaning in context), sentence translation, summary, questions, read aloud, import of own texts (treated as data). |
-| W-01 | 🟡 | Free text with AI feedback (original/correction/reasons/6 criteria) – tested with mock and local model. Task catalogue with 11 suggestions + 10 writing tasks in „Norway“. |
+| W-01 | 🟡 | Free text with AI feedback (original/correction/reasons/6 criteria) – tested with mock and local model. Task catalogue with 11 suggestions + 10 writing tasks in „Norway“. Since 0.18.0 every task has a model text with translation, a checklist and useful phrases (`content/writing.ts`); without AI the learner compares with the model text. |
 
 ## Living & working in Norway (P1/P2)
 

@@ -1,14 +1,22 @@
-/** Writing (W-01 basic function): free text with AI feedback – original, correction and reasons separated. */
+/**
+ * Writing (W-01 basic function): free text with AI feedback – original, correction and reasons separated.
+ * 0.18.0: every task has a model text, a checklist and useful phrases (content/writing.ts). Without AI (HTML version,
+ * phone app) the learner writes and then compares with the model text and checks the own text with the checklist.
+ */
 import { RichText } from '../components/RichText.tsx';
 import { useRef, useState, type FormEvent } from 'react';
-import { LuPenLine, LuSparkles } from 'react-icons/lu';
+import { LuBookOpenCheck, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { takeHandoff } from '../lib/handoff.ts';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { ERROR_LABELS } from '../lib/format.ts';
-import { Alert, Badge, Button, Card, EmptyState, Field, Input, insertAtCursor, No, PageHeader, Paragraphs, SpecialChars, Textarea } from '../components/ui.tsx';
+import { Alert, Badge, Button, Card, Field, Input, insertAtCursor, No, PageHeader, Paragraphs, Select, SpeakButton, SpecialChars, Textarea } from '../components/ui.tsx';
 import { t as tr } from '../i18n/index.ts';
+import { localizeContent } from '../i18n/content.ts';
+import { WRITING_MODELS, writingModelFor, type WritingModel } from '../../content/writing.ts';
+
+const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
 interface Result {
   corrected_text: string;
@@ -22,19 +30,8 @@ interface Result {
   label: string;
 }
 
-const TASKS = [
-  'Stell dich in 3–5 Sätzen vor.',
-  'Beschreibe deinen Tagesablauf.',
-  'Schreibe über deine Familie.',
-  'Schreibe eine kurze Nachricht: Du kommst 10 Minuten später.',
-  'Erzähle im Präteritum, was du am letzten Wochenende gemacht hast.',
-  'Schreibe eine Anfrage auf eine Wohnungsanzeige und bitte um einen Besichtigungstermin.',
-  'Schreibe deinem Vermieter: Das Warmwasser funktioniert nicht. Bitte um einen Reparaturtermin.',
-  'Sag einen Arzttermin per Nachricht ab und bitte um einen neuen Termin.',
-  'Beschreibe Vor- und Nachteile von Homeoffice und begründe deine Meinung.',
-  'Schreibe ein kurzes Anschreiben auf eine Stelle in deinem Beruf.',
-  'Fasse eine Teambesprechung in einer E-Mail an deine Kollegen zusammen.',
-];
+/** Tasks sorted by level; the first task text of every model is shown in the list. */
+const TASKS = [...WRITING_MODELS].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).map((m) => m.tasks[0] as string);
 const SCORE_LABELS: Record<string, string> = { spelling: 'Rechtschreibung', grammar: 'Grammatik', vocabulary: 'Wortwahl', style: 'Stil', clarity: 'Verständlichkeit', naturalness: 'Natürlichkeit' };
 
 export function WritingPage() {
@@ -42,18 +39,68 @@ export function WritingPage() {
   const { me } = useApp();
   // Take over a task from „Norwegen“, otherwise the first default task
   const [task, setTask] = useState(() => takeHandoff('writing') ?? (TASKS[0] as string));
+  const model = writingModelFor(task);
+  const [compared, setCompared] = useState(false);
   const [text, setText] = useState('');
   const [res, setRes] = useState<{ original: string; result: Result } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const ref = useRef<HTMLTextAreaElement | null>(null);
 
+  // Without AI: write, then compare with the model text and the checklist (0.18.0)
   if (!me.ai.configured)
     return (
       <>
-        <PageHeader eyebrow={tr("Schreiben")} title={tr("Schreibtraining")} subtitle={tr("Schreibe eigene Texte und erhalte begründete Korrekturen.")} />
-        <EmptyState icon={LuPenLine} title={tr("Für das Schreibfeedback wird die KI benötigt")}>
-          {me.mode === 'local' ? tr("In der HTML-Version gibt es keine KI. Nutze dafür die Vollversion (start.bat).") : <>{tr("Richte in ")}<code>.env</code>{tr(" ein lokales Sprachmodell (")}<code>AI_PROVIDER=ollama</code>{tr(") oder die Claude API ein.")}</>}{tr(" Schriftliche Übersetzungsaufgaben findest du bereits in allen Lektionen.")}</EmptyState>
+        <PageHeader eyebrow={tr("Schreiben")} title={tr("Schreibtraining")} subtitle={tr("Schreibe auf Norwegisch und vergleiche danach mit dem Mustertext. Die Checkliste hilft dir, deinen Text selbst zu prüfen.")} />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <Card>
+            <form
+              className="space-y-4"
+              onSubmit={(e: FormEvent<HTMLFormElement>) => {
+                e.preventDefault();
+                setCompared(true);
+              }}
+            >
+              <Field label={tr("Aufgabe")} htmlFor="task">
+                <Select
+                  id="task"
+                  value={model?.tasks[0] ?? task}
+                  onChange={(e: { target: { value: string } }) => {
+                    setTask(e.target.value);
+                    setCompared(false);
+                  }}
+                >
+                  {TASKS.map((x) => (
+                    <option key={x} value={x}>
+                      {`${writingModelFor(x)?.level ?? ''} · ${tr(localizeContent(x))}`}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label={tr("Dein Text (Norwegisch)")} htmlFor="text" hint={tr('{0} Wörter', { 0: wordCount(text) })}>
+                <Textarea id="text" ref={ref} lang="nb" value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
+              </Field>
+              <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
+              <Button type="submit" icon={LuBookOpenCheck} disabled={text.trim().length < 3}>{tr("Mit Mustertext vergleichen")}</Button>
+              <p className="text-xs text-forest-soft dark:text-night-muted">{tr("Ohne KI gibt es keine automatische Korrektur – der Mustertext zeigt eine mögliche Lösung, nicht die einzige richtige.")}</p>
+            </form>
+          </Card>
+          <div className="space-y-4">
+            {compared ? (
+              <Card>
+                <h2 className="mb-2 font-semibold">{tr("Dein Text")}</h2>
+                <No className="block whitespace-pre-wrap text-forest-soft dark:text-night-muted">{text}</No>
+              </Card>
+            ) : null}
+            {compared && model ? <ModelPanel model={model} /> : null}
+            {!compared && model ? (
+              <Card className="bg-sage-soft dark:bg-night-line/60">
+                <h2 className="mb-2 font-semibold">{tr("Darauf kommt es an")}</h2>
+                <Checklist model={model} />
+              </Card>
+            ) : null}
+          </div>
+        </div>
       </>
     );
 
@@ -92,6 +139,14 @@ export function WritingPage() {
             <Button type="submit" icon={LuSparkles} loading={busy} disabled={text.trim().length < 3}>{tr("Feedback erhalten")}</Button>
           </form>
         </Card>
+        {model && !res ? (
+          <details className="rounded-2xl border border-line bg-paper p-5 dark:border-night-line dark:bg-night-card">
+            <summary className="cursor-pointer font-semibold">{tr("Mustertext und Checkliste")}</summary>
+            <div className="mt-3">
+              <ModelPanel model={model} bare />
+            </div>
+          </details>
+        ) : null}
         {res ? (
           <div className="space-y-4">
             <Card>
@@ -150,4 +205,74 @@ export function WritingPage() {
       </div>
     </>
   );
+}
+
+const wordCount = (s: string): number => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+
+/** Checklist for checking the own text (state only on this page). */
+function Checklist({ model }: { model: WritingModel }) {
+  const m = localizeContent(model);
+  const [done, setDone] = useState<Set<number>>(new Set());
+  return (
+    <ul className="space-y-2 text-sm">
+      {m.checklist.map((c, i) => (
+        <li key={i}>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-0.5"
+              checked={done.has(i)}
+              onChange={() =>
+                setDone((d) => {
+                  const n = new Set(d);
+                  if (n.has(i)) n.delete(i);
+                  else n.add(i);
+                  return n;
+                })
+              }
+            />
+            <span>
+              <RichText text={c} />
+            </span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Model text with translation, checklist and useful phrases. */
+function ModelPanel({ model, bare = false }: { model: WritingModel; bare?: boolean }) {
+  const m = localizeContent(model);
+  const body = (
+    <div className="space-y-4">
+      <div>
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <h3 className="font-semibold">{tr("Mustertext")}</h3>
+          <SpeakButton text={model.model} />
+        </div>
+        <No className="block whitespace-pre-wrap">{model.model}</No>
+        <details className="mt-2 text-sm">
+          <summary className="cursor-pointer text-forest-soft dark:text-night-muted">{tr("Übersetzung anzeigen")}</summary>
+          <p className="mt-1 text-forest-soft dark:text-night-muted">{m.modelDe}</p>
+        </details>
+      </div>
+      <div>
+        <h3 className="mb-2 font-semibold">{tr("Prüfe deinen Text")}</h3>
+        <Checklist model={model} />
+      </div>
+      <div>
+        <h3 className="mb-2 font-semibold">{tr("Nützliche Wendungen")}</h3>
+        <ul className="space-y-1 text-sm">
+          {model.phrases.map(([no], i) => (
+            <li key={no}>
+              <No className="font-medium">{no}</No> <span className="text-forest-soft dark:text-night-muted">– {m.phrases[i]?.[1]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+  if (bare) return body;
+  return <Card className="border-success/40">{body}</Card>;
 }

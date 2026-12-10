@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.18.0 – 2026-12-10
+
+More to learn without AI – for the HTML version and the phone app, but also useful with AI.
+
+- **Grammar bank:** 264 new exercises – 12 more per grammar topic (before 2–5, now 15–17 per topic): gaps, multiple choice, translations, word order, finding mistakes, conjugation and noun forms. A second or third round no longer repeats the same sentences. With AI they are a reserve if the generation fails. Appended after the existing exercises – your progress stays valid.
+- **Form training from the vocabulary:** new button **„Formen üben“** on the vocabulary page. From the stored forms about 560 exercises are generated automatically (365 nouns, 135 verbs, 59 adjectives): *en bil – bilen – biler – bilene*, *å kjøpe – kjøper – kjøpte – har kjøpt*, *stor – stort – store*. Only words of lessons you have completed or are doing; feminine words count with both variants, the infinitive also without „å“, the perfect also without „har“. Graded reliably against the stored forms – no AI needed.
+- **Writing without AI:** every writing task (11 general + 10 from „Norwegen“) has a **model text** (read aloud, with translation), a **checklist** to check your own text and **useful phrases**. Without AI: write, then „Mit Mustertext vergleichen“. With AI the model text is shown in addition (folded).
+- **Speaking without AI:** **guided dialogues** for café, supermarket, flat viewing, doctor, workplace and job interview (4–5 turns each). The other person speaks (read aloud on request), you answer by microphone, keyboard dictation on the iPhone or typing, then you see two suggested answers with translation. With AI the free conversation with the tutor stays available („Mit KI-Tutor“).
+- English: all new texts translated (local model gemma4:12b, 20 texts by hand); new solution sentences with translation. Review document for native speakers extended (grammar bank, model texts, dialogues).
+- CONTENT_VERSION 13.
+- Tests: `tests/integration/offline-learning.test.ts` (grammar bank size, form training on server and in the HTML version incl. message before the first lesson with words, model texts for all writing tasks, dialogues for all guided scenarios); all new exercises pass the existing checks (model solution counts as correct, no duplicates, exactly one correct option). Checked in the browser without AI: writing page, guided dialogue (German and English), form-training button.
+
 ## 0.17.3 – 2026-12-10
 
 - **Red cheek spot removed:** the figure in the radio scene and in the start animation no longer has the red spot on the cheek.

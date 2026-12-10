@@ -1,7 +1,8 @@
 /** Vocabulary & personal dictionary (V-02, V-03): search, topics, notes, own words, CSV export. */
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useState, type FormEvent } from 'react';
-import { LuBriefcase, LuDownload, LuLanguages, LuPlus, LuSearch, LuTrash2, LuUpload } from 'react-icons/lu';
+import { LuBriefcase, LuDownload, LuLanguages, LuLayers, LuPlus, LuSearch, LuTrash2, LuUpload } from 'react-icons/lu';
+import { FORMS_PRACTICE } from '../../content/form-drills.ts';
 import { useApp } from '../app-context.ts';
 import { del, downloadFile, errorMessage, post, put } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -228,6 +229,8 @@ export function VocabularyPage() {
             ) : null}
             <Button variant="secondary" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
             <Button variant="secondary" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', 'norsk-wortschatz.csv', 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
+            {/* 0.18.0: form training from the stored forms – also without AI */}
+            <Button variant="secondary" icon={LuLayers} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'practice', practiceId: FORMS_PRACTICE })} title={tr("Substantive, Verben und Adjektive aus deinen Lektionen in allen Formen üben")}>{tr("Formen üben")}</Button>
             <Button loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{tr("Wiederholen")}</Button>
           </>
         }

@@ -14,6 +14,8 @@ import { setVoiceMode } from '../lib/voice-mode.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Select, Spinner } from '../components/ui.tsx';
 import { DictationHint, MicButton, SttConsent, SttUnavailable, useDictation, VoiceHint } from '../components/Speech.tsx';
 import { useStarter } from '../components/StartSession.tsx';
+import { GuidedDialogueView } from '../components/GuidedDialogue.tsx';
+import { dialogueFor } from '../../content/dialogues.ts';
 import { t, translated } from '../i18n/index.ts';
 
 interface SpeakingSet {
@@ -82,6 +84,8 @@ export function SpeakingPage() {
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const [levelFilter, setLevelFilter] = useState('');
+  // 0.18.0: guided dialogue without AI (scenario id) – also in the HTML version and the phone app
+  const [dialogueId, setDialogueId] = useState<string | null>(null);
   const aiReady = me.ai.configured && me.mode !== 'local';
 
   const startScenario = async (s: Scenario): Promise<void> => {
@@ -117,6 +121,14 @@ export function SpeakingPage() {
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
+          {dialogueId && dialogueFor(dialogueId) ? (
+            <GuidedDialogueView
+              key={dialogueId}
+              dialogue={dialogueFor(dialogueId)!}
+              title={t(data.scenarios.find((s) => s.id === dialogueId)?.title ?? '')}
+              onClose={() => setDialogueId(null)}
+            />
+          ) : null}
           <Card>
             <h2 className="mb-1 font-semibold">{t("Nachsprechen")}</h2>
             <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Hör dir den Satz an, sprich ihn nach und sieh, welche Wörter erkannt wurden. Ohne Mikrofon kannst du den Satz laut sprechen und anschließend tippen.")}</p>
@@ -138,9 +150,9 @@ export function SpeakingPage() {
           </Card>
 
           <Card>
-            <h2 className="mb-1 font-semibold">{t("Sprechen mit dem KI-Tutor")}</h2>
-            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Szenarien für Café, Supermarkt, Wohnung, Arzt, Bewerbung und Arbeitsplatz, ein freies Gespräch und eine Prüfungssimulation. Im Tutor sprichst du per Mikrofon; die Antworten werden vorgelesen (abschaltbar). Am Ende kannst du das Gespräch auswerten lassen.")}</p>
-            {!aiReady ? <Alert tone="info" className="mb-3">{me.mode === 'local' ? t("In der HTML-Version gibt es keine KI. Nutze dafür die Vollversion (start.bat).") : t("Für Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env).")}</Alert> : null}
+            <h2 className="mb-1 font-semibold">{t("Sprechszenarien")}</h2>
+            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
+            {!aiReady ? <Alert tone="info" className="mb-3">{me.mode === 'local' ? t("In der HTML-Version gibt es keine KI. Die geführten Dialoge funktionieren trotzdem – mit festen Antwortvorschlägen.") : t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
             {err ? <Alert tone="danger" className="mb-3">{err}</Alert> : null}
             <ul className="grid gap-2 sm:grid-cols-2">
               {scenarios.map((s) => (
@@ -151,7 +163,21 @@ export function SpeakingPage() {
                   </div>
                   <p className="font-medium">{t(s.title)}</p>
                   <p className="mb-3 flex-1 text-sm text-forest-soft dark:text-night-muted">{t(s.description)}</p>
-                  <Button size="sm" variant="secondary" icon={LuMessageSquarePlus} disabled={!aiReady || !!busy} loading={busy === s.id} onClick={() => void startScenario(s)}>{t("Starten")}</Button>
+                  <div className="flex flex-wrap gap-2">
+                    {aiReady ? <Button size="sm" variant="secondary" icon={LuMessageSquarePlus} disabled={!!busy} loading={busy === s.id} onClick={() => void startScenario(s)}>{t("Mit KI-Tutor")}</Button> : null}
+                    {dialogueFor(s.id) ? (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        icon={LuPlay}
+                        onClick={() => {
+                          setDialogueId(s.id);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                      >{t("Geführter Dialog")}</Button>
+                    ) : null}
+                    {!aiReady && !dialogueFor(s.id) ? <span className="text-xs text-forest-soft dark:text-night-muted">{t("Nur mit KI")}</span> : null}
+                  </div>
                 </li>
               ))}
             </ul>

@@ -13,7 +13,7 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.17.3 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.18.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -33,8 +33,10 @@ see below). There are two variants:
   „consolidated“, otherwise the check comes back.
 - **Dictionary & flashcards** (839 words/phrases): FSRS-5, both directions separately, synonyms and antonyms,
   own words and notes, CSV import and export, specialist vocabulary for your own job (with AI).
-- **Grammar academy** (22 topics) with explanations, contrastive notes and typical mistakes; with AI every
-  practice run creates 10 new exercises on the topic.
+  **Form training** (also without AI): about 560 exercises generated from the stored word forms – nouns,
+  verbs and adjectives of the lessons you have completed or are doing.
+- **Grammar academy** (22 topics, 15–17 fixed exercises each) with explanations, contrastive notes and typical
+  mistakes; with AI every practice run creates 10 new exercises on the topic.
 - **Norway**: five topic worlds (housing, work, everyday life, culture, authorities) with phrases, role plays for
   the AI tutor, writing tasks and specialist vocabulary.
 - **Error journal** that automatically feeds into the next plan.
@@ -183,7 +185,8 @@ double-click. Learning progress stays in the browser (IndexedDB) with backup exp
 ## Phone app (installable, without AI)
 
 Norsk is also available as an app for your phone – without an app store, free of charge. It contains lessons,
-exercises, flashcards, listening, reading, grammar and radio, but **no AI tutor** and no Piper voices.
+exercises, flashcards, form training, listening, reading, grammar, writing with model texts, guided speaking
+dialogues and radio, but **no AI tutor** and no Piper voices.
 After installation it runs **without the PC and without internet** (only the radio needs internet).
 
 **Without your PC – from the web (GitHub Pages):** the phone app is a static website and needs no server. The

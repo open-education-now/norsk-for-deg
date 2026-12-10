@@ -5,12 +5,14 @@
 import { loadContent } from '../src/content/index.ts';
 import { isNorwegianOnly, isNorwegianSegment } from './norwegian-text.ts';
 import { SOLUTION_DE } from '../src/content/solution-translations.ts';
+import { WRITING_MODELS } from '../src/content/writing.ts';
+import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 
 export interface LearningText {
   text: string;
   /** first location, e.g. „Lektion a0-05 Hvordan har du det? · Einführung“ */
   where: string;
-  area: 'Lektion' | 'Grammatik' | 'Übung' | 'Wortschatz' | 'Hören' | 'Sprechen' | 'Norwegen';
+  area: 'Lektion' | 'Grammatik' | 'Übung' | 'Wortschatz' | 'Hören' | 'Sprechen' | 'Norwegen' | 'Schreiben';
   /** how often the text occurs in total */
   count: number;
 }
@@ -71,6 +73,20 @@ export function learningTexts(): LearningText[] {
     add(w.intro, 'Norwegen', `Norwegen ${w.id} · Einleitung`);
     w.phrases.forEach((p) => (add(p.situation, 'Norwegen', `Norwegen ${w.id} · Situation`), p.items.forEach((i) => add(i.de, 'Norwegen', `Norwegen ${w.id} · „${i.no}“`))));
     w.writingTasks.forEach((t) => (add(t.title, 'Norwegen', `Norwegen ${w.id} · Schreibaufgabe (Titel)`), add(t.task, 'Norwegen', `Norwegen ${w.id} · Schreibaufgabe`)));
+  }
+  // 0.18.0: writing tasks with model text and guided dialogues (also used without AI)
+  for (const m of WRITING_MODELS) {
+    m.tasks.forEach((t) => add(t, 'Schreiben', `Schreibaufgabe ${m.id}`));
+    add(m.modelDe, 'Schreiben', `Schreibaufgabe ${m.id} · Übersetzung des Mustertexts`);
+    m.checklist.forEach((c) => add(c, 'Schreiben', `Schreibaufgabe ${m.id} · Checkliste`));
+    m.phrases.forEach(([no, de]) => add(de, 'Schreiben', `Schreibaufgabe ${m.id} · Wendung „${no}“`));
+  }
+  for (const d of GUIDED_DIALOGUES) {
+    d.turns.forEach((tu, i) => {
+      add(tu.partner[1], 'Sprechen', `Dialog ${d.scenarioId} · Zug ${i + 1} „${tu.partner[0]}“`);
+      add(tu.task, 'Sprechen', `Dialog ${d.scenarioId} · Zug ${i + 1} · Aufgabe`);
+      tu.answers.forEach(([no, de]) => add(de, 'Sprechen', `Dialog ${d.scenarioId} · Antwort „${no}“`));
+    });
   }
   // Translations of the solution sentences (0.15.4, machine-made) – shown under „Ganzer Satz“ (whole sentence)
   for (const [no, de] of Object.entries(SOLUTION_DE)) add(de, 'Übung', `Lösungssatz „${no}“ · Übersetzung`);

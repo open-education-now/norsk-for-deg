@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT_VERSION, loadContent } from '../src/content/index.ts';
 import type { Exercise } from '../src/domain/exercise-schema.ts';
+import { WRITING_MODELS } from '../src/content/writing.ts';
+import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const c = loadContent();
@@ -185,6 +187,33 @@ for (const w of c.norway) {
       md.push(`| ${esc(ph.situation)} | ${esc(x.no)} | ${esc(x.de)} |`);
       csv.push([area, w.id, `Wendung (${ph.situation})`, x.no, x.de, '']);
     }
+  md.push('');
+}
+
+// 0.18.0: model texts of the writing tasks and guided dialogues (used without AI)
+md.push('## Schreibaufgaben (Mustertexte)', '');
+for (const m of WRITING_MODELS) {
+  const area = `Schreiben ${m.id}`;
+  md.push(`### ${m.id} (${m.level})`, '', `*${m.tasks[0]}*`, '', '- [ ] Mustertext geprüft', '', `> ${esc(m.model)}`, '', `Übersetzung: ${esc(m.modelDe)}`, '', '| Norwegisch | Deutsch |', '|---|---|');
+  csv.push([area, m.id, 'Mustertext', m.model, m.modelDe, '']);
+  for (const [no, de] of m.phrases) {
+    md.push(`| ${esc(no)} | ${esc(de)} |`);
+    csv.push([area, m.id, 'Wendung', no, de, '']);
+  }
+  md.push('');
+}
+md.push('## Geführte Dialoge (ohne KI)', '');
+for (const d of GUIDED_DIALOGUES) {
+  const area = `Dialog ${d.scenarioId}`;
+  md.push(`### ${d.scenarioId} (${d.level})`, '', '- [ ] Dialog geprüft', '', '| Wer | Norwegisch | Deutsch |', '|---|---|---|');
+  d.turns.forEach((tu, i) => {
+    md.push(`| ${esc(d.partner)} | ${esc(tu.partner[0])} | ${esc(tu.partner[1])} |`);
+    csv.push([area, `${d.scenarioId}.${i + 1}`, d.partner, tu.partner[0], tu.partner[1], '']);
+    for (const [no, de] of tu.answers) {
+      md.push(`| Antwort | ${esc(no)} | ${esc(de)} |`);
+      csv.push([area, `${d.scenarioId}.${i + 1}`, 'Antwortvorschlag', no, de, '']);
+    }
+  });
   md.push('');
 }
 

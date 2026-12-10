@@ -172,6 +172,11 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `grid-cols-1` as the base (otherwise long non-wrapping lines make them wider than the phone screen).
 - 0.17.2: evening radio scene (`night` prop of `RadioScene`: `NightRoom`, `NightWindow`, `PendantLamp`, `Candle`), chosen
   by `useNightTime()` from `lib/daytime.ts` (19:00–7:00, shared with the splash). SVG ids via `useId` (no fixed ids).
+- 0.18.0: more to learn without AI: grammar bank (`content/grammar-bank.ts`, appended in `topic()` of grammar.ts/
+  grammar-plus.ts), form training generated from vocabulary forms (`content/form-drills.ts`, practice sets
+  `forms.<lessonId>`, request `practiceId: 'forms'` → completed + current lesson, in plan-input.ts and local/backend.ts),
+  writing model texts (`content/writing.ts`, `writingModelFor`), guided dialogues (`content/dialogues.ts`,
+  `components/GuidedDialogue.tsx`). New Norwegian content: add it to `scripts/lerntexte.ts` and the review document.
 - 0.17.3: phone app as a static website via GitHub Pages (`.github/workflows/phone-app-pages.yml`, publishes
   `dist/public/app`). The phone app must keep working from a sub-address (relative paths, hash routes, `./sw.js`).
 - 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);

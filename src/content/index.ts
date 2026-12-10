@@ -2,6 +2,7 @@
  * Competence graph and initial content (DID-01, DID-04). All content is validated here
  * against the schemas; an error prevents the seed.
  */
+import { buildFormDrills } from './form-drills.ts';
 import { z } from 'zod';
 import { grammarTopics } from './grammar.ts';
 import { grammarTopicsPlus } from './grammar-plus.ts';
@@ -21,7 +22,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 12;
+export const CONTENT_VERSION = 13;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [
@@ -164,7 +165,8 @@ export function loadContent(): Content {
   const listening = listeningItems.map((x) => parse(listeningItemSchema, x, `Hörtext ${x.id}`)).filter((x): x is ListeningItem => !!x);
   const speaking = speakingSets.map((x) => parse(speakingSetSchema, x, `Sprechset ${x.id}`)).filter((x): x is SpeakingSet => !!x);
   const scenarios = speakingScenarios.map((x) => parse(speakingScenarioSchema, x, `Sprechszenario ${x.id}`)).filter((x): x is SpeakingScenario => !!x);
-  const practiceExercises = [...listeningExercises, ...speakingExercises].map((e) => parse(exerciseSchema, e, `Übung ${e.id}`)).filter((x): x is Exercise => !!x);
+  // 0.18.0: form training generated from the vocabulary forms (only words of a lesson)
+  const practiceExercises = [...listeningExercises, ...speakingExercises, ...buildFormDrills(vocabulary)].map((e) => parse(exerciseSchema, e, `Übung ${e.id}`)).filter((x): x is Exercise => !!x);
   const exercises = [...lessons.flatMap((l) => l.exercises), ...grammar.flatMap((g) => g.exercises), ...practiceExercises];
   const exIds = new Set<string>();
   for (const e of exercises) {
