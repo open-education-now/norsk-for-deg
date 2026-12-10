@@ -92,81 +92,186 @@ export function setMicLanguage(v: MicLanguage): void {
   }
 }
 
-/**
- * Timings against the iPhone problems (0.16.3): Safari often does not end a recognition by itself, sometimes never
- * reports „end“ and never marks results as final. Without these safeguards the microphone button stayed in
- * „listening“ after the first use and further taps did nothing.
- */
+/** Callbacks of a recognition. */
+export interface RecognizeCallbacks {
+  onInterim?: (text: string) => void;
+  onFinal: (text: string) => void;
+  onError?: (message: string) => void;
+  onEnd?: () => void;
+}
+
 export const STT_TIMING = {
-  /** stop after this much silence once something was heard */
+  /** other browsers: stop after this much silence once something was heard */
   silenceMs: 2000,
-  /** stop at the latest after this time */
+  /** other browsers: stop at the latest after this time */
   maxMs: 15000,
-  /** if „end“ does not come after a stop, end it ourselves */
+  /** other browsers: if „end“ does not come after a stop, end it ourselves */
   endWatchdogMs: 1500,
+  /** iPhone: start the recognition this long after the spoken cue has ended */
+  appleAfterCueMs: 300,
+  /** iPhone: if the cue reports no end, start anyway after this time */
+  appleCueFallbackMs: 3000,
+  /** iPhone: free the button after this time even if Safari reports no end (the recognition itself is not cut) */
+  appleMaxMs: 20000,
+  /** iPhone: wait at most this long for a still running recognition before starting the next one */
+  appleWaitMs: 4000,
 };
 
 /**
- * One recognition object for the whole page. Safari on the iPhone often only recognises with the first object it
- * created; every further `new webkitSpeechRecognition()` then hears nothing. A fresh object is only created when the
- * old one is stuck.
+ * iPhone/iPad (all browsers there use Safari's engine). Since iOS 26.6 / 27 there is an open WebKit bug
+ * (https://bugs.webkit.org/show_bug.cgi?id=321436): after the first recognition every further one starts, the
+ * microphone indicator lights up, but nothing is recognised – until the app is closed. According to several reports
+ * it helps to let the device speak a short phrase before each further recognition, to start right after its end,
+ * and to never cut a recognition with stop()/abort() (once cut, all later ones stay deaf).
  */
-let shared: Recognition | null = null;
-/** the running recognition, so that a new start ends it cleanly first */
-let active: { cancel: () => void } | null = null;
-
-/** For tests: forget the shared object. */
-export function resetRecognitionForTests(): void {
-  active = null;
-  shared = null;
+export function isAppleMobile(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints ?? 0) > 1);
 }
 
-/**
- * Starts a recognition (default Norwegian). Returns a stop function: without an argument the recognised text is
- * still delivered, `stop(true)` discards it (e.g. when the page is left).
- */
-export function recognize(
-  cb: { onInterim?: (text: string) => void; onFinal: (text: string) => void; onError?: (message: string) => void; onEnd?: () => void },
-  language: MicLanguage = 'no',
-): (discard?: boolean) => void {
-  const C = ctor();
-  if (!C) {
-    cb.onError?.(t("Dein Browser unterstützt keine Spracherkennung."));
-    cb.onEnd?.();
-    return () => undefined;
-  }
-  // a recognition that is still running is ended first; its object is not reused (late events)
-  if (active) {
-    active.cancel();
-    shared = null;
-  }
-  let rec = shared ?? new C();
-  shared = rec;
+/** iPhone: number of recognitions started since the page was loaded (the first one needs no cue) */
+let appleSessions = 0;
+/** iPhone: a recognition is still running in the browser (even if the button was already released) */
+let appleNativeRunning = false;
+/** other browsers: the running recognition, so that a new start ends it cleanly first */
+let active: { cancel: () => void } | null = null;
 
+/** For tests: reset the state kept per page. */
+export function resetRecognitionForTests(): void {
+  active = null;
+  appleSessions = 0;
+  appleNativeRunning = false;
+}
+
+function configure(r: Recognition, language: MicLanguage): void {
+  r.lang = langCode(language);
+  r.interimResults = true;
+  r.continuous = false;
+  r.maxAlternatives = 1;
+}
+
+function errorMessage(code: string): string {
+  const raw = code === 'aborted' ? 'Die Spracherkennung wurde unterbrochen. Tippe noch einmal auf das Mikrofon.' : ERRORS[code];
+  return raw === undefined ? t(`Spracherkennung fehlgeschlagen (${code}).`) : raw && t(raw);
+}
+
+/** iPhone: the device speaks a short cue („Jetzt du.“) – afterwards the recognition hears again. */
+function speakCue(done: () => void): void {
+  const w = window as unknown as { speechSynthesis?: SpeechSynthesis; SpeechSynthesisUtterance?: typeof SpeechSynthesisUtterance };
+  let called = false;
+  const once = (): void => {
+    if (called) return;
+    called = true;
+    done();
+  };
+  if (!w.speechSynthesis || !w.SpeechSynthesisUtterance) return once();
+  try {
+    const u = new w.SpeechSynthesisUtterance(t('Jetzt du.'));
+    u.lang = getLang() === 'en' ? 'en-GB' : 'de-DE';
+    u.rate = 1.1;
+    u.onend = once;
+    u.onerror = once;
+    setTimeout(once, STT_TIMING.appleCueFallbackMs);
+    w.speechSynthesis.cancel();
+    w.speechSynthesis.speak(u);
+  } catch {
+    once();
+  }
+}
+
+/** iPhone path: never cut the recognition, cue before every further one. */
+function recognizeApple(C: RecognitionCtor, cb: RecognizeCallbacks, language: MicLanguage): (discard?: boolean) => void {
+  let finalText = '';
+  let interimText = '';
+  let ended = false;
+  let discarded = false;
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  // ends only the display (button free again); the recognition in the browser ends by itself
+  const finish = (deliver: boolean): void => {
+    if (ended) return;
+    ended = true;
+    for (const id of timers) clearTimeout(id);
+    const text = (finalText + interimText).trim();
+    if (deliver && !discarded && text) cb.onFinal(text);
+    cb.onEnd?.();
+  };
+  const rec = new C();
+  configure(rec, language);
+  rec.onresult = (e) => {
+    if (ended) return;
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const res = e.results[i]!;
+      if (res.isFinal) finalText += res[0].transcript;
+      else interim += res[0].transcript;
+    }
+    interimText = interim;
+    const shown = (finalText + interim).trim();
+    if (shown) cb.onInterim?.(shown);
+  };
+  rec.onerror = (e) => {
+    if (ended) return;
+    const msg = errorMessage(e.error);
+    if (msg) cb.onError?.(msg);
+  };
+  rec.onend = () => {
+    appleNativeRunning = false;
+    finish(true);
+  };
+  const begin = (): void => {
+    if (ended) return;
+    try {
+      rec.start();
+    } catch {
+      cb.onError?.(t("Die Spracherkennung konnte nicht gestartet werden."));
+      finish(false);
+      return;
+    }
+    appleNativeRunning = true;
+    appleSessions++;
+    timers.push(setTimeout(() => finish(true), STT_TIMING.appleMaxMs));
+  };
+  // a recognition still running in the browser must end first (it is never cut)
+  const whenFree = (go: () => void): void => {
+    const started = Date.now();
+    const check = (): void => {
+      if (ended) return;
+      if (!appleNativeRunning || Date.now() - started >= STT_TIMING.appleWaitMs) go();
+      else timers.push(setTimeout(check, 100));
+    };
+    check();
+  };
+  if (appleSessions === 0 && !appleNativeRunning) begin(); // the first one works directly (and starts in the tap)
+  else whenFree(() => speakCue(() => timers.push(setTimeout(begin, STT_TIMING.appleAfterCueMs))));
+  // tap on „stop“: take what was heard so far, but do not cut the recognition (that would make the next ones deaf)
+  return (discard = false) => {
+    if (discard) discarded = true;
+    finish(!discard);
+  };
+}
+
+/** Other browsers (Chrome, Edge, Android): stop after silence, own end if the browser reports none. */
+function recognizeDefault(C: RecognitionCtor, cb: RecognizeCallbacks, language: MicLanguage): (discard?: boolean) => void {
+  active?.cancel();
+  const rec = new C();
+  configure(rec, language);
   let finalText = '';
   let interimText = '';
   let ended = false;
   let stopRequested = false;
   const timers: ReturnType<typeof setTimeout>[] = [];
   let silenceTimer: ReturnType<typeof setTimeout> | null = null;
-  const clearTimers = (): void => {
-    for (const id of timers) clearTimeout(id);
-    timers.length = 0;
-    if (silenceTimer) clearTimeout(silenceTimer);
-    silenceTimer = null;
-  };
-  const detach = (r: Recognition): void => {
-    r.onresult = null;
-    r.onerror = null;
-    r.onend = null;
-  };
   const finish = (deliver: boolean): void => {
     if (ended) return;
     ended = true;
-    clearTimers();
-    detach(rec);
+    for (const id of timers) clearTimeout(id);
+    if (silenceTimer) clearTimeout(silenceTimer);
+    rec.onresult = null;
+    rec.onerror = null;
+    rec.onend = null;
     if (active === handle) active = null;
-    // Safari sometimes never marks results as final – then the last interim text counts
+    // some browsers never mark results as final – then the last interim text counts
     const text = (finalText + interimText).trim();
     if (deliver && text) cb.onFinal(text);
     cb.onEnd?.();
@@ -181,13 +286,11 @@ export function recognize(
     }
     timers.push(
       setTimeout(() => {
-        // „end“ did not come: free the object and finish ourselves
         try {
           rec.abort();
         } catch {
           // already ended
         }
-        if (shared === rec) shared = null;
         finish(true);
       }, STT_TIMING.endWatchdogMs),
     );
@@ -195,67 +298,86 @@ export function recognize(
   const handle = {
     cancel: () => {
       // finish first (detaches the handlers), so that the „end“ of abort() delivers nothing
-      const r = rec;
       finish(false);
       try {
-        r.abort();
+        rec.abort();
       } catch {
         // already ended
       }
     },
   };
-
-  const attach = (r: Recognition): void => {
-    r.lang = langCode(language);
-    r.interimResults = true;
-    r.continuous = false;
-    r.maxAlternatives = 1;
-    r.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const res = e.results[i]!;
-        if (res.isFinal) finalText += res[0].transcript;
-        else interim += res[0].transcript;
-      }
-      interimText = interim;
-      const shown = (finalText + interim).trim();
-      if (shown) cb.onInterim?.(shown);
-      // after a pause in speaking end it ourselves (Safari often keeps listening)
-      if (silenceTimer) clearTimeout(silenceTimer);
-      silenceTimer = setTimeout(requestStop, STT_TIMING.silenceMs);
-    };
-    r.onerror = (e) => {
-      // „aborted“ after our own stop is normal; without a stop the user should know that it was interrupted
-      if (e.error === 'aborted' && stopRequested) return;
-      const raw = e.error === 'aborted' ? 'Die Spracherkennung wurde unterbrochen. Tippe noch einmal auf das Mikrofon.' : ERRORS[e.error];
-      const msg = raw === undefined ? t(`Spracherkennung fehlgeschlagen (${e.error}).`) : raw && t(raw);
-      if (msg) cb.onError?.(msg);
-      // after an error the object may be unusable (iPhone) – create a new one next time
-      if (e.error !== 'no-speech' && shared === r) shared = null;
-    };
-    r.onend = () => finish(true);
+  rec.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const res = e.results[i]!;
+      if (res.isFinal) finalText += res[0].transcript;
+      else interim += res[0].transcript;
+    }
+    interimText = interim;
+    const shown = (finalText + interim).trim();
+    if (shown) cb.onInterim?.(shown);
+    if (silenceTimer) clearTimeout(silenceTimer);
+    silenceTimer = setTimeout(requestStop, STT_TIMING.silenceMs);
   };
-
-  attach(rec);
+  rec.onerror = (e) => {
+    // „aborted“ after our own stop is normal; without a stop the user should know that it was interrupted
+    if (e.error === 'aborted' && stopRequested) return;
+    const msg = errorMessage(e.error);
+    if (msg) cb.onError?.(msg);
+  };
+  rec.onend = () => finish(true);
   try {
     rec.start();
   } catch {
-    // the shared object is still busy or broken: try once with a new one
-    detach(rec);
-    rec = new C();
-    shared = rec;
-    attach(rec);
-    try {
-      rec.start();
-    } catch {
-      shared = null;
-      ended = true;
-      cb.onError?.(t("Die Spracherkennung konnte nicht gestartet werden."));
-      cb.onEnd?.();
-      return () => undefined;
-    }
+    ended = true;
+    cb.onError?.(t("Die Spracherkennung konnte nicht gestartet werden."));
+    cb.onEnd?.();
+    return () => undefined;
   }
   active = handle;
   timers.push(setTimeout(requestStop, STT_TIMING.maxMs));
   return (discard = false) => (discard ? handle.cancel() : requestStop());
+}
+
+/**
+ * Starts a recognition (default Norwegian). Returns a stop function: without an argument the recognised text is
+ * still delivered, `stop(true)` discards it (e.g. when the page is left).
+ */
+export function recognize(cb: RecognizeCallbacks, language: MicLanguage = 'no'): (discard?: boolean) => void {
+  const C = ctor();
+  if (!C) {
+    cb.onError?.(t("Dein Browser unterstützt keine Spracherkennung."));
+    cb.onEnd?.();
+    return () => undefined;
+  }
+  return isAppleMobile() ? recognizeApple(C, cb, language) : recognizeDefault(C, cb, language);
+}
+
+/**
+ * iPhone/iPad (0.16.6): the app's own microphone stays unreliable because of WebKit bug 321436 – by default the
+ * keyboard dictation (Apple's dictation, microphone key on the keyboard) is used instead. It is not affected by the
+ * bug and also works without https. „app“ = try the app's microphone anyway (choice per device).
+ */
+export type AppleMicMode = 'dictation' | 'app';
+const APPLE_MIC_KEY = 'norsk.iosMic';
+
+export function appleMicMode(): AppleMicMode {
+  try {
+    return window.localStorage.getItem(APPLE_MIC_KEY) === 'app' ? 'app' : 'dictation';
+  } catch {
+    return 'dictation';
+  }
+}
+
+export function setAppleMicMode(v: AppleMicMode): void {
+  try {
+    window.localStorage.setItem(APPLE_MIC_KEY, v);
+  } catch {
+    // without storage the choice only lasts until reload
+  }
+}
+
+/** Use the keyboard dictation instead of the app's microphone? (only iPhone/iPad, by default yes) */
+export function keyboardDictation(): boolean {
+  return isAppleMobile() && appleMicMode() === 'dictation';
 }

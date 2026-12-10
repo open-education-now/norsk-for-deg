@@ -13,7 +13,7 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.16.4 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.16.6 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -288,6 +288,15 @@ If the PC changes networks (e.g. Wi-Fi ↔ phone hotspot), the running Norsk not
 renews the server certificate by itself – no restart, nothing has to be reinstalled on the phone. Earlier addresses
 stay valid, so switching back needs no new certificate. To switch off: `HTTPS=off` in `.env`. To remove on the iPhone: Settings → General →
 VPN & Device Management → delete the profile.
+
+**iPhone/iPad – keyboard dictation instead of the app's microphone:** since iOS 26.6/27 Safari has an open bug
+([WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)): after the first speech recognition the next ones
+start, but hear nothing. Therefore Norsk uses the **keyboard dictation** on iPhone/iPad by default: speaking exercises,
+the microphone test and the tutor show a text field – tap it, choose the Norwegian keyboard with the globe key and tap
+the keyboard's microphone. Apple's dictation is not affected by the bug and also works without https. Once on the
+iPhone: Settings → General → Keyboard → „Enable Dictation“ and Keyboards → Add New Keyboard → „Norwegian Bokmål“.
+„Try the app's microphone anyway“ switches back to the app's own recognition (with a workaround: the device says
+„Jetzt du.“ before every further recording, recordings are never cut off) – it may still fail after a few recordings.
 
 ## License
 

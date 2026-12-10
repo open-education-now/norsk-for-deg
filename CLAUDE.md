@@ -155,8 +155,13 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `PastStep` in `Session.tsx`. English: Norwegian → German translations expect English answers (`content/english-answers.ts`,
   `exerciseForLang`, `meaningAnswers`; **add new no_de exercises there**, a test checks this). Due-vocabulary notice
   `components/ReviewNotice.tsx`. CONTENT_VERSION 12 (17 ambiguous tasks fixed).
-- 0.16.3: speech recognition robust for Safari/iPhone (`lib/stt.ts`: shared recognition object, `STT_TIMING` silence stop and
-  end watchdog, interim text as result, `stop(true)` discards); `releaseAudio()` in `lib/tts.ts` before every microphone start.
+- 0.16.3/0.16.5: speech recognition (`lib/stt.ts`). iPhone/iPad (`isAppleMobile`): workaround for WebKit bug 321436 –
+  spoken cue „Jetzt du.“ before every further recognition, start right after its end, **never call stop()/abort()**
+  (a cut recognition makes all later ones deaf); a tap only frees the button. Other browsers: silence stop + end watchdog
+  (`STT_TIMING`), interim text as result, `stop(true)` discards. `releaseAudio()` in `lib/tts.ts` before every microphone start.
+- 0.16.6: iPhone/iPad use the **keyboard dictation** by default (`keyboardDictation`/`appleMicMode` in `lib/stt.ts`,
+  `useDictation` + `DictationHint` in `components/Speech.tsx`; used in the speak exercise, `MicSetup`, `TutorMic`).
+  New microphone places must offer the dictation field on the iPhone too.
 - 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);
   `wantedIps` keeps earlier addresses in the certificate (max. 8).
 

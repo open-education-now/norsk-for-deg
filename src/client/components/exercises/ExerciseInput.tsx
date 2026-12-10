@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import { LuCheck, LuInfo, LuRotateCcw, LuX } from 'react-icons/lu';
 import { cx } from '../../lib/format.ts';
 import { Button, Input, insertAtCursor, No, SpecialChars, SpeakButton, Textarea } from '../ui.tsx';
-import { ListenControl, MicButton } from '../Speech.tsx';
+import { DictationHint, ListenControl, MicButton, useDictation } from '../Speech.tsx';
 import { sttAvailability } from '../../lib/stt.ts';
 import { getLang, t as tr } from '../../i18n/index.ts';
 
@@ -441,7 +441,32 @@ function Speak({ ex, disabled, onSubmit }: Props) {
   const v = ex.view as { text: string; translation: string };
   const [heard, setHeard] = useState('');
   const [typed, setTyped] = useState(false);
+  const [dictation, setDictation] = useDictation();
   const canMic = sttAvailability() === 'ok';
+  // iPhone (0.16.6): keyboard dictation instead of the app's microphone (Safari bug); also works without https
+  if (dictation && !typed) {
+    return (
+      <form
+        className="space-y-3"
+        onSubmit={(e: FormEvent<HTMLFormElement>) => {
+          e.preventDefault();
+          if (heard.trim()) onSubmit({ text: heard });
+        }}
+      >
+        <div className="flex items-center gap-2 rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
+          <SpeakButton text={v.text} auto={!disabled} />
+          <div>
+            <No className="block text-lg font-medium">{v.text}</No>
+            <p className="text-sm text-forest-soft dark:text-night-muted">{v.translation}</p>
+          </div>
+        </div>
+        <label htmlFor={`s-${ex.id}`} className="block text-sm font-medium">{tr("Sprich den Satz mit der Diktierfunktion deiner Tastatur")}</label>
+        <Input id={`s-${ex.id}`} lang="nb" autoComplete="off" value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={tr("Hier erscheint, was du sagst")} />
+        {disabled ? null : <DictationHint onUseApp={() => setDictation('app')} />}
+        <SubmitRow disabled={disabled} canSubmit={heard.trim().length > 0} />
+      </form>
+    );
+  }
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
@@ -455,6 +480,7 @@ function Speak({ ex, disabled, onSubmit }: Props) {
         <MicButton
           disabled={disabled}
           label={tr("Jetzt sprechen")}
+          onUseDictation={() => setDictation('dictation')}
           onInterim={(t) => setHeard(t)}
           onResult={(t) => {
             setHeard(t);

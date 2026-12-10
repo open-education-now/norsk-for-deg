@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.16.6 – 2026-12-10
+
+- **iPhone/iPad: keyboard dictation instead of the app's microphone.** The workaround from 0.16.5 was not reliable enough on the iPhone (recognition stopped again after two tasks) – the Safari bug ([WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)) cannot be worked around completely from a web app. Now iPhone/iPad use Apple's **keyboard dictation** by default, which is not affected by the bug:
+  - **Speaking exercises** („repeat aloud“) show a text field: tap it, choose the Norwegian keyboard with the globe key, tap the keyboard's microphone, speak, then confirm. Grading as before.
+  - **Microphone test** on the „Speaking“ page works the same way – also without https and without the consent for the app's microphone (the dictation belongs to the iPhone).
+  - **AI tutor:** the „Speak“ button jumps into the input field and explains the dictation; in voice mode you send with „Send“.
+  - Instructions in the app: turning on dictation, adding the Norwegian keyboard, why not the app's microphone.
+  - „Try the app's microphone anyway“ switches back to the app's own recognition (choice is remembered on the device), „Use the keyboard dictation instead“ switches back.
+- PC and Android unchanged (app microphone).
+- Tests: `tests/unit/stt.test.ts` (dictation default on the iPhone, remembering the choice, PC/Android unchanged). In the app on the test server as a simulated iPhone: dictation field in the exercise and the microphone test, two tasks answered correctly, switching to the app microphone and back. Not tested on a real iPhone; the tutor microphone was only checked by the type check (the test server has no AI).
+
+## 0.16.5 – 2026-12-10
+
+- **Microphone on the iPhone for every task, not only the first:** in a test on the iPhone the recording started for the second task (microphone indicator on), but nothing was recognised. Cause: an open bug in Safari since iOS 26.6/27 ([WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)) – after the first recognition every further one stays „deaf“ until the app is closed, and once a recognition is cut off, all later ones stay deaf. Several reports found a way around it, which Norsk now uses on iPhone/iPad:
+  - before every further recording the device briefly says **„Jetzt du.“** („Your turn.“); the recording starts right after it,
+  - a recording is **never cut off** – no automatic stop after silence (introduced in 0.16.3, which made it worse on the iPhone); it ends by itself when you stop speaking,
+  - tapping the button again takes what was heard so far and frees the button, but lets the recording end by itself; a new recording waits until the previous one has really ended.
+- PC and Android unchanged (stop after 2 s of silence, own end if the browser reports none). The shared recognition object from 0.16.3 was removed again (it did not help according to the bug reports).
+- Tests: `tests/unit/stt.test.ts` now also simulates the iPhone (cue before every further recording, never stop/abort, waiting for the previous recording). In the app on the test server the WebKit bug was simulated: five tasks in a row were recognised. Not tested on a real iPhone.
+
 ## 0.16.4 – 2026-12-10
 
 - **Network change without a restart:** if the PC changes the network while Norsk is running (e.g. from the home Wi-Fi to the iPhone hotspot or back), the https certificate no longer matched the new address – the phone then refused the connection, and the phone app could no longer load and store updates until Norsk was restarted. Now the server checks the addresses every 30 seconds, renews the certificate if needed and swaps it on the fly. The window shows „Netzwerk gewechselt – Zertifikat erneuert“ with the new phone app address.

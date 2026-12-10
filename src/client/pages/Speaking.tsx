@@ -11,8 +11,8 @@ import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
 import { setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { setVoiceMode } from '../lib/voice-mode.ts';
-import { Alert, Badge, Button, Card, ErrorBlock, No, PageHeader, Select, Spinner } from '../components/ui.tsx';
-import { MicButton, SttConsent, SttUnavailable, VoiceHint } from '../components/Speech.tsx';
+import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Select, Spinner } from '../components/ui.tsx';
+import { DictationHint, MicButton, SttConsent, SttUnavailable, useDictation, VoiceHint } from '../components/Speech.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { t, translated } from '../i18n/index.ts';
 
@@ -38,13 +38,23 @@ const KIND_LABEL: Record<Scenario['kind'], string> = translated({ guided: 'Gefü
 function MicSetup() {
   const [consent, setConsent] = useState(sttConsent);
   const [heard, setHeard] = useState('');
+  const [dictation, setDictation] = useDictation();
   const avail = sttAvailability();
+  // iPhone (0.16.6): keyboard dictation – needs neither https nor the consent for the app's microphone
+  if (dictation)
+    return (
+      <div className="space-y-3">
+        <label htmlFor="mic-test" className="block text-sm">{t("Teste die Diktierfunktion: Tippe ins Feld und sag zum Beispiel ")}<No className="font-medium">„Hei, jeg heter …“</No>.</label>
+        <Input id="mic-test" lang="nb" autoComplete="off" value={heard} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={t("Hier erscheint, was du sagst")} />
+        <DictationHint confirm={false} onUseApp={() => setDictation('app')} />
+      </div>
+    );
   if (avail !== 'ok') return <SttUnavailable />;
   if (!consent) return <SttConsent onDone={() => setConsent(true)} />;
   return (
     <div className="space-y-3">
       <p className="text-sm">{t("Teste dein Mikrofon: Klick auf den Knopf und sag zum Beispiel ")}<No className="font-medium">„Hei, jeg heter …“</No>.</p>
-      <MicButton label={t("Mikrofon testen")} onInterim={setHeard} onResult={setHeard} />
+      <MicButton label={t("Mikrofon testen")} onInterim={setHeard} onResult={setHeard} onUseDictation={() => setDictation('dictation')} />
       {heard ? (
         <p className="text-sm">{t("Erkannt: ")}<No className="font-medium">„{heard}“</No>
         </p>

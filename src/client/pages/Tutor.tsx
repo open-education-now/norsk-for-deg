@@ -1,15 +1,15 @@
 /** AI tutor (KI-01, KI-02): chat with corrections, vocabulary suggestions (with confirmation) and exercise suggestion. */
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { LuBookmarkPlus, LuCheck, LuClipboardCheck, LuMessageSquarePlus, LuMic, LuMicOff, LuPlay, LuRoute, LuSend, LuSparkles, LuTrash2 } from 'react-icons/lu';
+import { LuBookmarkPlus, LuCheck, LuClipboardCheck, LuKeyboard, LuMessageSquarePlus, LuMic, LuMicOff, LuPlay, LuRoute, LuSend, LuSparkles, LuTrash2 } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { RichText } from '../components/RichText.tsx';
 import { plainText } from '../../domain/rich-text.ts';
 import { del, errorMessage, post, postStream, put } from '../lib/api.ts';
 import { takeHandoff } from '../lib/handoff.ts';
-import { type MicLanguage, micLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
+import { isAppleMobile, type MicLanguage, micLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { getRate, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
 import { setVoiceMode, voiceMode } from '../lib/voice-mode.ts';
-import { SttConsent, SttUnavailable, useVoice } from '../components/Speech.tsx';
+import { DictationHint, SttConsent, SttUnavailable, useDictation, useVoice } from '../components/Speech.tsx';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { Link, navigate } from '../lib/router.tsx';
 import { cx, ERROR_LABELS } from '../lib/format.ts';
@@ -120,10 +120,14 @@ function VocabSuggestions({ items }: { items: NonNullable<Structured['vocabulary
   );
 }
 
-/** Microphone in the tutor: the recognised text is inserted or, in voice mode, sent directly. */
-function TutorMic({ onText, disabled, exercise = false }: { onText: (t: string) => void; disabled: boolean; exercise?: boolean }) {
+/**
+ * Microphone in the tutor: the recognised text is inserted or, in voice mode, sent directly.
+ * iPhone (0.16.6): the button jumps into the input field and explains the keyboard dictation (Safari bug).
+ */
+function TutorMic({ onText, disabled, exercise = false, focusInput }: { onText: (t: string) => void; disabled: boolean; exercise?: boolean; focusInput: () => void }) {
   const [listening, setListening] = useState(false);
-  const [panel, setPanel] = useState<'' | 'consent' | 'unavailable'>('');
+  const [panel, setPanel] = useState<'' | 'consent' | 'unavailable' | 'dictation'>('');
+  const [dictation, setDictation] = useDictation();
   const [error, setError] = useState('');
   // In conversation exercises you answer in Norwegian – Norwegian is preset there
   const [lang, setLang] = useState<MicLanguage>(() => (exercise ? 'no' : micLanguage()));
@@ -136,6 +140,11 @@ function TutorMic({ onText, disabled, exercise = false }: { onText: (t: string) 
     if (!exercise) setMicLanguage(v);
   };
   const click = (): void => {
+    if (dictation) {
+      focusInput();
+      setPanel(panel === 'dictation' ? '' : 'dictation');
+      return;
+    }
     if (listening) {
       stopRef.current?.();
       return;
@@ -192,6 +201,20 @@ function TutorMic({ onText, disabled, exercise = false }: { onText: (t: string) 
         <div className="w-full">
           <SttUnavailable />
         </div>
+      ) : null}
+      {panel === 'dictation' && dictation ? (
+        <div className="w-full">
+          <DictationHint
+            norwegian={lang === 'no'}
+            onUseApp={() => {
+              setDictation('app');
+              setPanel('');
+            }}
+          />
+        </div>
+      ) : null}
+      {!dictation && isAppleMobile() ? (
+        <Button variant="ghost" size="sm" icon={LuKeyboard} onClick={() => setDictation('dictation')}>{tr("Lieber die Diktierfunktion der Tastatur nutzen")}</Button>
       ) : null}
       {error ? <p className="w-full text-sm text-danger">{error}</p> : null}
     </>
@@ -394,6 +417,7 @@ function Conversation({ id }: { id: string }) {
             <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
             <TutorMic
               exercise={!!scenario}
+              focusInput={() => ref.current?.focus()}
               disabled={busy === 'send' || busy === 'start'}
               onText={(t) => {
                 // In voice mode send directly, otherwise insert for editing

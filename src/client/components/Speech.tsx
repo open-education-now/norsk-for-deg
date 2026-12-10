@@ -3,9 +3,9 @@
  * microphone button with consent (S-01). Audio never starts automatically (UX-04).
  */
 import { useEffect, useRef, useState } from 'react';
-import { LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'react-icons/lu';
+import { LuKeyboard, LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
-import { recognize, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
+import { type AppleMicMode, isAppleMobile, keyboardDictation, recognize, setAppleMicMode, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { DEFAULT_RATE, hasNorwegianVoice, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import { parseDialogue } from '../../domain/dialogue.ts';
 import { Alert, Button, useAutoRead } from './ui.tsx';
@@ -139,8 +139,43 @@ export function SttUnavailable() {
   );
 }
 
+/** iPhone/iPad (0.16.6): keyboard dictation instead of the app's microphone? With a setter that remembers the choice. */
+export function useDictation(): [boolean, (mode: AppleMicMode) => void] {
+  const [on, setOn] = useState(keyboardDictation);
+  return [
+    on,
+    (mode) => {
+      setAppleMicMode(mode);
+      setOn(mode === 'dictation' && isAppleMobile());
+    },
+  ];
+}
+
+/** Instructions for the keyboard dictation on the iPhone (Apple's dictation is not affected by the Safari bug). */
+export function DictationHint({ norwegian = true, confirm = true, onUseApp }: { norwegian?: boolean; /** mention the confirm button */ confirm?: boolean; onUseApp?: () => void }) {
+  return (
+    <div className="rounded-xl border border-line bg-sage-soft/60 px-3 py-2 text-sm dark:border-night-line dark:bg-night-line/60">
+      <p className="flex items-start gap-2">
+        <LuKeyboard className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <span>{!confirm ? tr("So sprichst du auf dem iPhone: Tippe ins Feld, wähle mit der Weltkugel die norwegische Tastatur und tippe auf das Mikrofon der Tastatur.") : norwegian ? tr("So sprichst du auf dem iPhone: Tippe ins Feld, wähle mit der Weltkugel die norwegische Tastatur und tippe auf das Mikrofon der Tastatur. Sprich, dann bestätige mit dem Knopf darunter.") : tr("So sprichst du auf dem iPhone: Tippe ins Feld und dann auf das Mikrofon der Tastatur. Sprich, dann tippe auf „Senden“.")}</span>
+      </p>
+      <details className="mt-1">
+        <summary className="cursor-pointer text-forest-soft dark:text-night-muted">{tr("Kein Mikrofon auf der Tastatur oder keine norwegische Tastatur?")}</summary>
+        <ul className="mt-1 list-disc space-y-1 pl-5">
+          <li>{tr("Diktierfunktion einschalten: Einstellungen → Allgemein → Tastatur → „Diktierfunktion aktivieren“.")}</li>
+          <li>{tr("Norwegische Tastatur hinzufügen: Einstellungen → Allgemein → Tastatur → Tastaturen → Tastatur hinzufügen → „Norwegisch (Bokmål)“.")}</li>
+          <li>{tr("Warum nicht das Mikrofon der App? Auf dem iPhone erkennt Safari wegen eines Apple-Fehlers oft nur die erste Aufnahme. Die Diktierfunktion der Tastatur ist davon nicht betroffen.")}</li>
+        </ul>
+        {onUseApp ? (
+          <Button variant="ghost" size="sm" className="-ml-2 mt-1" icon={LuMic} onClick={onUseApp}>{tr("Trotzdem das Mikrofon der App versuchen")}</Button>
+        ) : null}
+      </details>
+    </div>
+  );
+}
+
 /** Microphone button: records a sentence and returns the recognised text. */
-export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen' }: { onResult: (text: string) => void; onInterim?: (text: string) => void; disabled?: boolean; label?: string }) {
+export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen', onUseDictation }: { onResult: (text: string) => void; onInterim?: (text: string) => void; disabled?: boolean; label?: string; /** iPhone: back to the keyboard dictation */ onUseDictation?: () => void }) {
   const [consent, setConsent] = useState(sttConsent);
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
@@ -179,6 +214,9 @@ export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen' }:
         {listening ? tr("Zuhören … (klicken zum Beenden)") : label}
       </Button>
       {error ? <p className="text-sm text-danger">{error}</p> : null}
+      {onUseDictation && isAppleMobile() ? (
+        <Button variant="ghost" size="sm" className="-ml-2" icon={LuKeyboard} onClick={onUseDictation}>{tr("Lieber die Diktierfunktion der Tastatur nutzen")}</Button>
+      ) : null}
     </div>
   );
 }
