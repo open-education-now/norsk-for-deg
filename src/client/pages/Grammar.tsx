@@ -96,7 +96,7 @@ export function GrammarListPage() {
               forceOpen={narrowed}
               meta={<Badge tone={solid === all.length ? 'success' : 'outline'}>{tr('{0} von {1} gefestigt', { 0: solid, 1: all.length })}</Badge>}
             >
-              <ul className="grid gap-3 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {shown.map((t) => (
                   <li key={t.id} className="min-w-0">
                     <Link to={`/grammatik/${t.id}`} className="block h-full rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-fjord/50 dark:border-night-line dark:bg-night-card">
@@ -176,7 +176,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
       {starter.error ? <Alert tone="danger" className="mb-4">{starter.error}</Alert> : null}
       {gen.msg ? <Alert tone={gen.tone} className="mb-4">{gen.msg}</Alert> : null}
       {starter.conflictUi ? <div className="mb-4">{starter.conflictUi}</div> : null}
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Card>
             <h2 className="mb-3 flex items-center gap-2 font-semibold">

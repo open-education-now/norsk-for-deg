@@ -119,7 +119,7 @@ export function NorwayPage() {
           <p className="mt-3 text-sm">{world.intro}</p>
         </Card>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <h3 className="mb-3 font-semibold">{t("Passende Lektionen")}</h3>
             <ul className="space-y-2">
@@ -178,7 +178,7 @@ export function NorwayPage() {
           </Card>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <h3 className="mb-1 font-semibold">{t("Rollenspiele mit dem KI-Tutor")}</h3>
             <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p>

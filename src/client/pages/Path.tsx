@@ -71,7 +71,7 @@ export function PathPage() {
                   <p className="text-sm text-forest-soft dark:text-night-muted">{t("Für ")}{lv.level}{t(" sind keine Lektionen hinterlegt.")}</p>
                 </Card>
               ) : (
-                <ul className="grid gap-3 md:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {lessons.map((l) => {
                     // Competence check: „gefestigt“ (consolidated) after a passed check, „Check fällig“ (check due) when it is pending
                     const st = l.placed ? { label: t("übersprungen"), tone: 'outline' as const } : l.solid ? { label: t('gefestigt'), tone: 'success' as const } : l.checkDue ? { label: t('Check fällig'), tone: 'sand' as const } : (STATUS[l.status] ?? STATUS.available!);

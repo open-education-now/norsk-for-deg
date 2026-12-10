@@ -142,7 +142,7 @@ export function DashboardPage() {
         </Card>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
         <Card className="p-6" data-tour="today">
           <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>

@@ -81,7 +81,7 @@ function StatsTab() {
   const total = data.weeks.reduce((a, w) => a + w.minutes + w.attempts + w.reviews, 0);
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card>
           <h2 className="mb-4 font-semibold">{tr("Lernzeit pro Woche (Minuten)")}</h2>
           {total === 0 ? <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Noch keine Lernaktivität. Nach deiner ersten Sitzung erscheint hier dein Verlauf.")}</p> : <WeekChart weeks={data.weeks} />}
@@ -98,7 +98,7 @@ function StatsTab() {
       </div>
       <Card>
         <h2 className="mb-4 font-semibold">{tr("Kompetenzprofil")}</h2>
-        <div className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
           {data.areas.map((a) => (
             <div key={a.area} className="grid grid-cols-[110px_1fr_110px] items-center gap-3 text-sm">
               <span>{AREA_LABELS[a.area]}</span>
@@ -110,11 +110,11 @@ function StatsTab() {
         {data.skills.length ? (
           <details className="mt-5">
             <summary className="cursor-pointer text-sm font-medium">{tr("Einzelne Lernziele (")}{data.skills.length})</summary>
-            <ul className="mt-3 grid gap-2 text-sm md:grid-cols-2">
+            <ul className="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
               {data.skills.map((s) => (
                 <li key={s.skillId} className="flex items-center justify-between gap-2 rounded-lg bg-snow px-3 py-2 dark:bg-night">
                   <span>
-                    <Badge tone="outline">{s.level}</Badge> {s.title}
+                    <Badge tone="outline">{s.level}</Badge> {tr(s.title)}
                   </span>
                   <span className="text-xs text-forest-soft dark:text-night-muted">
                     {pct(s.score)} · {s.attempts}×
@@ -144,7 +144,7 @@ function StatsTab() {
       </Card>
       <Card className="bg-transparent shadow-none">
         <h2 className="mb-2 text-sm font-semibold">{tr("So werden die Werte berechnet")}</h2>
-        <dl className="grid gap-2 text-xs text-forest-soft md:grid-cols-2 dark:text-night-muted">
+        <dl className="grid grid-cols-1 gap-2 text-xs text-forest-soft md:grid-cols-2 dark:text-night-muted">
           {Object.entries(data.definitions).map(([k, v]) => (
             <div key={k}>
               <dd>{tText(v)}</dd>
@@ -194,7 +194,7 @@ function ErrorFilterBar({ status, setStatus, filter, setFilter, shown, total }: 
           <Input value={filter.query} onChange={(e: { target: { value: string } }) => set('query', e.target.value)} placeholder={tr("Suchen (Wort, Korrektur, Erklärung) …")} aria-label={tr("Fehler durchsuchen")} className="pl-9" />
         </div>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <Select value={filter.group} onChange={(e: { target: { value: string } }) => setFilter({ ...filter, group: e.target.value, category: '' })} aria-label={tr("Thema")}>
           <option value="">{tr("Alle Themen")}</option>
           {ERROR_GROUPS.map((g) => (

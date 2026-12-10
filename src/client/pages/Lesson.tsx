@@ -88,7 +88,7 @@ export function LessonPage({ id }: { id: string }) {
       />
       {starter.error ? <Alert tone="danger" className="mb-4">{starter.error}</Alert> : null}
       {starter.conflictUi ? <div className="mb-4">{starter.conflictUi}</div> : null}
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Card>
             <h2 className="mb-3 font-semibold">{t("Lernziele")}</h2>

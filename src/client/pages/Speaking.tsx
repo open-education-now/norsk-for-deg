@@ -115,7 +115,7 @@ export function SpeakingPage() {
           {levels.map((lv) => <option key={lv} value={lv}>{lv}</option>)}
         </Select>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
           <Card>
             <h2 className="mb-1 font-semibold">{t("Nachsprechen")}</h2>

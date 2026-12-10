@@ -55,7 +55,7 @@ export function ListeningPage() {
           const finished = items.filter((i) => i.stats.done > 0).length;
           return (
             <LevelSection key={lv} id={`listening.${lv}`} level={lv} title={t("Niveau ") + lv} defaultOpen={lv === current} meta={<Badge tone={finished === items.length ? 'success' : 'outline'}>{t('{0} von {1} gehört', { 0: finished, 1: items.length })}</Badge>}>
-              <ul className="grid gap-3 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {items.map((i) => (
                   <li key={i.id} className="min-w-0">
                     <Link to={`/hoeren/${i.id}`} className="block rounded-2xl border border-line bg-white p-4 hover:bg-sage-soft/50 dark:border-night-line dark:bg-night dark:hover:bg-night-line">
@@ -126,7 +126,7 @@ export function ListeningItemPage({ id }: { id: string }) {
   return (
     <>
       <PageHeader eyebrow={t(`Hören · ${item.level} · ${item.topic}`)} title={item.title} subtitle={t(item.situation)} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <Button icon={playing ? LuSquare : LuPlay} onClick={playAll} disabled={!voice}>

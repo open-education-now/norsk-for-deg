@@ -2,6 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import type { Config } from './config.ts';
 import { Db, migrate } from './db/database.ts';
 import { seedContent } from './db/seed.ts';
@@ -96,8 +97,55 @@ function serveStatic(dir: string, req: http.IncomingMessage, res: http.ServerRes
     }
   }
   const ext = path.extname(file);
-  // no-cache: after an update the browser loads the new interface immediately (local, so no downside)
-  res.writeHead(200, { 'Content-Type': MIME[ext] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  const stat = fs.statSync(file);
+  // ETag from size and modification time (0.17.1): unchanged files are answered with a short 304
+  const etag = `"${stat.size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
+  // no-cache: the browser asks every time, so after an update the new interface appears immediately
+  const headers: http.OutgoingHttpHeaders = { 'Content-Type': MIME[ext] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', ETag: etag, Vary: 'Accept-Encoding' };
+  const inm = req.headers['if-none-match'];
+  if (inm && inm.split(',').some((t) => t.trim() === etag)) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' }).end();
+    return;
+  }
+  // Compression for text files (0.17.1): app.js is about 1 MB – over Wi-Fi to the phone this makes it ~4× smaller
+  const encoding = COMPRESSIBLE.has(ext) && stat.size > 1024 ? acceptedEncoding(req.headers['accept-encoding']) : null;
+  if (encoding) {
+    const body = compressed(file, stat, encoding);
+    res.writeHead(200, { ...headers, 'Content-Encoding': encoding, 'Content-Length': body.length });
+    res.end(req.method === 'HEAD' ? undefined : body);
+    return;
+  }
+  res.writeHead(200, { ...headers, 'Content-Length': stat.size });
   if (req.method === 'HEAD') res.end();
   else fs.createReadStream(file).pipe(res);
+}
+
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.json', '.map', '.webmanifest']);
+
+/** Brotli if the browser can (all current ones over https/localhost), otherwise gzip. */
+export function acceptedEncoding(header: string | string[] | undefined): 'br' | 'gzip' | null {
+  const v = (Array.isArray(header) ? header.join(',') : (header ?? '')).toLowerCase();
+  const accepts = (name: string): boolean => v.split(',').some((part) => {
+    const [token, ...params] = part.trim().split(';');
+    return token === name && !params.some((p) => /^\s*q=0(\.0*)?\s*$/.test(p));
+  });
+  if (accepts('br')) return 'br';
+  if (accepts('gzip')) return 'gzip';
+  return null;
+}
+
+/** Compressed copies are computed once per file version and kept in memory (a few hundred KB). */
+const compressCache = new Map<string, { key: string; body: Buffer }>();
+function compressed(file: string, stat: fs.Stats, encoding: 'br' | 'gzip'): Buffer {
+  const key = `${stat.size}-${stat.mtimeMs}`;
+  const cacheKey = `${encoding}:${file}`;
+  const hit = compressCache.get(cacheKey);
+  if (hit && hit.key === key) return hit.body;
+  const raw = fs.readFileSync(file);
+  const body =
+    encoding === 'br'
+      ? zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } })
+      : zlib.gzipSync(raw, { level: 9 });
+  compressCache.set(cacheKey, { key, body });
+  return body;
 }

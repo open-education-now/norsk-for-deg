@@ -241,6 +241,7 @@ export const EN: Record<string, string> = {
   'Die letzten 7 Tage': 'The last 7 days',
   'Die Spracherkennung konnte nicht gestartet werden.': 'Speech recognition could not be started.',
   'Jetzt du.': 'Your turn.',
+  'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.': 'Written editorially with Claude (Anthropic), as of 2026-12; a review by a Norwegian teacher is recommended.',
   'Willkommen bei Norsk for Deg!': 'Welcome to Norsk for Deg!',
   'Eine kurze Tour (etwa eine Minute) zeigt dir, wo du was findest. Du kannst sie jederzeit überspringen und später in den Einstellungen noch einmal ansehen.': 'A short tour (about one minute) shows you where to find what. You can skip it at any time and watch it again later in the settings.',
   'Hier startest du jeden Tag. Wähle, wie viel Zeit du hast – die App stellt dir eine passende Sitzung zusammen: Wiederholungen, neue Übungen und Grammatik.': 'This is where you start every day. Choose how much time you have – the app puts together a matching session: reviews, new exercises and grammar.',

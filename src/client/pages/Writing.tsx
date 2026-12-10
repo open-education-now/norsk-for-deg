@@ -73,7 +73,7 @@ export function WritingPage() {
   return (
     <>
       <PageHeader eyebrow={tr("Schreiben")} title={tr("Schreibtraining")} subtitle={tr("Schreibe auf Norwegisch. Die KI zeigt Original, korrigierte Fassung und begründete Änderungen getrennt; echte Fehler landen im Fehlerjournal.")} />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <form className="space-y-4" onSubmit={(e: FormEvent<HTMLFormElement>) => void submit(e)}>
             <Field label={tr("Aufgabe")} htmlFor="task">

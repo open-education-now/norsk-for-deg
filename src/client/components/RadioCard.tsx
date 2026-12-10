@@ -88,7 +88,7 @@ export function RadioCard() {
       <button
         type="button"
         onClick={() => (active ? stop() : play(station))}
-        className="mb-4 block w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sage-soft to-snow px-2 pt-2 transition-colors hover:from-sage dark:from-night-line dark:to-night-card dark:hover:from-night-line-strong"
+        className="mb-4 block w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sage-soft to-snow px-2 pt-2 transition-colors hover:from-sage dark:from-night-muted dark:to-night-line-strong dark:hover:from-night-text"
         aria-label={active ? t('Radio stoppen') : t('{0} abspielen', { 0: info.name })}
         data-testid="radio-scene"
       >

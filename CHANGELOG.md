@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.1 – 2026-12-10
+
+- **Radio scene redrawn:** the figure now has legs – thighs on the seat, knees under the table edge, lower legs and shoes on the floor (the far leg slightly darker for depth). The chair is shown cleanly from the side (backrest slightly tilted directly behind the back, seat, back and front leg with a stretcher). Before, the table top ran through the seat and the figure, which hid the legs and made the chair look wrong. In dark mode the scene now has a light, muted background („lit kitchen in the evening“) – the dark outlines of chair, table and floor were almost invisible before.
+- **„Norway“ page on the phone:** the page stuck out about 25 pixels to the side (could be wiped sideways). Cause: a grid layout without a fixed column width grew with the longest non-wrapping lesson line. Fixed there and, as a precaution, in 18 more grid layouts (`grid-cols-1`).
+- **English leftovers:** the skill names on the progress page („Begrüßung & Höflichkeit“) and the note on the origin of the learning content in the settings now appear in English too.
+- **Faster loading over Wi-Fi:** the server now sends the interface files compressed (Brotli/gzip, computed once per version) and with an ETag. app.js: 1.12 MB → 295 KB; an unchanged reload transfers nothing (304) instead of the whole file again. Built into Node, no new software.
+- Reviewed without changes: no leftover TODO notes, no `any` types, no debug output, current dependencies; no console errors, all buttons and fields labelled on all pages. Not changed on purpose: splitting app.js (compression already brings most of it, the HTML version has to stay one file) and splitting large files such as `local/backend.ts` (risk without benefit for users).
+- Tests: `tests/integration/static.test.ts` (Brotli/gzip, uncompressed for images/small files, HEAD, ETag/304 incl. change, Accept-Encoding with q=0). Radio scene, page widths and English texts checked in the browser.
+
 ## 0.17.0 – 2026-12-10
 
 - **Language choice on the first start:** after the start animation the app asks for the language – **Deutsch** or **English**, each with its flag and labelled in its own language. Then the sign-in page appears in the chosen language. When a new account is created, the choice becomes its default language. In the HTML version and the phone app the page comes before the welcome questions. Devices that already know an account language do not see the page; the language can still be changed at any time with the flag at the top right or in the settings.

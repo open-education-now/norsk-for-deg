@@ -13,7 +13,7 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.17.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.17.1 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it

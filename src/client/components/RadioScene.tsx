@@ -13,6 +13,9 @@ const C = {
   cheek: '#EE9C8C',
   shirt: '#5F8573',
   shirtDark: '#4C6D5E',
+  trousers: '#3E5566',
+  trousersDark: '#2F4350',
+  shoe: '#3A2F28',
   wood: '#B98A5E',
   woodDark: '#8E6642',
   sheet: '#F7F6F2',
@@ -46,6 +49,19 @@ function Note({ x, y, delay, double = false }: { x: number; y: number; delay: nu
           <path d="M 3 -14 Q 9 -11 8 -5" fill="none" {...stroke} />
         )}
       </g>
+    </g>
+  );
+}
+
+/** A leg in side view: thigh and lower leg as a thick outlined line, shoe on the floor. */
+function Leg({ hip, knee, foot, color }: { hip: readonly [number, number]; knee: readonly [number, number]; foot: readonly [number, number]; color: string }) {
+  const d = `M ${hip[0]} ${hip[1]} L ${knee[0]} ${knee[1]} L ${foot[0]} ${foot[1]}`;
+  const [fx, fy] = foot;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={OUT} strokeWidth={12.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${fx - 5} ${fy - 1} L ${fx + 7} ${fy - 1} Q ${fx + 12} ${fy - 1} ${fx + 12} ${fy + 3.5} L ${fx + 12} 133 L ${fx - 5} 133 Z`} fill={C.shoe} {...stroke} strokeWidth={1.6} />
     </g>
   );
 }
@@ -87,49 +103,60 @@ export function RadioScene({ playing }: { playing: boolean }) {
       {/* floor */}
       <path d="M 4 133 L 316 133" {...stroke} strokeWidth={1.6} opacity={0.35} />
 
-      {/* chair (backrest behind the figure) */}
-      <path d="M 62 56 Q 62 50 68 50 L 70 50 Q 74 50 74 56 L 74 108" fill={C.wood} {...stroke} />
-      <path d="M 64 112 L 64 133 M 96 112 L 96 133" {...stroke} strokeWidth={3.5} />
-      <rect x={60} y={104} width={42} height={8} rx={2} fill={C.wood} {...stroke} />
-
-      {/* Figure: upper body in a Norwegian sweater, looking right towards the window */}
-      <path d="M 78 106 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 106 Z" fill={C.shirt} {...stroke} />
-      <clipPath id="radio-torso">
-        <path d="M 78 106 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 106 Z" />
-      </clipPath>
-      <g clipPath="url(#radio-torso)">
-        <rect x={74} y={74} width={40} height={6} fill={C.sheet} />
-        {[82, 90, 98, 106].map((x) => (
-          <path key={x} d={`M ${x} 74.5 L ${x + 2.5} 77 L ${x} 79.5 L ${x - 2.5} 77 Z`} fill={C.red} />
-        ))}
+      {/*
+        Chair in side view (0.17.1): backrest slightly tilted backwards directly behind the back, seat under the
+        figure, back and front leg with a stretcher. Before, the table top ran through seat and figure and the legs
+        were missing. Chair and figure sit 6 units lower than before so that the thighs fit under the table.
+      */}
+      <path d="M 68 118 L 66 133 M 99 118 L 101 133" {...stroke} strokeWidth={3.5} />
+      <path d="M 67 127 L 100 127" {...stroke} strokeWidth={2} />
+      <g transform="translate(0 6)">
+        <path d="M 66 109 L 63 58 Q 63 54 67 54 L 70 54 Q 73 54 73.5 58 L 75 109 Z" fill={C.wood} {...stroke} />
+        <rect x={63} y={106} width={41} height={6} rx={2} fill={C.wood} {...stroke} />
       </g>
-      <rect x={89} y={60} width={8} height={8} rx={2.5} fill={C.skin} {...stroke} />
+      {/* Legs: thigh on the seat, knee under the table edge, foot on the floor; the far one darker. The sweater covers the hips. */}
+      <Leg hip={[88, 107]} knee={[117, 108]} foot={[115, 128]} color={C.trousersDark} />
+      <Leg hip={[90, 108]} knee={[123, 109]} foot={[123, 128]} color={C.trousers} />
+      <g transform="translate(0 6)">
+        {/* Figure: upper body in a Norwegian sweater, looking right towards the window */}
+        <path d="M 78 103 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 103 Z" fill={C.shirt} {...stroke} />
+        <clipPath id="radio-torso">
+          <path d="M 78 103 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 103 Z" />
+        </clipPath>
+        <g clipPath="url(#radio-torso)">
+          <rect x={74} y={74} width={40} height={6} fill={C.sheet} />
+          {[82, 90, 98, 106].map((x) => (
+            <path key={x} d={`M ${x} 74.5 L ${x + 2.5} 77 L ${x} 79.5 L ${x - 2.5} 77 Z`} fill={C.red} />
+          ))}
+        </g>
+        <rect x={89} y={60} width={8} height={8} rx={2.5} fill={C.skin} {...stroke} />
 
-      {/* Head – bobs slightly while music plays */}
-      <g className={playing ? 'radio-head' : undefined} style={{ transformOrigin: '93px 64px' }}>
-        <circle cx={94} cy={48} r={14} fill={C.skin} {...stroke} />
-        {/* Hair on top and at the back (facing away from the window) */}
-        <path d="M 80 52 C 77 40 84 32 95 33 C 103 33 108 37 109 43 C 103 40 97 40 92 42 C 87 44 84 48 80 52 Z" fill={C.hair} {...stroke} />
-        {/* ear */}
-        <ellipse cx={86} cy={50} rx={3} ry={4.2} fill={C.skin} {...stroke} strokeWidth={1.6} />
-        <circle cx={104.5} cy={53.5} r={2.3} fill={C.cheek} opacity={0.55} />
-        {/* eyes side by side, looking towards the window */}
-        <ellipse cx={100.5} cy={47} rx={1.5} ry={2.1} fill={OUT} />
-        <ellipse cx={106.2} cy={47} rx={1.4} ry={2.1} fill={OUT} />
-        {playing ? (
-          <path d="M 99 54 Q 102.5 57.5 106 53.5" fill="none" {...stroke} strokeWidth={1.8} />
-        ) : (
-          <path d="M 99.5 54.5 Q 102.5 56 105.5 54" fill="none" {...stroke} strokeWidth={1.8} />
-        )}
+        {/* Head – bobs slightly while music plays */}
+        <g className={playing ? 'radio-head' : undefined} style={{ transformOrigin: '93px 64px' }}>
+          <circle cx={94} cy={48} r={14} fill={C.skin} {...stroke} />
+          {/* Hair on top and at the back (facing away from the window) */}
+          <path d="M 80 52 C 77 40 84 32 95 33 C 103 33 108 37 109 43 C 103 40 97 40 92 42 C 87 44 84 48 80 52 Z" fill={C.hair} {...stroke} />
+          {/* ear */}
+          <ellipse cx={86} cy={50} rx={3} ry={4.2} fill={C.skin} {...stroke} strokeWidth={1.6} />
+          <circle cx={104.5} cy={53.5} r={2.3} fill={C.cheek} opacity={0.55} />
+          {/* eyes side by side, looking towards the window */}
+          <ellipse cx={100.5} cy={47} rx={1.5} ry={2.1} fill={OUT} />
+          <ellipse cx={106.2} cy={47} rx={1.4} ry={2.1} fill={OUT} />
+          {playing ? (
+            <path d="M 99 54 Q 102.5 57.5 106 53.5" fill="none" {...stroke} strokeWidth={1.8} />
+          ) : (
+            <path d="M 99.5 54.5 Q 102.5 56 105.5 54" fill="none" {...stroke} strokeWidth={1.8} />
+          )}
+        </g>
       </g>
 
       {/* arm on the table, hand on the cup */}
-      <path d="M 101 74 Q 108 90 124 96" fill="none" stroke={OUT} strokeWidth={9} strokeLinecap="round" />
-      <path d="M 101 74 Q 108 90 124 96" fill="none" stroke={C.shirtDark} strokeWidth={5.6} strokeLinecap="round" />
+      <path d="M 101 80 Q 108 94 124 96" fill="none" stroke={OUT} strokeWidth={9} strokeLinecap="round" />
+      <path d="M 101 80 Q 108 94 124 96" fill="none" stroke={C.shirtDark} strokeWidth={5.6} strokeLinecap="round" />
 
-      {/* table */}
-      <rect x={70} y={100} width={230} height={7} rx={2} fill={C.wood} {...stroke} />
-      <path d="M 86 107 L 86 133 M 286 107 L 286 133" {...stroke} strokeWidth={4} />
+      {/* table – starts in front of the figure, the knees are under its edge */}
+      <rect x={113} y={100} width={187} height={7} rx={2} fill={C.wood} {...stroke} />
+      <path d="M 140 107 L 140 133 M 288 107 L 288 133" {...stroke} strokeWidth={4} />
 
       {/* cup (steams while listening to the radio) */}
       {playing ? (

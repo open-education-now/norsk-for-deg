@@ -167,6 +167,9 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `TOUR_STEPS`, targets via `a[href]`/`data-tour`; `profiles.tour_done_at`, migration 11, `POST /api/tour`,
   restart via `TOUR_RESTART_EVENT` in the settings). New main areas: add a tour step. E2E tests choose the language
   (`choose-lang-de`) and skip the tour.
+- 0.17.1: radio scene with legs/side-view chair (`Leg` in `components/RadioScene.tsx`); static files with ETag/304 and
+  Brotli/gzip (`serveStatic`/`compressed` in `server/app.ts`, cached per file version). Responsive grids always with
+  `grid-cols-1` as the base (otherwise long non-wrapping lines make them wider than the phone screen).
 - 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);
   `wantedIps` keeps earlier addresses in the certificate (max. 8).
 

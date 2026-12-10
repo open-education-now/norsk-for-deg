@@ -578,7 +578,7 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
       />
       {err ? <Alert tone="danger" className="mb-4">{err}</Alert> : null}
       {me.settings ? <LanguageSwitch /> : null}
-      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr]">
         <aside aria-label={tr("Gespräche")} className="space-y-1">
           {list.data && list.data.length === 0 ? <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Noch keine Gespräche.")}</p> : null}
           {list.data?.map((c) => (

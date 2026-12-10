@@ -95,7 +95,7 @@ export function SettingsPage() {
           </button>
         ))}
       </nav>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card id="s-profil" className="scroll-mt-28">
           <h2 className="mb-4 font-semibold">{t("Profil & Ziel")}</h2>
           <form className="space-y-4" onSubmit={(e: FormEvent<HTMLFormElement>) => void saveProfile(e)}>
@@ -345,7 +345,7 @@ export function SettingsPage() {
           </div>
         ) : null}
         <Card className="bg-transparent shadow-none lg:col-span-2">
-          <p className="text-xs text-forest-soft dark:text-night-muted">{t("Lerninhalte Version ")}{me.content.version}. {me.content.source}
+          <p className="text-xs text-forest-soft dark:text-night-muted">{t("Lerninhalte Version ")}{me.content.version}. {t(me.content.source)}
           </p>
         </Card>
       </div>
