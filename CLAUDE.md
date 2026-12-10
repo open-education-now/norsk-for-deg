@@ -202,6 +202,8 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   voice distribution in `domain/prerender.ts`; client `loadPrerender`/`playFiles`/`usePrerender` in `lib/tts.ts`
   (speak/speakLines use recordings first); sw.js caches `audio/` in `norsk-audio-1` with range responses.
   **After content changes: run `npm run vertonen` and commit public/app-audio.**
+  0.23.1: the phone app uses no device voices (`isPhoneApp()` in `browserTts`); buttons via `canSpeak`/`canSpeakLines`
+  only with a recording; settings in the phone app without voice selection.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

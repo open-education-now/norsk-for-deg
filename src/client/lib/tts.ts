@@ -149,8 +149,16 @@ export function dialogueVoiceSummary(): { female: number; male: number; unknown:
   return { female: v.filter((x) => x.gender === 'f').length, male: v.filter((x) => x.gender === 'm').length, unknown: v.filter((x) => x.gender === null).length };
 }
 
+/**
+ * Phone app (0.23.1): reads only from the Piper recordings – the device voices are not used there
+ * (on the iPhone Safari only offers the built-in „Nora“).
+ */
+export function isPhoneApp(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.dataset.app === 'mobile';
+}
+
 function browserTts(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  return typeof window !== 'undefined' && 'speechSynthesis' in window && !isPhoneApp();
 }
 
 function findVoice(): SpeechSynthesisVoice | null {
@@ -183,6 +191,17 @@ export function norwegianVoice(): SpeechSynthesisVoice | null {
 /** Can Norwegian be read aloud (server voice or Norwegian browser voice)? */
 export function hasNorwegianVoice(): boolean {
   return serverTts() || (!!prerender && !useDeviceVoice()) || norwegianVoice() !== null;
+}
+
+/** Can this text be read aloud? Phone app: only if there is a recording (0.23.1). */
+export function canSpeak(text: string): boolean {
+  return isPhoneApp() ? singleKey(text) !== null : hasNorwegianVoice();
+}
+
+/** Can this dialogue be read aloud? Phone app: only if every line is recorded (0.23.1). */
+export function canSpeakLines(lines: { text: string; speaker: string }[]): boolean {
+  if (!isPhoneApp()) return hasNorwegianVoice();
+  return usePrerender() && dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k)) !== null;
 }
 
 export function onVoicesChanged(cb: () => void): () => void {

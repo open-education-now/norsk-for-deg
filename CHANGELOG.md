@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.1 – 2026-12-10
+
+- **Phone app without device voices:** the phone app reads aloud only from the Piper recordings; the voices of the phone (on the iPhone the built-in „Nora“) are no longer used. Read-aloud buttons appear only where there is a recording (no button without function); a listening text without recording says so. Settings → „Vorlesestimme“ in the phone app: no voice selection any more – only the note on the recordings, „Alle Aufnahmen speichern“ and „Automatisch vorlesen“. The PC version and the HTML version keep Piper or the device voice as before.
+- Not changed: the short spoken cue „Jetzt du.“ before the microphone on the iPhone (only in microphone mode; keyboard dictation is the default) still uses the system voice.
+- Tested in the phone-app build at phone size with a simulated device voice: the device voice was never called, recordings played, lesson page with 19 read-aloud buttons and none without function, settings without voice selection, no script errors.
+
 ## 0.23.0 – 2026-12-10
 
 - **Recordings with female and male voices in the phone app:** Safari on the iPhone only gives web apps the built-in „Nora“. Now 1541 Norwegian texts – dialogues and listening texts (each person with their own Piper voice, women female, men male), exercise listening texts, reading texts, words, example sentences, phrases, writing models and the julekalender – are voiced once with Piper on the PC and shipped as MP3 (19 MB, about 86 min.). The app plays the recording wherever there is one, otherwise the device voice reads as before; a dialogue is played from recordings only if every line is recorded. Speeds via the playback rate. Without a Norwegian device voice (e.g. some Android phones) the recordings work too.

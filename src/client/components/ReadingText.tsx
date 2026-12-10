@@ -1,7 +1,7 @@
 /** Reading text with optional translation and read-aloud (L-01 basic function); dialogues with highlighted speakers. */
 import { useEffect, useRef, useState } from 'react';
 import { LuEye, LuEyeOff, LuSquare, LuUsers } from 'react-icons/lu';
-import { hasNorwegianVoice, onVoicesChanged, speakLines, ttsSupported } from '../lib/tts.ts';
+import { canSpeakLines, isPhoneApp, onVoicesChanged, speakLines, ttsSupported } from '../lib/tts.ts';
 import { Button, Card, No, SpeakButton } from './ui.tsx';
 import { ClickableText } from './ClickableText.tsx';
 import { parseDialogue, readingSpeech, speakerOrder, withoutSpeakers, type ReadingLine } from '../../domain/dialogue.ts';
@@ -51,15 +51,17 @@ export function ReadingBody({ text }: { text: string }) {
  */
 function ReadAloud({ text }: { text: string }) {
   const lines = parseDialogue(text);
-  const [available, setAvailable] = useState(hasNorwegianVoice);
+  const [, setTick] = useState(0);
   const [playing, setPlaying] = useState(false);
   const stop = useRef<(() => void) | null>(null);
-  useEffect(() => onVoicesChanged(() => setAvailable(hasNorwegianVoice())), []);
+  useEffect(() => onVoicesChanged(() => setTick((n) => n + 1)), []);
   useEffect(() => {
     return () => stop.current?.();
   }, []);
   if (!lines) return <SpeakButton text={withoutSpeakers(text)} />;
-  if (!ttsSupported()) return null;
+  const available = canSpeakLines(readingSpeech(lines));
+  // 0.23.1: phone app – only with recordings of all lines
+  if (!ttsSupported() || (isPhoneApp() && !available)) return null;
   const toggle = (): void => {
     if (playing) {
       stop.current?.();

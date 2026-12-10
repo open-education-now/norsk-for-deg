@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LuKeyboard, LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
 import { type AppleMicMode, isAppleMobile, keyboardDictation, recognize, setAppleMicMode, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
-import { DEFAULT_RATE, hasNorwegianVoice, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
+import { canSpeak, canSpeakLines, DEFAULT_RATE, hasNorwegianVoice, isPhoneApp, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import { dialogueSpeech } from '../../domain/dialogue.ts';
 import { Alert, Button, useAutoRead } from './ui.tsx';
 import { t as tr } from '../i18n/index.ts';
@@ -26,6 +26,8 @@ export function useVoice(): boolean {
 /** Notice when no Norwegian voice is available – with instructions for Windows/Android/iOS. */
 export function VoiceHint({ compact = false }: { compact?: boolean }) {
   const ok = useVoice();
+  // 0.23.1: the phone app reads only from its recordings – no instructions for device voices
+  if (isPhoneApp()) return ok ? null : <Alert tone="warning">{tr("Die Aufnahmen konnten nicht geladen werden. Öffne die App einmal mit Internetverbindung.")}</Alert>;
   if (!ttsSupported()) return <Alert tone="warning">{tr("Dein Browser unterstützt keine Sprachausgabe. Nutze Chrome, Edge oder Safari.")}</Alert>;
   if (ok) return null;
   return (
@@ -75,8 +77,12 @@ export function ListenControl({ text, label = tr("Anhören"), auto = false }: { 
   useEffect(() => {
     return () => stopSpeaking();
   }, []);
-  useAutoRead(text, auto && ok);
+  // 0.23.1: phone app – only with a recording of this text
+  const spokenLines = dialogueSpeech(text);
+  const recorded = !isPhoneApp() || (spokenLines ? canSpeakLines(spokenLines) : canSpeak(text));
+  useAutoRead(text, auto && ok && recorded);
   if (!ttsSupported() || !ok) return <VoiceHint compact />;
+  if (!recorded) return <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Für diesen Text gibt es keine Aufnahme.")}</p>;
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
       <Button

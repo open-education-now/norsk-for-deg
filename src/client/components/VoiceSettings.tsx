@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { LuVolume2 } from 'react-icons/lu';
-import { AUDIO_CACHE, autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, preferredDeviceVoice, preferredServerVoice, prerenderInfo, serverTts, serverVoiceNames, setAutoRead, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
+import { AUDIO_CACHE, isPhoneApp, autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, preferredDeviceVoice, preferredServerVoice, prerenderInfo, serverTts, serverVoiceNames, setAutoRead, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
 import { Button, Card, Field, Select } from './ui.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -111,6 +111,34 @@ export function VoiceSettings({ id }: { id?: string }) {
     } else setPreferredDeviceVoice(v === 'auto' ? null : v);
     setTick((n) => n + 1);
   };
+  const autoRead = (
+    <label className="mt-5 flex items-start gap-3 text-sm">
+      <input
+        type="checkbox"
+        className="mt-0.5 h-4 w-4 accent-fjord-strong"
+        checked={auto}
+        onChange={(e) => {
+          setAutoRead(e.target.checked);
+          setAuto(e.target.checked);
+        }}
+        data-testid="auto-read"
+      />
+      <span>
+        <span className="block font-medium">{t('Automatisch vorlesen')}</span>
+        <span className="text-forest-soft dark:text-night-muted">{t('Norwegische Sätze in Übungen, Karteikarten und Diktaten werden beim Erscheinen einmal vorgelesen. Der KI-Tutor hat dafür einen eigenen Schalter.')}</span>
+      </span>
+    </label>
+  );
+  // 0.23.1: phone app – only the Piper recordings, no device voices (no voice selection)
+  if (isPhoneApp())
+    return (
+      <Card id={id} className="scroll-mt-28" data-testid="voice-settings-app">
+        <h2 className="mb-1 font-semibold">{t('Vorlesestimme')}</h2>
+        <p className="text-sm text-forest-soft dark:text-night-muted">{t('Die Handy-App liest mit aufgenommenen Piper-Stimmen vor – Frauenrollen mit Frauenstimmen, Männerrollen mit Männerstimmen. Die Stimmen des Handys werden nicht verwendet.')}</p>
+        <PrerenderOffline />
+        {autoRead}
+      </Card>
+    );
   return (
     <Card id={id} className="scroll-mt-28">
       <h2 className="mb-1 font-semibold">{t('Vorlesestimme')}</h2>
@@ -124,7 +152,7 @@ export function VoiceSettings({ id }: { id?: string }) {
               </option>
             ))
           ) : (
-            <option value="auto">{prerenderInfo() ? t('Automatisch – Aufnahmen mit Piper-Stimmen') : t('Automatisch – beste norwegische Stimme des Geräts')}</option>
+            <option value="auto">{t('Automatisch – beste norwegische Stimme des Geräts')}</option>
           )}
           {voices.map((v) => (
             <option key={v.voiceURI} value={v.voiceURI}>
@@ -140,28 +168,10 @@ export function VoiceSettings({ id }: { id?: string }) {
         {t('Probehören')}
       </Button>
 
-      <PrerenderOffline />
-      {prerenderInfo() ? null : (
-        <div className="mt-3">
-          <DialogueVoiceHint />
-        </div>
-      )}
-      <label className="mt-5 flex items-start gap-3 text-sm">
-        <input
-          type="checkbox"
-          className="mt-0.5 h-4 w-4 accent-fjord-strong"
-          checked={auto}
-          onChange={(e) => {
-            setAutoRead(e.target.checked);
-            setAuto(e.target.checked);
-          }}
-          data-testid="auto-read"
-        />
-        <span>
-          <span className="block font-medium">{t('Automatisch vorlesen')}</span>
-          <span className="text-forest-soft dark:text-night-muted">{t('Norwegische Sätze in Übungen, Karteikarten und Diktaten werden beim Erscheinen einmal vorgelesen. Der KI-Tutor hat dafür einen eigenen Schalter.')}</span>
-        </span>
-      </label>
+      <div className="mt-3">
+        <DialogueVoiceHint />
+      </div>
+      {autoRead}
     </Card>
   );
 }

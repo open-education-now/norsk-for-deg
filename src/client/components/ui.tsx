@@ -7,7 +7,7 @@ import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode, type Re
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuLoaderCircle, LuRefreshCw, LuSquare, LuTriangleAlert, LuVolume2, LuVolumeX } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { cx } from '../lib/format.ts';
-import { autoReadEnabled, hasNorwegianVoice, onVoicesChanged, speak, stopSpeaking, ttsSupported } from '../lib/tts.ts';
+import { autoReadEnabled, canSpeak, isPhoneApp, onVoicesChanged, speak, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import type { ApiError } from '../lib/api.ts';
 import { t } from '../i18n/index.ts';
 
@@ -233,12 +233,14 @@ export function useAutoRead(text: string, enabled: boolean): void {
 }
 
 export function SpeakButton({ text, className, auto = false }: { text: string; className?: string; /** with „read aloud automatically“: play when it appears */ auto?: boolean }) {
-  const [available, setAvailable] = useState(hasNorwegianVoice);
-  useEffect(() => onVoicesChanged(() => setAvailable(hasNorwegianVoice())), []);
+  const [, setTick] = useState(0);
+  useEffect(() => onVoicesChanged(() => setTick((n) => n + 1)), []);
+  const available = canSpeak(text);
   useAutoRead(text, auto && available);
   // 0.15.6: a second click stops (before, reading started again from the beginning)
   const [playing, setPlaying] = useState(false);
-  if (!ttsSupported()) return null;
+  // 0.23.1: phone app – no button for texts without a recording (no button without function)
+  if (!ttsSupported() || (isPhoneApp() && !available)) return null;
   const toggle = (): void => {
     if (playing) {
       stopSpeaking();
