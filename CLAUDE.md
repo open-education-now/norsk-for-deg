@@ -183,6 +183,11 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   (`content/julekalender.ts`, `components/AdventCalendar.tsx`). Dates by the device clock (offline).
   0.19.1: calendar can be folded (`norsk.julekalender.<year>.zu`), door close button; `WinterHat` (nisselue in the star
   season, otherwise bobble hat), `Scarf`, `Skis` and snowman in `RadioScene`.
+- 0.20.0: arrangeable overview (`lib/dashboard-layout.ts`: `DASHBOARD_CARDS`, `DEFAULT_LAYOUT`, `normalizeLayout`,
+  `moveCard`, `setHidden`, `splitColumns`; localStorage `norsk.uebersicht.<userId>`). `Dashboard.tsx` renders the cards
+  from a map (`cards`), `ArrangePanel` = „Übersicht anpassen“; wide screens two balanced columns (`useWideScreen`),
+  otherwise one column in DOM order. **New overview cards:** add the id to `DASHBOARD_CARDS` (default position),
+  `cardLabel` and `cardWeight`.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

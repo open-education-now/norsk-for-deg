@@ -1,6 +1,9 @@
-/** Overview (UX-03): next lesson, due reviews, time choice, recommendation, real progress. */
-import { useState } from 'react';
-import { LuArrowRight, LuBookOpen, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuSparkles } from 'react-icons/lu';
+/**
+ * Overview (UX-03): next lesson, due reviews, time choice, recommendation, real progress.
+ * 0.20.0: the cards can be arranged and hidden („Übersicht anpassen“, lib/dashboard-layout.ts, per device).
+ */
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -11,7 +14,8 @@ import { StartSession, useStarter } from '../components/StartSession.tsx';
 import { DailyGoalCard, type DailyProgress } from '../components/DailyGoal.tsx';
 import { RadioCard } from '../components/RadioCard.tsx';
 import { Snowfall } from '../components/Snowfall.tsx';
-import { AdventCalendar } from '../components/AdventCalendar.tsx';
+import { AdventCalendar, calendarFolded } from '../components/AdventCalendar.tsx';
+import { ALWAYS_VISIBLE, loadLayout, moveCard, normalizeLayout, saveLayout, setHidden, splitColumns, type DashboardCardId, type DashboardLayout } from '../lib/dashboard-layout.ts';
 import { useSeason } from '../lib/season.ts';
 import { useNightTime } from '../lib/daytime.ts';
 import { ReviewNotice } from '../components/ReviewNotice.tsx';
@@ -82,6 +86,119 @@ function PlanExplainer({ data }: { data: Dashboard }) {
   );
 }
 
+/** Wide screen (Tailwind „lg“): two columns, otherwise one column – the DOM order always matches what is seen. */
+const WIDE = '(min-width: 1024px)';
+function useWideScreen(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(WIDE);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+}
+
+/** Names of the overview cards (also shown in „Übersicht anpassen“). */
+function cardLabel(id: DashboardCardId): string {
+  switch (id) {
+    case 'today':
+      return t('Heute lernen');
+    case 'nextLesson':
+      return t('Nächste Lektion');
+    case 'reviews':
+      return t('Wiederholungen');
+    case 'daily':
+      return t('Tagesziel');
+    case 'calendar':
+      return 'Norsk julekalender';
+    case 'radio':
+      return t('Norwegisches Radio');
+    case 'recommendation':
+      return t('Lernempfehlung');
+    case 'progress':
+      return t('Dein Fortschritt');
+    case 'areas':
+      return t('Teilkompetenzen');
+  }
+}
+
+/** Estimated card heights for balancing the two columns on wide screens. */
+function cardWeight(id: DashboardCardId): number {
+  switch (id) {
+    case 'today':
+      return 330;
+    case 'nextLesson':
+      return 220;
+    case 'reviews':
+      return 170;
+    case 'daily':
+      return 300;
+    case 'calendar':
+      return calendarFolded() ? 90 : 520;
+    case 'radio':
+      return 520;
+    case 'recommendation':
+      return 170;
+    case 'progress':
+      return 330;
+    case 'areas':
+      return 330;
+  }
+}
+
+/** „Übersicht anpassen“: compact list of all cards with up/down and show/hide – easy on the phone too. */
+function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout: DashboardLayout; available: DashboardCardId[]; onChange: (l: DashboardLayout) => void; onDone: () => void; onReset: () => void }) {
+  const list = layout.order.filter((id) => available.includes(id));
+  return (
+    <Card className="mb-6" data-testid="arrange-panel">
+      <div className="mb-1 flex items-center gap-2">
+        <LuSlidersHorizontal className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
+        <h2 className="font-semibold">{t('Übersicht anpassen')}</h2>
+      </div>
+      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Lege mit den Pfeilen fest, was oben steht, und blende aus, was du nicht brauchst. Gilt nur auf diesem Gerät.')}</p>
+      <ol className="space-y-2">
+        {list.map((id, i) => {
+          const hidden = layout.hidden.includes(id);
+          const label = cardLabel(id);
+          const fixed = ALWAYS_VISIBLE.includes(id);
+          return (
+            <li key={id} data-testid={`arrange-${id}`} className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${hidden ? 'border-dashed border-line text-forest-soft dark:border-night-line dark:text-night-muted' : 'border-line bg-snow dark:border-night-line dark:bg-night-line/40'}`}>
+              <span className="w-6 text-right text-sm tabular-nums text-forest-soft dark:text-night-muted">{i + 1}.</span>
+              <span className="min-w-0 flex-1 text-sm font-medium break-words">
+                <span lang={id === 'calendar' ? 'nb' : undefined}>{label}</span>
+                {hidden ? <span className="block text-xs font-normal">{t('(ausgeblendet)')}</span> : null}
+              </span>
+              <button type="button" className="arrange-btn" disabled={i === 0} onClick={() => onChange(moveCard(layout, id, -1, available))} aria-label={t('„{0}“ nach oben', { 0: label })} title={t('Nach oben')}>
+                <LuArrowUp className="h-4 w-4" aria-hidden />
+              </button>
+              <button type="button" className="arrange-btn" disabled={i === list.length - 1} onClick={() => onChange(moveCard(layout, id, 1, available))} aria-label={t('„{0}“ nach unten', { 0: label })} title={t('Nach unten')}>
+                <LuArrowDown className="h-4 w-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                className="arrange-btn"
+                disabled={fixed}
+                onClick={() => onChange(setHidden(layout, id, !hidden))}
+                aria-pressed={!hidden}
+                aria-label={fixed ? t('„{0}“ bleibt immer sichtbar', { 0: label }) : hidden ? t('„{0}“ einblenden', { 0: label }) : t('„{0}“ ausblenden', { 0: label })}
+                title={fixed ? t('Bleibt immer sichtbar') : hidden ? t('Einblenden') : t('Ausblenden')}
+              >
+                {hidden ? <LuEyeOff className="h-4 w-4" aria-hidden /> : <LuEye className="h-4 w-4" aria-hidden />}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button icon={LuCheck} onClick={onDone}>{t('Fertig')}</Button>
+        <Button variant="ghost" icon={LuRotateCcw} onClick={onReset}>{t('Standard wiederherstellen')}</Button>
+      </div>
+    </Card>
+  );
+}
+
 export function DashboardPage() {
   const { me } = useApp();
   // Winter design (0.19.0): season by the device date, switchable in the settings
@@ -93,6 +210,10 @@ export function DashboardPage() {
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState('');
   const starter = useStarter();
+  // 0.20.0: arrangement of the cards (per device and account)
+  const [layout, setLayout] = useState<DashboardLayout>(() => loadLayout(me.user.id));
+  const [arranging, setArranging] = useState(false);
+  const wide = useWideScreen();
 
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBlock error={error} onRetry={reload} />;
@@ -110,6 +231,144 @@ export function DashboardPage() {
       setAiBusy(false);
     }
   };
+  // null = back to the default arrangement
+  const changeLayout = (l: DashboardLayout | null): void => {
+    saveLayout(me.user.id, l);
+    setLayout(l ?? normalizeLayout(null));
+  };
+
+  const cards: Record<DashboardCardId, () => ReactNode> = {
+    today: () => (
+      <Card className="p-6" data-tour="today">
+        <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
+        <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
+        <StartSession defaultMinutes={data.defaultMinutes} />
+        <PlanExplainer data={data} />
+      </Card>
+    ),
+    radio: () => <RadioCard />,
+    calendar: () => (season.calendarDay ? <AdventCalendar day={season.calendarDay} /> : null),
+    daily: () => <DailyGoalCard daily={data.daily} />,
+    nextLesson: () => (
+      <Card>
+        <div className="mb-3 flex items-center gap-2">
+          <LuBookOpen className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
+          <h2 className="font-semibold">{t("Nächste Lektion")}</h2>
+        </div>
+        {data.nextLesson ? (
+          <div className="space-y-3">
+            <div>
+              <Badge tone="green">{data.nextLesson.level}</Badge>{' '}
+              {data.nextLesson.started ? <Badge tone="sand">{t("begonnen")}</Badge> : null}
+              <p lang="nb" className="mt-2 font-display text-lg font-semibold">
+                {data.nextLesson.title}
+              </p>
+              <p className="text-sm text-forest-soft dark:text-night-muted">{t(data.nextLesson.subtitle)}</p>
+            </div>
+            <Link to={`/lektion/${data.nextLesson.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Lektion ansehen ")}<LuArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        ) : (
+          <p className="text-sm text-forest-soft dark:text-night-muted">{t("Alle Lektionen von A0 bis C1 sind abgeschlossen – beeindruckend! Übe weiter mit Wiederholungen, Rollenspielen und Schreibaufgaben.")}</p>
+        )}
+      </Card>
+    ),
+    reviews: () => (
+      <Card>
+        <div className="mb-3 flex items-center gap-2">
+          <LuLayers className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
+          <h2 className="font-semibold">{t("Wiederholungen")}</h2>
+        </div>
+        {data.dueCards + data.newCardsAvailable === 0 ? (
+          <p className="text-sm text-forest-soft dark:text-night-muted">
+            {data.isFirstUse ? t("Noch keine Karten – sie entstehen automatisch, wenn du eine Lektion abschließt.") : t("Gerade nichts fällig. Sehr gut!")}
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <p className="text-sm">
+              <span className="font-display text-2xl font-semibold">{data.dueCards}</span>{t(" fällig")}{data.newCardsAvailable > 0 ? <span className="text-forest-soft dark:text-night-muted"> · {data.newCardsAvailable}{t(" neue verfügbar")}</span> : null}
+            </p>
+            <Button variant="secondary" size="sm" loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{t("Nur wiederholen (10 Min.)")}</Button>
+            {starter.error ? <Alert tone="danger">{starter.error}</Alert> : null}
+            {starter.conflictUi}
+          </div>
+        )}
+      </Card>
+    ),
+    recommendation: () => (
+      <Card>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex gap-3">
+            <LuLightbulb className="mt-0.5 h-5 w-5 shrink-0 text-sand-strong dark:text-sand" aria-hidden />
+            <div className="space-y-1">
+              <h2 className="font-semibold">{t("Lernempfehlung")}</h2>
+              <p className="text-sm">{aiRec ? aiRec.text : tText(data.recommendation.text)}</p>
+              <p className="text-xs text-forest-soft dark:text-night-muted">{aiRec ? t("KI-Empfehlung auf Basis deiner Lerndaten – kann sich irren.") : t("Regelbasiert aus deinen Lerndaten.")}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {aiRec && aiRec.focusCategories.length > 0 ? (
+              <Button size="sm" icon={LuPlay} onClick={() => void starter.start(aiRec.suggestedMinutes, { mode: 'mixed', focusCategories: aiRec.focusCategories, plannerSource: 'ai' })}>{t("Empfehlung üben (")}{aiRec.suggestedMinutes}{t(" Min.)")}</Button>
+            ) : null}
+            {me.ai.configured ? (
+              <Button size="sm" variant="secondary" icon={LuSparkles} loading={aiBusy} onClick={() => void askAi()}>{t("KI-Empfehlung")}</Button>
+            ) : null}
+          </div>
+        </div>
+        {aiError ? <Alert tone="warning" className="mt-3">{aiError}</Alert> : null}
+      </Card>
+    ),
+    progress: () => (
+      <Card>
+        <h2 className="mb-4 font-semibold">{t("Dein Fortschritt")}</h2>
+        <div className="grid grid-cols-2 gap-5">
+          <Stat label={t("Lektionen")} value={`${data.lessonsCompleted} / ${data.lessonsTotal}`} hint={data.lessonsPlaced ? t(`davon ${data.lessonsPlaced} per Einstufung übersprungen`) : undefined} />
+          <Stat label={t("Lernzeit gesamt")} value={t('{0} Min.', { 0: data.totalActiveMinutes })} hint={t(`heute ${data.todayActiveMinutes} Min.`)} />
+          <Stat label={t("Genauigkeit (30 Tage)")} value={pct(data.accuracy30d)} hint={data.attempts30d ? t(`${data.attempts30d} Antworten`) : t("noch keine Antworten")} />
+          <Stat
+            label={t("Offene Fehler")}
+            value={data.openErrors}
+            hint={data.openErrors ? t("fließen in die Planung ein") : undefined}
+          />
+        </div>
+        <Link to="/fortschritt" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Alle Statistiken ")}<LuArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </Card>
+    ),
+    areas: () => (
+      <Card>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-semibold">{t("Teilkompetenzen")}</h2>
+          <span className="text-xs text-forest-soft dark:text-night-muted">{t("Lernschätzung, kein Zertifikat")}</span>
+        </div>
+        <ul className="space-y-3">
+          {data.areas.map((a) => (
+            <li key={a.area} className="grid grid-cols-[110px_1fr_90px] items-center gap-3 text-sm">
+              <span>{AREA_LABELS[a.area]}</span>
+              {a.score === null ? <span className="h-2 rounded-full border border-dashed border-line dark:border-night-line" aria-hidden /> : <ProgressBar value={a.score} label={`${AREA_LABELS[a.area]}: ${pct(a.score)}`} />}
+              <span className="text-right text-xs text-forest-soft dark:text-night-muted">{a.score === null ? t('unbekannt') : `${pct(a.score)} · ${a.attempts}×`}</span>
+            </li>
+          ))}
+        </ul>
+        {data.openErrors > 0 ? (
+          <Link to="/fehlerjournal" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">
+            <LuNotebookPen className="h-4 w-4" aria-hidden />{t(" Fehlerjournal öffnen")}</Link>
+        ) : null}
+      </Card>
+    ),
+  };
+
+  // cards that exist right now (the calendar only in December/early January)
+  const available = layout.order.filter((id) => id !== 'calendar' || season.calendarDay !== null);
+  const shown = available.filter((id) => !layout.hidden.includes(id));
+  const hiddenCount = available.length - shown.length;
+  // Wide screens: two balanced columns; phone/tablet: one column in exactly the chosen order
+  const [left, right] = splitColumns(shown, cardWeight);
+  const item = (id: DashboardCardId) => (
+    <div key={id} data-card={id}>
+      {cards[id]()}
+    </div>
+  );
 
   return (
     <>
@@ -117,6 +376,13 @@ export function DashboardPage() {
         eyebrow={new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
         title={`${season.greeting ?? greeting()}, ${name}`}
         subtitle={motivation(data)}
+        actions={
+          arranging ? null : (
+            <Button variant="ghost" size="sm" icon={LuSlidersHorizontal} onClick={() => setArranging(true)} data-testid="arrange-open">
+              {t('Übersicht anpassen')}
+            </Button>
+          )
+        }
       />
 
       {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
@@ -151,123 +417,35 @@ export function DashboardPage() {
         </Card>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-6">
-        <Card className="p-6" data-tour="today">
-          <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
-          <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
-          <StartSession defaultMinutes={data.defaultMinutes} />
-          <PlanExplainer data={data} />
-        </Card>
-        <RadioCard />
-        </div>
+      {arranging ? (
+        <ArrangePanel
+          layout={layout}
+          available={available}
+          onChange={changeLayout}
+          onDone={() => setArranging(false)}
+          onReset={() => changeLayout(null)}
+        />
+      ) : null}
 
-        <div className="space-y-6">
-          {season.calendarDay ? <AdventCalendar day={season.calendarDay} /> : null}
-          <DailyGoalCard daily={data.daily} />
-          <Card>
-            <div className="mb-3 flex items-center gap-2">
-              <LuBookOpen className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-              <h2 className="font-semibold">{t("Nächste Lektion")}</h2>
-            </div>
-            {data.nextLesson ? (
-              <div className="space-y-3">
-                <div>
-                  <Badge tone="green">{data.nextLesson.level}</Badge>{' '}
-                  {data.nextLesson.started ? <Badge tone="sand">{t("begonnen")}</Badge> : null}
-                  <p lang="nb" className="mt-2 font-display text-lg font-semibold">
-                    {data.nextLesson.title}
-                  </p>
-                  <p className="text-sm text-forest-soft dark:text-night-muted">{t(data.nextLesson.subtitle)}</p>
-                </div>
-                <Link to={`/lektion/${data.nextLesson.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Lektion ansehen ")}<LuArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </div>
-            ) : (
-              <p className="text-sm text-forest-soft dark:text-night-muted">{t("Alle Lektionen von A0 bis C1 sind abgeschlossen – beeindruckend! Übe weiter mit Wiederholungen, Rollenspielen und Schreibaufgaben.")}</p>
-            )}
-          </Card>
-          <Card>
-            <div className="mb-3 flex items-center gap-2">
-              <LuLayers className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-              <h2 className="font-semibold">{t("Wiederholungen")}</h2>
-            </div>
-            {data.dueCards + data.newCardsAvailable === 0 ? (
-              <p className="text-sm text-forest-soft dark:text-night-muted">
-                {data.isFirstUse ? t("Noch keine Karten – sie entstehen automatisch, wenn du eine Lektion abschließt.") : t("Gerade nichts fällig. Sehr gut!")}
-              </p>
-            ) : (
-              <div className="space-y-3">
-                <p className="text-sm">
-                  <span className="font-display text-2xl font-semibold">{data.dueCards}</span>{t(" fällig")}{data.newCardsAvailable > 0 ? <span className="text-forest-soft dark:text-night-muted"> · {data.newCardsAvailable}{t(" neue verfügbar")}</span> : null}
-                </p>
-                <Button variant="secondary" size="sm" loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{t("Nur wiederholen (10 Min.)")}</Button>
-                {starter.error ? <Alert tone="danger">{starter.error}</Alert> : null}
-                {starter.conflictUi}
-              </div>
-            )}
-          </Card>
+      {wide ? (
+        <div className="grid grid-cols-2 items-start gap-6" data-testid="dashboard-cards">
+          <div className="flex min-w-0 flex-col gap-6">{left.map(item)}</div>
+          <div className="flex min-w-0 flex-col gap-6">{right.map(item)}</div>
         </div>
-      </div>
-
-      <Card className="mt-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex gap-3">
-            <LuLightbulb className="mt-0.5 h-5 w-5 shrink-0 text-sand-strong dark:text-sand" aria-hidden />
-            <div className="space-y-1">
-              <h2 className="font-semibold">{t("Lernempfehlung")}</h2>
-              <p className="text-sm">{aiRec ? aiRec.text : tText(data.recommendation.text)}</p>
-              <p className="text-xs text-forest-soft dark:text-night-muted">{aiRec ? t("KI-Empfehlung auf Basis deiner Lerndaten – kann sich irren.") : t("Regelbasiert aus deinen Lerndaten.")}</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {aiRec && aiRec.focusCategories.length > 0 ? (
-              <Button size="sm" icon={LuPlay} onClick={() => void starter.start(aiRec.suggestedMinutes, { mode: 'mixed', focusCategories: aiRec.focusCategories, plannerSource: 'ai' })}>{t("Empfehlung üben (")}{aiRec.suggestedMinutes}{t(" Min.)")}</Button>
-            ) : null}
-            {me.ai.configured ? (
-              <Button size="sm" variant="secondary" icon={LuSparkles} loading={aiBusy} onClick={() => void askAi()}>{t("KI-Empfehlung")}</Button>
-            ) : null}
-          </div>
+      ) : (
+        <div className="flex flex-col gap-6" data-testid="dashboard-cards">
+          {shown.map(item)}
         </div>
-        {aiError ? <Alert tone="warning" className="mt-3">{aiError}</Alert> : null}
-      </Card>
+      )}
 
-      <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]" aria-label={t("Fortschritt")}>
-        <Card>
-          <h2 className="mb-4 font-semibold">{t("Dein Fortschritt")}</h2>
-          <div className="grid grid-cols-2 gap-5">
-            <Stat label={t("Lektionen")} value={`${data.lessonsCompleted} / ${data.lessonsTotal}`} hint={data.lessonsPlaced ? t(`davon ${data.lessonsPlaced} per Einstufung übersprungen`) : undefined} />
-            <Stat label={t("Lernzeit gesamt")} value={t('{0} Min.', { 0: data.totalActiveMinutes })} hint={t(`heute ${data.todayActiveMinutes} Min.`)} />
-            <Stat label={t("Genauigkeit (30 Tage)")} value={pct(data.accuracy30d)} hint={data.attempts30d ? t(`${data.attempts30d} Antworten`) : t("noch keine Antworten")} />
-            <Stat
-              label={t("Offene Fehler")}
-              value={data.openErrors}
-              hint={data.openErrors ? t("fließen in die Planung ein") : undefined}
-            />
-          </div>
-          <Link to="/fortschritt" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Alle Statistiken ")}<LuArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </Card>
-        <Card>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold">{t("Teilkompetenzen")}</h2>
-            <span className="text-xs text-forest-soft dark:text-night-muted">{t("Lernschätzung, kein Zertifikat")}</span>
-          </div>
-          <ul className="space-y-3">
-            {data.areas.map((a) => (
-              <li key={a.area} className="grid grid-cols-[110px_1fr_90px] items-center gap-3 text-sm">
-                <span>{AREA_LABELS[a.area]}</span>
-                {a.score === null ? <span className="h-2 rounded-full border border-dashed border-line dark:border-night-line" aria-hidden /> : <ProgressBar value={a.score} label={`${AREA_LABELS[a.area]}: ${pct(a.score)}`} />}
-                <span className="text-right text-xs text-forest-soft dark:text-night-muted">{a.score === null ? t('unbekannt') : `${pct(a.score)} · ${a.attempts}×`}</span>
-              </li>
-            ))}
-          </ul>
-          {data.openErrors > 0 ? (
-            <Link to="/fehlerjournal" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">
-              <LuNotebookPen className="h-4 w-4" aria-hidden />{t(" Fehlerjournal öffnen")}</Link>
-          ) : null}
-        </Card>
-      </section>
+      {hiddenCount > 0 && !arranging ? (
+        <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted">
+          {hiddenCount === 1 ? t('1 Bereich ist ausgeblendet.') : t('{0} Bereiche sind ausgeblendet.', { 0: hiddenCount })}{' '}
+          <button type="button" className="font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" onClick={() => setArranging(true)}>
+            {t('Übersicht anpassen')}
+          </button>
+        </p>
+      ) : null}
     </>
   );
 }

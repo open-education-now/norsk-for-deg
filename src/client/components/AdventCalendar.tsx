@@ -17,6 +17,16 @@ import { Button, Card, No, SpeakButton } from './ui.tsx';
 const storeKey = (year: number): string => `norsk.julekalender.${year}`;
 const hiddenKey = (year: number): string => `norsk.julekalender.${year}.zu`;
 
+/** Calendar folded on this device (0.20.0: used to balance the overview columns). */
+export function calendarFolded(now = new Date()): boolean {
+  const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  try {
+    return window.localStorage.getItem(hiddenKey(year)) === '1';
+  } catch {
+    return false;
+  }
+}
+
 function store(key: string, value: string | null): void {
   try {
     if (value === null) window.localStorage.removeItem(key);

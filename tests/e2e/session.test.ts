@@ -83,10 +83,19 @@ test('First start: registration and empty dashboard without invented data', asyn
   const text = await page.locator('main').innerText();
   assert.match(text, /0 \/ 38/);
   assert.match(text, /0 Min\./);
-  assert.match(text, /unbekannt/);
   assert.match(text, /0 \/ 15 Min\. heute/);
   assert.match(text, /Noch keine Lernserie/);
+  // 0.20.0: skill bars are hidden by default and can be shown via „Übersicht anpassen“
+  assert.doesNotMatch(text, /Teilkompetenzen/);
+  assert.match(text, /1 Bereich ist ausgeblendet/);
   await shot('02-dashboard-empty');
+  await page.getByTestId('arrange-open').click();
+  await page.getByTestId('arrange-panel').getByRole('button', { name: '„Teilkompetenzen“ einblenden' }).click();
+  await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
+  assert.match(await page.locator('main').innerText(), /unbekannt/);
+  await page.getByTestId('arrange-open').click();
+  await page.getByTestId('arrange-panel').getByRole('button', { name: 'Standard wiederherstellen' }).click();
+  await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
 });
 
 test('AC-02: choose 15 minutes, introduction, answer exercises, resume at the same place after reload', async () => {

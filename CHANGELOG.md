@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.0 – 2026-12-10
+
+Tidier overview – less at once, less scrolling.
+
+- **„Übersicht anpassen“** (button at the top of the overview): a compact list of all sections with arrows up/down and an eye to hide/show – easy to use on the phone too. „Standard wiederherstellen“ goes back to the default. Stored per device and account; „Heute lernen“ can be moved but not hidden. Hidden sections are mentioned below the overview („1 Bereich ist ausgeblendet · Übersicht anpassen“).
+- **New default order:** first what you act on – Heute lernen, Nächste Lektion, Wiederholungen, Tagesziel – then Julekalender, Radio, Lernempfehlung, Fortschritt. The skill bars („Teilkompetenzen“) are hidden by default; they are also on the progress page and can be shown again.
+- **Layout:** on wide screens the sections fill two balanced columns (each section goes into the currently shorter column, the order is kept); on phones and tablets one column in exactly the chosen order. Recommendation and progress no longer take a full row each. Phone (390 px): page about 470 px shorter without the radio.
+- Tests: `tests/unit/dashboard-layout.test.ts` (default, repair of stored layouts, moving, hiding, columns). In the HTML version on desktop and phone: open the panel, hide the radio, move the daily goal up, order after „Fertig“ and after reload, restore the default, no script errors.
+
 ## 0.19.2 – 2026-12-10
 
 - **Fix: phone-app update did not load.** The notice „Neue Version geladen“ appeared, but after the restart the old version kept running. Cause: GitHub Pages lets the browser keep files for 10 minutes (`Cache-Control: max-age=600`); the new service worker took `app.js` from this browser cache and stored the old file under the new version. Now the service worker loads all app files past the browser cache (`cache: 'reload'` plus a version query) when installing.

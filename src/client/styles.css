@@ -191,6 +191,17 @@
 }
 .radio-snow { animation: radio-snow linear infinite; transform-box: view-box; }
 
+/* Arrange the overview (0.20.0): square icon buttons, 40 px touch target */
+.arrange-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; color: var(--color-fjord-strong);
+}
+.arrange-btn:hover:not(:disabled) { background: var(--color-sage-soft); }
+.arrange-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.arrange-btn:focus-visible { outline: 3px solid var(--color-fjord-strong); outline-offset: 1px; }
+.dark .arrange-btn { color: var(--color-sage); }
+.dark .arrange-btn:hover:not(:disabled) { background: var(--color-night-line); }
+
 /* Reduced motion: system setting or app setting */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
