@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.2 – 2026-12-10
+
+- **Fix: phone-app update did not load.** The notice „Neue Version geladen“ appeared, but after the restart the old version kept running. Cause: GitHub Pages lets the browser keep files for 10 minutes (`Cache-Control: max-age=600`); the new service worker took `app.js` from this browser cache and stored the old file under the new version. Now the service worker loads all app files past the browser cache (`cache: 'reload'` plus a version query) when installing.
+- Test: new `tests/e2e/phone-update.test.ts` – serves the phone app like GitHub Pages (max-age=600), publishes a second version, waits for the notice, restarts and checks that the new version runs. With the old service worker the same procedure kept the old version (reproduced before the fix).
+
 ## 0.19.1 – 2026-12-10
 
 - **Close the julekalender:** an „X“ in the calendar folds it to a slim bar („Anzeigen“ opens it again; „Türchen {n} wartet auf dich“ while today's door is still closed). The choice is remembered on the device. An opened door can be closed with its own „X“.

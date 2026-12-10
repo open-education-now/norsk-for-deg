@@ -1,0 +1,62 @@
+/**
+ * E2E of the phone-app update (0.19.2): served like GitHub Pages with „Cache-Control: max-age=600“. Version 1 is
+ * opened, version 2 is published, the app finds it, shows the notice and restarts – it must then run version 2.
+ * Before 0.19.2 the new service worker stored the OLD app.js from the browser's HTTP cache. Prerequisite: npm run build.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+
+test('Phone app: after „Neu starten“ the new version runs, even with cached files (GitHub Pages)', async () => {
+  const src = path.resolve('dist/public/app');
+  assert.ok(fs.existsSync(path.join(src, 'sw.js')), 'Bitte zuerst npm run build ausführen');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'norsk-update-'));
+  for (const v of ['v1', 'v2']) {
+    const dir = path.join(tmp, v);
+    fs.cpSync(src, dir, { recursive: true });
+    fs.appendFileSync(path.join(dir, 'app.js'), `\n/*MARK-${v}*/\n`);
+    const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8').replace(/const CACHE = '([^']+)'/, `const CACHE = '$1-${v}'`);
+    fs.writeFileSync(path.join(dir, 'sw.js'), sw);
+  }
+  let current = 'v1';
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(tmp, current, p);
+    if (!fs.existsSync(f)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] ?? 'application/octet-stream', 'Cache-Control': 'max-age=600' });
+    res.end(fs.readFileSync(f));
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  const port = (server.address() as { port: number }).port;
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
+    const running = (): Promise<string> =>
+      page.evaluate(() => fetch('./app.js').then((r) => r.text()).then((t) => (t.includes('MARK-v2') ? 'v2' : t.includes('MARK-v1') ? 'v1' : '?')));
+    await page.goto(`http://localhost:${port}/`);
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await page.reload();
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    assert.equal(await running(), 'v1');
+    current = 'v2';
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
+    await page.getByTestId('update-notice').waitFor({ timeout: 20000 });
+    await page.getByTestId('update-notice').getByRole('button', { name: /Neu starten|Restart/ }).click();
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    assert.equal(await running(), 'v2', 'nach dem Neustart läuft noch die alte Version');
+  } finally {
+    await browser.close();
+    server.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

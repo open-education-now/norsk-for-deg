@@ -175,13 +175,22 @@ export async function buildMobileApp(): Promise<string> {
   const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`)];
   // Service worker: store app files on install, afterwards always serve from the cache first (offline).
   // New version = new cache name → updated on the next start with a connection to the PC.
+  // 0.19.2: install loads the files past the browser's HTTP cache (cache: 'reload' + version query). GitHub Pages sends
+  // „max-age=600“ – before, an update within 10 minutes stored the OLD app.js in the new cache and kept it.
   fs.writeFileSync(
     path.join(appDir, 'sw.js'),
     `/* Norsk for Deg – offline storage of the phone app (${pkg.version}, ${hash}) */
 const CACHE = 'norsk-app-${pkg.version}-${hash}';
 const FILES = ${JSON.stringify(files)};
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE).then((c) => Promise.all(FILES.map((f) =>
+      fetch(new Request(f + (f.includes('?') ? '&' : '?') + 'v=${hash}', { cache: 'reload' })).then((res) => {
+        if (!res.ok) throw new Error(f + ' ' + res.status);
+        return c.put(f, res);
+      }),
+    ))).then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('norsk-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
