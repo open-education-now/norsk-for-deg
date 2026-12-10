@@ -181,6 +181,8 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `seasonalGreeting`, `useSeason`, switch `norsk.winterDesign`), `components/Snowfall.tsx`, winter details in
   `RadioScene` (`season` prop: `WinterWindow`, `PaperStar`, `AdventCandles`), Advent calendar
   (`content/julekalender.ts`, `components/AdventCalendar.tsx`). Dates by the device clock (offline).
+  0.19.1: calendar can be folded (`norsk.julekalender.<year>.zu`), door close button; `WinterHat` (nisselue in the star
+  season, otherwise bobble hat), `Scarf`, `Skis` and snowman in `RadioScene`.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

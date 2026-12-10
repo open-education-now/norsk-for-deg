@@ -2,9 +2,10 @@
  * Norwegian Advent calendar on the overview (0.19.0): 24 doors, one opens per day (device date, also offline).
  * Each door: word with read-aloud, meaning, example sentence and culture fact; the word can be added to the own
  * vocabulary (POST /api/vocabulary, works in all versions). Opened doors are remembered on the device.
+ * 0.19.1: the calendar can be folded to a slim bar and an open door can be closed (remembered per device).
  */
 import { useState } from 'react';
-import { LuBookmarkPlus, LuCheck, LuGift, LuLock } from 'react-icons/lu';
+import { LuBookmarkPlus, LuCheck, LuChevronDown, LuGift, LuLock, LuX } from 'react-icons/lu';
 import { JULEKALENDER, type CalendarDoor } from '../../content/julekalender.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
@@ -14,6 +15,16 @@ import { RichText } from './RichText.tsx';
 import { Button, Card, No, SpeakButton } from './ui.tsx';
 
 const storeKey = (year: number): string => `norsk.julekalender.${year}`;
+const hiddenKey = (year: number): string => `norsk.julekalender.${year}.zu`;
+
+function store(key: string, value: string | null): void {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    /* without storage the choice only lasts until reload */
+  }
+}
 
 function loadOpened(year: number): number[] {
   try {
@@ -29,26 +40,60 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
   const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
   const [opened, setOpened] = useState<number[]>(() => loadOpened(year));
   const [selected, setSelected] = useState<number | null>(null);
+  const [folded, setFolded] = useState(() => {
+    try {
+      return window.localStorage.getItem(hiddenKey(year)) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const fold = (on: boolean): void => {
+    setFolded(on);
+    setSelected(null);
+    store(hiddenKey(year), on ? '1' : null);
+  };
   const open = (d: number): void => {
     setSelected(d);
     if (!opened.includes(d)) {
       const next = [...opened, d];
       setOpened(next);
-      try {
-        window.localStorage.setItem(storeKey(year), JSON.stringify(next));
-      } catch {
-        /* without storage the doors only stay open until reload */
-      }
+      store(storeKey(year), JSON.stringify(next));
     }
   };
   const door = selected ? JULEKALENDER.find((x) => x.day === selected) : null;
+  if (folded) {
+    const waiting = !opened.includes(day);
+    return (
+      <Card data-testid="advent-calendar" data-folded="true">
+        <div className="flex items-center gap-2">
+          <LuGift className="h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
+          <h2 className="min-w-0 flex-1 font-semibold">
+            <span lang="nb">Norsk julekalender</span>
+            {waiting ? <span className="block text-sm font-normal text-forest-soft dark:text-night-muted">{t('Türchen {0} wartet auf dich.', { 0: day })}</span> : null}
+          </h2>
+          <Button size="sm" variant="ghost" icon={LuChevronDown} onClick={() => fold(false)}>
+            {t('Anzeigen')}
+          </Button>
+        </div>
+      </Card>
+    );
+  }
   return (
     <Card data-testid="advent-calendar">
       <div className="mb-1 flex items-center gap-2">
         <LuGift className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-        <h2 className="font-semibold">
+        <h2 className="flex-1 font-semibold">
           <span lang="nb">Norsk julekalender</span>
         </h2>
+        <button
+          type="button"
+          onClick={() => fold(true)}
+          aria-label={t('Adventskalender einklappen')}
+          title={t('Adventskalender einklappen')}
+          className="-mr-1 rounded-lg p-1.5 text-forest-soft hover:bg-sage-soft hover:text-forest focus-visible:outline-3 dark:text-night-muted dark:hover:bg-night-line dark:hover:text-night-text"
+        >
+          <LuX className="h-5 w-5" aria-hidden />
+        </button>
       </div>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Jeden Tag im Dezember ein Wort rund um Weihnachten und Winter in Norwegen.')}</p>
       <ol className="grid grid-cols-6 gap-1.5 sm:gap-2" aria-label={t('Türchen des Adventskalenders')}>
@@ -80,12 +125,12 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
           );
         })}
       </ol>
-      {door ? <DoorContent key={door.day} door={door} /> : <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">{t('Tippe auf ein Türchen, um es zu öffnen.')}</p>}
+      {door ? <DoorContent key={door.day} door={door} onClose={() => setSelected(null)} /> : <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">{t('Tippe auf ein Türchen, um es zu öffnen.')}</p>}
     </Card>
   );
 }
 
-function DoorContent({ door }: { door: CalendarDoor }) {
+function DoorContent({ door, onClose }: { door: CalendarDoor; onClose: () => void }) {
   const d = localizeContent(door);
   const [state, setState] = useState<'' | 'saving' | 'saved' | 'error'>('');
   const [error, setError] = useState('');
@@ -104,7 +149,18 @@ function DoorContent({ door }: { door: CalendarDoor }) {
   };
   return (
     <div className="mt-4 space-y-3 rounded-xl bg-sage-soft p-4 dark:bg-night-line" data-testid="advent-door">
-      <p className="text-xs font-semibold tracking-wide text-fjord-strong uppercase dark:text-sage">{t('{0}. Dezember', { 0: door.day })}</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold tracking-wide text-fjord-strong uppercase dark:text-sage">{t('{0}. Dezember', { 0: door.day })}</p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t('Türchen schließen')}
+          title={t('Türchen schließen')}
+          className="-mt-1 -mr-1 rounded-lg p-1 text-forest-soft hover:bg-white/60 hover:text-forest focus-visible:outline-3 dark:text-night-muted dark:hover:bg-night-card dark:hover:text-night-text"
+        >
+          <LuX className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
       <div className="flex items-center gap-2">
         <SpeakButton text={door.word} />
         <No className="text-xl font-semibold">{door.word}</No>

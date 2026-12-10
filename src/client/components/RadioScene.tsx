@@ -234,6 +234,18 @@ function WinterWindow({ night }: { night: boolean }) {
         <path d="M 150 8 Q 161 10 166 22 M 150 8 Q 152 19 164 24 M 150 14 L 157 17 M 156 8 L 159 15 M 150 20 L 154 21 M 162 8 L 163 12" />
         <path d="M 292 86 Q 281 84 276 72 M 292 86 Q 290 75 278 70 M 292 80 L 285 77 M 286 86 L 283 79 M 292 74 L 288 73" />
       </g>
+      {/* snowman outside (0.19.1) */}
+      <g data-testid="radio-snowman" {...stroke} strokeWidth={1}>
+        <path d="M 279.5 69 L 274.5 65 M 290.5 69 L 294 64.5" fill="none" stroke={C.woodDark} strokeWidth={1} />
+        <circle cx={285} cy={78.5} r={6} fill={snow} />
+        <circle cx={285} cy={69.8} r={4.4} fill={snow} />
+        <circle cx={285} cy={63.2} r={3.3} fill={snow} />
+        <path d="M 281.4 60.6 L 288.6 60.6 L 287.6 56.2 L 282.4 56.2 Z" fill={OUT} strokeWidth={0.8} />
+        <circle cx={286.4} cy={62.6} r={0.55} fill={OUT} stroke="none" />
+        <path d="M 288 64 L 291.6 64.6 L 288 65.2 Z" fill="#E8893A" strokeWidth={0.5} />
+        <circle cx={285.8} cy={69} r={0.6} fill={OUT} stroke="none" />
+        <circle cx={285.8} cy={71.6} r={0.6} fill={OUT} stroke="none" />
+      </g>
       {/* falling snow by day */}
       {night
         ? null
@@ -290,6 +302,58 @@ function AdventCandles({ lit, night }: { lit: number; night: boolean }) {
   );
 }
 
+/**
+ * Winter clothes of the figure (0.19.1): in the Christmas season a Norwegian „nisselue“ (Santa hat with the tip falling
+ * backwards), otherwise a knitted hat with a pompom.
+ */
+function WinterHat({ christmas }: { christmas: boolean }) {
+  return (
+    <g data-testid={christmas ? 'radio-nisselue' : 'radio-lue'}>
+      {christmas ? (
+        <>
+          <path d="M 80 42 C 78 30 88 21 99 24 C 106 27 110 33 109.5 39 Z" fill={C.red} {...stroke} />
+          <path d="M 88 26 C 79 25 72 31 70.5 41 C 75 36 80 33.5 86 33.5 Z" fill={C.red} {...stroke} />
+          <path d="M 78.5 46.5 Q 93 38.5 110.5 40.5 L 109.6 34.4 Q 93 33.2 78.6 40.4 Z" fill={C.sheet} {...stroke} />
+          <circle cx={70.5} cy={42.5} r={3.6} fill={C.sheet} {...stroke} strokeWidth={1.6} />
+        </>
+      ) : (
+        <>
+          <circle cx={96} cy={22.8} r={3.8} fill={C.sheet} {...stroke} strokeWidth={1.6} />
+          <path d="M 80 42 C 78 30 88 25 96 25.5 C 104 26 110 32 109.5 39 Z" fill={C.red} {...stroke} />
+          <path d="M 78.5 46.5 Q 93 38.5 110.5 40.5 L 109.6 34.4 Q 93 33.2 78.6 40.4 Z" fill={C.shirtDark} {...stroke} />
+          <path d="M 83 43.5 L 82.6 38.4 M 88 41.3 L 87.8 36.3 M 93 40.2 L 93 35.2 M 98 39.8 L 98.2 34.8 M 103 39.9 L 103.3 34.9" stroke={OUT} strokeWidth={0.8} opacity={0.45} />
+        </>
+      )}
+    </g>
+  );
+}
+
+/** Woollen scarf with stripes, one end hanging down the front. */
+function Scarf() {
+  return (
+    <g data-testid="radio-scarf">
+      <path d="M 96.5 68 L 103 81 L 98.5 82.5 L 93.5 69 Z" fill={C.horn} {...stroke} strokeWidth={1.6} />
+      <path d="M 97.8 72.4 L 100.4 71.4 M 99.4 76 L 102 75" stroke={C.red} strokeWidth={1.6} />
+      <path d="M 85.5 63.5 Q 93 68 101.5 63.5 L 102 69.5 Q 93 74 85 69.5 Z" fill={C.horn} {...stroke} strokeWidth={1.6} />
+      <path d="M 89 65.8 L 89 71.4 M 97.5 65.8 L 97.5 71.4" stroke={C.red} strokeWidth={1.6} />
+    </g>
+  );
+}
+
+/** Pair of cross-country skis with poles leaning against the wall. */
+function Skis() {
+  return (
+    <g data-testid="radio-skis" transform="rotate(-6 30 133)">
+      <path d="M 41 133 L 41 50 M 47 133 L 47 53" stroke={OUT} strokeWidth={1.6} strokeLinecap="round" />
+      <path d="M 38.5 50 L 43.5 50 M 44.5 53 L 49.5 53" stroke={OUT} strokeWidth={3} strokeLinecap="round" />
+      <path d="M 38.6 124 L 43.4 124 M 44.6 125 L 49.4 125" stroke={OUT} strokeWidth={1.4} strokeLinecap="round" />
+      <path d="M 20 133 L 20 46 Q 20 38 24 36 Q 25 40 25 46 L 25 133 Z" fill={C.red} {...stroke} strokeWidth={1.6} />
+      <path d="M 27 133 L 27 46 Q 27 38 31 36 Q 32 40 32 46 L 32 133 Z" fill={C.red} {...stroke} strokeWidth={1.6} />
+      <path d="M 19.5 94 L 25.5 94 M 26.5 94 L 32.5 94" stroke={OUT} strokeWidth={2.6} />
+    </g>
+  );
+}
+
 export function RadioScene({ playing, night = false, season = NO_SEASON }: { playing: boolean; /** evening scene (19:00–7:00) */ night?: boolean; /** winter design */ season?: SceneSeason }) {
   const id = `rs${useId().replace(/:/g, '')}`;
   const label = night
@@ -326,6 +390,7 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
 
       {/* floor */}
       <path d="M 4 133 L 316 133" {...stroke} strokeWidth={1.6} opacity={night ? 0.6 : 0.35} />
+      {season.winter ? <Skis /> : null}
 
       {/*
         Chair in side view (0.17.1): backrest slightly tilted backwards directly behind the back, seat under the
@@ -354,12 +419,14 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
           ))}
         </g>
         <rect x={89} y={60} width={8} height={8} rx={2.5} fill={C.skin} {...stroke} />
+        {season.winter ? <Scarf /> : null}
 
         {/* Head – bobs slightly while music plays */}
         <g className={playing ? 'radio-head' : undefined} style={{ transformOrigin: '93px 64px' }}>
           <circle cx={94} cy={48} r={14} fill={C.skin} {...stroke} />
           {/* Hair on top and at the back (facing away from the window) */}
           <path d="M 80 52 C 77 40 84 32 95 33 C 103 33 108 37 109 43 C 103 40 97 40 92 42 C 87 44 84 48 80 52 Z" fill={C.hair} {...stroke} />
+          {season.winter ? <WinterHat christmas={season.star} /> : null}
           {/* ear */}
           <ellipse cx={86} cy={50} rx={3} ry={4.2} fill={C.skin} {...stroke} strokeWidth={1.6} />
           {/* eyes side by side, looking towards the window */}
@@ -388,8 +455,8 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
       ) : null}
       {season.candles > 0 ? <AdventCandles lit={season.candles} night={night} /> : null}
 
-      {/* cup (steams while listening to the radio) */}
-      {playing ? (
+      {/* cup (steams while listening to the radio; in winter always – hot cocoa) */}
+      {playing || season.winter ? (
         <g className="radio-steam">
           <path d="M 133 80 q -3 -4 0 -8 q 3 -4 0 -8" fill="none" stroke={OUT} strokeWidth={1.4} strokeLinecap="round" opacity={0.5} />
           <path d="M 139 81 q -3 -4 0 -8 q 3 -4 0 -8" fill="none" stroke={OUT} strokeWidth={1.4} strokeLinecap="round" opacity={0.5} />

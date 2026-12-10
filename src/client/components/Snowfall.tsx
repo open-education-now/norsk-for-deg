@@ -3,11 +3,11 @@
  * and at the edge), no interaction, hidden with „reduce motion“ (styles.css). Positions fixed per flake (no random
  * jumps on re-render).
  */
-const FLAKES = Array.from({ length: 22 }, (_, i) => {
+const FLAKES = Array.from({ length: 34 }, (_, i) => {
   // spread evenly, with fixed pseudo-random variation
   const r = (n: number): number => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
   return {
-    left: `${(i / 22) * 100 + r(1) * 4}%`,
+    left: `${(i / 34) * 100 + r(1) * 3}%`,
     size: 4 + r(2) * 5,
     duration: 11 + r(3) * 10,
     delay: -r(4) * 20,

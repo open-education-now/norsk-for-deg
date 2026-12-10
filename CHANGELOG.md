@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.1 – 2026-12-10
+
+- **Close the julekalender:** an „X“ in the calendar folds it to a slim bar („Anzeigen“ opens it again; „Türchen {n} wartet auf dich“ while today's door is still closed). The choice is remembered on the device. An opened door can be closed with its own „X“.
+- **More winter in the radio scene:** in the Christmas season the figure wears a red „nisselue“ (Santa hat), from 14 January a knitted bobble hat; plus a striped scarf. Cross-country skis with poles lean against the wall, a snowman stands outside the window, and in winter the cup always steams (hot cocoa).
+- **Denser snowfall** on the overview (34 instead of 22 flakes).
+- Tests: in the HTML version with a fixed clock (10 December midday/evening, 20 January): nisselue/bobble hat, scarf, skis, snowman, snowfall (not in the evening); door closed, calendar folded, still folded after reload, opened again.
+
 ## 0.19.0 – 2026-12-10
 
 Winter design – automatically from 1 December to the end of February by the device date (also offline in the phone app), can be switched off under Settings → „Winterliche Gestaltung“ (per device). With „reduce motion“ nothing moves.
