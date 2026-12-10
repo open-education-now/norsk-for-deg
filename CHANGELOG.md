@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.23.3 – 2026-12-10
+
+- **Flashcards: self-assessment only after a correct answer.** „Wie gut wusstest du es?“ appears only if the typed answer was right (also with a typo or æ/ø/å slip). A wrong or empty answer only shows „falsch“ (or „Keine Antwort eingegeben“) with the solution and two buttons:
+  - **„Wiederholen“** shows the same card again (same step – the counter does not go up); the second try is checked again.
+  - **„Weiter“** rates the card „Nochmal“ (it comes back soon, also in the practice round of the session).
+  After a mistake the card is rated „Nochmal“ even if the second try is right („Richtig im zweiten Versuch!“) – the review schedule stays honest.
+- The input is no longer „optional“: without an answer the card counts as not known; the button says „Prüfen“ as soon as something is typed.
+- Tests: new e2e (HTML version): own word → review session → wrong → no rating, „Wiederholen“ with the same step counter → right on the second try → „Weiter“ → next card right at once → rating shown.
+
+## 0.23.2 – 2026-12-10
+
+- **Fix: „Bitte sehr“ for „vær så god“ marked wrong.** The meaning „bitte sehr (beim Geben/Anbieten)“ was split at the „/“ inside the bracket, so only „bitte sehr (beim Geben“ counted. Notes in brackets are now removed before the meaning is split (flashcards and vocabulary exercises, server and phone app). In addition, notes in brackets in a solution never have to be typed in any exercise („Bitte sehr (beim Geben)“ → „Bitte sehr“ is correct).
+- Tests: unit (`meaningAnswers`, `matchAgainst` with brackets).
+
 ## 0.23.1 – 2026-12-10
 
 - **Phone app without device voices:** the phone app reads aloud only from the Piper recordings; the voices of the phone (on the iPhone the built-in „Nora“) are no longer used. Read-aloud buttons appear only where there is a recording (no button without function); a listening text without recording says so. Settings → „Vorlesestimme“ in the phone app: no voice selection any more – only the note on the recordings, „Alle Aufnahmen speichern“ and „Automatisch vorlesen“. The PC version and the HTML version keep Piper or the device voice as before.

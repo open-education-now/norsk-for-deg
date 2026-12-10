@@ -47,7 +47,12 @@ export function exerciseForLang<E extends Pick<Exercise, 'type' | 'payload' | 's
 
 /** Meanings of a vocabulary item as accepted answers (flashcard Norwegian → native language); in English additionally the English meaning. */
 export function meaningAnswers(meaningDe: string, lang: 'de' | 'en' | undefined): string[] {
-  const split = (m: string) => m.split(/[,;/]/).map((s) => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean).concat([m]);
+  // 0.23.2: remove notes in brackets BEFORE splitting – „bitte sehr (beim Geben/Anbieten)“ was split at the „/“
+  // inside the bracket, so only „bitte sehr (beim Geben“ counted and „Bitte sehr“ was marked wrong
+  const split = (m: string) => {
+    const plain = m.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    return [...new Set([...plain.split(/[,;/]/).map((s) => s.trim()).filter(Boolean), plain, m].filter(Boolean))];
+  };
   const de = split(meaningDe);
   if (lang !== 'en') return de;
   const en = EN_FIXES[meaningDe] ?? EN_LEARNING[meaningDe];

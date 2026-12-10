@@ -16,7 +16,7 @@ import { Alert, Badge, Button, Card, ErrorBlock, Input, insertAtCursor, Kbd, No,
 import { ExerciseInput, type PublicExercise } from '../components/exercises/ExerciseInput.tsx';
 import { Feedback, type Attempt } from '../components/exercises/Feedback.tsx';
 import { ReadingText } from '../components/ReadingText.tsx';
-import { t, tText } from '../i18n/index.ts';
+import { getLang, t, tText } from '../i18n/index.ts';
 
 interface StepSummary {
   index: number;
@@ -381,8 +381,14 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
   const [typed, setTyped] = useState('');
   const [back, setBack] = useState<CardBack | null>(cur.back);
   const [err, setErr] = useState('');
+  // 0.23.3: a wrong (or empty) answer → no self-assessment; „Wiederholen“ shows the same card again (same step,
+  // the counter does not change). After a mistake the card is rated „Nochmal“ – it comes back soon.
+  const [missed, setMissed] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const retryRef = useRef<HTMLButtonElement | null>(null);
   const card = cur.card;
+  const correct = !!back?.check && back.check.kind !== 'none';
+  const canRate = !!back && correct && !missed;
   const reveal = async (): Promise<void> => {
     try {
       setBack(await post<CardBack>(`/api/sessions/${sessionId}/steps/${cur.index}/card-back`, { typed: typed.trim() || null }));
@@ -394,8 +400,18 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
     await act(`steps/${cur.index}/review`, { requestId: requestId(), rating, typed: typed.trim() || null, durationMs: elapsed() });
     await act('advance', { from: cur.index });
   };
+  const retry = (): void => {
+    setMissed(true);
+    setBack(null);
+    setTyped('');
+    setErr('');
+  };
+  // focus on „Wiederholen“ after a wrong answer (Enter = repeat)
   useEffect(() => {
-    if (!back) return;
+    if (back && !correct) retryRef.current?.focus();
+  }, [back, correct]);
+  useEffect(() => {
+    if (!back || !canRate) return;
     const onKey = (e: globalThis.KeyboardEvent): void => {
       if (['1', '2', '3', '4'].includes(e.key) && !(e.target instanceof HTMLInputElement)) void rate(Number(e.key));
     };
@@ -424,7 +440,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
             void reveal();
           }}
         >
-          <label htmlFor="typed" className="text-sm text-forest-soft dark:text-night-muted">{t("Antwort (optional eintippen – aktiver Abruf festigt besser)")}{card.hint ? ` · ${t(card.hint)}` : ''}
+          <label htmlFor="typed" className="text-sm text-forest-soft dark:text-night-muted">{missed ? t("Zweiter Versuch – tippe die Antwort ein.") : t("Antwort eintippen – ohne Eingabe zählt die Karte als nicht gewusst.")}{card.hint ? ` · ${t(card.hint)}` : ''}
           </label>
           <Input
             id="typed"
@@ -443,7 +459,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
             spellCheck={false}
           />
           {card.direction === 'de_no' ? <SpecialChars onInsert={(ch) => insertAtCursor(inputRef.current, typed, ch, setTyped)} /> : null}
-          <Button type="submit">{t("Aufdecken")}</Button>
+          <Button type="submit">{typed.trim() ? t("Prüfen") : t("Aufdecken")}</Button>
         </form>
       ) : (
         <div className="space-y-5 animate-fade-in">
@@ -453,9 +469,11 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
               {back.answer}
             </p>
             {back.check ? (
-              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : t("stimmt nicht überein")}
+              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : t("falsch")}
               </p>
-            ) : null}
+            ) : (
+              <p className="mt-1 text-sm text-danger">{t("Keine Antwort eingegeben – zählt als nicht gewusst.")}</p>
+            )}
           </div>
           {v ? (
             <div className="rounded-xl border border-line p-4 text-sm dark:border-night-line">
@@ -488,6 +506,26 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
               ) : null}
             </div>
           ) : null}
+          {!correct ? (
+            <div className="flex flex-wrap items-center gap-3" data-testid="card-wrong">
+              <Button ref={retryRef} icon={LuRotateCcw} onClick={retry} disabled={busy} data-testid="card-retry">
+                {/* „Wiederholen“ is „Review“ elsewhere in English – here it means trying the same card again */}
+                {getLang() === 'en' ? 'Try again' : 'Wiederholen'}
+              </Button>
+              <Button variant="secondary" icon={LuArrowRight} onClick={() => void rate(1)} loading={busy}>
+                {t("Weiter")}
+              </Button>
+              <p className="w-full text-xs text-forest-soft dark:text-night-muted">{t("„Wiederholen“ zeigt dieselbe Karte noch einmal. Die Karte kommt bald wieder dran.")}</p>
+            </div>
+          ) : missed ? (
+            <div className="space-y-2" data-testid="card-second-try">
+              <p className="text-sm text-success">{t("Richtig im zweiten Versuch! Weil der erste Versuch falsch war, kommt die Karte bald noch einmal.")}</p>
+              <Button icon={LuArrowRight} onClick={() => void rate(1)} loading={busy} autoFocus>
+                {t("Weiter")}
+              </Button>
+            </div>
+          ) : null}
+          {canRate ? (
           <div>
             <p className="mb-2 text-sm font-medium">{t("Wie gut wusstest du es?")}</p>
             {cur.block === 'retry' ? <p className="mb-2 text-xs text-forest-soft dark:text-night-muted">{t('Übungsrunde: Die Karte kam vorhin mit „Nochmal“. Diese Bewertung ändert den Wiederholungsplan nicht mehr.')}</p> : null}
@@ -513,6 +551,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
             </div>
             <p className="mt-2 text-xs text-forest-soft dark:text-night-muted">{t("Intervalle berechnet mit FSRS-5. Ehrliche Bewertung hilft dem Algorithmus.")}</p>
           </div>
+          ) : null}
         </div>
       )}
       {err ? <Alert tone="danger" className="mt-3">{err}</Alert> : null}

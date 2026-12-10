@@ -224,6 +224,8 @@ export function matchAgainst(given: string, accepted: string[], allowTypo: boole
   const g = normalizeAnswer(given);
   if (!g) return { kind: 'none', best: accepted[0] ?? '' };
   for (const a of accepted) if (normalizeAnswer(a) === g) return { kind: 'exact', best: a };
+  // 0.23.2: notes in brackets in a solution („Bitte sehr (beim Geben)“) do not have to be typed
+  for (const a of accepted) if (/\(/.test(a) && normalizeAnswer(a.replace(/\([^)]*\)/g, ' ')) === g) return { kind: 'exact', best: a };
   // ei/en for feminine words: both variants are Bokmål (ei bok = en bok, boka = boken)
   for (const a of accepted) if (feminineEquivalent(normalizeAnswer(a), g)) return { kind: 'exact', best: a };
   for (const a of accepted) {

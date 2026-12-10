@@ -114,3 +114,9 @@ test('Schema rejects inconsistent exercises (UE-03)', () => {
   assert.throws(() => ex({ type: 'cloze', payload: { text: 'Jeg ___ i ___.' }, solution: { blanks: [['bor']] } }));
   assert.throws(() => ex({ type: 'word_order', payload: { tokens: ['a', 'b'] }, solution: { accepted: ['a c'] } }));
 });
+
+test('0.23.2: notes in brackets in the solution do not have to be typed („Bitte sehr (beim Geben)“)', () => {
+  assert.equal(matchAgainst('Bitte sehr', ['Bitte sehr (beim Geben)'], true).kind, 'exact');
+  assert.equal(matchAgainst('bitte sehr', ['Bitte sehr (beim Geben)'], false).kind, 'exact');
+  assert.equal(matchAgainst('Bitte', ['Bitte sehr (beim Geben)'], true).kind, 'none');
+});
