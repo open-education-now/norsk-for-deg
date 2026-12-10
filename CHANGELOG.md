@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.3 – 2026-12-10
+
+- **Red cheek spot removed:** the figure in the radio scene and in the start animation no longer has the red spot on the cheek.
+- **Phone app without your PC (prepared):** new GitHub workflow `.github/workflows/phone-app-pages.yml` builds the phone app on every push to GitHub and publishes it as a static website on GitHub Pages (free for public repositories). The phone opens the address once, adds the app to the home screen and then uses it offline – no PC, no certificate, no Wi-Fi sharing needed. Learning progress stays on the phone. README: new section „Without your PC – from the web“.
+- Checked beforehand: the built phone app works from a sub-address like `/norsk-for-deg/` with a plain file server (no Norsk server): language choice, welcome, lesson, offline storage for exactly this sub-address; with the file server switched off the app reloads completely incl. the lesson already started.
+
 ## 0.17.2 – 2026-12-10
 
 - **Radio scene in the evening:** from 19:00 to 7:00 (device time – the same trigger that already shows the start animation on a dark background) the radio shows an evening scene: night sky with stars, crescent moon and **northern lights** over the mountains, moon reflection in the fjord, a dusky kitchen with a **pendant lamp** and its warm pool of light, and a **candle** on the table. While the radio plays, the northern lights sway gently, the notes rise (light against the night sky) and the cup steams; the candle flickers softly. With „reduce motion“ everything stands still.

@@ -13,7 +13,6 @@ const OUT = '#1f2a26';
 const C = {
   skin: '#F2C7A2',
   hair: '#E7B858',
-  cheek: '#EE9C8C',
   shirt: '#5F8573',
   shirtDark: '#4C6D5E',
   trousers: '#3E5566',
@@ -272,7 +271,6 @@ export function RadioScene({ playing, night = false }: { playing: boolean; /** e
           <path d="M 80 52 C 77 40 84 32 95 33 C 103 33 108 37 109 43 C 103 40 97 40 92 42 C 87 44 84 48 80 52 Z" fill={C.hair} {...stroke} />
           {/* ear */}
           <ellipse cx={86} cy={50} rx={3} ry={4.2} fill={C.skin} {...stroke} strokeWidth={1.6} />
-          <circle cx={104.5} cy={53.5} r={2.3} fill={C.cheek} opacity={0.55} />
           {/* eyes side by side, looking towards the window */}
           <ellipse cx={100.5} cy={47} rx={1.5} ry={2.1} fill={OUT} />
           <ellipse cx={106.2} cy={47} rx={1.4} ry={2.1} fill={OUT} />

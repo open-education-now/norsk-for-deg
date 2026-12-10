@@ -1,0 +1,48 @@
+# Phone app on GitHub Pages (0.17.3): builds the installable phone app (dist/public/app) on every push to main and
+# publishes it as a static website – https://<owner>.github.io/<repository>/ . The app needs no server: learning
+# progress stays on the phone (IndexedDB), no AI tutor, the phone's own voices. Free for public repositories.
+# Requires once: repository Settings → Pages → Source: „GitHub Actions“.
+name: Phone app on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install packages (without test browsers)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Build
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/public/app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

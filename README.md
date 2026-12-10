@@ -13,7 +13,7 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.17.2 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.17.3 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -185,6 +185,14 @@ double-click. Learning progress stays in the browser (IndexedDB) with backup exp
 Norsk is also available as an app for your phone – without an app store, free of charge. It contains lessons,
 exercises, flashcards, listening, reading, grammar and radio, but **no AI tutor** and no Piper voices.
 After installation it runs **without the PC and without internet** (only the radio needs internet).
+
+**Without your PC – from the web (GitHub Pages):** the phone app is a static website and needs no server. The
+GitHub workflow `.github/workflows/phone-app-pages.yml` builds it on every push and publishes it at
+`https://<owner>.github.io/<repository>/` (enable once: repository Settings → Pages → Source „GitHub Actions“).
+Open that address on the phone and continue with step 3 below. Learning progress stays on the phone; nothing is
+sent to GitHub.
+
+**From your PC in the same Wi-Fi:**
 
 1. On the PC run `netzwerk.bat` (phone and PC in the same Wi-Fi). On the iPhone install the certificate once
    (see „Microphone on the phone“) – the app needs an https connection.

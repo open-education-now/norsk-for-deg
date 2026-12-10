@@ -1,6 +1,6 @@
 # Backlog & implementation status
 
-As of 2026-12-10 · version 0.17.2
+As of 2026-12-10 · version 0.17.3
 Legend: ✅ implemented and tested · 🟡 partial / with deviation · ⏳ open (stays in the backlog)
 
 The IDs refer to the original requirements catalogue (German, not part of this repository).

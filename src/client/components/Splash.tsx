@@ -44,7 +44,6 @@ const C = {
   bronze: '#C99A5B',
   horn: '#F3E7CC',
   hornFar: '#DCCCA6',
-  cheek: '#EE9C8C',
 };
 
 // ───────────── Geometry (units: 1/100 of the font size, origin = top left corner of the „g“) ─────────────
@@ -420,7 +419,6 @@ export function Splash() {
                                 <path d="M -24 -30 C -22 -46 -6 -52 8 -48 C 20 -44 24 -32 21 -18 C 19 -14 16 -13 14 -14 C 15 -22 13 -28 6 -31 C -4 -35 -14 -33 -24 -30 Z" fill={C.hair} {...stroke} />
                                 <ellipse cx={9} cy={-21} rx={4.5} ry={6} fill={C.skin} {...stroke} />
                                 <path d="M -23.5 -24 Q -29.5 -19 -24 -15" fill={C.skin} {...stroke} />
-                                <circle cx={-12} cy={-16} r={3.6} fill={C.cheek} opacity={0.55} />
                                 <g ref={part('faceNormal')}>
                                   <g ref={part('eyes')}>
                                     <ellipse cx={-15} cy={-26} rx={2.3} ry={3.2} fill={OUT} />
