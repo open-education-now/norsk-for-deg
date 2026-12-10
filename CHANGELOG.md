@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.2 – 2026-12-10
+
+- **„Übersicht anpassen“ as a window over the page:** on the iPhone the automatic scrolling of 0.20.1 did not bring the panel into view. Now it opens as a dialog over the page – on the phone as a sheet from the bottom, on wide screens centred – so it is visible wherever the page is scrolled. „Fertig“ (always visible at the bottom of the window), Escape or a tap next to the window close it; then the overview shows from the top. The page behind does not scroll while it is open; the focus stays on the button you tapped.
+- Tested in the phone-app build (390 px, touch, English): scrolled to the end, „Arrange overview“ from the hint → window fully visible (55–832 px), arrows work, focus stays on the arrow, „Done“ visible and closes, page at the top, Escape closes, no script errors.
+
 ## 0.20.1 – 2026-12-10
 
 - **„Übersicht anpassen“ scrolls into view:** opened from the hint at the bottom of the page (or the header button), the page now scrolls to the arrange panel and focuses its heading; „Fertig“ goes back to the top of the overview. Smooth scrolling, without animation when motion is reduced.

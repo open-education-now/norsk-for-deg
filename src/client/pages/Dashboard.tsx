@@ -154,22 +154,38 @@ function scrollBehavior(): ScrollBehavior {
   return reduced ? 'auto' : 'smooth';
 }
 
-/** „Übersicht anpassen“: compact list of all cards with up/down and show/hide – easy on the phone too. */
+/**
+ * „Übersicht anpassen“: compact list of all cards with up/down and show/hide – easy on the phone too.
+ * 0.20.2: opens as a dialog over the page (bottom sheet on the phone), so it is visible wherever the page is scrolled –
+ * scrolling to an inline panel did not work reliably on the iPhone.
+ */
 function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout: DashboardLayout; available: DashboardCardId[]; onChange: (l: DashboardLayout) => void; onDone: () => void; onReset: () => void }) {
   const list = layout.order.filter((id) => available.includes(id));
-  // 0.20.1: opened from the bottom of the page (hint) or the header – bring the panel into view and focus its heading
   const heading = useRef<HTMLHeadingElement>(null);
+  // the latest onDone without re-running the effect (otherwise the focus would jump back to the heading on every click)
+  const done = useRef(onDone);
+  done.current = onDone;
+  // focus the heading once, keep the page behind still, Escape closes
   useEffect(() => {
-    const h = heading.current;
-    if (!h) return;
-    h.closest('section')?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    h.focus({ preventScroll: true });
+    heading.current?.focus({ preventScroll: true });
+    const body = document.body.style;
+    const before = body.overflow;
+    body.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') done.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      body.overflow = before;
+      window.removeEventListener('keydown', onKey);
+    };
   }, []);
   return (
-    <Card className="mb-6 scroll-mt-24" data-testid="arrange-panel">
+    <div className="arrange-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onDone(); }}>
+    <Card as="div" className="arrange-sheet" data-testid="arrange-panel" role="dialog" aria-modal="true" aria-labelledby="arrange-title">
       <div className="mb-1 flex items-center gap-2">
         <LuSlidersHorizontal className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-        <h2 ref={heading} tabIndex={-1} className="font-semibold focus:outline-none">{t('Übersicht anpassen')}</h2>
+        <h2 id="arrange-title" ref={heading} tabIndex={-1} className="font-semibold focus:outline-none">{t('Übersicht anpassen')}</h2>
       </div>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Lege mit den Pfeilen fest, was oben steht, und blende aus, was du nicht brauchst. Gilt nur auf diesem Gerät.')}</p>
       <ol className="space-y-2">
@@ -205,11 +221,12 @@ function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout
           );
         })}
       </ol>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="arrange-footer flex flex-wrap gap-2">
         <Button icon={LuCheck} onClick={onDone}>{t('Fertig')}</Button>
         <Button variant="ghost" icon={LuRotateCcw} onClick={onReset}>{t('Standard wiederherstellen')}</Button>
       </div>
     </Card>
+    </div>
   );
 }
 
@@ -246,6 +263,11 @@ export function DashboardPage() {
     }
   };
   // null = back to the default arrangement
+  // „Fertig“: close the dialog and show the overview in its new order from the top
+  const closeArrange = (): void => {
+    setArranging(false);
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  };
   const changeLayout = (l: DashboardLayout | null): void => {
     saveLayout(me.user.id, l);
     setLayout(l ?? normalizeLayout(null));
@@ -436,11 +458,7 @@ export function DashboardPage() {
           layout={layout}
           available={available}
           onChange={changeLayout}
-          onDone={() => {
-            setArranging(false);
-            // back to the top: the overview in its new order
-            window.scrollTo({ top: 0, behavior: scrollBehavior() });
-          }}
+          onDone={closeArrange}
           onReset={() => changeLayout(null)}
         />
       ) : null}
