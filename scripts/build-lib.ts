@@ -1,0 +1,239 @@
+/**
+ * Shared build functions (client bundle, Tailwind CSS, server bundle).
+ * Tailwind v4 is used via the JS API `compile()`; class candidates are
+ * scanned from the client source files (same principle as the Oxide scanner).
+ */
+import { build, context, type BuildOptions } from 'esbuild';
+import { compile } from 'tailwindcss';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import crypto from 'node:crypto';
+
+const root = path.resolve(import.meta.dirname, '..');
+export const outDir = path.join(root, 'dist');
+export const publicOut = path.join(outDir, 'public');
+const require = createRequire(import.meta.url);
+
+function walk(dir: string, exts: string[]): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(p, exts));
+    else if (exts.some((e) => entry.name.endsWith(e))) out.push(p);
+  }
+  return out;
+}
+
+export async function buildCss(): Promise<number> {
+  const css = await compileCss();
+  fs.mkdirSync(publicOut, { recursive: true });
+  fs.writeFileSync(path.join(publicOut, 'app.css'), css);
+  return css.length;
+}
+
+export async function compileCss(): Promise<string> {
+  const twDir = path.dirname(require.resolve('tailwindcss/package.json'));
+  const inputPath = path.join(root, 'src/client/styles.css');
+  const input = fs.readFileSync(inputPath, 'utf8');
+  const compiler = await compile(input, {
+    base: path.dirname(inputPath),
+    loadStylesheet: async (id: string, base: string) => {
+      let file: string;
+      if (id === 'tailwindcss') file = path.join(twDir, 'index.css');
+      else if (id.startsWith('tailwindcss/')) file = path.join(twDir, id.slice('tailwindcss/'.length));
+      else file = path.resolve(base, id);
+      if (!file.endsWith('.css')) file += '.css';
+      return { path: file, base: path.dirname(file), content: fs.readFileSync(file, 'utf8') };
+    },
+    loadModule: async () => {
+      throw new Error('Tailwind-Plugins werden in diesem Build nicht unterstützt');
+    },
+  });
+  const candidates = new Set<string>();
+  for (const file of walk(path.join(root, 'src/client'), ['.tsx', '.ts'])) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/[^\s"'`{}()<>,;=]+/g)) candidates.add(m[0]);
+  }
+  return compiler.build([...candidates]);
+}
+
+export const clientOptions: BuildOptions = {
+  entryPoints: [path.join(root, 'src/client/main.tsx')],
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: ['es2022'],
+  outfile: path.join(publicOut, 'app.js'),
+  jsx: 'automatic',
+  sourcemap: true,
+  minify: true,
+  define: { 'process.env.NODE_ENV': '"production"' },
+  logLevel: 'warning',
+};
+
+export const serverOptions: BuildOptions = {
+  entryPoints: [path.join(root, 'src/server/index.ts')],
+  bundle: true,
+  format: 'esm',
+  platform: 'node',
+  target: ['node22'],
+  outfile: path.join(outDir, 'server.mjs'),
+  sourcemap: true,
+  logLevel: 'warning',
+  banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+};
+
+export function copyStatic(): void {
+  fs.mkdirSync(publicOut, { recursive: true });
+  for (const f of fs.readdirSync(path.join(root, 'public'), { withFileTypes: true })) {
+    // Subfolders (e.g. app-icons for the phone app) are copied by buildMobileApp itself
+    if (f.isFile()) fs.copyFileSync(path.join(root, 'public', f.name), path.join(publicOut, f.name));
+  }
+}
+
+/**
+ * HTML version: a single file with embedded JS and CSS. Runs by
+ * double-click (file://) without a server; data in IndexedDB, no AI.
+ */
+export async function buildStandalone(): Promise<string> {
+  const result = await build({
+    ...clientOptions,
+    entryPoints: [path.join(root, 'src/client/main-local.tsx')],
+    format: 'iife',
+    outfile: undefined,
+    write: false,
+    sourcemap: false,
+  });
+  const js = (result.outputFiles?.[0]?.text ?? '').replace(/<\/script/gi, '<\\/script');
+  const css = (await compileCss()).replace(/<\/style/gi, '<\\/style');
+  const icon = fs.readFileSync(path.join(root, 'public/favicon.svg'), 'utf8').trim();
+  const html = `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Norsk for Deg</title>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}" />
+<style>${css}</style>
+</head>
+<body>
+<noscript>Diese Anwendung benötigt JavaScript.</noscript>
+<div id="root"></div>
+<script>${js}</script>
+</body>
+</html>
+`;
+  const out = path.join(outDir, 'norsk-sprakcoach.html');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(out, html);
+  return out;
+}
+
+/**
+ * Phone app (0.16.0): installable web app under /app/ – the same interface as the HTML version (data on the
+ * device, no AI), with app manifest, app icons and offline storage (service worker). Served by the PC server;
+ * once installed it also runs without the PC and without internet (except the radio).
+ */
+export async function buildMobileApp(): Promise<string> {
+  const appDir = path.join(publicOut, 'app');
+  fs.mkdirSync(appDir, { recursive: true });
+  const result = await build({
+    ...clientOptions,
+    entryPoints: [path.join(root, 'src/client/main-local.tsx')],
+    format: 'iife',
+    outfile: path.join(appDir, 'app.js'),
+    sourcemap: false,
+  });
+  void result;
+  fs.writeFileSync(path.join(appDir, 'app.css'), await compileCss());
+  const iconDir = path.join(root, 'public/app-icons');
+  const icons = fs.existsSync(iconDir) ? fs.readdirSync(iconDir) : [];
+  for (const f of icons) fs.copyFileSync(path.join(iconDir, f), path.join(appDir, f));
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(appDir, 'app.js'))).update(fs.readFileSync(path.join(appDir, 'app.css'))).digest('hex').slice(0, 10);
+  const manifest = {
+    name: 'Norsk for Deg',
+    short_name: 'Norsk',
+    description: 'Norwegisch lernen – Lektionen, Übungen, Karteikarten, Hören und Lesen. Läuft offline auf dem Handy.',
+    lang: 'de',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#F7F6F2',
+    theme_color: '#283B34',
+    icons: [
+      { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+  fs.writeFileSync(path.join(appDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
+  const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`)];
+  // Service worker: store app files on install, afterwards always serve from the cache first (offline).
+  // New version = new cache name → updated on the next start with a connection to the PC.
+  fs.writeFileSync(
+    path.join(appDir, 'sw.js'),
+    `/* Norsk for Deg – offline storage of the phone app (${pkg.version}, ${hash}) */
+const CACHE = 'norsk-app-${pkg.version}-${hash}';
+const FILES = ${JSON.stringify(files)};
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('norsk-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  const url = new URL(req.url);
+  // Only own app files; radio (NRK) and everything else goes straight to the network
+  if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(new URL('./', self.location).pathname)) return;
+  e.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).catch(() => caches.match('./index.html'))),
+  );
+});
+`,
+  );
+  const html = `<!doctype html>
+<html lang="de" data-app="mobile">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#283B34" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Norsk" />
+<title>Norsk for Deg</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+<noscript>Diese App benötigt JavaScript.</noscript>
+<div id="root"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(appDir, 'index.html'), html);
+  return appDir;
+}
+
+export async function buildAll(): Promise<void> {
+  fs.rmSync(outDir, { recursive: true, force: true });
+  copyStatic();
+  await build(clientOptions);
+  const cssSize = await buildCss();
+  await build(serverOptions);
+  const standalone = await buildStandalone();
+  await buildMobileApp();
+  const js = fs.statSync(path.join(publicOut, 'app.js')).size;
+  process.stdout.write(`Build ok: app.js ${(js / 1024).toFixed(0)} KB, app.css ${(cssSize / 1024).toFixed(0)} KB, server.mjs, ${path.basename(standalone)} ${(fs.statSync(standalone).size / 1024).toFixed(0)} KB\n`);
+}
+
+export { context };

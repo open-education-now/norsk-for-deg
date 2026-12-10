@@ -1,0 +1,351 @@
+# Changelog
+
+## 0.16.2 – 2026-12-10
+
+- **Published as open project:** all documentation (README, architecture, decisions, backlog, level standards, changelog), code comments, test names and the example configuration are now in English so that everyone can understand the project. Interface texts (German source keys), learning content and AI prompts stay German by design.
+- **License:** PolyForm Noncommercial 1.0.0 (`LICENSE.md`) – free to use, change and share for noncommercial purposes.
+- **Privacy:** machine-specific notes moved to the untracked `CLAUDE.local.md`; personal names and addresses removed from documents and tests.
+
+## 0.16.1 – 2026-12-09
+
+- **English without German leftovers in the solutions:** solutions with several lines, labels („Präsens: …“) and word pairs („ost – …“) are now translated piece by piece; 57 texts the machine translation could not handle were translated by hand (`i18n/en-korrekturen.ts`), fixing some wrong translations along the way (e.g. „elleve = student“ → „eleven“).
+- **Translating into English instead of German:** in English the 22 „Übersetze ins Deutsche“ exercises say „Translate into English“ and expect an English answer (hand-written solutions in `content/english-answers.ts`); solution and solution sentence then show English. In German everything stays as before. Flashcards say „Norwegian → English“ in English, and a typed English meaning counts as correct. AI-generated exercises of this type have their solutions in the interface language. More machine translation errors fixed: „Guten Morgen“ and „Girokonto“ were still in the English text, two reading texts ended with garbage characters.
+- **„Previous exercise“:** within an exercise you can browse back to exercises already done (view only, with answer and solution) and continue with „back to the current exercise“.
+- **„Repeat“ only after the lesson is completed:** anyone who started but did not finish a lesson sees „continue (n open)“ instead of „repeat“. „Repeat“ only appears for a completed lesson with wrongly answered or open exercises.
+- **The tutor recognises the matching lesson:** it now knows the lesson list with status. If the topic belongs to a locked lesson, it points to the learning path (button „go to learning path“). Before the placement test or first lesson the button leads to the matching free lesson. Otherwise „matching exercise“ creates **10 new AI exercises on exactly this topic** and starts them. The server checks the unlock state.
+- **Grammar: 10 new exercises every time:** „practise“ lets the AI create 10 new exercises on the topic at every start (main model, checks as before). The button „generate 4 exercises“ was removed. Without AI (HTML version, phone app) the existing exercises are used.
+- **No more multiple-choice tasks with two correct answers:** all 214 multiple-choice and 77 cloze tasks with a word bank reviewed. 17 tasks where a second answer would also have been correct were made unambiguous, e.g. „Kaffe ___ te?“ („og“ also worked, now with the context „you offer a choice“), „Jeg vil ___ ha en kaffe“ („også“), „Hva ___ du?“ („er“/„har“), „Til nye innvandrere ___ jeg å si“ („liker“), the particles „nok“/„jo“ („vel“ also fitted), „Norsk“ at the start of a sentence, kj/sj pronunciation. The AI gets the rule „exactly one option correct, every other clearly wrong“ for its own exercises (CONTENT_VERSION 12).
+- **Notice „time to review today“:** the first time the app is opened on a day with due words, the overview shows a notice with a „review vocabulary“ button – once per day.
+
+## 0.16.0 – 2026-12-09
+
+- **Phone app:** Norsk can be installed on the phone as an app – free, without an app store. On the phone open `https://<PC address>:3443/app/`, then „Add to Home Screen“ (iPhone) or „Install app“ (Android). Own app icon (mountain and sun), starts full screen, iPhone safe areas (notch, home bar) respected. After the first opening the app runs **without PC and without internet**: lessons, exercises, flashcards, listening, reading, grammar, radio (that needs internet). Without AI tutor and Piper (read-aloud with the phone voices); learning progress on the phone with backup via settings. Instructions under Settings → „Als App aufs Handy“ (with the matching addresses) and in the README.
+- **Without AI no AI tutor in the menu:** in the phone app and the HTML version the menu entry „AI tutor“ is missing; the bottom bar shows „listening“ instead. Texts in the app speak of „phone app“ instead of „HTML version“.
+- **Bug fixed:** the spacing to the iPhone home bar in the bottom bar was never generated (the build step could not read values with brackets) – now fixed rules, also at the top for the notch.
+
+## 0.15.7 – 2026-12-09
+
+- **Voices switch automatically – matching name and gender:** all ten nvcc voices are now included (five female, five male, plus „Talesyntese“). Every person in a dialogue gets their own voice matching the first name – and keeps it: Kari sounds the same in every dialogue, Silje different, Knut different again. Two people in the same dialogue never share a voice as long as there are enough matching voices. If a device voice is chosen (e.g. Nora), the device voices come first and Piper only fills in.
+
+## 0.15.6 – 2026-12-09
+
+- **Pause in listening no longer skips ahead:** the stop/pause button in listening exercises only ended the current line, then the dialogue continued with the next one. Now every stop ends the whole dialogue.
+- **The speaker button stops on the second click** (before, reading started again from the beginning); while reading it shows a stop icon.
+- **Back button** on every page except the overview: goes back one page, without history (e.g. link opened directly) to the parent page. Replaces the single links „← learning path“ and „← grammar“.
+- **The tutor no longer mixes languages in one sentence:** a quoted sentence like „Ja, ich kann hjelpe deg.“ is detected and the answer repaired once; the instructions to the AI explicitly forbid it.
+
+## 0.15.5 – 2026-12-09
+
+- **Piper with female and male voices:** besides „Talesyntese“ (male) `scripts/setup-stimmen.ps1` now downloads „nvcc“ (rhasspy/piper-voices, CC0, Språkbanken) instead of the second male voice „Vox“. nvcc contains 10 speakers in one file; measured by pitch, 5 are female (≈ 180–232 Hz) and 5 male (≈ 103–126 Hz). The app offers **female (Nvcc)** (default), **male (Talesyntese)**, female 2 and male 2 – in dialogues female roles (Kari, Silje …) automatically get the female voice, male roles (Knut, Ola …) the male voice. Installed and checked on the PC.
+- **Selectable read-aloud voice:** under Settings → read-aloud voice the Piper voices can be chosen (applies to this device).
+
+## 0.15.4 – 2026-12-09
+
+- **Radio as a playful scene:** the figure from the intro sits at the kitchen table and looks out of the window at snow-covered mountains and a fjord. On the table are a cup and the radio, the Viking helmet lies on the window sill. While the station plays, the head bobs slightly, the figure smiles, the cup steams and notes rise from the radio (no animation with „reduce motion“). A click on the picture starts or stops the station.
+- **Whole sentence in the solutions:** after every answer (also a correct one) the complete Norwegian sentence of the solution is shown – gaps filled, word order arranged, mistakes corrected, for listening comprehension the whole dialogue line by line – with the translation below and a read-aloud button. **Every word is clickable** and shows meaning and forms as in reading. 211 translations of the solution sentences were created by machine (local model, marked), also in English.
+- **The tutor only sets exercises after the placement test or the first lesson:** before that it answers and explains, but when asked for exercises it refers to the first lesson or the placement test; exercise suggestions are not shown until then. This does not apply in the study session.
+- **The tutor really uses „du“:** if the AI writes about you in the third person („Die Lernende hat …“, „the learner“), the answer is repaired automatically; the instructions to the AI are more explicit.
+- **Listening exercises with distributed voices:** the dialogues in the listening comprehension exercises used to be read as continuous text with one voice. Now they are stored with names and played line by line with female or male voices (content version 10).
+- **Duplicate exercises checked and fixed:** three grammar exercises were identical to lesson exercises and could appear twice in a mixed session. They now have their own sentences (content version 11). In addition the planner never puts two exercises with the same content (same solution sentence or same question) into the same session – also for future content and AI exercises. Report: `npm run content:duplicates`.
+- Tests: solution sentence and translation (cloze, listening dialogue, translation, personalised), no duplicate exercises in content and sessions, tutor without exercises before placement/lesson (test AI), third person, UI tests adjusted.
+
+## 0.15.3 – 2026-12-09
+
+- **Bug fixed: sentences with your name stayed German in English** (e.g. „Hallo! Ich heiße Laura.“). The server inserts the name in a normalised form („laura“ → „Laura“), but the app looked up the translation with the spelling from the profile. Now it uses the same form as the server and also detects the name directly in the sentence.
+- **Translation review list:** `npm run uebersetzung:pruefen` creates `docs/uebersetzung-pruefung.csv` (Excel): all 2,759 German learning texts with location, German, English, status and a column „Korrektur (Englisch)“.
+- **Taking over own corrections:** fill in the column „Korrektur (Englisch)“, save, then run `npm run uebersetzung:uebernehmen` and restart. Corrections are stored in `src/client/i18n/en-korrekturen.ts`, take precedence over the machine translation and are never overwritten. Works with „CSV UTF-8“ and normal Excel CSV.
+
+## 0.15.2 – 2026-12-07
+
+- **English without German leftovers:** the English version is now meant for people without German. German example sentences and comparison words in „…“ are translated too („Wie hast du es?“ → „How do you have it?“, „Tschüss“ → „bye“), comparisons with German sounds or words are rephrased for English speakers. Norwegian stays unchanged – the app recognises it by the vocabulary of the content. Purely Norwegian texts (e.g. „spise → spiste“) are no longer touched. Now 2,729 of 2,759 German texts are English; 30 stay German for now.
+- **Female and male voices in dialogues:** speakers get a voice matching their first name (Kari, Silje → female voice; Knut, Ola → male voice) as far as the device has both. Recognised are e.g. Nora/Henrik (iPhone), Pernille/Iselin/Finn (Edge), Jon (Windows); device voices and Piper can be mixed. If a matching voice is missing, the available one speaks with a clearly changed pitch – and „listening“ as well as the settings explain how to add the missing voice for free.
+- **Reading texts read aloud as dialogue:** reading texts with speakers have a „read dialogue aloud“ button with distributed voices.
+- Tests: detection of Norwegian/German in „…“, no German leftovers in the English version, voice distribution by gender, dialogue plays line by line.
+
+## 0.15.1 – 2026-12-07
+
+- **`setup-ki.bat` keeps your model:** the script used to write `AI_MODEL=gemma3:12b` into `.env` on every run and thereby undid the switch to Gemma 4. Now a self-chosen main model stays if it is installed in Ollama.
+
+## 0.15.0 – 2026-12-07
+
+Implementation of user feedback.
+
+- **Lesson page instead of an instant start:** „start lesson“ opens the lesson page; the button **„exercises“** starts the exercises without showing the introduction again. For started lessons: **„repeat (n)“** only takes open and wrongly answered exercises, **„start from the beginning“** the whole lesson. Within a session no exercise appears twice any more.
+- **„Practise mistakes“** no longer plans a new lesson.
+- **Grammar hint after the lesson:** if a grammar topic belongs to the lesson, the completion suggests practising it before the next lesson.
+- **AI recommendation** no longer claims a lesson is finished when it is not (checked sentence by sentence, otherwise repaired once).
+- **The tutor writes live:** answers appear word by word (AI tutor and tutor in the study session). If a model server provides no stream, the answer arrives in one piece as before.
+- **Clearer exercises:** every exercise shows „how it works“ with short instructions for the exercise type. Questions about the reading text show the reading text directly above the question.
+- **Clearer layout:** learning path, grammar, reading and listening are **collapsible** by level – only your current level is open; the device remembers what you open or close. With progress per level. **Filters and sorting** in learning path, grammar, speaking and vocabulary.
+- **Start page:** a motivating sentence from your real data and **„how your plan is made“** – explains with your numbers where „learn today“ takes its exercises from.
+- **Norwegian radio** under „learn today“: NRK P2, Alltid Nyheter, P1, P3 and Klassisk live (official NRK stream, only on click, the app stores nothing).
+- **ei/en graded correctly:** feminine words may also be masculine in Bokmål (*ei bok = en bok, boka = boken, boka mi = boken min*). This now applies to all typed answers and cloze texts; the tutor no longer „corrects“ it.
+- **Two voices in a dialogue** even if the device has only one Norwegian voice: people sound clearly higher or lower.
+- **Read aloud automatically** (Settings → read-aloud voice, only this device, off by default).
+- **Grammar ↔ lessons linked:** grammar pages show „in these lessons“ and „related topics“; new button **„go deeper with the tutor“**.
+- **English everywhere:** with the English interface learning content now also appears in English – lesson texts, grammar explanations, exercise instructions and explanations, vocabulary meanings, translations of reading and listening texts (2,633 texts). **Machine-translated** with the local model, not checked by a native speaker. Regenerate: `npx tsx scripts/uebersetzen.ts`.
+- **AI model:** comparison Gemma 3 12B ↔ Gemma 4 12B with real tasks (`scripts/modellvergleich.ts`, report `docs/modellvergleich.md`): both 18/18 successful, Gemma 4 corrects more accurately and explained grammar correctly where Gemma 3 was wrong twice. With Ollama the „thinking“ of thinking models is switched off – otherwise Gemma 4 cut its answers short.
+- Tests: new among others for ei/en equivalence, tutor correction filter, English learning content, streaming (adapter and app), repeat/start over, „practise mistakes“, reading text for reading questions, false „finished“ claims of the AI.
+
+## 0.14.4 – 2026-12-04
+
+- **https on its own port 3443:** port 3000 is plain http again as before 0.14.0; https for the microphone runs on its own port (`HTTPS_PORT`, default 3443). `netzwerk.bat` opens both ports in the firewall (local network only) and shows the addresses. The trigger was that the iPhone could no longer reach Norsk – **the actual cause was the PC's Wi-Fi connection** (after reconnecting it worked again). The separation of ports stays anyway: browsers that try an address encrypted first no longer end up at a not yet trusted certificate.
+- **Tip for „the phone cannot reach Norsk“:** check on the PC whether Norsk answers under the Wi-Fi address; if it does and still nothing arrives from the phone, disconnect the PC from the Wi-Fi once and reconnect.
+
+## 0.14.3 – 2026-12-04
+
+- **Filters in the error journal:** status (open, resolved, dismissed, all), topic and error type, source (exercise, AI tutor, writing), period (7/30/90 days) and a search field for word, correction and explanation. Display „x of y entries“ and „reset filters“. „Targeted practice“ takes the most frequent open error types of the current selection. Also in the HTML version.
+
+## 0.14.2 – 2026-12-04
+
+- **Dialogues in reading texts with names:** the six conversation texts now show on every line who is speaking – name on the left in colour, text next to it; every person has their own colour. The translation is structured the same way. Short stage directions are in italics, longer narrative paragraphs in normal style. The names are left out when reading aloud. Applies on the lesson page, under „reading“, in the study session, in the placement test and for own texts in the format „Name: text“.
+- **Menu:** the group headings (learn, practise, apply, evaluate) are now larger, bold and in the accent colour, with a fine divider and more spacing between the groups. For screen readers they are now real headings.
+
+## 0.14.1 – 2026-12-04
+
+- **Consent for speech recognition completed:** the notice now also names Apple – on the iPhone all browsers use Apple's speech recognition, so the recording usually goes to Apple (in Chrome to Google, in Edge to Microsoft). Plus a tip on how to switch off „Improve Siri & Dictation“ on the iPhone. Because the old text was incomplete, consent is **asked once again**. Norsk itself still stores no recordings, only the recognised text.
+
+## 0.14.0 – 2026-12-04
+
+- **Microphone on the iPhone:** in network mode (`netzwerk.bat`) Norsk now additionally offers an encrypted connection (https) – browsers only allow the microphone that way. For this Norsk creates its own certificate only for the home network at start (with the OpenSSL from Git for Windows, no new software). It is only valid for private network addresses. Once on the iPhone open `http://<PC address>:3000/zertifikat.crt`, install it and trust it (instructions in the README and in `netzwerk.bat`).
+- **„Again“ repeats immediately:** a card you rate „Again“ comes back at the end of the same session (at most 5 per session). This practice round does not change the review schedule a second time.
+- **Shorten with your own number of minutes:** „shorten“ now asks how many minutes should remain (instead of a fixed approx. 5).
+- **CSV import in the dictionary:** word lists from Excel (Norwegian; German – with or without header, semicolon/comma/tab) or from the own CSV export. „en bil“ is recognised as a noun, „å lese“ as a verb. Existing words are only linked, not created twice; faulty rows are reported. Also in the HTML version.
+- **Synonyms and antonyms** for 83 words (e.g. „stor – liten“, „å kjøpe – å selge“) in the dictionary and on the back of the flashcards.
+- **Specialist vocabulary for your job** (with AI): in the dictionary under „specialist vocabulary“ the AI suggests 15 terms from your working day; you choose, only then is it saved – under the topic „Fachwortschatz: <job>“ with flashcards. Already known words are marked.
+- **More Norwegian with increasing level:** new tutor language „automatic by level“ – up to A2 explanations in your language, at B1 bilingual, from B2 Norwegian. Anyone who chose a fixed language keeps it. The AI now estimates your level from the learning path.
+- **Three new lessons:** *Barnehage og skole* (B1: kindergarten, school system, parent meetings), *Arbeidsliv og rettigheter* (B2: contract, working hours, overtime, holiday pay, union, dismissal), *Dialekter og målformer* (C1: dialect features, Bokmål/Nynorsk). Now 38 lessons, 839 words, 464 lesson exercises.
+- Database: migration 9 (synonyms/antonyms) and 10 (automatic tutor language) – run automatically at start, the daily backup is created before.
+- Tests: new for https/certificate, „Again“ round (server and HTML version), CSV import, synonyms, specialist vocabulary (test AI), automatic tutor language, UI test for CSV import and shorten.
+
+## 0.13.0 – 2026-12-03
+
+- **Competence check (DID-05):** three days after completing a lesson, four exercises from that lesson come back in the mixed session („learn today“) – automatically graded types. From 3 of 4 correct the lesson counts as **„consolidated“** (badge in the learning path), otherwise the check comes back two days later. Lessons already completed automatically get a date on update; lessons skipped via placement do not. Also in the HTML version.
+- **Tutor in the study session (UX-05):** the button „ask the tutor“ opens a sidebar on the right (at the bottom on phones). The tutor knows the current exercise. **Before your answer it does not reveal the solution** – it gives hints and another example; if it names it anyway, the answer is repaired once. After answering or „show solution“ it may explain it. Only with AI set up.
+- **Five new lessons** (one at the end of each level): *Været og klærne* (A1, weather & clothing), *I banken* (A2, account, bills, recognising fraud), *Helsevesenet* (B1, GP, out-of-hours service 116 117 / 113, co-payment, exemption card, patient rights), *Politikk og samfunn* (B2, elections, parties, democracy), *Debatt og argumentasjon* (C1, reasoning, objections, recognising straw men). Together 125 new words, 65 exercises, 5 reading texts. Now 35 lessons, 766 words.
+- **Next lesson:** anyone who is already further along is not sent back to the new lessons of earlier levels – the lesson after the last completed one is suggested. Reading texts are readable for all unlocked lessons.
+- **Review documents for native speakers:** `npm run content:review` creates `docs/inhalte-pruefung.md` (checklist, all Norwegian texts, words, exercises with solutions) and `docs/inhalte-pruefung.csv` (opens in Excel).
+- **HTML version:** example sentences and exercises now also use the display name instead of „Maxim“ there.
+- **AI learning recommendation more robust:** unknown or too many focus areas and „odd“ minute values from the model no longer make the answer invalid.
+- **Tests:** the two Piper tests with a test double now also run on Windows. Playwright browser installed; four UI tests that had been outdated since the menu rework (0.12.0) adjusted. New: competence check, tutor in the session, rule for the next lesson.
+
+## 0.12.4 – 2026-12-03
+
+- **Piper removed again** (on request): program and voices (`tools/piper`, 159 MB) as well as the speech cache deleted. The code for Piper and `scripts/setup-stimmen.ps1` stay in case Piper is wanted again later.
+
+## 0.12.3 – 2026-12-03
+
+- **Read-aloud voice selectable – per device:** under Settings → read-aloud voice there is „automatic – Piper from the PC“ or any Norwegian voice of the device, e.g. the female voice „Nora“ on the iPhone. The choice applies only to the respective device. With „preview“ the voice can be listened to first. In dialogues the chosen voice speaks first, a second device voice takes the other person.
+- If the chosen voice does not exist (any more) on the device, Piper reads again – never silence.
+- Settings: the jump links no longer run under the moon button and flag.
+
+## 0.12.2 – 2026-12-03
+
+- **Piper voices set up:** Piper and the voices „Talesyntese“ and „nb_NO-vox“ run on the PC. The voice „Talesyntese“ aborted with this Piper version because its phoneme list contains diphthongs as single entries; `scripts/setup-stimmen.ps1` now cleans the list automatically (the original is kept as `.orig`).
+
+## 0.12.1 – 2026-12-03
+
+- **Splash animation – pixel bug fixed:** the flag had a square shadow behind the rounded corners; dark pixels flashed at the corners. The shadow now follows the round shape.
+- **The Viking helmet lies on the „g“:** it drops gently onto the letter and stays there. The figure crouches, takes it from the „g“ and puts it on.
+- **Background by time of day:** white during the day, dark from 7 pm to 7 am – by the device time, independent of the app colour scheme.
+
+## 0.12.0 – 2026-12-03
+
+- **Contrast:** corrections („wrong → right“), error messages and check marks are now easily readable in dark mode (before 2.3 : 1, now over 7 : 1). Input fields, select lists and time buttons have clearly visible borders in both modes. Smallest font now 12 pixels.
+- **Menu re-sorted and grouped:** learn (overview, learning path) · practise (vocabulary, grammar, reading, listening, speaking, writing) · apply (AI tutor, Norway) · evaluate (progress, error journal). Settings at the bottom next to „sign out“.
+- **Counters in the menu:** due cards for vocabulary, open mistakes for the error journal (which now has its own menu entry).
+- **Phone:** bottom bar with overview, learning path, AI tutor, vocabulary and „more“ (opens the whole menu). Menu items at least 44 pixels high. In the study session the header is one line, the „check“ button stays visible at the bottom for long exercises.
+- **Light/dark button** at the top right next to the flag.
+- **Settings:** jump links at the top.
+
+## 0.11.1 – 2026-12-03
+
+- **The AI always uses your current display name:** every AI request gets the name fresh from your profile. If you change your name in the settings, the new one applies from the next message, even in the middle of a conversation.
+- Without a display name the AI uses your user name.
+- Example sentences and exercises („Jeg heter …“) now contain the complete display name (before only the first word).
+
+## 0.11.0 – 2026-12-03
+
+- **The AI always uses „du“** – also in German translations in role plays. If the model uses the formal form anyway, it is asked once to repair it.
+- **„Review conversation“** addresses you directly: „You have …“ instead of „The learner has …“.
+- **Norwegian names:** the AI uses classic Norwegian names for invented people (Kari, Ola, Ingrid, Lars …) and addresses you with your display name. In the learning content German names were replaced by Norwegian ones. Where you yourself are meant in exercises and examples („Jeg heter …“), your display name now appears – also in the accepted solutions.
+- **Writing feedback only grades your text:** no more invented model solution appearing as a „correction“ of your sentence. If a text does not fit the task at all, there is a friendly hint and no error journal entries. The feedback also often failed on scores (e.g. „4/5“) – fixed.
+- **AI grammar exercises are rejected less often:** common format mistakes are fixed automatically; whatever still does not fit, the AI repairs once. In a test with Gemma 3: 19 of 20 exercises published.
+- **Dictionary:** every entry in „my dictionary“ can be removed with confirmation.
+- **Error journal grouped by topic:** words & spelling, nouns & adjectives, verbs, sentence structure, pronouns & small words, numbers & time.
+- **Clearer terms:** grammar topics and error types in plain language with the technical term in brackets.
+- **Placement test/exercises:** cloze texts say exactly what to do; two misleading questions rephrased.
+- **English:** remaining German labels translated. On the English interface mixed German-English AI explanations are also repaired.
+
+## 0.10.3 – 2026-12-02
+
+- **More headings in English:** grammar topics and categories, vocabulary topics, topic worlds under „Norway“, listening situations, speaking exercises and conversation exercises as well as the small heading above every exercise. The grammar search also finds topics by their English heading.
+- Test extended: each of these headings needs an English version.
+
+## 0.10.2 – 2026-12-02
+
+- **Lesson headings in English:** with the English interface topic, subtitle and learning goals of every lesson as well as title and description of the levels appear in English. The topics of the listening texts are translated too.
+- New test: every lesson and every level needs an English heading.
+
+## 0.10.1 – 2026-12-02
+
+- **The AI tutor speaks the interface language:** if the app is set to English, the tutor explains in English – answers, corrections, exercise suggestions. In bilingual mode „In English:“ follows the Norwegian instead of „Auf Deutsch:“. Role plays and speaking exercises also translate and help in English.
+- Also applies to the other AI functions: conversation review, writing feedback, AI re-grading of translations, learning recommendation, text analysis and word explanation in reading.
+- If the AI answers in the wrong language, it is asked once to repair it (now also for English).
+
+## 0.10.0 – 2026-12-02
+
+- **Language selection German/English:** a flag at the top right shows the current interface language. A click switches the language – on the sign-in page, on all pages and on the phone next to the menu button.
+- All menus, buttons, headings, hints and messages are translated, also error messages and notes from the server. Dates and numbers appear in the matching format.
+- **Default language in the settings:** applies at start and after every sign-in; the flag switches for the current session.
+- New database column for the default language (migration 7, runs automatically at start). The HTML version stores it in the browser.
+- New test checks that every fixed interface text has an English translation.
+
+## 0.9.3 – 2026-12-02
+
+- Start screen: the Norwegian flag is now shown at the top instead of the mountain logo (centred, swings in gently). The second flag below the lettering was removed. Sidebar, sign-in page and browser icon still show the mountain.
+
+## 0.9.2 – 2026-12-02
+
+- Splash animation: the Norwegian flag is now exactly centred below the logo (centre of the screen).
+
+## 0.9.1 – 2026-12-02
+
+- Splash animation: the figure now fades in briefly to the right of the helmet and only walks a few steps (instead of coming from the edge of the screen).
+- The Viking helmet is drawn in the same three-quarter view as the figure (looking left).
+
+## 0.9.0 – 2026-12-02
+
+- **Splash animation with a comic scene:** after the lettering a Viking helmet fades in above the „g“ of „Deg“. At the same time a comic figure in a Norwegian sweater comes in from the right, slows down (small dust cloud), grabs the helmet, puts it on and beams; stars sparkle briefly above the helmet.
+- The figure is moved by code: the steps follow the distance covered (no sliding feet), arms and legs swing in opposition, the knee bends when swinging forward, the steps get smaller when slowing down. The arm reaches exactly to the helmet with a shoulder-elbow calculation.
+- **Norwegian flag** (correct proportions 22 : 16) instead of the line below the lettering.
+- Larger lettering in the animation; the scene adapts to phone and PC. Total duration about 5–7 seconds, can still be skipped by click or key, once per session and off with reduced motion.
+
+## 0.8.0 – 2026-12-02
+
+- **New product name: „Norsk for Deg“** (formerly „Norsk – Min språkcoach“). Technical names (folder, package name, file `norsk-sprakcoach.html`, database) stay unchanged so that nothing breaks.
+- **Subtle splash animation:** logo and lettering „Norsk for Deg“ fade in letter by letter. The app loads in the background meanwhile; a click or key press skips the animation. It appears only once per browser session and is skipped with „reduce animations“.
+- Browser tests run with reduced motion (without splash animation).
+- App files are no longer cached in the browser for 5 minutes: after an update the new interface appears immediately.
+
+## 0.7.0 – 2026-12-02
+
+- **More content per lesson, aligned with public standards** (CEFR Companion Volume 2020, Norwegian curriculum „Læreplan i norsk for voksne innvandrere“ 2021, Cambridge guided learning hours, Milton & Alexiou 2009). Target values and sources: `docs/NIVEAUSTANDARDS.md`, values in `src/content/standards.ts`.
+- **Every lesson now has a reading text** (before 21 of 30), with a suitable length per level: A0 29–42, A1 65–81, A2 120–129, B1 203–213, B2 307–318, C1 416–427 words.
+- **Vocabulary 383 → 641** words/phrases, all with forms and meaning.
+- **Lesson exercises 287 → 360** (at least 12 per lesson), including more questions about the reading text. New exercises are appended at the end – the numbers of existing exercises and thus your progress stay valid.
+- New test `tests/unit/content-levels.test.ts` checks the target values for every lesson; content version 5.
+
+## 0.6.1 – 2026-12-02
+
+- Placement test with **reading and listening**: each level includes a listening exercise, from A1 also a reading exercise – the reading text is shown directly above the question. So every exercise contains all information needed to answer.
+- Listening exercises can be skipped with „I can't listen right now“; they then do not count.
+- Tests check for all levels that reading and listening exercises bring their additional information.
+
+## 0.6.0 – 2026-12-02
+
+- **Welcome flow** on first start: name, goal, target level, job, interests, daily goal and prior knowledge in four short steps (can be skipped, everything can be changed later in the settings).
+- **Placement test** (DID-05): level by level 5 automatically gradable exercises from different lessons, without solutions during the test, „I don't know“ instead of guessing. From 4 of 5 correct it continues. The result marks lessons up to the level reached as „skipped via placement“ (without flashcards) and can be undone in the settings.
+- **Daily goal and streak** on the overview – all from real learning data.
+- **Focus mode**: study session, placement test and welcome flow run without the sidebar.
+- HTML version: all new functions there as well (same logic from `src/domain/streak.ts` and `src/domain/placement.ts`).
+- Database migration 6 (`placement_tests`, daily goal, welcome status, „skipped“ marker).
+- The daily backup now runs **before** the database migrations so that the state from before an update is kept.
+
+## 0.5.2 – 2026-12-02
+
+- `setup-stimmen.bat` removed (on request). Speech output uses the browser voices; Piper can still optionally be set up via `scripts/setup-stimmen.ps1`.
+
+## 0.5.1 – 2026-12-02
+
+- **Automatic backup:** at start the server creates a copy of the database once per day in `data/backups/auto-YYYY-MM-DD.db` and keeps the last 7 (`BACKUP_KEEP`, 0 = off). If the backup fails, Norsk starts anyway.
+- **Multiple choice:** the digits 1–4 now really choose an answer, Enter checks. After checking the correct answer is marked green and a wrong choice red.
+- Multiple-choice and word-pair exercises no longer have „my answer was correct“ – the solution is unambiguous there.
+- Cleaned up; version history imported as a Git repository.
+
+## 0.5.0 – 2026-12-01
+
+- Speech output with open-source voices on your own PC: Piper and two Norwegian Bokmål voices. The server generates the audio files (with cache), every device plays them – also iPhones without a Norwegian voice.
+- Dialogues: two people, two voices. The speed is implemented by Piper.
+- Byte-range support for audio (Safari/iPhone), access only when signed in, no texts in logs.
+
+## 0.4.5 – 2026-12-01
+
+- Listening: the speech speed now only applies to the current dialogue or exercise.
+
+## 0.4.4 – 2026-12-01
+
+- Tutor and role plays: corrections only apply to the newest message. Old mistakes from the history or the error journal are no longer shown again or written twice into the error journal (server-side filter + clearer rule in the prompt).
+- Highlighting: terms in „…“ (mostly Norwegian) are marked in colour, key statements in bold (**…**), hints like „Achtung:“, „Merke:“, „Tipp:“ as labels.
+- All 30 lessons: around 60 key rules marked as important statements (CONTENT_VERSION 4).
+
+## 0.4.3 – 2026-12-01
+
+- Role plays and speaking scenarios: the tutor now opens the exercise itself with the first sentence in its role. The scenario is in the system prompt for every answer; role text, translation and help are separate fields.
+- In voice mode only the Norwegian role text is read aloud in exercises. The microphone is preset to Norwegian in exercises.
+
+## 0.4.2 – 2026-12-01
+
+- `netzwerk.bat`: share Norsk with other devices in the Wi-Fi/hotspot or stop sharing (HOST in `.env`, firewall rule for the local subnet only, hint about blocking Node.js rules).
+- With `HOST=0.0.0.0` the server shows the addresses for other devices at start.
+
+## 0.4.1 – 2026-12-01
+
+- Tutor: for the microphone you now choose „I speak: German / Norwegian“ (default German, the choice is remembered in the browser).
+
+## 0.4.0
+
+- **Listening** (H-01) complete: 13 dialogues A0–C1 with speech output, different voices/pitches per speaker, speed, sentence repetition, transcript and translation, comprehension questions and dictations. New exercise type **dictation**.
+- **Speaking** (S-01, S-02, KI-04) complete: browser speech recognition (Norwegian) only after explicit consent, can be withdrawn; 9 repeat-aloud sets with the new exercise type **repeat aloud** (grades recognised words, no pronunciation score); 8 speaking scenarios with the AI tutor. Tutor with microphone button and a voice mode that can be switched off.
+- **Reading** (L-01) complete: all lesson reading texts, **clickable words** (base form, meaning, forms; adding to the vocabulary), AI explanation in the sentence context, **importing own texts** with AI sentence translation, summary, level estimate and comprehension questions.
+- Migration 4: `exercises.practice_id`, table `user_texts`. Content version 3. `Permissions-Policy` only allows the microphone for the own page.
+- No more areas marked „planned“ or „partial“.
+
+## 0.3.0
+
+- **Content A2 to C1** (content version 2): 18 new lessons. In total 30 lessons, 383 words/phrases, 22 grammar topics, 308 exercises. Existing progress is kept.
+- 8 new grammar topics: preterite, reflexive verbs, comparison, future, relative clauses, passive, reported speech, hypothetical sentences.
+- **Norway** is no longer a placeholder: five topic worlds with matching lessons, phrases, role plays, writing tasks and specialist vocabulary from one's own job (NO-03). Factual questions only as references to official sources (NO-04).
+- Writing training: 7 more task suggestions.
+- Tests: every seed exercise is automatically checked with its model solution; E2E for the Norway page.
+
+## 0.2.1
+
+- New: **user management** for admins (settings). The first account is admin (migration 3).
+- New: **`benutzer.bat`** – manage users without signing in; plus `npm run users`, `user:password`, `user:admin`, `user:delete`.
+- AI prompts with a preceding analysis field („check first, then answer“): in a test with Gemma 3 12B 3/3 instead of 1/3 correct corrections.
+- Default model for Ollama is now **Gemma 3** (12B/4B) instead of Borealis: Borealis only answered in Norwegian. `setup-ki.bat` downloads Gemma 3 and removes Borealis.
+- New: „tutor language“ (German / bilingual / practise Norwegian); migration 2.
+- AI explanations in German: language rule at the end of all prompts; Norwegian explanations are detected (`src/domain/language.ts`) and repaired once.
+- Fixed: blank page in the AI tutor after the first answer (useEffect returned the Promise of `scrollIntoView()` as cleanup function).
+- Lint rule against useEffect with an expression body, E2E test `tests/e2e/tutor.test.ts` with a local mock model server.
+
+## 0.2.0 – 2026-11-30
+
+- Free AI: open-source models via Ollama/OpenAI-compatible servers (`AI_PROVIDER=ollama`); no budget lock for local models; understandable errors.
+- HTML version: a single file without server (IndexedDB, hash routing, backup export/import), same learning logic.
+- `start.bat` for a double-click start on Windows.
+- Tests: +10 integration, +5 E2E.
+
+## 0.1.0 – 2026-11-30 · MVP (phases 1–3)
+
+**Phase 1 – foundation**
+- Project structure, build (esbuild + Tailwind 4 JS API), development mode.
+- SQLite with versioned migrations, seed from validated content, CLI (migrate/seed/backup/reset).
+- Local authentication, profile, settings.
+- Design system „Nordisk ro“, sidebar with all areas, mobile navigation, dashboard with empty states.
+
+**Phase 2 – learning path**
+- 12 A0/A1 lessons, 174 words, 14 grammar topics, 137 exercises (9 types).
+- Exercise engine with deterministic grading (variants, normalisation, æ/ø/å rules).
+- FSRS-5 flashcards in both directions, idempotent reviews.
+- Persistent sessions with pause/resume/shorten/extend/swap, lesson completion.
+- Dictionary (search, topics, notes, own words, duplicate detection, CSV export), grammar academy.
+
+**Phase 3 – intelligence & acceptance**
+- Claude adapter (fetch), AI service with mode, budget, rate limit, timeout, schema validation, usage log.
+- AI tutor with corrections, vocabulary suggestions (confirmation), exercise suggestion, conversation review.
+- AI re-grading of open translations, AI exercise generation, writing feedback, AI learning recommendation.
+- Error journal → planning; statistics.
+- JSON export, deletion, password change.
+- Tests: 21 unit, 22 integration, 6 E2E (Playwright).

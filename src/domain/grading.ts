@@ -1,0 +1,434 @@
+/**
+ * Deterministic grading of closed exercises (UE-02) and the public
+ * exercise view without solutions (UE-03).
+ */
+import type { z } from 'zod';
+import {
+  answerSchemas,
+  type ErrorCategory,
+  type Exercise,
+  type ExerciseType,
+  type GradeResult,
+  clozePayload,
+  clozeSolution,
+  dictationPayload,
+  dictationSolution,
+  speakPayload,
+  speakSolution,
+  conjugationPayload,
+  conjugationSolution,
+  errorDetectionPayload,
+  errorDetectionSolution,
+  flashcardPayload,
+  matchPairsPayload,
+  mcPayload,
+  mcSolution,
+  nounInflectionPayload,
+  translationPayload,
+  translationSolution,
+  wordOrderPayload,
+  wordOrderSolution,
+} from './exercise-schema.ts';
+import { foldSpecialLetters, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
+import { feminineEquivalent } from './feminine.ts';
+
+export interface CellFeedback {
+  label: string;
+  given: string;
+  expected: string;
+  ok: boolean;
+}
+
+export interface GradeFeedback {
+  result: GradeResult;
+  /** 0..1 – share of correct parts */
+  score: number;
+  /** model solution(s) for display */
+  correctAnswers: string[];
+  message: string;
+  details?: CellFeedback[];
+  /** hint for a typo or special characters */
+  note?: string;
+  /** true if an open answer may be re-graded by AI/user */
+  reviewable: boolean;
+  errorCategory?: ErrorCategory;
+}
+
+/** What the client sees before answering – without solutions. */
+export interface PublicExercise {
+  id: string;
+  type: ExerciseType;
+  level: string;
+  area: string;
+  skillId: string;
+  objective: string;
+  instruction: string;
+  hints: string[];
+  difficulty: number;
+  source: string;
+  lessonId: string | null;
+  grammarTopicId: string | null;
+  view: Record<string, unknown>;
+}
+
+export function publicView(ex: Exercise): PublicExercise {
+  let view: Record<string, unknown>;
+  switch (ex.type) {
+    case 'multiple_choice': {
+      const p = mcPayload.parse(ex.payload);
+      view = { question: p.question, options: p.options };
+      break;
+    }
+    case 'translation': {
+      const p = translationPayload.parse(ex.payload);
+      view = { source: p.source, direction: p.direction };
+      break;
+    }
+    case 'cloze': {
+      const p = clozePayload.parse(ex.payload);
+      view = { parts: p.text.split('___'), wordBank: p.wordBank ?? null };
+      break;
+    }
+    case 'word_order': {
+      const p = wordOrderPayload.parse(ex.payload);
+      const perm = seededPermutation(p.tokens.length, ex.id);
+      view = { tokens: perm.map((i) => p.tokens[i]), translation: p.translation ?? null };
+      break;
+    }
+    case 'match_pairs': {
+      const p = matchPairsPayload.parse(ex.payload);
+      const perm = seededPermutation(p.pairs.length, ex.id);
+      view = { left: p.pairs.map((x) => x.left), right: perm.map((i) => p.pairs[i]?.right) };
+      break;
+    }
+    case 'flashcard': {
+      const p = flashcardPayload.parse(ex.payload);
+      view = { front: p.front };
+      break;
+    }
+    case 'error_detection': {
+      const p = errorDetectionPayload.parse(ex.payload);
+      view = { tokens: p.tokens };
+      break;
+    }
+    case 'conjugation': {
+      const p = conjugationPayload.parse(ex.payload);
+      view = { verb: p.verb, meaning: p.meaning, labels: p.labels };
+      break;
+    }
+    case 'noun_inflection': {
+      const p = nounInflectionPayload.parse(ex.payload);
+      view = { lemma: p.lemma, meaning: p.meaning, labels: p.labels };
+      break;
+    }
+    case 'dictation': {
+      // The text must be available for speech output in the browser; it is not displayed.
+      const p = dictationPayload.parse(ex.payload);
+      view = { listen: p.listen };
+      break;
+    }
+    case 'speak': {
+      const p = speakPayload.parse(ex.payload);
+      view = { text: p.text, translation: p.translation };
+      break;
+    }
+  }
+  if (ex.type === 'multiple_choice') {
+    const listen = mcPayload.parse(ex.payload).listen;
+    if (listen) view.listen = listen;
+  }
+  return {
+    id: ex.id,
+    type: ex.type,
+    level: ex.level,
+    area: ex.area,
+    skillId: ex.skillId,
+    objective: ex.objective,
+    instruction: ex.instruction,
+    hints: ex.hints,
+    difficulty: ex.difficulty,
+    source: ex.source,
+    lessonId: ex.lessonId,
+    grammarTopicId: ex.grammarTopicId,
+    view,
+  };
+}
+
+/** Model solution(s) for display after an answer or deliberate reveal. */
+export function solutionDisplay(ex: Exercise): string[] {
+  switch (ex.type) {
+    case 'multiple_choice': {
+      const p = mcPayload.parse(ex.payload);
+      return [p.options[mcSolution.parse(ex.solution).correctIndex] ?? ''];
+    }
+    case 'translation':
+      return translationSolution.parse(ex.solution).accepted;
+    case 'cloze': {
+      const p = clozePayload.parse(ex.payload);
+      const s = clozeSolution.parse(ex.solution);
+      const parts = p.text.split('___');
+      return [parts.map((part, i) => part + (i < s.blanks.length ? (s.blanks[i]?.[0] ?? '') : '')).join('')];
+    }
+    case 'word_order':
+      return wordOrderSolution.parse(ex.solution).accepted;
+    case 'match_pairs':
+      return matchPairsPayload.parse(ex.payload).pairs.map((p) => `${p.left} – ${p.right}`);
+    case 'flashcard':
+      return [flashcardPayload.parse(ex.payload).back];
+    case 'error_detection': {
+      const p = errorDetectionPayload.parse(ex.payload);
+      const s = errorDetectionSolution.parse(ex.solution);
+      const fixed = [...p.tokens];
+      fixed[s.errorIndex] = s.correction;
+      return [`„${p.tokens[s.errorIndex]}“ → „${s.correction}“: ${fixed.join(' ')}`];
+    }
+    case 'conjugation':
+      return conjugationSolution.parse(ex.solution).cells.map((c) => `${c.label}: ${c.accepted.join(' / ')}`);
+    case 'noun_inflection':
+      return conjugationSolution.parse(ex.solution).cells.map((c) => `${c.label}: ${c.accepted.join(' / ')}`);
+    case 'dictation':
+      return dictationSolution.parse(ex.solution).accepted;
+    case 'speak':
+      return speakSolution.parse(ex.solution).accepted;
+  }
+}
+
+/** Length of the longest common word sequence (for repeat-aloud). */
+function lcsWords(a: string[], b: string[]): number {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) dp[i]![j] = a[i - 1] === b[j - 1] ? dp[i - 1]![j - 1]! + 1 : Math.max(dp[i - 1]![j]!, dp[i]![j - 1]!);
+  return dp[a.length]![b.length]!;
+}
+
+/**
+ * Grading repeat-aloud: how many words of the target sentence did speech recognition understand in the right
+ * order? This is NOT a pronunciation score – only an indication of intelligibility.
+ */
+export function speechMatch(recognized: string, target: string): { ratio: number; missing: string[] } {
+  const t = normalizeAnswer(target).split(' ').filter(Boolean);
+  const r = normalizeAnswer(recognized).split(' ').filter(Boolean);
+  if (!t.length) return { ratio: 0, missing: [] };
+  const rs = new Set(r);
+  return { ratio: lcsWords(t, r) / t.length, missing: t.filter((w) => !rs.has(w)) };
+}
+
+type MatchKind = 'exact' | 'typo' | 'special' | 'none';
+
+/**
+ * Compares an answer with all allowed variants.
+ * - exact: identical after normalisation
+ * - typo: exactly one character off for longer answers, not involving æ/ø/å
+ * - special: identical only after folding æ/ø/å (NOT counted as correct)
+ */
+export function matchAgainst(given: string, accepted: string[], allowTypo: boolean): { kind: MatchKind; best: string } {
+  const g = normalizeAnswer(given);
+  if (!g) return { kind: 'none', best: accepted[0] ?? '' };
+  for (const a of accepted) if (normalizeAnswer(a) === g) return { kind: 'exact', best: a };
+  // ei/en for feminine words: both variants are Bokmål (ei bok = en bok, boka = boken)
+  for (const a of accepted) if (feminineEquivalent(normalizeAnswer(a), g)) return { kind: 'exact', best: a };
+  for (const a of accepted) {
+    const n = normalizeAnswer(a);
+    if (foldSpecialLetters(n) === foldSpecialLetters(g) && /[æøå]/.test(n + g)) return { kind: 'special', best: a };
+  }
+  if (allowTypo) {
+    for (const a of accepted) {
+      const n = normalizeAnswer(a);
+      if (n.length >= 8 && levenshtein(n, g, 1) === 1) {
+        // the deviation must not involve special letters and must not be a word ending
+        const diffInvolvesSpecial = /[æøå]/.test(diffChars(n, g));
+        if (!diffInvolvesSpecial && !endingChanged(n, g)) return { kind: 'typo', best: a };
+      }
+    }
+  }
+  return { kind: 'none', best: accepted[0] ?? '' };
+}
+
+/**
+ * Gap with „en“ instead of „ei“ (or „boken“ instead of „boka“): check in the whole sentence whether only the
+ * feminine variant differs – then the input counts as another allowed answer for this gap.
+ */
+function withFeminineGap(parts: string[], blanks: string[][], gap: number, given: string): string[] {
+  const accepted = blanks[gap] ?? [];
+  if (!given.trim() || accepted.some((x) => normalizeAnswer(x) === normalizeAnswer(given))) return accepted;
+  const fill = (value: string): string => normalizeAnswer(parts.map((p, i) => p + (i < blanks.length ? (i === gap ? value : (blanks[i]?.[0] ?? '')) : '')).join(''));
+  const given1 = fill(given);
+  return accepted.some((x) => feminineEquivalent(fill(x), given1)) ? [...accepted, given] : accepted;
+}
+
+function diffChars(a: string, b: string): string {
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return (a[i] ?? '') + (b[i] ?? '');
+}
+
+/** Grammatically relevant endings (e.g. huset/husene, jobber/jobbet) are not typos. */
+function endingChanged(a: string, b: string): boolean {
+  const wa = a.split(' ');
+  const wb = b.split(' ');
+  if (wa.length !== wb.length) return true;
+  for (let i = 0; i < wa.length; i++) {
+    const x = wa[i] ?? '';
+    const y = wb[i] ?? '';
+    if (x === y) continue;
+    // a difference in the last 2 characters of a word counts as a change of ending
+    let k = 0;
+    while (k < x.length && k < y.length && x[k] === y[k]) k++;
+    if (k >= Math.min(x.length, y.length) - 2) return true;
+    if (Math.min(x.length, y.length) <= 3) return true;
+  }
+  return false;
+}
+
+function messageFor(result: GradeResult): string {
+  switch (result) {
+    case 'correct':
+      return 'Richtig.';
+    case 'correct_with_typo':
+      return 'Richtig – mit kleinem Tippfehler.';
+    case 'almost':
+      return 'Fast richtig – achte auf die Schreibweise.';
+    case 'incorrect':
+      return 'Noch nicht richtig.';
+    case 'revealed':
+      return 'Lösung aufgedeckt.';
+  }
+}
+
+function build(result: GradeResult, score: number, ex: Exercise, extra: Partial<GradeFeedback> = {}): GradeFeedback {
+  return {
+    result,
+    score,
+    correctAnswers: solutionDisplay(ex),
+    message: messageFor(result),
+    reviewable: false,
+    ...(result === 'correct' ? {} : { errorCategory: ex.errorCategory }),
+    ...extra,
+  };
+}
+
+function gradeCells(ex: Exercise, given: string[], cells: { label: string; accepted: string[] }[]): GradeFeedback {
+  let ok = 0;
+  let special = 0;
+  const details: CellFeedback[] = cells.map((c, i) => {
+    const m = matchAgainst(given[i] ?? '', c.accepted, false);
+    if (m.kind === 'exact') ok++;
+    else if (m.kind === 'special') special++;
+    return { label: c.label, given: given[i] ?? '', expected: c.accepted.join(' / '), ok: m.kind === 'exact' };
+  });
+  const score = ok / cells.length;
+  const result: GradeResult = score === 1 ? 'correct' : special > 0 && ok + special === cells.length ? 'almost' : 'incorrect';
+  return build(result, score, ex, {
+    details,
+    ...(special > 0 ? { note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', errorCategory: 'special_letters' as ErrorCategory } : {}),
+  });
+}
+
+/** Grades an answer. Throws ZodError for an invalid answer format. */
+export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
+  switch (ex.type) {
+    case 'multiple_choice': {
+      const a = answerSchemas.multiple_choice.parse(rawAnswer);
+      const ok = a.index === mcSolution.parse(ex.solution).correctIndex;
+      return build(ok ? 'correct' : 'incorrect', ok ? 1 : 0, ex);
+    }
+    case 'translation': {
+      const a = answerSchemas.translation.parse(rawAnswer);
+      const m = matchAgainst(a.text, translationSolution.parse(ex.solution).accepted, true);
+      if (m.kind === 'exact') return build('correct', 1, ex);
+      if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Gemeint war vermutlich: „${m.best}“.` });
+      if (m.kind === 'special') return build('almost', 0.5, ex, { note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', errorCategory: 'special_letters', reviewable: false });
+      // Open translation: other correct wordings are possible → can be re-graded
+      return build('incorrect', 0, ex, { reviewable: normalizeAnswer(a.text).length > 0 });
+    }
+    case 'cloze': {
+      const a = answerSchemas.cloze.parse(rawAnswer);
+      const s = clozeSolution.parse(ex.solution);
+      const parts = clozePayload.safeParse(ex.payload).data?.text.split('___');
+      return gradeCells(
+        ex,
+        a.blanks,
+        s.blanks.map((acc, i) => ({ label: `Lücke ${i + 1}`, accepted: parts ? withFeminineGap(parts, s.blanks, i, a.blanks[i] ?? '') : acc })),
+      );
+    }
+    case 'word_order': {
+      const a = answerSchemas.word_order.parse(rawAnswer);
+      const p = wordOrderPayload.parse(ex.payload);
+      const perm = seededPermutation(p.tokens.length, ex.id);
+      const shown = perm.map((i) => p.tokens[i] ?? '');
+      if (new Set(a.order).size !== a.order.length || a.order.some((i) => i >= shown.length)) return build('incorrect', 0, ex);
+      const sentence = a.order.map((i) => shown[i]).join(' ');
+      const complete = a.order.length === shown.length;
+      const m = matchAgainst(sentence, wordOrderSolution.parse(ex.solution).accepted, false);
+      const ok = complete && m.kind === 'exact';
+      return build(ok ? 'correct' : 'incorrect', ok ? 1 : 0, ex, ok ? {} : { note: complete ? `Deine Reihenfolge: „${sentence}“` : 'Es wurden nicht alle Bausteine verwendet.' });
+    }
+    case 'match_pairs': {
+      const a = answerSchemas.match_pairs.parse(rawAnswer);
+      const p = matchPairsPayload.parse(ex.payload);
+      const perm = seededPermutation(p.pairs.length, ex.id);
+      // a.mapping[leftIndex] = index in the displayed right column
+      let ok = 0;
+      const details: CellFeedback[] = p.pairs.map((pair, li) => {
+        const shownIdx = a.mapping[li] ?? -1;
+        const original = shownIdx >= 0 ? perm[shownIdx] : -1;
+        const good = original === li;
+        if (good) ok++;
+        return { label: pair.left, given: shownIdx >= 0 ? (p.pairs[original ?? 0]?.right ?? '') : '', expected: pair.right, ok: good };
+      });
+      const score = ok / p.pairs.length;
+      return build(score === 1 ? 'correct' : 'incorrect', score, ex, { details });
+    }
+    case 'flashcard': {
+      const a = answerSchemas.flashcard.parse(rawAnswer);
+      return build(a.knew ? 'correct' : 'incorrect', a.knew ? 1 : 0, ex, { note: 'Selbsteinschätzung' });
+    }
+    case 'error_detection': {
+      const a = answerSchemas.error_detection.parse(rawAnswer);
+      const ok = a.index === errorDetectionSolution.parse(ex.solution).errorIndex;
+      return build(ok ? 'correct' : 'incorrect', ok ? 1 : 0, ex);
+    }
+    case 'conjugation': {
+      const a = answerSchemas.conjugation.parse(rawAnswer);
+      return gradeCells(ex, a.cells, conjugationSolution.parse(ex.solution).cells);
+    }
+    case 'noun_inflection': {
+      const a = answerSchemas.noun_inflection.parse(rawAnswer);
+      return gradeCells(ex, a.cells, conjugationSolution.parse(ex.solution).cells);
+    }
+    case 'dictation': {
+      const a = answerSchemas.dictation.parse(rawAnswer);
+      const m = matchAgainst(a.text, dictationSolution.parse(ex.solution).accepted, true);
+      if (m.kind === 'exact') return build('correct', 1, ex);
+      if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Fast perfekt – richtig geschrieben: „${m.best}“.` });
+      if (m.kind === 'special') return build('almost', 0.5, ex, { note: 'Achte auf æ, ø und å.', errorCategory: 'special_letters', reviewable: false });
+      return build('incorrect', 0, ex);
+    }
+    case 'speak': {
+      const a = answerSchemas.speak.parse(rawAnswer);
+      const targets = speakSolution.parse(ex.solution).accepted;
+      const best = targets.map((t) => ({ t, ...speechMatch(a.text, t) })).sort((x, y) => y.ratio - x.ratio)[0]!;
+      const heard = a.text.trim() ? `Erkannt: „${a.text.trim()}“.` : 'Es wurde nichts erkannt.';
+      const miss = best.missing.length ? ` Nicht erkannt: ${best.missing.map((w) => `„${w}“`).join(', ')}.` : '';
+      const disclaimer = ' (Das ist keine Aussprachebewertung, sondern zeigt, was die Spracherkennung verstanden hat.)';
+      if (best.ratio >= 0.85) return build('correct', 1, ex, { note: heard + miss + disclaimer });
+      if (best.ratio >= 0.5) return build('almost', 0.5, ex, { note: heard + miss + disclaimer, reviewable: false });
+      return build('incorrect', 0, ex, { note: heard + miss + disclaimer, reviewable: false });
+    }
+  }
+}
+
+export function isCorrect(result: GradeResult): boolean {
+  return result === 'correct' || result === 'correct_with_typo';
+}
+
+export type AnswerFor<T extends ExerciseType> = z.infer<(typeof answerSchemas)[T]>;
+
+/**
+ * Reading comprehension questions about a lesson text („Lies „…“. …“) – the reading text is shown in the exercise (0.15.0).
+ * Only multiple-choice questions referring to the reading text; translations etc. (also area „reading“) are not included.
+ */
+export function needsLessonReading(ex: { type: string; area: string; lessonId: string | null; payload: unknown }): boolean {
+  if (ex.type !== 'multiple_choice' || ex.area !== 'reading' || !ex.lessonId) return false;
+  const q = (ex.payload as { question?: unknown }).question;
+  return typeof q === 'string' && /^Lies\b/.test(q.trim());
+}

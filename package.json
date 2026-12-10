@@ -1,0 +1,50 @@
+{
+  "name": "norsk-sprakcoach",
+  "version": "0.16.2",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Norsk for Deg: persönliche, adaptive KI-Lernplattform für Norwegisch (Bokmål)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "tsx scripts/build.ts",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.mjs",
+    "db:migrate": "tsx src/server/db/cli.ts migrate",
+    "db:seed": "tsx src/server/db/cli.ts seed",
+    "db:reset": "tsx src/server/db/cli.ts reset",
+    "db:backup": "tsx src/server/db/cli.ts backup",
+    "users": "tsx src/server/db/cli.ts users",
+    "user:password": "tsx src/server/db/cli.ts user-password",
+    "user:admin": "tsx src/server/db/cli.ts user-admin",
+    "user:delete": "tsx src/server/db/cli.ts user-delete",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:offline": "tsc -p tsconfig.offline.json --noEmit",
+    "lint": "tsx scripts/lint.ts",
+    "content:review": "tsx scripts/inhalte-pruefung.ts",
+    "uebersetzung:pruefen": "tsx scripts/uebersetzung-pruefen.ts",
+    "content:duplicates": "tsx scripts/doppelte-aufgaben.ts",
+    "uebersetzung:uebernehmen": "tsx scripts/uebersetzung-uebernehmen.ts",
+    "test": "node --disable-warning=ExperimentalWarning --import tsx --test tests/unit/*.test.ts tests/integration/*.test.ts",
+    "test:e2e": "node --disable-warning=ExperimentalWarning --import tsx --test tests/e2e/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.12",
+    "typescript": "6.0.3"
+  }
+}

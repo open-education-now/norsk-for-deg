@@ -1,0 +1,510 @@
+/**
+ * A2 lessons: housing, moving (preterite), transport, health (reflexive verbs),
+ * leisure (comparison), plans & appointments (future, subordinate clauses).
+ * Created editorially; a review by a Norwegian teacher is recommended.
+ */
+import { exercises, vocab } from './builders.ts';
+import type { VocabItem } from './schema.ts';
+
+// ───────────────────────── a2-01 Finding a flat ─────────────────────────
+const v1 = vocab('a2-01', 'A2', 'Wohnen');
+export const vocabA2_01: VocabItem[] = [
+  v1('hybel', 'subst', 'm', 'kleines möbliertes Zimmer, oft mit eigenem Eingang', { forms: ['en hybel', 'hybelen', 'hybler', 'hyblene'], note: 'Typisch für Studierende und Berufseinsteiger.' }),
+  v1('å leie', 'verb', null, 'mieten; vermieten (leie ut)', { forms: ['å leie', 'leier', 'leide', 'har leid'] }),
+  v1('husleie', 'subst', 'f', 'Miete', { forms: ['ei husleie / en husleie', 'husleia / husleien'] }),
+  v1('depositum', 'subst', 'n', 'Kaution', { forms: ['et depositum', 'depositumet', 'depositum / depositumer', 'depositumene'] }),
+  v1('soverom', 'subst', 'n', 'Schlafzimmer', { forms: ['et soverom', 'soverommet', 'soverom', 'soverommene'] }),
+  v1('stue', 'subst', 'f', 'Wohnzimmer', { forms: ['ei stue / en stue', 'stua / stuen', 'stuer', 'stuene'] }),
+  v1('bad', 'subst', 'n', 'Bad, Badezimmer', { forms: ['et bad', 'badet', 'bad', 'badene'] }),
+  v1('visning', 'subst', 'm', 'Besichtigung (einer Wohnung)', { forms: ['en visning', 'visningen', 'visninger', 'visningene'] }),
+  v1('utleier', 'subst', 'm', 'Vermieter(in)', { forms: ['en utleier', 'utleieren', 'utleiere', 'utleierne'] }),
+  v1('møblert', 'adj', null, 'möbliert', { forms: ['møblert', 'møblert', 'møblerte'] }),
+  v1('ledig', 'adj', null, 'frei, verfügbar', { forms: ['ledig', 'ledig', 'ledige'], ex: [['Leiligheten er ledig fra 1. mars.', 'Die Wohnung ist ab 1. März frei.']] }),
+  v1('å lete etter', 'verb', null, 'suchen nach', { forms: ['å lete etter', 'leter etter', 'lette etter', 'har lett etter'] }),
+  v1('rekkehus', 'subst', 'n', 'Reihenhaus', { forms: ['et rekkehus', 'rekkehuset', 'rekkehus', 'rekkehusene'] }),
+  v1('enebolig', 'subst', 'm', 'Einfamilienhaus', { forms: ['en enebolig', 'eneboligen', 'eneboliger', 'eneboligene'] }),
+  v1('inkludert', 'adj', null, 'inklusive, enthalten', { note: 'Unveränderlich: „inkludert strøm“.' }),
+  v1('sentrum', 'subst', 'n', 'Zentrum, Innenstadt', { forms: ['et sentrum', 'sentrumet'], note: '„i sentrum“ – ohne Artikel.' }),
+  v1('leiekontrakt', 'subst', 'm', 'Mietvertrag', { forms: ['en leiekontrakt', 'leiekontrakten', 'leiekontrakter', 'leiekontraktene'] }),
+  v1('etasje', 'subst', 'm', 'Stockwerk, Etage', { forms: ['en etasje', 'etasjen', 'etasjer', 'etasjene'], note: '„første etasje“ ist das Erdgeschoss!' }),
+  v1('balkong', 'subst', 'm', 'Balkon', { forms: ['en balkong', 'balkongen', 'balkonger', 'balkongene'] }),
+  v1('heis', 'subst', 'm', 'Aufzug', { forms: ['en heis', 'heisen', 'heiser', 'heisene'] }),
+  v1('lys', 'adj', null, 'hell', { forms: ['lys', 'lyst', 'lyse'] }),
+  v1('å dele', 'verb', null, 'teilen', { forms: ['å dele', 'deler', 'delte', 'har delt'], ex: [['Vi deler kjøkken og bad.', 'Wir teilen Küche und Bad.']] }),
+];
+
+const e1 = exercises({ prefix: 'a2-01', level: 'A2', skillId: 'a2.housing', objective: 'Eine Wohnung beschreiben und eine Besichtigung anfragen', lessonId: 'a2-01' });
+
+export const lessonA2_01 = {
+  id: 'a2-01',
+  level: 'A2',
+  order: 14,
+  title: 'Å finne bolig',
+  subtitle: 'Wohnungssuche, Anzeige, Besichtigung',
+  topic: 'Wohnen',
+  skillIds: ['a2.housing', 'g.adjectives'],
+  objectives: ['Eine Wohnungsanzeige verstehen', 'Zimmer und Ausstattung beschreiben', 'Höflich nach einer Besichtigung fragen'],
+  prerequisiteIds: ['a1-07'],
+  estimatedMinutes: 25,
+  intro: [
+    { heading: 'Wohnformen', body: '„leilighet“ ist die Wohnung, „hybel“ ein kleines (meist möbliertes) Zimmer mit eigenem Eingang, „rekkehus“ ein Reihenhaus, „enebolig“ ein Einfamilienhaus. Mieten heißt „å leie“, vermieten „å leie ut“.' },
+    { heading: 'Anzeigen lesen', body: 'Typische Angaben: „3-roms leilighet“ (3 Zimmer inkl. Wohnzimmer), „husleie 14 000 kr per måned“, „depositum“ (Kaution), „inkludert strøm“ (Strom inklusive), „ledig fra 1. mars“ (frei ab 1. März).' },
+    { heading: 'Adjektive richtig anpassen', body: '**Das Adjektiv folgt dem Substantiv**: „en stor stue“, „et stort bad“, „store soverom“. Nach „er“ ebenso: „Kjøkkenet er stort.“ (et-Wort → -t).' },
+    { heading: 'Höflich anfragen', body: '„Jeg er interessert i leiligheten.“ – „Er den fortsatt ledig?“ – „Når er det visning?“ – „Kan jeg komme på visning på torsdag?“' },
+  ],
+  examples: [
+    { no: 'Jeg leter etter en leilighet i sentrum.', de: 'Ich suche eine Wohnung im Zentrum.' },
+    { no: 'Leiligheten har to soverom og et stort bad.', de: 'Die Wohnung hat zwei Schlafzimmer und ein großes Bad.' },
+    { no: 'Hvor mye er husleia?', de: 'Wie hoch ist die Miete?' },
+    { no: 'Er strøm inkludert?', de: 'Ist Strom inklusive?' },
+    { no: 'Når er det visning?', de: 'Wann ist die Besichtigung?' },
+  ],
+  reading: {
+    title: 'Annonse: 3-roms i Bergen',
+    text: 'Pen og lys 3-roms leilighet på Møhlenpris. Leiligheten har to soverom, en stor stue og et nytt kjøkken. Badet er lite, men moderne. Husleie: 14 500 kr per måned, inkludert internett. Depositum: tre måneders husleie. Ledig fra 1. mars. Visning torsdag klokka 18.\n\nLeiligheten ligger i tredje etasje, og det er heis i bygget. Fra balkongen ser du byfjellet Fløyen. Det er ti minutter å gå til sentrum, og bussen stopper rett utenfor. Røyking og husdyr er ikke tillatt. Leietaker betaler strøm selv. Vi ønsker en rolig og ansvarlig leietaker, gjerne en som jobber eller studerer. Leiekontrakten gjelder i tre år. Send en kort melding om deg selv til utleier Hilde Berg. Visningen er åpen, men meld deg gjerne på.',
+    translation: 'Schöne, helle 3-Zimmer-Wohnung in Møhlenpris. Die Wohnung hat zwei Schlafzimmer, ein großes Wohnzimmer und eine neue Küche. Das Bad ist klein, aber modern. Miete: 14 500 Kronen pro Monat, inklusive Internet. Kaution: drei Monatsmieten. Frei ab 1. März. Besichtigung Donnerstag um 18 Uhr.\n\nDie Wohnung liegt im dritten Stock, und es gibt einen Aufzug im Gebäude. Vom Balkon siehst du den Hausberg Fløyen. Ins Zentrum sind es zehn Minuten zu Fuß, und der Bus hält direkt vor der Tür. Rauchen und Haustiere sind nicht erlaubt. Den Strom bezahlt der Mieter selbst. Wir wünschen uns einen ruhigen und verantwortungsvollen Mieter, gern jemanden, der arbeitet oder studiert. Der Mietvertrag gilt drei Jahre. Schick eine kurze Nachricht über dich an die Vermieterin Hilde Berg. Die Besichtigung ist offen, aber melde dich gern an.',
+  },
+  vocabularyIds: vocabA2_01.map((v) => v.id),
+  grammarTopicIds: ['g-adjektiv'],
+  exercises: [
+    e1.pairs(
+      [
+        ['soverom', 'Schlafzimmer'],
+        ['stue', 'Wohnzimmer'],
+        ['kjøkken', 'Küche'],
+        ['bad', 'Bad'],
+        ['husleie', 'Miete'],
+      ],
+      { why: 'Die wichtigsten Wörter jeder Wohnungsanzeige.' },
+    ),
+    e1.mc('Was bedeutet „depositum“?', ['Kaution', 'Nebenkosten', 'Mietvertrag', 'Besichtigung'], 0, { why: '„depositum“ ist die Kaution, meist bis zu sechs Monatsmieten.' }),
+    e1.cloze('Kjøkkenet er ___.', [['stort']], { why: '„kjøkken“ ist ein et-Wort → das Adjektiv bekommt -t: stort.', cat: 'adjective', skill: 'g.adjectives' }, ['stor', 'stort', 'store']),
+    e1.cloze('Leiligheten har to ___ soverom.', [['store']], { why: 'Plural → Adjektiv mit -e: store soverom.', cat: 'adjective', skill: 'g.adjectives' }, ['stor', 'stort', 'store']),
+    e1.toNo('Ich suche eine Wohnung.', ['Jeg leter etter en leilighet.', 'Jeg ser etter en leilighet.', 'Jeg søker en leilighet.', 'Jeg søker etter en leilighet.'], { why: 'suchen = å lete etter / å se etter.' }),
+    e1.toNo('Ist die Wohnung noch frei?', ['Er leiligheten fortsatt ledig?', 'Er leiligheten ledig ennå?', 'Er leiligheten fremdeles ledig?', 'Er leiligheten ennå ledig?'], { why: 'noch = fortsatt/fremdeles/ennå; frei = ledig.', cat: 'question' }),
+    e1.order('Når er det visning', { translation: 'Wann ist die Besichtigung?', why: 'Fragewort – Verb – „det“ – Rest.', cat: 'question' }),
+    e1.mc('Lies die Anzeige „3-roms i Bergen“. Was ist in der Miete enthalten?', ['Strom', 'Internet', 'Möbel', 'Parkplatz'], 1, { why: '„inkludert internett“ – Internet ist inklusive.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e1.mc('Lies die Anzeige. Wie ist das Bad?', ['groß und alt', 'klein, aber modern', 'neu und groß', 'Es gibt kein Bad.'], 1, { why: '„Badet er lite, men moderne.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e1.mc('Lies die Anzeige „3-roms i Bergen“. Was ist in der Wohnung nicht erlaubt?', ['Besuch', 'Rauchen und Haustiere', 'Fahrräder', 'Musik'], 1, { why: '„Røyking og husdyr er ikke tillatt.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e1.pairs([['rekkehus', 'Reihenhaus'], ['enebolig', 'Einfamilienhaus'], ['etasje', 'Stockwerk'], ['heis', 'Aufzug'], ['balkong', 'Balkon']], { why: 'Wörter aus Wohnungsanzeigen.' }),
+    e1.toNo('Die Wohnung liegt im Zentrum.', ['Leiligheten ligger i sentrum.'], { why: 'liegen = å ligge → ligger; „i sentrum“ ohne Artikel.' }),
+  ],
+  summary: 'Du verstehst jetzt Wohnungsanzeigen, kannst Räume beschreiben und höflich eine Besichtigung anfragen – ein wichtiger Schritt für den Umzug nach Norwegen.',
+};
+
+// ───────────────────────── a2-02 Moving, preterite ─────────────────────────
+const v2 = vocab('a2-02', 'A2', 'Umzug');
+export const vocabA2_02: VocabItem[] = [
+  v2('å flytte', 'verb', null, 'umziehen; verschieben', { forms: ['å flytte', 'flytter', 'flyttet', 'har flyttet'] }),
+  v2('flyttebil', 'subst', 'm', 'Umzugswagen', { forms: ['en flyttebil', 'flyttebilen', 'flyttebiler', 'flyttebilene'] }),
+  v2('eske', 'subst', 'f', 'Karton, Kiste', { forms: ['ei eske / en eske', 'eska / esken', 'esker', 'eskene'] }),
+  v2('å pakke', 'verb', null, 'packen', { forms: ['å pakke', 'pakker', 'pakket', 'har pakket'] }),
+  v2('nabo', 'subst', 'm', 'Nachbar(in)', { forms: ['en nabo', 'naboen', 'naboer', 'naboene'] }),
+  v2('i fjor', 'phrase', null, 'letztes Jahr'),
+  v2('i går', 'phrase', null, 'gestern'),
+  v2('for … siden', 'phrase', null, 'vor … (zeitlich)', { ex: [['Jeg flyttet til Norge for to år siden.', 'Ich bin vor zwei Jahren nach Norwegen gezogen.']], id: 'v.for_siden.phrase' }),
+  v2('å kjøpe', 'verb', null, 'kaufen', { forms: ['å kjøpe', 'kjøper', 'kjøpte', 'har kjøpt'], id: 'v.kjøpe.verb.a2' }),
+  v2('å få', 'verb', null, 'bekommen; dürfen', { forms: ['å få', 'får', 'fikk', 'har fått'] }),
+  v2('å dra', 'verb', null, 'fahren, losgehen, aufbrechen', { forms: ['å dra', 'drar', 'dro', 'har dratt'] }),
+  v2('nøkkel', 'subst', 'm', 'Schlüssel', { forms: ['en nøkkel', 'nøkkelen', 'nøkler', 'nøklene'] }),
+  v2('å hjelpe', 'verb', null, 'helfen', { forms: ['å hjelpe', 'hjelper', 'hjalp', 'har hjulpet'] }),
+  v2('å bære', 'verb', null, 'tragen', { forms: ['å bære', 'bærer', 'bar', 'har båret'] }),
+  v2('tung', 'adj', null, 'schwer', { forms: ['tung', 'tungt', 'tunge'] }),
+  v2('lett', 'adj', null, 'leicht', { forms: ['lett', 'lett', 'lette'] }),
+  v2('møbel', 'subst', 'n', 'Möbelstück', { forms: ['et møbel', 'møbelet', 'møbler', 'møblene'] }),
+  v2('å bli', 'verb', null, 'werden; bleiben', { forms: ['å bli', 'blir', 'ble', 'har blitt'] }),
+  v2('å prøve', 'verb', null, 'versuchen, probieren', { forms: ['å prøve', 'prøver', 'prøvde', 'har prøvd'] }),
+  v2('adresse', 'subst', 'm', 'Adresse', { forms: ['en adresse', 'adressen', 'adresser', 'adressene'] }),
+  v2('å glemme', 'verb', null, 'vergessen', { forms: ['å glemme', 'glemmer', 'glemte', 'har glemt'] }),
+  v2('endelig', 'adv', null, 'endlich'),
+];
+
+const e2 = exercises({ prefix: 'a2-02', level: 'A2', skillId: 'a2.moving', objective: 'Über einen Umzug in der Vergangenheit erzählen', lessonId: 'a2-02' });
+
+export const lessonA2_02 = {
+  id: 'a2-02',
+  level: 'A2',
+  order: 15,
+  title: 'Flyttedagen',
+  subtitle: 'Umzug – erzählen mit dem Präteritum',
+  topic: 'Umzug',
+  skillIds: ['a2.moving', 'g.preterite'],
+  objectives: ['Präteritum regelmäßiger Verben bilden (-et, -te, -de, -dde)', 'Wichtige unregelmäßige Formen kennen (var, hadde, gikk, kom, fikk, dro)', 'Mit Zeitangaben wie „i går“, „i fjor“, „for … siden“ erzählen'],
+  prerequisiteIds: ['a2-01'],
+  estimatedMinutes: 25,
+  intro: [
+    { heading: 'Präteritum – die Erzählzeit', body: 'Für abgeschlossene Handlungen zu einem bestimmten Zeitpunkt nimmt man das Präteritum: „I går flyttet jeg.“ – Gestern bin ich umgezogen. Wichtig: Im Deutschen sagt man hier oft Perfekt, **im Norwegischen fast immer Präteritum, sobald ein Zeitpunkt genannt wird**.' },
+    { heading: 'Vier regelmäßige Gruppen', body: '1) -et: flytte → flyttet, pakke → pakket. 2) -te: kjøpe → kjøpte, spise → spiste. 3) -de: leie → leide, prøve → prøvde. 4) -dde: bo → bodde, tro → trodde.' },
+    { heading: 'Unregelmäßige Verben', body: 'være → var, ha → hadde, gå → gikk, komme → kom, få → fikk, dra → dro, se → så, ta → tok, si → sa, gjøre → gjorde. Diese Formen lernst du am besten mit Karteikarten.' },
+    { heading: 'Zeitangaben am Satzanfang', body: '**Auch in der Vergangenheit gilt V2**: „I fjor flyttet vi til Tromsø.“ – nicht „I fjor vi flyttet …“. „for to år siden“ = vor zwei Jahren.' },
+  ],
+  examples: [
+    { no: 'I fjor flyttet vi til Tromsø.', de: 'Letztes Jahr sind wir nach Tromsø gezogen.' },
+    { no: 'Vi pakket alt i esker.', de: 'Wir haben alles in Kartons gepackt.' },
+    { no: 'Naboen hjalp oss med flyttebilen.', de: 'Der Nachbar hat uns mit dem Umzugswagen geholfen.' },
+    { no: 'Jeg fikk nøkkelen på fredag.', de: 'Ich habe den Schlüssel am Freitag bekommen.' },
+    { no: 'Før bodde jeg i München.', de: 'Früher habe ich in München gewohnt.' },
+  ],
+  reading: {
+    title: 'Flyttedagen',
+    text: 'For to år siden flyttet Astrid fra Hamburg til Trondheim. Hun pakket alt i tjue esker. Broren hennes kjørte flyttebilen, og de dro tidlig om morgenen. Turen tok to dager. I Trondheim fikk hun nøkkelen av utleieren. Den første kvelden var hun veldig sliten, men glad.\n\nDen andre dagen kom naboen, en eldre mann som heter Arne. Han hjalp henne med å bære de tunge møblene opp til tredje etasje. Etterpå drakk de kaffe på kjøkkenet, og Arne fortalte om byen. Astrid glemte dessverre én eske i Hamburg – den med alle bøkene hennes. Mora hennes sendte den med posten, og den kom endelig etter to uker. I dag har Astrid bodd i Trondheim i to år. Hun har en fast jobb, mange venner og snakker norsk hver dag.',
+    translation: 'Vor zwei Jahren ist Astrid von Hamburg nach Trondheim gezogen. Sie hat alles in zwanzig Kartons gepackt. Ihr Bruder hat den Umzugswagen gefahren, und sie sind früh am Morgen losgefahren. Die Fahrt hat zwei Tage gedauert. In Trondheim hat sie den Schlüssel vom Vermieter bekommen. Am ersten Abend war sie sehr müde, aber froh.\n\nAm zweiten Tag kam der Nachbar, ein älterer Mann namens Arne. Er half ihr, die schweren Möbel in den dritten Stock zu tragen. Danach tranken sie Kaffee in der Küche, und Arne erzählte von der Stadt. Leider hat Astrid einen Karton in Hamburg vergessen – den mit all ihren Büchern. Ihre Mutter schickte ihn mit der Post, und er kam endlich nach zwei Wochen an. Heute wohnt Astrid seit zwei Jahren in Trondheim. Sie hat eine feste Stelle, viele Freunde und spricht jeden Tag Norwegisch.',
+  },
+  vocabularyIds: vocabA2_02.map((v) => v.id),
+  grammarTopicIds: ['g-preteritum'],
+  exercises: [
+    e2.conj('å flytte', 'umziehen', [['Präsens', 'flytter'], ['Präteritum', 'flyttet', 'flytta'], ['Perfekt', 'har flyttet', 'har flytta']], { why: 'flytte gehört zur -et-Gruppe: flyttet, har flyttet. Die Form -a (flytta) ist im Bokmål ebenfalls erlaubt.', cat: 'verb_past', skill: 'g.preterite' }),
+    e2.cloze('I fjor ___ jeg i Hamburg.', [['bodde']], { why: 'bo → bodde (-dde-Gruppe).', cat: 'verb_past', skill: 'g.preterite' }, ['bor', 'bodde', 'bodd']),
+    e2.cloze('Vi ___ nøkkelen i går.', [['fikk']], { why: 'få ist unregelmäßig: får – fikk – har fått.', cat: 'verb_past', skill: 'g.preterite' }, ['får', 'fikk', 'fått']),
+    e2.pairs(
+      [
+        ['være', 'var'],
+        ['ha', 'hadde'],
+        ['gå', 'gikk'],
+        ['komme', 'kom'],
+        ['dra', 'dro'],
+      ],
+      { why: 'Die häufigsten unregelmäßigen Präteritumformen.', cat: 'verb_past', skill: 'g.preterite' },
+      'Ordne Infinitiv und Präteritum zu.',
+    ),
+    e2.order('I fjor flyttet vi til Norge', { translation: 'Letztes Jahr sind wir nach Norwegen gezogen.', why: 'Zeitangabe zuerst → Verb auf Platz 2 (V2), dann Subjekt.', cat: 'word_order_v2', also: ['Vi flyttet til Norge i fjor'] }),
+    e2.toNo('Ich bin vor zwei Jahren umgezogen.', ['Jeg flyttet for to år siden.', 'For to år siden flyttet jeg.', 'Jeg flytta for to år siden.', 'For to år siden flytta jeg.'], { why: 'Mit Zeitpunkt → Präteritum; „vor zwei Jahren“ = „for to år siden“.', cat: 'verb_past' }),
+    e2.findError('I går jeg pakket alle eskene', 2, 'pakket (I går pakket jeg …)', { why: 'Nach „I går“ muss das Verb auf Platz 2 stehen: „I går pakket jeg …“.', cat: 'word_order_v2' }),
+    e2.mc('Lies „Flyttedagen“. Wer hat den Umzugswagen gefahren?', ['Astrid', 'Astrids Bruder', 'Der Vermieter', 'Ein Nachbar'], 1, { why: '„Broren hennes kjørte flyttebilen“ – ihr Bruder fuhr.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e2.mc('Lies „Flyttedagen“. Was hat Astrid in Hamburg vergessen?', ['Ihren Schlüssel', 'Einen Karton mit ihren Büchern', 'Ihre Möbel', 'Ihr Telefon'], 1, { why: '„Astrid glemte dessverre én eske i Hamburg – den med alle bøkene hennes.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e2.cloze('Naboen ___ oss med de tunge møblene.', [['hjalp']], { why: 'hjelpe ist unregelmäßig: hjelper – hjalp – har hjulpet.', cat: 'verb_past', skill: 'g.preterite' }, ['hjelper', 'hjalp', 'hjulpet']),
+    e2.pairs([['å hjelpe', 'hjalp'], ['å bære', 'bar'], ['å bli', 'ble'], ['å glemme', 'glemte'], ['å prøve', 'prøvde']], { why: 'Präteritum: unregelmäßig (hjalp, bar, ble) und regelmäßig (glemte, prøvde).', cat: 'verb_past', skill: 'g.preterite' }, 'Ordne Infinitiv und Präteritum zu.'),
+    e2.toNo('Ich habe den Schlüssel vergessen.', ['Jeg glemte nøkkelen.', 'Jeg har glemt nøkkelen.'], { why: 'vergessen = å glemme → glemte / har glemt; „den Schlüssel“ = nøkkelen.', cat: 'verb_past' }),
+  ],
+  summary: 'Du kannst jetzt im Präteritum erzählen – über deinen Umzug, dein letztes Wochenende oder deinen Lebenslauf.',
+};
+
+// ───────────────────────── a2-03 Transport ─────────────────────────
+const v3 = vocab('a2-03', 'A2', 'Verkehr');
+export const vocabA2_03: VocabItem[] = [
+  v3('buss', 'subst', 'm', 'Bus', { forms: ['en buss', 'bussen', 'busser', 'bussene'] }),
+  v3('trikk', 'subst', 'm', 'Straßenbahn', { forms: ['en trikk', 'trikken', 'trikker', 'trikkene'] }),
+  v3('tog', 'subst', 'n', 'Zug', { forms: ['et tog', 'toget', 'tog', 'togene'] }),
+  v3('billett', 'subst', 'm', 'Fahrkarte, Ticket', { forms: ['en billett', 'billetten', 'billetter', 'billettene'] }),
+  v3('holdeplass', 'subst', 'm', 'Haltestelle', { forms: ['en holdeplass', 'holdeplassen', 'holdeplasser', 'holdeplassene'] }),
+  v3('stasjon', 'subst', 'm', 'Bahnhof, Station', { forms: ['en stasjon', 'stasjonen', 'stasjoner', 'stasjonene'] }),
+  v3('å bytte', 'verb', null, 'umsteigen; tauschen', { forms: ['å bytte', 'bytter', 'byttet', 'har byttet'] }),
+  v3('å gå av', 'verb', null, 'aussteigen', { forms: ['å gå av', 'går av', 'gikk av', 'har gått av'] }),
+  v3('rett fram', 'phrase', null, 'geradeaus'),
+  v3('til venstre', 'phrase', null, 'nach links'),
+  v3('til høyre', 'phrase', null, 'nach rechts'),
+  v3('forsinket', 'adj', null, 'verspätet', { forms: ['forsinket', 'forsinket', 'forsinkede'] }),
+  v3('å ta', 'verb', null, 'nehmen', { forms: ['å ta', 'tar', 'tok', 'har tatt'], ex: [['Jeg tar bussen til jobben.', 'Ich nehme den Bus zur Arbeit.']] }),
+  v3('å gå på', 'verb', null, 'einsteigen', { forms: ['å gå på', 'går på', 'gikk på', 'har gått på'] }),
+  v3('innstilt', 'adj', null, 'gestrichen, fällt aus', { forms: ['innstilt', 'innstilt', 'innstilte'] }),
+  v3('neste stopp', 'phrase', null, 'nächster Halt'),
+  v3('lyskryss', 'subst', 'n', 'Ampelkreuzung', { forms: ['et lyskryss', 'lyskrysset', 'lyskryss', 'lyskryssene'] }),
+  v3('ferje', 'subst', 'f', 'Fähre', { forms: ['ei ferje / en ferje', 'ferja / ferjen', 'ferjer', 'ferjene'] }),
+  v3('avgang', 'subst', 'm', 'Abfahrt, Abflug', { forms: ['en avgang', 'avgangen', 'avganger', 'avgangene'] }),
+  v3('å reise', 'verb', null, 'reisen, fahren', { forms: ['å reise', 'reiser', 'reiste', 'har reist'] }),
+  v3('sjåfør', 'subst', 'm', 'Fahrer(in)', { forms: ['en sjåfør', 'sjåføren', 'sjåfører', 'sjåførene'] }),
+  v3('fly', 'subst', 'n', 'Flugzeug', { forms: ['et fly', 'flyet', 'fly', 'flyene'] }),
+];
+
+const e3 = exercises({ prefix: 'a2-03', level: 'A2', skillId: 'a2.transport', objective: 'Nach dem Weg fragen und öffentliche Verkehrsmittel nutzen', lessonId: 'a2-03' });
+
+export const lessonA2_03 = {
+  id: 'a2-03',
+  level: 'A2',
+  order: 16,
+  title: 'Kollektivtransport',
+  subtitle: 'Bus, Bahn und nach dem Weg fragen',
+  topic: 'Verkehr',
+  skillIds: ['a2.transport', 'g.prepositions'],
+  objectives: ['Verkehrsmittel mit „med“ und „ta“ verwenden', 'Nach dem Weg fragen und Wegbeschreibungen verstehen', 'Durchsagen zu Verspätungen verstehen'],
+  prerequisiteIds: ['a2-02'],
+  estimatedMinutes: 22,
+  intro: [
+    { heading: 'Mit dem Bus fahren', body: '„Jeg tar bussen.“ (Ich nehme den Bus – bestimmte Form!) oder „Jeg reiser med buss.“ (ohne Artikel). Zu Fuß gehen: „å gå“; mit dem Auto fahren: „å kjøre“.' },
+    { heading: 'Nach dem Weg fragen', body: '„Unnskyld, hvordan kommer jeg til stasjonen?“ – „Gå rett fram og ta til venstre ved lyskrysset.“ (… und biege an der Ampel links ab.) „Det tar fem minutter å gå.“' },
+    { heading: 'Ein-, aus-, umsteigen', body: '„å gå på“ (einsteigen), „å gå av“ (aussteigen), „å bytte“ (umsteigen): „Du må bytte til trikken på Jernbanetorget.“' },
+    { heading: 'Durchsagen', body: '„Toget er forsinket.“ – Der Zug hat Verspätung. „innstilt“ = gestrichen/fällt aus. „neste stopp“ = nächster Halt.' },
+  ],
+  examples: [
+    { no: 'Hvordan kommer jeg til sentrum?', de: 'Wie komme ich ins Zentrum?' },
+    { no: 'Ta buss nummer 31 og gå av på Torget.', de: 'Nimm Bus Nummer 31 und steig am Markt aus.' },
+    { no: 'Du må bytte på stasjonen.', de: 'Du musst am Bahnhof umsteigen.' },
+    { no: 'Toget er forsinket med ti minutter.', de: 'Der Zug hat zehn Minuten Verspätung.' },
+    { no: 'Gå rett fram og ta til høyre.', de: 'Geh geradeaus und dann rechts.' },
+  ],
+  reading: {
+    title: 'På vei til jobben',
+    text: 'Hver morgen tar Mehmet trikken fra Grünerløkka. Han går av på Jernbanetorget og bytter til toget. I dag var toget forsinket med tjue minutter. Mehmet sendte en melding til sjefen: «Beklager, jeg kommer litt senere i dag.»\n\nSjefen svarte raskt: «Ikke noe problem. Møtet begynner først klokka ni.» Mehmet kjøpte en kaffe på stasjonen og ventet. Da toget endelig kom, var det fullt av folk, og han måtte stå hele veien. På jobben fortalte en kollega at hun ofte sykler, fordi toget så ofte er forsinket. Mehmet tenker nå på å kjøpe en elsykkel. Om sommeren vil han sykle, men om vinteren tar han nok fortsatt trikk og tog. Månedskortet koster omtrent åtte hundre kroner, og det er billigere enn å kjøre bil og betale for parkering i sentrum.',
+    translation: 'Jeden Morgen nimmt Mehmet die Straßenbahn von Grünerløkka. Er steigt am Jernbanetorget aus und steigt in den Zug um. Heute hatte der Zug zwanzig Minuten Verspätung. Mehmet schickte seiner Chefin eine Nachricht: „Entschuldigung, ich komme heute etwas später.“\n\nDie Chefin antwortete schnell: „Kein Problem. Das Meeting fängt erst um neun an.“ Mehmet kaufte am Bahnhof einen Kaffee und wartete. Als der Zug endlich kam, war er voller Menschen, und er musste die ganze Fahrt stehen. Bei der Arbeit erzählte eine Kollegin, dass sie oft Rad fährt, weil der Zug so oft Verspätung hat. Mehmet denkt jetzt darüber nach, ein E-Bike zu kaufen. Im Sommer will er Rad fahren, aber im Winter nimmt er wohl weiterhin Straßenbahn und Zug. Das Monatsticket kostet ungefähr achthundert Kronen, und das ist billiger, als Auto zu fahren und im Zentrum fürs Parken zu bezahlen.',
+  },
+  vocabularyIds: vocabA2_03.map((v) => v.id),
+  grammarTopicIds: ['g-preposisjoner'],
+  exercises: [
+    e3.pairs(
+      [
+        ['buss', 'Bus'],
+        ['trikk', 'Straßenbahn'],
+        ['tog', 'Zug'],
+        ['holdeplass', 'Haltestelle'],
+        ['billett', 'Fahrkarte'],
+      ],
+      { why: 'Grundwortschatz für den Nahverkehr.' },
+    ),
+    e3.toNo('Wie komme ich zum Bahnhof?', ['Hvordan kommer jeg til stasjonen?', 'Hvordan kommer jeg til jernbanestasjonen?'], { why: 'Fragewort – Verb – Subjekt; „zum“ = „til“ + bestimmte Form.', cat: 'question' }),
+    e3.cloze('Du må ___ til trikken på Jernbanetorget.', [['bytte']], { why: 'umsteigen = å bytte.' }, ['bytte', 'gå av', 'ta']),
+    e3.cloze('Jeg reiser ___ tog til Bergen.', [['med']], { why: 'mit dem Verkehrsmittel = med + Grundform ohne Artikel.', cat: 'preposition', skill: 'g.prepositions' }, ['med', 'på', 'i']),
+    e3.mc('Was bedeutet „Toget er innstilt“?', ['Der Zug ist pünktlich.', 'Der Zug fällt aus.', 'Der Zug ist voll.', 'Der Zug fährt gleich ab.'], 1, { why: '„innstilt“ = gestrichen, fällt aus.' }),
+    e3.order('Gå rett fram og ta til venstre', { translation: 'Geh geradeaus und dann links.', why: 'Imperativ steht am Satzanfang: „Gå …“, „ta …“.', cat: 'word_order_v2' }),
+    e3.toDe('Toget er forsinket.', ['Der Zug hat Verspätung.', 'Der Zug ist verspätet.', 'Der Zug ist zu spät.', 'Der Zug kommt zu spät.'], { why: 'forsinket = verspätet.' }),
+    e3.mc('Lies „På vei til jobben“. Was hat Mehmet heute gemacht?', ['Er hat ein Taxi genommen.', 'Er hat seiner Chefin geschrieben.', 'Er ist zu Hause geblieben.', 'Er ist zu Fuß gegangen.'], 1, { why: '„Mehmet sendte en melding til sjefen“ – er schickte eine Nachricht.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e3.mc('Lies „På vei til jobben“. Was kostet das Monatsticket ungefähr?', ['80 Kronen', '800 Kronen', '1800 Kronen', '8000 Kronen'], 1, { why: '„Månedskortet koster omtrent åtte hundre kroner.“', area: 'reading', cat: 'numbers' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e3.pairs([['lyskryss', 'Ampelkreuzung'], ['ferje', 'Fähre'], ['avgang', 'Abfahrt'], ['sjåfør', 'Fahrer(in)'], ['neste stopp', 'nächster Halt']], { why: 'Wörter für unterwegs.' }),
+    e3.toNo('Wo muss ich aussteigen?', ['Hvor må jeg gå av?'], { why: 'aussteigen = å gå av; Fragewort – Modalverb – Subjekt – Infinitiv.', cat: 'question' }),
+    e3.cloze('Jeg ___ med fly til Tromsø.', [['reiser', 'flyr']], { why: 'reisen = å reise → reiser; „flyr“ (fliegt) ginge auch.', cat: 'verb_present' }, ['reiser', 'går', 'kjører']),
+  ],
+  summary: 'Du kommst jetzt mit Bus, Bahn und Wegbeschreibungen zurecht und verstehst, wenn ein Zug ausfällt.',
+};
+
+// ───────────────────────── a2-04 At the doctor's ─────────────────────────
+const v4 = vocab('a2-04', 'A2', 'Gesundheit');
+export const vocabA2_04: VocabItem[] = [
+  v4('lege', 'subst', 'm', 'Arzt, Ärztin', { forms: ['en lege', 'legen', 'leger', 'legene'] }),
+  v4('fastlege', 'subst', 'm', 'Hausarzt, Hausärztin (fest zugeteilt)', { forms: ['en fastlege', 'fastlegen', 'fastleger', 'fastlegene'] }),
+  v4('time', 'subst', 'm', 'Termin (beim Arzt, Friseur); Stunde', { forms: ['en time', 'timen', 'timer', 'timene'], ex: [['Jeg vil gjerne bestille time.', 'Ich möchte gern einen Termin vereinbaren.']] }),
+  v4('vondt', 'adv', null, 'weh, schmerzhaft', { ex: [['Jeg har vondt i halsen.', 'Ich habe Halsschmerzen.']] }),
+  v4('feber', 'subst', 'm', 'Fieber', { forms: ['en feber', 'feberen'] }),
+  v4('hoste', 'subst', 'm', 'Husten', { forms: ['en hoste', 'hosten'] }),
+  v4('resept', 'subst', 'm', 'Rezept (für Medikamente)', { forms: ['en resept', 'resepten', 'resepter', 'reseptene'] }),
+  v4('apotek', 'subst', 'n', 'Apotheke', { forms: ['et apotek', 'apoteket', 'apotek', 'apotekene'] }),
+  v4('sykemelding', 'subst', 'm', 'Krankschreibung', { forms: ['en sykemelding', 'sykemeldingen', 'sykemeldinger', 'sykemeldingene'] }),
+  v4('å føle seg', 'verb', null, 'sich fühlen', { forms: ['å føle seg', 'føler seg', 'følte seg', 'har følt seg'] }),
+  v4('å hvile seg', 'verb', null, 'sich ausruhen', { forms: ['å hvile seg', 'hviler seg', 'hvilte seg', 'har hvilt seg'] }),
+  v4('å legge seg', 'verb', null, 'sich hinlegen, ins Bett gehen', { forms: ['å legge seg', 'legger seg', 'la seg', 'har lagt seg'] }),
+  v4('hode', 'subst', 'n', 'Kopf', { forms: ['et hode', 'hodet', 'hoder', 'hodene'] }),
+  v4('mage', 'subst', 'm', 'Bauch, Magen', { forms: ['en mage', 'magen', 'mager', 'magene'] }),
+  v4('rygg', 'subst', 'm', 'Rücken', { forms: ['en rygg', 'ryggen', 'rygger', 'ryggene'] }),
+  v4('hals', 'subst', 'm', 'Hals', { forms: ['en hals', 'halsen', 'halser', 'halsene'] }),
+  v4('legekontor', 'subst', 'n', 'Arztpraxis', { forms: ['et legekontor', 'legekontoret', 'legekontorer', 'legekontorene'] }),
+  v4('å bestille', 'verb', null, 'bestellen; (Termin) vereinbaren', { forms: ['å bestille', 'bestiller', 'bestilte', 'har bestilt'] }),
+  v4('medisin', 'subst', 'm', 'Medikament, Medizin', { forms: ['en medisin', 'medisinen', 'medisiner', 'medisinene'] }),
+  v4('tablett', 'subst', 'm', 'Tablette', { forms: ['en tablett', 'tabletten', 'tabletter', 'tablettene'] }),
+  v4('det haster', 'phrase', null, 'es ist dringend'),
+  v4('å undersøke', 'verb', null, 'untersuchen', { forms: ['å undersøke', 'undersøker', 'undersøkte', 'har undersøkt'] }),
+];
+
+const e4 = exercises({ prefix: 'a2-04', level: 'A2', skillId: 'a2.health', objective: 'Beschwerden beschreiben, einen Arzttermin vereinbaren, reflexive Verben nutzen', lessonId: 'a2-04' });
+
+export const lessonA2_04 = {
+  id: 'a2-04',
+  level: 'A2',
+  order: 17,
+  title: 'Hos legen',
+  subtitle: 'Gesundheit, Termin, reflexive Verben',
+  topic: 'Gesundheit',
+  skillIds: ['a2.health', 'g.reflexive'],
+  objectives: ['Schmerzen und Symptome beschreiben („Jeg har vondt i …“)', 'Telefonisch einen Termin vereinbaren', 'Reflexive Verben mit meg/deg/seg/oss/dere/seg bilden'],
+  prerequisiteIds: ['a2-03'],
+  estimatedMinutes: 25,
+  intro: [
+    { heading: 'Schmerzen', body: '„Jeg har vondt i hodet / magen / ryggen / halsen.“ – Ich habe Kopf-/Bauch-/Rücken-/Halsschmerzen. **Das Körperteil steht in der bestimmten Form nach „i“.**' },
+    { heading: 'Termin vereinbaren', body: '„Jeg vil gjerne bestille time hos fastlegen.“ – **„time“ ist hier der Termin** (nicht „termin“!). „Det haster.“ = Es ist dringend.' },
+    { heading: 'Reflexive Verben', body: 'Wie im Deutschen „sich fühlen“: jeg føler meg, du føler deg, han/hun føler seg, vi føler oss, dere føler dere, de føler seg. **„seg“ steht nur für die 3. Person.**' },
+    { heading: 'Der Unterschied zum Deutschen', body: '**Manche Verben sind nur im Norwegischen reflexiv**: „å gifte seg“ (heiraten), „å glede seg til“ (sich freuen auf), „å skynde seg“ (sich beeilen). Andere nicht: „å hvile“ geht auch ohne „seg“.' },
+  ],
+  examples: [
+    { no: 'Jeg føler meg ikke bra.', de: 'Ich fühle mich nicht gut.' },
+    { no: 'Jeg har vondt i halsen og har feber.', de: 'Ich habe Halsschmerzen und Fieber.' },
+    { no: 'Kan jeg få time i dag?', de: 'Kann ich heute einen Termin bekommen?' },
+    { no: 'Du må hvile deg og drikke mye vann.', de: 'Du musst dich ausruhen und viel Wasser trinken.' },
+    { no: 'Resepten kan du hente på apoteket.', de: 'Das Rezept kannst du in der Apotheke abholen.' },
+  ],
+  reading: {
+    title: 'En telefon til legekontoret',
+    text: 'Kari: Legekontoret, dette er Kari.\nHåkon: Hei, jeg heter Håkon Weber. Jeg føler meg dårlig. Jeg har hatt feber i tre dager, og jeg har vondt i halsen.\nKari: Har du hoste også?\nHåkon: Ja, litt.\nKari: Da kan du komme klokka 14 i dag. Husk å ta med bankkort.\nHåkon: Tusen takk!\n\nKlokka 14 sitter Håkon på venterommet. Legen undersøker halsen og lytter på lungene. «Du har en halsbetennelse,» sier hun. «Jeg skriver ut en resept på antibiotika. Ta én tablett tre ganger om dagen i sju dager.» Håkon spør om han kan jobbe. «Nei, du må hvile deg. Jeg gir deg sykemelding for resten av uka.» Etterpå går han på apoteket og henter medisinen. Hjemme legger han seg på sofaen med en kopp te.',
+    translation: 'Kari: Arztpraxis, hier ist Kari.\nHåkon: Hallo, ich heiße Håkon Weber. Ich fühle mich schlecht. Ich habe seit drei Tagen Fieber und Halsschmerzen.\nKari: Hast du auch Husten?\nHåkon: Ja, ein bisschen.\nKari: Dann kannst du heute um 14 Uhr kommen. Denk daran, eine Bankkarte mitzubringen.\nHåkon: Vielen Dank!\n\nUm 14 Uhr sitzt Håkon im Wartezimmer. Die Ärztin untersucht den Hals und hört die Lunge ab. „Du hast eine Halsentzündung“, sagt sie. „Ich verschreibe dir ein Antibiotikum. Nimm sieben Tage lang dreimal täglich eine Tablette.“ Håkon fragt, ob er arbeiten kann. „Nein, du musst dich ausruhen. Ich schreibe dich für den Rest der Woche krank.“ Danach geht er in die Apotheke und holt das Medikament. Zu Hause legt er sich mit einer Tasse Tee aufs Sofa.',
+  },
+  vocabularyIds: vocabA2_04.map((v) => v.id),
+  grammarTopicIds: ['g-refleksiv'],
+  exercises: [
+    e4.cloze('Jeg føler ___ ikke bra.', [['meg']], { why: 'Reflexivpronomen zu „jeg“ ist „meg“.', cat: 'pronoun', skill: 'g.reflexive' }, ['meg', 'deg', 'seg']),
+    e4.cloze('Hun legger ___ tidlig.', [['seg']], { why: '3. Person → „seg“.', cat: 'pronoun', skill: 'g.reflexive' }, ['meg', 'henne', 'seg']),
+    e4.cloze('Vi gleder ___ til helgen.', [['oss']], { why: '„vi“ → „oss“; „å glede seg til“ = sich freuen auf.', cat: 'pronoun', skill: 'g.reflexive' }, ['oss', 'seg', 'vi']),
+    e4.toNo('Ich habe Kopfschmerzen.', ['Jeg har vondt i hodet.'], { why: 'Schmerzen = „ha vondt i“ + bestimmte Form des Körperteils.', cat: 'preposition' }),
+    e4.toNo('Ich möchte gern einen Termin vereinbaren.', ['Jeg vil gjerne bestille time.', 'Jeg vil gjerne bestille en time.', 'Jeg ønsker å bestille time.'], { why: 'Termin beim Arzt = „time“; vereinbaren = „bestille“.' }),
+    e4.mc('Was ist eine „sykemelding“?', ['Ein Rezept', 'Eine Krankschreibung', 'Eine Überweisung', 'Ein Krankenwagen'], 1, { why: '„sykemelding“ = Krankschreibung.' }),
+    e4.findError('Han føler meg ikke bra', 2, 'seg', { why: 'Zu „han“ gehört das Reflexivpronomen „seg“.', cat: 'pronoun', skill: 'g.reflexive' }),
+    e4.mc('Lies den Anruf. Wann kann Håkon kommen?', ['Morgen um 14 Uhr', 'Heute um 14 Uhr', 'In drei Tagen', 'Sofort'], 1, { why: '„Da kan du komme klokka 14 i dag.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e4.mc('Lies den Text „En telefon til legekontoret“. Wie oft soll Håkon eine Tablette nehmen?', ['einmal am Tag', 'zweimal am Tag', 'dreimal am Tag', 'nur bei Schmerzen'], 2, { why: '„Ta én tablett tre ganger om dagen …“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e4.pairs([['hode', 'Kopf'], ['mage', 'Bauch, Magen'], ['rygg', 'Rücken'], ['hals', 'Hals'], ['medisin', 'Medikament']], { why: 'Körperteile für „Jeg har vondt i …“.' }),
+    e4.toNo('Ich habe Bauchschmerzen.', ['Jeg har vondt i magen.'], { why: '„ha vondt i“ + bestimmte Form: magen.', cat: 'preposition' }),
+    e4.mc('Was sagst du am Telefon, wenn es dringend ist?', ['Det haster.', 'Det passer.', 'Det går bra.', 'Det koster.'], 0, { why: '„Det haster“ = Es ist dringend.' }),
+  ],
+  summary: 'Du kannst jetzt beim Arzt deine Beschwerden schildern, einen Termin vereinbaren und reflexive Verben sicher verwenden.',
+};
+
+// ───────────────────────── a2-05 Leisure, comparison ─────────────────────────
+const v5 = vocab('a2-05', 'A2', 'Freizeit');
+export const vocabA2_05: VocabItem[] = [
+  v5('fritid', 'subst', 'm', 'Freizeit', { forms: ['en fritid', 'fritiden'] }),
+  v5('å gå på tur', 'phrase', null, 'wandern gehen, einen Ausflug machen'),
+  v5('å gå på ski', 'phrase', null, 'Ski laufen'),
+  v5('hytte', 'subst', 'f', 'Ferienhütte', { forms: ['ei hytte / en hytte', 'hytta / hytten', 'hytter', 'hyttene'] }),
+  v5('fjell', 'subst', 'n', 'Berg, Gebirge', { forms: ['et fjell', 'fjellet', 'fjell', 'fjellene'] }),
+  v5('å fiske', 'verb', null, 'angeln', { forms: ['å fiske', 'fisker', 'fisket', 'har fisket'] }),
+  v5('vær', 'subst', 'n', 'Wetter', { forms: ['et vær', 'været'] }),
+  v5('bedre', 'adj', null, 'besser (Komparativ von god)', { forms: ['god', 'bedre', 'best'] }),
+  v5('større', 'adj', null, 'größer (Komparativ von stor)', { forms: ['stor', 'større', 'størst'] }),
+  v5('enn', 'konj', null, 'als (beim Vergleich)', { ex: [['Oslo er større enn Bergen.', 'Oslo ist größer als Bergen.']] }),
+  v5('like … som', 'phrase', null, 'genauso … wie', { ex: [['Bergen er like vakker som Oslo.', 'Bergen ist genauso schön wie Oslo.']], id: 'v.like_som.phrase' }),
+  v5('friluftsliv', 'subst', 'n', 'Leben/Aktivität in der freien Natur', { forms: ['et friluftsliv', 'friluftslivet'], note: 'Zentraler Begriff der norwegischen Kultur.' }),
+  v5('innsjø', 'subst', 'm', 'See (Binnensee)', { forms: ['en innsjø', 'innsjøen', 'innsjøer', 'innsjøene'] }),
+  v5('sol', 'subst', 'f', 'Sonne', { forms: ['ei sol / en sol', 'sola / solen'] }),
+  v5('å regne', 'verb', null, 'regnen; rechnen', { forms: ['å regne', 'regner', 'regnet', 'har regnet'] }),
+  v5('snø', 'subst', 'm', 'Schnee', { forms: ['snø', 'snøen'] }),
+  v5('kald', 'adj', null, 'kalt', { forms: ['kald', 'kaldt', 'kalde'] }),
+  v5('varm', 'adj', null, 'warm', { forms: ['varm', 'varmt', 'varme'] }),
+  v5('vakker', 'adj', null, 'schön', { forms: ['vakker', 'vakkert', 'vakre'] }),
+  v5('mindre', 'adj', null, 'kleiner (Komparativ von liten)', { forms: ['liten', 'mindre', 'minst'] }),
+  v5('å svømme', 'verb', null, 'schwimmen', { forms: ['å svømme', 'svømmer', 'svømte', 'har svømt'] }),
+  v5('gøy', 'adj', null, 'lustig, macht Spaß', { note: 'Unveränderlich: „Det var gøy!“' }),
+];
+
+const e5 = exercises({ prefix: 'a2-05', level: 'A2', skillId: 'a2.leisure', objective: 'Über Freizeit sprechen und vergleichen', lessonId: 'a2-05' });
+
+export const lessonA2_05 = {
+  id: 'a2-05',
+  level: 'A2',
+  order: 18,
+  title: 'Fritid og friluftsliv',
+  subtitle: 'Freizeit, Natur, vergleichen',
+  topic: 'Freizeit',
+  skillIds: ['a2.leisure', 'g.comparison'],
+  objectives: ['Über Hobbys und Wochenende sprechen', 'Komparativ und Superlativ bilden', 'Mit „enn“ und „like … som“ vergleichen'],
+  prerequisiteIds: ['a2-04'],
+  estimatedMinutes: 25,
+  intro: [
+    { heading: 'Friluftsliv', body: 'Raus in die Natur – „ut på tur“ – gehört in Norwegen zum Alltag: „å gå på tur“ (wandern), „å gå på ski“ (Ski laufen), „å dra på hytta“ (zur Hütte fahren). Ein bekannter Spruch: „Ut på tur, aldri sur.“' },
+    { heading: 'Komparation – regelmäßig', body: '**Adjektiv + -ere / -est**: fin – finere – finest, kald – kaldere – kaldest. Vergleich mit „enn“: „Det er kaldere i Tromsø enn i Oslo.“' },
+    { heading: 'Unregelmäßig', body: 'god – bedre – best, stor – større – størst, liten – mindre – minst, gammel – eldre – eldst, mye – mer – mest, lang – lengre – lengst. **Lange Adjektive mit „mer/mest“**: interessant – mer interessant – mest interessant.' },
+    { heading: 'Gleichheit', body: '„like … som“ = genauso … wie: „Fisking er like gøy som skigåing.“' },
+  ],
+  examples: [
+    { no: 'I helgen gikk vi på tur i fjellet.', de: 'Am Wochenende sind wir in den Bergen gewandert.' },
+    { no: 'Været er bedre i dag enn i går.', de: 'Das Wetter ist heute besser als gestern.' },
+    { no: 'Galdhøpiggen er det høyeste fjellet i Norge.', de: 'Der Galdhøpiggen ist der höchste Berg Norwegens.' },
+    { no: 'Jeg liker å fiske mer enn å løpe.', de: 'Ich angle lieber, als dass ich laufe.' },
+    { no: 'Hytta er mindre enn huset vårt.', de: 'Die Hütte ist kleiner als unser Haus.' },
+  ],
+  reading: {
+    title: 'En helg på hytta',
+    text: 'På fredag dro Sara og vennene hennes på hytta. Lørdag var det sol, og de gikk på tur til en vakker innsjø. Søndag regnet det, så de ble inne, spilte kort og lagde vafler. «Det var den beste helgen i år,» sa Sara.\n\nSara er født i Tyskland, men hun har bodd i Norge i fem år. Før syntes hun at norsk vinter var lang og mørk. Nå liker hun den nesten bedre enn sommeren. Om vinteren går hun på ski hver helg, og om sommeren svømmer hun i sjøen, selv om vannet er kaldere enn i Middelhavet. Vennene hennes sier at hun er mer norsk enn dem. Neste helg vil de dra på fjellet igjen. Da skal de prøve å fiske i innsjøen.',
+    translation: 'Am Freitag fuhren Sara und ihre Freunde zur Hütte. Am Samstag schien die Sonne, und sie wanderten zu einem schönen See. Am Sonntag regnete es, also blieben sie drinnen, spielten Karten und machten Waffeln. „Das war das beste Wochenende des Jahres“, sagte Sara.\n\nSara ist in Deutschland geboren, aber sie wohnt seit fünf Jahren in Norwegen. Früher fand sie den norwegischen Winter lang und dunkel. Jetzt mag sie ihn fast lieber als den Sommer. Im Winter läuft sie jedes Wochenende Ski, und im Sommer schwimmt sie im Meer, obwohl das Wasser kälter ist als im Mittelmeer. Ihre Freunde sagen, dass sie norwegischer ist als sie. Nächstes Wochenende wollen sie wieder in die Berge fahren. Dann wollen sie versuchen, im See zu angeln.',
+  },
+  vocabularyIds: vocabA2_05.map((v) => v.id),
+  grammarTopicIds: ['g-komparasjon'],
+  exercises: [
+    e5.cloze('Oslo er ___ enn Bergen.', [['større']], { why: 'stor – større – størst (unregelmäßig).', cat: 'adjective', skill: 'g.comparison' }, ['stor', 'større', 'størst']),
+    e5.cloze('Det er ___ i Tromsø enn i Oslo.', [['kaldere']], { why: 'Regelmäßig: kald + ere.', cat: 'adjective', skill: 'g.comparison' }, ['kald', 'kaldere', 'kaldest']),
+    e5.pairs(
+      [
+        ['god', 'bedre'],
+        ['liten', 'mindre'],
+        ['gammel', 'eldre'],
+        ['mye', 'mer'],
+        ['lang', 'lengre'],
+      ],
+      { why: 'Diese Komparative sind unregelmäßig.', cat: 'adjective', skill: 'g.comparison' },
+      'Ordne Grundform und Komparativ zu.',
+    ),
+    e5.toNo('Das Wetter ist heute besser.', ['Været er bedre i dag.', 'I dag er været bedre.'], { why: 'god → bedre; „Wetter“ = været (bestimmt).', cat: 'adjective' }),
+    e5.toNo('Wir sind am Wochenende Ski gelaufen.', ['Vi gikk på ski i helgen.', 'I helgen gikk vi på ski.', 'Vi har gått på ski i helgen.'], { why: '„Ski laufen“ = „å gå på ski“; Präteritum: gikk.', cat: 'verb_past' }),
+    e5.mc('Was bedeutet „Ut på tur, aldri sur“?', ['Auf Tour ist man nie schlecht gelaunt.', 'Nie ohne Sauerteig wandern.', 'Bei Regen nicht wandern.', 'Immer pünktlich losgehen.'], 0, { why: 'Wörtlich: Raus auf Tour, nie sauer – ein beliebter Spruch.' }),
+    e5.findError('Bergen er mer stor enn Stavanger', 2, 'større (… er større enn …)', { why: '„stor“ hat eine eigene Form: „større“, nicht „mer stor“.', cat: 'adjective', skill: 'g.comparison' }),
+    e5.mc('Lies „En helg på hytta“. Was machten sie am Sonntag?', ['Sie wanderten zum See.', 'Sie fuhren nach Hause.', 'Sie spielten Karten und machten Waffeln.', 'Sie gingen angeln.'], 2, { why: '„… de ble inne, spilte kort og lagde vafler.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e5.mc('Lies „En helg på hytta“. Was macht Sara im Winter jedes Wochenende?', ['Sie schwimmt im Meer.', 'Sie läuft Ski.', 'Sie angelt.', 'Sie fährt nach Deutschland.'], 1, { why: '„Om vinteren går hun på ski hver helg …“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e5.pairs([['innsjø', 'See (Binnensee)'], ['snø', 'Schnee'], ['varm', 'warm'], ['vakker', 'schön'], ['gøy', 'macht Spaß']], { why: 'Wörter für Natur und Freizeit.' }),
+    e5.cloze('Hytta er ___ enn huset vårt.', [['mindre']], { why: 'liten – mindre – minst (unregelmäßig).', cat: 'adjective', skill: 'g.comparison' }, ['liten', 'mindre', 'minst']),
+    e5.toNo('Im Winter ist es kälter.', ['Om vinteren er det kaldere.', 'Det er kaldere om vinteren.'], { why: '„Om vinteren“ vorne → Verb an Position 2; kald → kaldere.', cat: 'adjective', skill: 'g.comparison', diff: 3 }),
+  ],
+  summary: 'Du kannst jetzt über Freizeit und Natur erzählen und Dinge miteinander vergleichen.',
+};
+
+// ───────────────────────── a2-06 Plans & appointments ─────────────────────────
+const v6 = vocab('a2-06', 'A2', 'Verabredungen');
+export const vocabA2_06: VocabItem[] = [
+  v6('å avtale', 'verb', null, 'vereinbaren, ausmachen', { forms: ['å avtale', 'avtaler', 'avtalte', 'har avtalt'] }),
+  v6('avtale', 'subst', 'm', 'Verabredung, Vereinbarung', { forms: ['en avtale', 'avtalen', 'avtaler', 'avtalene'] }),
+  v6('å passe', 'verb', null, 'passen', { forms: ['å passe', 'passer', 'passet', 'har passet'], ex: [['Passer det på fredag?', 'Passt es am Freitag?']] }),
+  v6('å rekke', 'verb', null, 'schaffen, rechtzeitig erreichen', { forms: ['å rekke', 'rekker', 'rakk', 'har rukket'] }),
+  v6('kommer til å', 'phrase', null, 'werden (Vorhersage)', { ex: [['Det kommer til å regne.', 'Es wird regnen.']] }),
+  v6('hvis', 'konj', null, 'falls, wenn (Bedingung)'),
+  v6('når', 'konj', null, 'wenn, als (zeitlich); wann'),
+  v6('dessverre', 'adv', null, 'leider'),
+  v6('senere', 'adv', null, 'später'),
+  v6('å glede seg til', 'verb', null, 'sich freuen auf', { forms: ['å glede seg', 'gleder seg', 'gledet seg', 'har gledet seg'] }),
+  v6('å skulle', 'verb', null, 'sollen; werden (Plan)', { forms: ['å skulle', 'skal', 'skulle', 'har skullet'], ex: [['Jeg skal jobbe i morgen.', 'Ich arbeite morgen (habe es vor).']] }),
+  v6('å avlyse', 'verb', null, 'absagen', { forms: ['å avlyse', 'avlyser', 'avlyste', 'har avlyst'] }),
+  v6('å utsette', 'verb', null, 'verschieben', { forms: ['å utsette', 'utsetter', 'utsatte', 'har utsatt'] }),
+  v6('fest', 'subst', 'm', 'Fest, Party', { forms: ['en fest', 'festen', 'fester', 'festene'] }),
+  v6('ferie', 'subst', 'm', 'Urlaub, Ferien', { forms: ['en ferie', 'ferien', 'ferier', 'feriene'] }),
+  v6('neste uke', 'phrase', null, 'nächste Woche'),
+  v6('film', 'subst', 'm', 'Film', { forms: ['en film', 'filmen', 'filmer', 'filmene'] }),
+  v6('å treffe', 'verb', null, 'treffen', { forms: ['å treffe', 'treffer', 'traff', 'har truffet'] }),
+  v6('sammen', 'adv', null, 'zusammen'),
+  v6('etterpå', 'adv', null, 'danach, hinterher'),
+  v6('å bli med', 'verb', null, 'mitkommen, mitmachen', { forms: ['å bli med', 'blir med', 'ble med', 'har blitt med'] }),
+  v6('helst', 'adv', null, 'am liebsten, lieber'),
+];
+
+const e6 = exercises({ prefix: 'a2-06', level: 'A2', skillId: 'a2.plans', objective: 'Pläne machen, Termine vereinbaren und absagen', lessonId: 'a2-06' });
+
+export const lessonA2_06 = {
+  id: 'a2-06',
+  level: 'A2',
+  order: 19,
+  title: 'Planer og avtaler',
+  subtitle: 'Zukunft, Verabredungen, Nebensätze',
+  topic: 'Verabredungen',
+  skillIds: ['a2.plans', 'g.future', 'g.subordinate'],
+  objectives: ['Zukunft mit „skal“ und „kommer til å“ ausdrücken', 'Termine vorschlagen, annehmen und absagen', 'Nebensätze mit fordi, hvis, når richtig bauen'],
+  prerequisiteIds: ['a2-05'],
+  estimatedMinutes: 25,
+  intro: [
+    { heading: 'Zukunft', body: '**„skal“ für Pläne und Absprachen**: „Jeg skal jobbe i morgen.“ – „kommer til å“ für Vorhersagen: „Det kommer til å regne.“ Oft reicht auch das Präsens mit Zeitangabe: „Vi ses i morgen!“' },
+    { heading: 'Verabreden', body: '„Skal vi ta en kaffe?“ – „Passer det på fredag?“ – „Det passer fint!“ – „Dessverre kan jeg ikke, jeg skal …“ – „Kan vi flytte det til neste uke?“' },
+    { heading: 'Nebensätze', body: 'fordi (weil), hvis (falls), når (wenn/als): **Im Nebensatz steht das Verb nicht am Ende!** „… fordi jeg skal jobbe.“ – „ikke“ rückt vor das Verb: „… fordi jeg ikke har tid.“' },
+    { heading: 'Nebensatz zuerst', body: 'Steht der Nebensatz vorn, **kommt danach sofort das Verb des Hauptsatzes (V2)**: „Hvis det regner, blir vi hjemme.“' },
+  ],
+  examples: [
+    { no: 'Skal vi ta en kaffe etter jobben?', de: 'Wollen wir nach der Arbeit einen Kaffee trinken?' },
+    { no: 'Dessverre kan jeg ikke, fordi jeg skal til legen.', de: 'Leider kann ich nicht, weil ich zum Arzt muss.' },
+    { no: 'Hvis det regner, blir vi hjemme.', de: 'Falls es regnet, bleiben wir zu Hause.' },
+    { no: 'Jeg gleder meg til ferien.', de: 'Ich freue mich auf die Ferien.' },
+    { no: 'Det kommer til å bli kaldt i kveld.', de: 'Es wird heute Abend kalt werden.' },
+  ],
+  reading: {
+    title: 'Meldinger',
+    text: 'Magnus: Hei! Skal vi gå på kino på lørdag?\nIngrid: Gjerne! Men jeg kan ikke før klokka sju, fordi jeg skal hjelpe søsteren min med flyttingen.\nMagnus: Det passer fint. Filmen begynner halv åtte.\nIngrid: Supert! Hvis vi rekker det, kan vi spise pizza før. Gleder meg!\n\nMagnus: Forresten, Tuva og Erik vil gjerne bli med. Er det greit?\nIngrid: Selvfølgelig! Jo flere, jo bedre.\n\nLørdag, klokka 18.40:\nMagnus: Dessverre kommer jeg til å være litt forsinket. Bussen sto i kø. Kan dere kjøpe billett til meg? Jeg betaler etterpå.\nIngrid: Ikke noe problem, vi venter ved inngangen.\nMagnus: Takk! Kanskje vi kan ta en øl etter filmen?\nIngrid: God idé, men ikke for lenge. Jeg skal på jobb klokka åtte i morgen.',
+    translation: 'Magnus: Hallo! Wollen wir am Samstag ins Kino gehen?\nIngrid: Gern! Aber ich kann nicht vor sieben, weil ich meiner Schwester beim Umzug helfe.\nMagnus: Das passt gut. Der Film beginnt um halb acht.\nIngrid: Super! Wenn wir es schaffen, können wir vorher Pizza essen. Ich freue mich!\n\nMagnus: Übrigens, Tuva und Erik würden gern mitkommen. Ist das okay?\nIngrid: Natürlich! Je mehr, desto besser.\n\nSamstag, 18:40 Uhr:\nMagnus: Leider werde ich mich etwas verspäten. Der Bus stand im Stau. Könnt ihr mir eine Karte kaufen? Ich bezahle danach.\nIngrid: Kein Problem, wir warten am Eingang.\nMagnus: Danke! Vielleicht können wir nach dem Film ein Bier trinken?\nIngrid: Gute Idee, aber nicht zu lange. Ich muss morgen um acht zur Arbeit.',
+  },
+  vocabularyIds: vocabA2_06.map((v) => v.id),
+  grammarTopicIds: ['g-framtid', 'g-leddsetning'],
+  exercises: [
+    e6.mc('Welcher Satz drückt eine Vorhersage aus?', ['Jeg skal jobbe i morgen.', 'Det kommer til å regne i morgen.', 'Skal vi gå på kino?', 'Jeg jobber i dag.'], 1, { why: '„kommer til å“ = Vorhersage; „skal“ = Plan/Absprache.', cat: 'verb_present', skill: 'g.future', area: 'grammar' }),
+    e6.order('Jeg kan ikke fordi jeg skal jobbe', { translation: 'Ich kann nicht, weil ich arbeiten muss.', why: 'Im Nebensatz nach „fordi“: Subjekt – Verb – Rest. Kein Verb am Ende.', cat: 'subordinate_clause', skill: 'g.subordinate' }),
+    e6.mc('Welcher Nebensatz ist richtig?', ['… fordi jeg har ikke tid.', '… fordi jeg ikke har tid.', '… fordi jeg tid ikke har.', '… fordi ikke jeg har tid.'], 1, { why: 'Im Nebensatz steht „ikke“ vor dem finiten Verb.', cat: 'subordinate_clause', skill: 'g.subordinate', area: 'grammar' }),
+    e6.order('Hvis det regner blir vi hjemme', { translation: 'Falls es regnet, bleiben wir zu Hause.', why: 'Nebensatz vorn → danach sofort das Verb „blir“ (V2).', cat: 'word_order_v2', skill: 'g.subordinate', also: ['Vi blir hjemme hvis det regner'] }),
+    e6.toNo('Passt es am Freitag?', ['Passer det på fredag?', 'Passer fredag?'], { why: 'Wochentag mit „på“; Ja/Nein-Frage: Verb zuerst.', cat: 'question' }),
+    e6.toNo('Ich freue mich auf das Wochenende.', ['Jeg gleder meg til helgen.'], { why: '„sich freuen auf“ = „å glede seg til“.', cat: 'pronoun', skill: 'g.reflexive' }),
+    e6.cloze('___ du har tid, kan vi spise sammen.', [['Hvis', 'Når']], { why: '„Hvis“ = falls (Bedingung); „Når“ ginge im Sinne von „sobald“.', cat: 'subordinate_clause', skill: 'g.subordinate' }, ['Hvis', 'Som', 'At']),
+    e6.mc('Lies die Nachrichten. Warum kann Ingrid nicht vor sieben?', ['Sie muss arbeiten.', 'Sie hilft ihrer Schwester beim Umzug.', 'Sie ist beim Arzt.', 'Sie isst Pizza.'], 1, { why: '„… fordi jeg skal hjelpe søsteren min med flyttingen.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e6.mc('Lies die Nachrichten. Worum bittet Magnus am Samstag?', ['Pizza zu bestellen', 'Ihm eine Kinokarte zu kaufen', 'Ohne ihn anzufangen', 'Ihn abzuholen'], 1, { why: '„Kan dere kjøpe billett til meg?“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e6.pairs([['å avlyse', 'absagen'], ['å utsette', 'verschieben'], ['å treffe', 'treffen'], ['etterpå', 'danach'], ['helst', 'am liebsten']], { why: 'Wörter für Verabredungen.' }),
+    e6.toNo('Willst du mitkommen?', ['Vil du bli med?', 'Har du lyst til å bli med?'], { why: 'mitkommen = å bli med; Ja/Nein-Frage: Verb zuerst.', cat: 'question' }),
+    e6.cloze('Vi ___ på kino i morgen. (fester Plan)', [['skal']], { why: 'Für Pläne und Absprachen nimmt man „skal“.', cat: 'verb_present', skill: 'g.future' }, ['skal', 'kommer', 'vil']),
+  ],
+  summary: 'Du kannst jetzt Pläne machen, Verabredungen treffen oder höflich absagen – und dabei Nebensätze korrekt bauen. Damit hast du das A2-Fundament gelegt.',
+};
+
+export const vocabA2: VocabItem[] = [...vocabA2_01, ...vocabA2_02, ...vocabA2_03, ...vocabA2_04, ...vocabA2_05, ...vocabA2_06];
+export const lessonsA2 = [lessonA2_01, lessonA2_02, lessonA2_03, lessonA2_04, lessonA2_05, lessonA2_06];

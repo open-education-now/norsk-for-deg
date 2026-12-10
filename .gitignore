@@ -1,0 +1,17 @@
+node_modules
+dist
+data/*.db
+data/*.db-*
+data/backup-*.db
+.env
+*.log
+test-results
+tools/
+data/tts-cache/
+data/backups/
+# Local certificates (contain private keys)
+data/certs/
+
+# Private local notes for Claude Code (machine and personal details)
+CLAUDE.local.md
+norsk-geschichte.bundle

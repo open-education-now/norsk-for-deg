@@ -1,0 +1,114 @@
+/**
+ * E2E of the HTML version: open the file via file:// (without server), study a session,
+ * reload → same state (IndexedDB), hash routes, download and
+ * restore a backup, mobile view. Prerequisite: npm run build.
+ */
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+
+const file = path.resolve('dist/norsk-sprakcoach.html');
+const url = pathToFileURL(file).href;
+const shots = path.resolve('test-results');
+let browser: Browser;
+let ctx: BrowserContext;
+let page: Page;
+
+before(async () => {
+  assert.ok(fs.existsSync(file), 'Bitte zuerst npm run build ausführen');
+  fs.mkdirSync(shots, { recursive: true });
+  browser = await chromium.launch();
+  ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true, reducedMotion: 'reduce' }); // without splash animation
+  page = await ctx.newPage();
+});
+after(async () => {
+  await browser?.close();
+});
+
+test('HTML version starts without server and without sign-in', async () => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  // First start: skip the welcome flow
+  await page.getByRole('button', { name: 'Überspringen' }).click();
+  await page.getByText('Heute lernen').waitFor();
+  assert.match(await page.locator('main').innerText(), /0 \/ 38/);
+  assert.match(await page.locator('aside').innerText(), /HTML-Version/);
+  assert.deepEqual(errors, []);
+});
+
+test('HTML version: study, reload, continue at the same place (AC-02)', async () => {
+  await page.getByRole('button', { name: /Sitzung starten · 15 Min\./ }).click();
+  await page.getByRole('heading', { name: 'Hei!' }).waitFor();
+  assert.match(page.url(), /#\/sitzung\//);
+  await page.getByRole('button', { name: 'Zu den Übungen' }).click();
+  await page.getByRole('radio', { name: /God morgen/ }).click();
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  await page.getByText('Richtig', { exact: true }).waitFor();
+  await page.reload();
+  await page.getByText('Richtig', { exact: true }).waitFor();
+  assert.match(await page.locator('main').innerText(), /Schritt 2 \/ \d+/);
+  await page.getByRole('button', { name: 'Weiter' }).click();
+  await page.getByText('Tippe links ein norwegisches Wort an').waitFor();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(shots, 'html-01-session.png') });
+});
+
+test('HTML version: navigation via hash routes incl. reload', async () => {
+  await page.getByRole('link', { name: 'Zur Übersicht' }).click();
+  await page.getByText('Heute lernen').waitFor();
+  for (const [label, heading] of [
+    ['Lernpfad', 'Lernpfad'],
+    ['Grammatik', 'Grammatik'],
+    ['Wortschatz', 'Dein Wörterbuch'],
+    ['Fortschritt', 'Deine Statistik'],
+    ['Einstellungen', 'Einstellungen'],
+  ] as const) {
+    // Since 0.12.0 the settings are in the footer of the sidebar, not in the main navigation
+    const nav = label === 'Einstellungen' ? page.getByRole('complementary') : page.getByRole('navigation', { name: 'Hauptnavigation' });
+    await nav.getByRole('link', { name: new RegExp(`^${label}`) }).click();
+    await page.getByRole('heading', { level: 1, name: heading }).waitFor();
+  }
+  await page.goto(`${url}#/grammatik/g-v2`);
+  await page.reload();
+  await page.getByText('Deutsch ↔ Norwegisch').waitFor();
+  // 0.16.0: without AI no „KI-Tutor“ in the menu – but the page still explains why
+  assert.equal(await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /^KI-Tutor/ }).count(), 0);
+  await page.goto(`${url}#/tutor`);
+  await page.getByText('KI nur in der Vollversion').waitFor();
+});
+
+test('HTML version: download backup, delete learning data, restore backup', async () => {
+  await page.goto(`${url}#/einstellungen`);
+  await page.getByText('Deine Daten liegen nur in diesem Browser').waitFor();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Backup herunterladen' }).click()]);
+  const backupPath = path.join(shots, 'html-backup.json');
+  await download.saveAs(backupPath);
+  const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+  assert.equal(backup.format, 'norsk-local-backup');
+  assert.ok(backup.attempts.length >= 1 && backup.sessions.length >= 1);
+  await page.getByLabel('Bestätigung').fill('LÖSCHEN');
+  await page.getByRole('button', { name: 'Endgültig löschen' }).click();
+  await page.getByText('Alle Lerndaten wurden gelöscht').waitFor();
+  await page.goto(`${url}#/`);
+  await page.getByText('Heute lernen').waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Fortsetzen' }).count(), 0);
+  await page.goto(`${url}#/einstellungen`);
+  await page.locator('input[type=file]').setInputFiles(backupPath);
+  await page.getByText('Backup wiederhergestellt.').waitFor();
+  await page.goto(`${url}#/`);
+  await page.getByRole('button', { name: 'Fortsetzen' }).waitFor();
+});
+
+test('HTML version: mobile view without horizontal overflow', async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const r of ['#/', '#/pfad', '#/wortschatz', '#/einstellungen']) {
+    await page.goto(url + r);
+    await page.locator('main h1').first().waitFor();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 1, `Überlaufen auf ${r}: ${overflow}px`);
+  }
+});

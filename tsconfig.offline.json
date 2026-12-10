@@ -1,0 +1,12 @@
+{
+  "//": "Nur für Umgebungen ohne @types/react (Offline-Sandbox). Bildet React auf minimale Typen in types/offline ab. Normaler Typecheck: tsconfig.json.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+        "paths": {
+      "react": ["./types/offline/react.d.ts"],
+      "react/jsx-runtime": ["./types/offline/jsx-runtime.d.ts"],
+      "react-dom/client": ["./types/offline/react-dom-client.d.ts"]
+    }
+  },
+  "include": ["src", "scripts", "tests", "types/offline"]
+}

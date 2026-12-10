@@ -1,0 +1,175 @@
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
+import { configureServerTts } from './lib/tts.ts';
+import { ApiError, get, onUnauthorized, post } from './lib/api.ts';
+import { matchPath, navigate, usePath } from './lib/router.tsx';
+import { AppContext, type Me } from './app-context.ts';
+import { Layout } from './components/Layout.tsx';
+import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
+import { LangContext } from './components/LanguageSwitch.tsx';
+import { DEFAULT_LANG_KEY, initialLang, isLang, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
+import { setContentName } from './i18n/content.ts';
+import { Spinner, ErrorBlock } from './components/ui.tsx';
+import { LoginPage } from './pages/Login.tsx';
+import { DashboardPage } from './pages/Dashboard.tsx';
+import { PathPage } from './pages/Path.tsx';
+import { LessonPage } from './pages/Lesson.tsx';
+import { SessionPage } from './pages/Session.tsx';
+import { TutorPage } from './pages/Tutor.tsx';
+import { VocabularyPage } from './pages/Vocabulary.tsx';
+import { GrammarListPage, GrammarTopicPage } from './pages/Grammar.tsx';
+import { ListeningItemPage, ListeningPage } from './pages/Listening.tsx';
+import { SpeakingPage } from './pages/Speaking.tsx';
+import { NorwayPage } from './pages/Norway.tsx';
+import { OwnTextPage, ReadingPage } from './pages/Reading.tsx';
+import { WritingPage } from './pages/Writing.tsx';
+import { ProgressPage } from './pages/Progress.tsx';
+import { SettingsPage } from './pages/Settings.tsx';
+import { NotFoundPage } from './pages/NotFound.tsx';
+import { OnboardingPage } from './pages/Onboarding.tsx';
+import { PlacementPage } from './pages/Placement.tsx';
+
+function applySettings(me: Me | null): void {
+  const s = me?.settings;
+  const root = document.documentElement;
+  const dark = s?.theme === 'dark' || (s?.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.classList.toggle('dark', Boolean(dark));
+  root.classList.toggle('reduce-motion', Boolean(s?.reducedMotion));
+  root.style.setProperty('--font-scale', String(s?.fontScale ?? 1));
+  // Remember for the splash animation on the next start (before the settings are loaded)
+  try {
+    if (s) window.localStorage.setItem(REDUCED_MOTION_KEY, s.reducedMotion ? '1' : '0');
+  } catch {
+    /* storage not available */
+  }
+}
+
+const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
+  ['/', () => <DashboardPage />],
+  ['/pfad', () => <PathPage />],
+  ['/lektion/:id', (p) => <LessonPage id={p.id as string} />],
+  ['/sitzung/:id', (p) => <SessionPage id={p.id as string} />],
+  ['/tutor', () => <TutorPage />],
+  ['/tutor/:id', (p) => <TutorPage conversationId={p.id as string} />],
+  ['/wortschatz', () => <VocabularyPage />],
+  ['/grammatik', () => <GrammarListPage />],
+  ['/grammatik/:id', (p) => <GrammarTopicPage id={p.id as string} />],
+  ['/hoeren', () => <ListeningPage />],
+  ['/hoeren/:id', (p) => <ListeningItemPage key={p.id as string} id={p.id as string} />],
+  ['/sprechen', () => <SpeakingPage />],
+  ['/lesen', () => <ReadingPage />],
+  ['/lesen/text/:id', (p) => <OwnTextPage id={p.id as string} />],
+  ['/schreiben', () => <WritingPage />],
+  ['/norwegen', () => <NorwayPage />],
+  ['/fortschritt', () => <ProgressPage tab="stats" />],
+  ['/fehlerjournal', () => <ProgressPage tab="errors" />],
+  ['/einstellungen', () => <SettingsPage />],
+  ['/willkommen', () => <OnboardingPage />],
+  ['/einstufung', () => <PlacementPage />],
+];
+
+export function App() {
+  const path = usePath();
+  const [me, setMe] = useState<Me | null>(null);
+  const [state, setState] = useState<'loading' | 'anon' | 'ready' | 'error'>('loading');
+  const [error, setError] = useState<ApiError | null>(null);
+  // Interface language: switcher (session) before the account default; t() reads the current value
+  const [lang, setLangState] = useState<Lang>(() => initialLang());
+  setLangValue(lang);
+  const setLang = useCallback((next: Lang) => {
+    try {
+      window.sessionStorage.setItem(SESSION_LANG_KEY, next);
+    } catch {
+      /* storage not available */
+    }
+    setLangState(next);
+  }, []);
+  const langCtx = useMemo(() => ({ lang, setLang }), [lang, setLang]);
+
+  const refreshMe = useCallback(async () => {
+    try {
+      const m = await get<Me>('/api/me');
+      // Set before rendering: read-aloud buttons then know the server voices right away
+      configureServerTts(m.tts);
+      setContentName(m.profile?.displayName);
+      setMe(m);
+      applySettings(m);
+      const accountLang = m.settings?.uiLanguage;
+      if (isLang(accountLang)) {
+        try {
+          window.localStorage.setItem(DEFAULT_LANG_KEY, accountLang);
+        } catch {
+          /* storage not available */
+        }
+        setLangState(initialLang(accountLang));
+      }
+      setState('ready');
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        setMe(null);
+        setState('anon');
+      } else {
+        setError(e instanceof ApiError ? e : null);
+        setState('error');
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshMe();
+    return onUnauthorized(() => {
+      setMe(null);
+      setState('anon');
+    });
+  }, [refreshMe]);
+
+  const logout = useCallback(async () => {
+    await post('/api/auth/logout').catch(() => undefined);
+    // The next sign-in starts with the default language of its account
+    try {
+      window.sessionStorage.removeItem(SESSION_LANG_KEY);
+    } catch {
+      /* storage not available */
+    }
+    setLangState(initialLang());
+    setMe(null);
+    setState('anon');
+    navigate('/');
+  }, []);
+
+  const ctx = useMemo(() => (me ? { me, refreshMe, logout } : null), [me, refreshMe, logout]);
+
+  // First start: welcome flow (the placement test stays reachable from there)
+  const needsOnboarding = me?.profile?.onboarded === false;
+  useEffect(() => {
+    if (needsOnboarding && !path.startsWith('/willkommen') && !path.startsWith('/einstufung')) navigate('/willkommen', { replace: true });
+  }, [needsOnboarding, path]);
+
+  // The splash animation always sits in the same place so that it does not restart
+  // or abort when switching from „loading“ to „signed in“.
+  return (
+    <LangContext.Provider value={langCtx}>
+      <Splash />
+      {renderContent()}
+    </LangContext.Provider>
+  );
+
+  function renderContent(): ReactElement {
+    if (state === 'loading') return <div className="mx-auto max-w-md p-10"><Spinner label={t('{name} wird geladen …', { name: PRODUCT_NAME })} /></div>;
+    if (state === 'error') return <div className="mx-auto max-w-md p-10"><ErrorBlock error={error ?? new ApiError(0, t('Server nicht erreichbar.'), 'network')} onRetry={() => void refreshMe()} /></div>;
+    if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
+    let page: ReactElement = <NotFoundPage />;
+    for (const [pattern, render] of ROUTES) {
+      const params = matchPath(pattern, path);
+      if (params) {
+        page = render(params);
+        break;
+      }
+    }
+    return (
+      <AppContext.Provider value={ctx}>
+        {/* Switching language reloads the page so that learning content arrives in the new language (i18n/content.ts) */}
+        <Layout path={path}><Fragment key={lang}>{page}</Fragment></Layout>
+      </AppContext.Provider>
+    );
+  }
+}

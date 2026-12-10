@@ -1,0 +1,162 @@
+# CLAUDE.md – project instructions for „Norsk for Deg“ (formerly „Norsk – Min språkcoach“)
+
+The binding functional basis is a requirements catalogue (German, not part of the repository). Requirement IDs
+(DID-, UX-, LP-, UE-, V-, G-, KI-, DATA-, TECH-, NFR-, AC-) are referenced in code, tests and `docs/BACKLOG.md`.
+Interface languages: German (source texts) and English. Code comments, documentation and test names: English.
+Machine-specific and personal notes are in `CLAUDE.local.md` (not committed).
+
+## Working with the user
+
+- Requests of the owner, to be followed strictly:
+  - API keys must never be stored in the frontend or in publicly accessible source code.
+  - Do not book paid services and do not publish/deploy the application without the owner's consent.
+  - Do not claim to have successfully tested a function if that did not actually happen.
+  - Do not remove working features without a comprehensible reason.
+  - Make reversible technical detail decisions yourself. Only ask when essential requirements, costs, security or
+    data sovereignty are affected.
+- **Reply to the owner in German**, understandable without jargon. At the end briefly: what is new, what was tested,
+  what was not, and what they have to do (e.g. restart).
+- Ask before installing or downloading software (models, Piper, npm packages) or changing firewall/system settings.
+- Never commit `.env`, never print keys. Only read its content when necessary.
+- Commit only after the owner's go-ahead. Never commit `norsk-geschichte.bundle`.
+
+## Commands
+
+```bash
+npm run dev            # development (client rebuild + server restart)
+npm run build          # dist/public (client), dist/public/app (phone app), dist/server.mjs, HTML version
+npm start              # production locally (Windows: start.bat)
+npm run typecheck      # tsc strict (needs @types/react)
+npm run typecheck:offline  # only in environments without @types/react (types/offline/)
+npm run lint           # scripts/lint.ts – security/project rules
+npm test               # node:test – tests/unit + tests/integration (in-memory SQLite)
+npm run test:e2e       # Playwright against dist/ (build first)
+npm run content:review # review documents for native speakers → docs/inhalte-pruefung.md/.csv (regenerate after content changes)
+npm run db:backup | db:migrate | db:seed | db:reset -- --yes
+```
+
+After **every** development step: run typecheck, lint, test, build (and e2e for UI changes) and document the real
+status in `docs/BACKLOG.md` + `CHANGELOG.md`. Explicitly name tests that were not run.
+
+Windows helper scripts (`scripts/*.ps1`, ASCII only + BOM, CRLF): `setup-ki.bat` (Ollama + Gemma), `benutzer.bat`
+(user management), `netzwerk.bat` (sharing in Wi-Fi/hotspot: HOST=0.0.0.0 + firewall rule for the local subnet only),
+`scripts/setup-stimmen.ps1` (optional Piper into `tools/piper`; cleans the Talesyntese phoneme list automatically).
+
+## Architecture (summary)
+
+- `src/domain/` – pure functions without I/O (FSRS-5, grading, planner, mastery, exercise schema). The learning logic
+  lives here; it is framework-independent and fully unit-tested.
+- `src/content/` – editorial seed content, validated with Zod (`loadContent()` throws on inconsistencies).
+- `src/server/` – `http.ts` (router, validation, CSRF, errors), `auth.ts`, `db/` (migrations, seed, CLI),
+  `services/` (persistence + application logic), `ai/` (provider adapters, budget, prompts, schemas), `routes.ts`, `tts.ts`.
+- `src/client/` – React 19 + Tailwind v4; `components/ui.tsx` is the design system; pages in `pages/`;
+  `local/backend.ts` answers the API in the browser for the HTML version and the phone app.
+
+## Rules
+
+1. **No invented data.** Dashboard/statistics only from real tables; empty states instead of placeholder numbers.
+2. **No buttons without function.** Mark unavailable modules clearly.
+3. **Never skip prerequisites** (DID-01): lessons/grammar only usable when unlocked – checked on the server.
+4. **Idempotency:** writing learning actions carry a `requestId` (UNIQUE per user). Progress is transactional (`db.tx`).
+5. **Ownership check** in every query (`user_id = ?` or `owner_user_id`). Content (seed) and user data separate.
+6. **Solutions** are never sent to the client before an answer/deliberate reveal (`publicView`).
+7. **æ/ø/å** are never simply equated with a/o; store allowed variants in `accepted`/`blanks`.
+8. **AI:** only via `AiService.structured()` (budget, rate limit, timeout, Zod validation, max. 1 repair attempt,
+   usage log). The model gets no database access; AI content is marked, can be reported/disabled.
+   Invalid AI content is stored but never published. Assemble context specifically (`learnerContext`).
+9. **Keys** only on the server (`.env`), never in the client, logs or Git. `scripts/lint.ts` checks this.
+10. **Security:** no HTML interpretation of user/AI text (React escaping, `Paragraphs`), logs without user content.
+11. **Changing content:** edit `src/content/*`, increase `CONTENT_VERSION` → the seed updates via upsert;
+    **only append new exercises** (IDs are sequential, `lesson.N`), only extend reading texts so that existing
+    questions and answer options stay unambiguous. Minimum scope per level: `src/content/standards.ts`
+    (reasons in `docs/NIVEAUSTANDARDS.md`), checked by `tests/unit/content-levels.test.ts`;
+    removed seed exercises are deactivated, not deleted (history stays). Multiple-choice/word-bank tasks must have
+    exactly one correct option.
+12. **Migrations** only appended (`src/server/db/migrations.ts`), never change existing ones.
+13. No paid services, no public deployment without the owner's consent.
+14. Do not remove working features without a comprehensible reason.
+15. **Honest test statements:** only report as tested what really ran. Mark test doubles
+    (`tests/fixtures/fake-piper.mjs`, mock AI). Check real Piper/Gemma/microphone on the PC if needed and say so.
+16. **Tutor corrections** only for the newest message (`domain/correction-filter.ts`), role plays/speaking scenarios
+    via `conversations.scenario` with their own system prompt (`scenarioSystem`, `scenarioReplySchema`).
+17. **Text markup** (`domain/rich-text.ts`, `components/RichText.tsx`): terms in „…“ are highlighted,
+    key statements with `**…**`, labels like „Achtung:“/„Merke:“. No HTML.
+18. **React:** never `useEffect` with an expression body (Promise return → blank page); `lint.ts` checks this.
+19. **Version:** increase the `package.json` version with every update and extend `CHANGELOG.md`.
+20. **Mirror new learning logic** in `src/client/local/backend.ts` (HTML version/phone app).
+
+## Design
+
+Scandinavian minimalism (UX-01). Palette in `src/client/styles.css` (`@theme`): snow #F7F6F2, sage #DCE4DA,
+fjord #648675, forest #283B34, sand #C9A789 plus high-contrast variants (`fjord-strong`, `forest-soft`,
+`sand-strong`). Always use the high-contrast variants for text/buttons. Icons: Lucide via `react-icons/lu`.
+Keyboard operation, visible focus, `lang="nb"` for Norwegian text (`<No>`), audio never automatic.
+Check new texts/colours in both modes for ≥ 4.5:1 (text) or ≥ 3:1 (borders). Tailwind arbitrary values with
+brackets are not recognised by the class scanner – use plain CSS classes instead (e.g. `safe-top`, `safe-bottom`).
+
+## Definition of done
+
+A feature works with real data, is integrated, handles errors (loading/error states, AI outage),
+meets the relevant acceptance criteria and is tested. Update the status in `docs/BACKLOG.md`.
+
+## Speech (listening/speaking)
+
+- Output: Piper on the server (`src/server/tts.ts`, `GET /api/tts`, cache `data/tts-cache`, byte ranges for iPhone);
+  voices „Talesyntese“ (male) and „no_NO-nvcc-medium“ (10 speakers by pitch: 0/1/3/8/9 female, 2/4/5/6/7 male),
+  `MODEL_VOICES` in `server/tts.ts`; a stable voice per name via `nameHash` in `domain/voice-gender.ts`.
+  Read-aloud voice selectable per device (`norsk.serverVoice`, `norsk.deviceVoice`). Without Piper: browser voices (`lib/tts.ts`).
+- Recognition: browser speech recognition (owner's decision), only after consent; in the tutor German/Norwegian selectable.
+- Speed only applies per dialogue/exercise.
+
+## Feature notes by version
+
+- 0.6.0: welcome flow (`/willkommen`, `profiles.onboarded_at`), placement test (`/einstufung`, `domain/placement.ts`,
+  `lesson_progress.placed`), daily goal/streak (`domain/streak.ts`), focus mode (`Layout.tsx`, `isFocusPath`).
+- 0.7.0: content per lesson according to level standards.
+- 0.8.0/0.9.0/0.12.1: product name `PRODUCT_NAME` and splash animation in `components/Splash.tsx` (comic scene, figure moved
+  via rAF, units of 1/100 of the font size, background by device time `isNightTime`). Technical names (`norsk-sprakcoach`) unchanged.
+- 0.10.0: interface German/English (`src/client/i18n/`). The German text is the key: `t('Übersicht')`,
+  placeholders `t('{0} Min.', { 0: n })`, label lists with `translated({...})`, server messages with `tText()`.
+  **Every new interface text needs an entry in `i18n/en.ts`** – `tests/unit/i18n.test.ts` checks this.
+  Session language: flag (`components/LanguageSwitch.tsx`, sessionStorage), account default `user_settings.ui_language`.
+- 0.10.1: the AI explains in the interface language (`x-ui-lang` header, `explainLang` in `routes.ts`, `ExplainLang`).
+- 0.10.2: lesson/level headings in English in `src/client/i18n/en-content.ts` – **add new lessons there**.
+- 0.11.0/0.11.1: the AI always uses „du“ and classic Norwegian names (`PERSONAL_RULES`, `formalAddress`); „Maxim“ in the
+  content stands for the learner and is replaced with the display name (`personalize`/`learnerName`); every system prompt
+  starts with the current display name (`withName`, `nameLine`). Writing feedback only on the own text (`ownTextOnly`).
+- 0.12.0: menu in groups (`NAV_GROUPS`, counters via `GET /api/nav-counts`), phone bottom bar (`MobileTabBar`),
+  light/dark button (`components/ThemeSwitch.tsx`).
+- 0.13.0: competence check (`domain/check.ts`, migration 8), tutor in the session (`POST /api/sessions/:id/tutor`,
+  `revealsSolution`, `components/SessionTutor.tsx`), additional lessons in `content/lessons-plus.ts`; next lesson via
+  `domain/next-lesson.ts`. Append new lessons the same way and increase `order` of all later lessons; adjust test counts.
+- 0.14.0: https in network mode (`server/certs.ts`, own port 3443 since 0.14.4, download `/zertifikat.crt`), „Again“ round
+  (`queueCardRepeat`), CSV import (`domain/csv-import.ts`), synonyms/antonyms (`content/relations.ts`, migration 9),
+  specialist vocabulary (`professionVocabulary`), tutor language „auto“ (migration 10), `estimateLevel`/`learnerLevel`.
+- 0.15.0: lesson page with „exercises/repeat/start over“ (`lessonScope`, `skipIntro`), no duplicate exercises per session,
+  streaming (`?stream=1`, `streamReply`, `postStream`, `partialJsonString`), `reasoning_effort: 'none'` for Ollama,
+  collapsible levels (`components/LevelSection.tsx`), radio (`components/RadioCard.tsx`, host in `domain/radio.ts` and CSP),
+  ei/en (`domain/feminine.ts`), English learning content (`i18n/en-learning.ts` via `scripts/uebersetzen.ts`, applied in
+  `lib/api.ts` via `localizeContent`). **Update the translation after content changes.**
+- 0.15.2–0.15.3: English is for non-German speakers (`germanLeftover`/`isNorwegianSegment` in `scripts/norwegian-text.ts`);
+  dialogue voices by gender (`domain/voice-gender.ts`, `speakLines`); review list `npm run uebersetzung:pruefen` and
+  hand corrections `npm run uebersetzung:uebernehmen` → `i18n/en-korrekturen.ts` (`EN_FIXES`, precedence, never overwritten).
+  Git Bash heredocs mangle `\b`/`\p` and non-ASCII in Python – write scripts with the Write tool and run `python -I -X utf8`.
+- 0.15.4: radio scene (`components/RadioScene.tsx`), solution sentence (`domain/solution-text.ts`, `content/solution-lookup.ts`,
+  `content/solution-translations.ts`, `SolutionSentence`), tutor exercises only after placement/first lesson
+  (`tutorExercisesAllowed`), duplicate check (`exerciseDupKey`, `npm run content:duplicates`).
+- 0.15.6: `stopSpeaking()` ends dialogues completely; `SpeakButton` toggles; back button (`goBack`/`depth`);
+  language-mix check `mixedLanguageQuote`.
+- 0.16.0: **phone app** = installable web app under `/app/` (`buildMobileApp` in `scripts/build-lib.ts`, entry `main-local.tsx`,
+  manifest, versioned `sw.js`, icons from `public/app-icons/`). `<html data-app="mobile">` switches hash routes, service
+  worker and wording (`appWording`). `/api/me` → `phoneApp` (`phoneAppInfo`). Without AI: no AI tutor in the menu (`LOCAL_TABS`).
+- 0.16.1: AI exercises as a session: `POST /api/sessions` with `aiGenerate` (+ `grammarTopicId` | `lessonId` | `aiTopic`) →
+  `generateExercises` (10 exercises, main model) → `createSession` with `exerciseIds`. The tutor gets `lessonCatalog`, suggests
+  `lesson_id`, `resolveSuggestion` sets `locked`/`startLesson`. Review `GET /api/sessions/:id/steps/:index` (≤ cursor),
+  `PastStep` in `Session.tsx`. English: Norwegian → German translations expect English answers (`content/english-answers.ts`,
+  `exerciseForLang`, `meaningAnswers`; **add new no_de exercises there**, a test checks this). Due-vocabulary notice
+  `components/ReviewNotice.tsx`. CONTENT_VERSION 12 (17 ambiguous tasks fixed).
+
+## Ideas
+
+More lessons per level, more synonyms, pre-rendered audio for all content (phone app offline), local speech recognition,
+native-speaker review of the content (documents: `docs/inhalte-pruefung.*`).
