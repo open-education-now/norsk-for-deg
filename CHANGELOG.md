@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.1 – 2026-12-10
+
+- **„Übersicht anpassen“ scrolls into view:** opened from the hint at the bottom of the page (or the header button), the page now scrolls to the arrange panel and focuses its heading; „Fertig“ goes back to the top of the overview. Smooth scrolling, without animation when motion is reduced.
+- Tested in the HTML version at phone size (390 px, with and without reduced motion): scrolled to the end, opened via the hint → the panel starts right below the header, the heading has the focus; „Fertig“ → back at the top.
+
 ## 0.20.0 – 2026-12-10
 
 Tidier overview – less at once, less scrolling.

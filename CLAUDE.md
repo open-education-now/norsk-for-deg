@@ -187,7 +187,7 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `moveCard`, `setHidden`, `splitColumns`; localStorage `norsk.uebersicht.<userId>`). `Dashboard.tsx` renders the cards
   from a map (`cards`), `ArrangePanel` = „Übersicht anpassen“; wide screens two balanced columns (`useWideScreen`),
   otherwise one column in DOM order. **New overview cards:** add the id to `DASHBOARD_CARDS` (default position),
-  `cardLabel` and `cardWeight`.
+  `cardLabel` and `cardWeight`. 0.20.1: the panel scrolls into view when opened, „Fertig“ scrolls to the top.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

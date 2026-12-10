@@ -2,7 +2,7 @@
  * Overview (UX-03): next lesson, due reviews, time choice, recommendation, real progress.
  * 0.20.0: the cards can be arranged and hidden („Übersicht anpassen“, lib/dashboard-layout.ts, per device).
  */
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
@@ -148,14 +148,28 @@ function cardWeight(id: DashboardCardId): number {
   }
 }
 
+/** Smooth scrolling unless the person reduced motion (system setting or app setting). */
+function scrollBehavior(): ScrollBehavior {
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
+  return reduced ? 'auto' : 'smooth';
+}
+
 /** „Übersicht anpassen“: compact list of all cards with up/down and show/hide – easy on the phone too. */
 function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout: DashboardLayout; available: DashboardCardId[]; onChange: (l: DashboardLayout) => void; onDone: () => void; onReset: () => void }) {
   const list = layout.order.filter((id) => available.includes(id));
+  // 0.20.1: opened from the bottom of the page (hint) or the header – bring the panel into view and focus its heading
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const h = heading.current;
+    if (!h) return;
+    h.closest('section')?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    h.focus({ preventScroll: true });
+  }, []);
   return (
-    <Card className="mb-6" data-testid="arrange-panel">
+    <Card className="mb-6 scroll-mt-24" data-testid="arrange-panel">
       <div className="mb-1 flex items-center gap-2">
         <LuSlidersHorizontal className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-        <h2 className="font-semibold">{t('Übersicht anpassen')}</h2>
+        <h2 ref={heading} tabIndex={-1} className="font-semibold focus:outline-none">{t('Übersicht anpassen')}</h2>
       </div>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Lege mit den Pfeilen fest, was oben steht, und blende aus, was du nicht brauchst. Gilt nur auf diesem Gerät.')}</p>
       <ol className="space-y-2">
@@ -422,7 +436,11 @@ export function DashboardPage() {
           layout={layout}
           available={available}
           onChange={changeLayout}
-          onDone={() => setArranging(false)}
+          onDone={() => {
+            setArranging(false);
+            // back to the top: the overview in its new order
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
+          }}
           onReset={() => changeLayout(null)}
         />
       ) : null}
