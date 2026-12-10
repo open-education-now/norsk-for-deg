@@ -13,6 +13,7 @@ import { t } from '../i18n/index.ts';
 import { RADIO_HOST } from '../../domain/radio.ts';
 import { RadioScene } from './RadioScene.tsx';
 import { useNightTime } from '../lib/daytime.ts';
+import { useSeason } from '../lib/season.ts';
 
 const STATIONS = [
   { id: 'p2', name: 'NRK P2', hint: 'Kultur, Gespräche und Nachrichten – viel gesprochenes Norwegisch.' },
@@ -38,6 +39,8 @@ function storedStation(): StationId {
 export function RadioCard() {
   // Evening scene by the device time (same trigger as the dark splash animation)
   const night = useNightTime();
+  // Winter design (0.19.0): snow, paper star and Advent candles
+  const season = useSeason();
   const [station, setStation] = useState<StationId>(storedStation);
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -102,7 +105,7 @@ export function RadioCard() {
         data-night={night}
         style={night ? { background: '#2E3550' } : undefined}
       >
-        <RadioScene playing={state === 'playing'} night={night} />
+        <RadioScene playing={state === 'playing'} night={night} season={season} />
       </button>
       <div className="flex flex-wrap items-center gap-3">
         <Select value={station} onChange={(e: { target: { value: string } }) => choose(e.target.value as StationId)} aria-label={t("Sender")} className="w-auto">

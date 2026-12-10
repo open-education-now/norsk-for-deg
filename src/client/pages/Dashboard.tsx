@@ -10,6 +10,10 @@ import { Alert, Badge, Button, Card, ErrorBlock, PageHeader, ProgressBar, Spinne
 import { StartSession, useStarter } from '../components/StartSession.tsx';
 import { DailyGoalCard, type DailyProgress } from '../components/DailyGoal.tsx';
 import { RadioCard } from '../components/RadioCard.tsx';
+import { Snowfall } from '../components/Snowfall.tsx';
+import { AdventCalendar } from '../components/AdventCalendar.tsx';
+import { useSeason } from '../lib/season.ts';
+import { useNightTime } from '../lib/daytime.ts';
 import { ReviewNotice } from '../components/ReviewNotice.tsx';
 import { locale, t, tText } from '../i18n/index.ts';
 import { BLOCK_RATIOS } from '../../domain/planner.ts';
@@ -80,6 +84,9 @@ function PlanExplainer({ data }: { data: Dashboard }) {
 
 export function DashboardPage() {
   const { me } = useApp();
+  // Winter design (0.19.0): season by the device date, switchable in the settings
+  const season = useSeason();
+  const night = useNightTime();
   useDocumentTitle(t("Übersicht"));
   const { data, error, loading, reload } = useApi<Dashboard>('/api/dashboard');
   const [aiRec, setAiRec] = useState<{ text: string; focusCategories: string[]; suggestedMinutes: number } | null>(null);
@@ -108,10 +115,12 @@ export function DashboardPage() {
     <>
       <PageHeader
         eyebrow={new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
-        title={`${greeting()}, ${name}`}
+        title={`${season.greeting ?? greeting()}, ${name}`}
         subtitle={motivation(data)}
       />
 
+      {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
+      {season.winter && !night ? <Snowfall /> : null}
       <ReviewNotice userId={me.user.id} due={data.dueCards} starter={starter} />
 
       {data.activeSession ? (
@@ -154,6 +163,7 @@ export function DashboardPage() {
         </div>
 
         <div className="space-y-6">
+          {season.calendarDay ? <AdventCalendar day={season.calendarDay} /> : null}
           <DailyGoalCard daily={data.daily} />
           <Card>
             <div className="mb-3 flex items-center gap-2">

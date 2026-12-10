@@ -7,6 +7,7 @@ import { isNorwegianOnly, isNorwegianSegment } from './norwegian-text.ts';
 import { SOLUTION_DE } from '../src/content/solution-translations.ts';
 import { WRITING_MODELS } from '../src/content/writing.ts';
 import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
+import { JULEKALENDER } from '../src/content/julekalender.ts';
 
 export interface LearningText {
   text: string;
@@ -87,6 +88,12 @@ export function learningTexts(): LearningText[] {
       add(tu.task, 'Sprechen', `Dialog ${d.scenarioId} · Zug ${i + 1} · Aufgabe`);
       tu.answers.forEach(([no, de]) => add(de, 'Sprechen', `Dialog ${d.scenarioId} · Antwort „${no}“`));
     });
+  }
+  // 0.19.0: Advent calendar (meaning, translation of the example, culture fact)
+  for (const d of JULEKALENDER) {
+    add(d.meaning, 'Wortschatz', `Julekalender ${d.day} „${d.word}“ · Bedeutung`);
+    add(d.example[1], 'Wortschatz', `Julekalender ${d.day} · Beispiel „${d.example[0]}“`);
+    add(d.fact, 'Wortschatz', `Julekalender ${d.day} · Kulturhinweis`);
   }
   // Translations of the solution sentences (0.15.4, machine-made) – shown under „Ganzer Satz“ (whole sentence)
   for (const [no, de] of Object.entries(SOLUTION_DE)) add(de, 'Übung', `Lösungssatz „${no}“ · Übersetzung`);

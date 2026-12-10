@@ -13,6 +13,7 @@ import { LANG_LABELS, LANGS, locale, t, translated, type Lang } from '../i18n/in
 import { useLang } from '../components/LanguageSwitch.tsx';
 import { TOUR_RESTART_EVENT } from '../components/Tour.tsx';
 import { APP_VERSION } from '../lib/app-update.ts';
+import { setWinterDesign, winterDesignEnabled } from '../lib/season.ts';
 import { navigate } from '../lib/router.tsx';
 
 const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
@@ -50,6 +51,7 @@ export function SettingsPage() {
   const [msgDel, setMsgDel] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
   const [msgImport, setMsgImport] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
   const local = me.mode === 'local';
+  const [winter, setWinter] = useState(winterDesignEnabled);
 
   const saveSettings = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -212,6 +214,23 @@ export function SettingsPage() {
             </div>
             <label className="flex items-center gap-3 text-sm">
               <input type="checkbox" checked={s.reducedMotion} onChange={(e: { target: { checked: boolean } }) => setS({ ...s, reducedMotion: e.target.checked })} className="h-4 w-4 accent-[var(--color-fjord-strong)]" />{t("Animationen reduzieren")}</label>
+            {/* 0.19.0: winter design – per device, applies at once */}
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={winter}
+                onChange={(e: { target: { checked: boolean } }) => {
+                  setWinter(e.target.checked);
+                  setWinterDesign(e.target.checked);
+                }}
+                className="mt-0.5 h-4 w-4 accent-[var(--color-fjord-strong)]"
+                data-testid="winter-design"
+              />
+              <span>
+                {t("Winterliche Gestaltung")}
+                <span className="block text-xs text-forest-soft dark:text-night-muted">{t("1. Dezember bis Ende Februar: Schneefall, Winterszene beim Radio, Adventskalender und Wintergrüße. Gilt sofort, nur auf diesem Gerät.")}</span>
+              </span>
+            </label>
             <Saved msg={msgS} />
             <Button type="submit" icon={LuSave}>{t("Einstellungen speichern")}</Button>
           </form>

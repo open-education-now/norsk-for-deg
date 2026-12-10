@@ -12,6 +12,7 @@ import { CONTENT_VERSION, loadContent } from '../src/content/index.ts';
 import type { Exercise } from '../src/domain/exercise-schema.ts';
 import { WRITING_MODELS } from '../src/content/writing.ts';
 import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
+import { JULEKALENDER } from '../src/content/julekalender.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const c = loadContent();
@@ -216,6 +217,16 @@ for (const d of GUIDED_DIALOGUES) {
   });
   md.push('');
 }
+
+// 0.19.0: Advent calendar
+md.push('## Julekalender (Adventskalender)', '', '- [ ] Wörter, Sätze und Kulturhinweise geprüft', '', '| Tag | Norwegisch | Deutsch | Kulturhinweis |', '|---|---|---|---|');
+for (const d of JULEKALENDER) {
+  md.push(`| ${d.day} | ${esc(d.word)} – ${esc(d.example[0])} | ${esc(d.meaning)} – ${esc(d.example[1])} | ${esc(d.fact)} |`);
+  csv.push(['Julekalender', String(d.day), 'Wort', d.word, d.meaning, '']);
+  csv.push(['Julekalender', String(d.day), 'Beispiel', d.example[0], d.example[1], '']);
+  csv.push(['Julekalender', String(d.day), 'Kulturhinweis', '', d.fact, '']);
+}
+md.push('');
 
 fs.writeFileSync(path.join(root, 'docs/inhalte-pruefung.md'), `${md.join('\n')}\n`, 'utf8');
 // With BOM and semicolon so that (German) Excel recognises umlauts and columns correctly

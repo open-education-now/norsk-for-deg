@@ -177,6 +177,10 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `forms.<lessonId>`, request `practiceId: 'forms'` → completed + current lesson, in plan-input.ts and local/backend.ts),
   writing model texts (`content/writing.ts`, `writingModelFor`), guided dialogues (`content/dialogues.ts`,
   `components/GuidedDialogue.tsx`). New Norwegian content: add it to `scripts/lerntexte.ts` and the review document.
+- 0.19.0: winter design (`lib/season.ts`: `isWinter`, `adventCandles`/`fourthAdvent`, `starSeason`, `calendarDay`,
+  `seasonalGreeting`, `useSeason`, switch `norsk.winterDesign`), `components/Snowfall.tsx`, winter details in
+  `RadioScene` (`season` prop: `WinterWindow`, `PaperStar`, `AdventCandles`), Advent calendar
+  (`content/julekalender.ts`, `components/AdventCalendar.tsx`). Dates by the device clock (offline).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

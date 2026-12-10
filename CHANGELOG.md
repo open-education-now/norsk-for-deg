@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.0 – 2026-12-10
+
+Winter design – automatically from 1 December to the end of February by the device date (also offline in the phone app), can be switched off under Settings → „Winterliche Gestaltung“ (per device). With „reduce motion“ nothing moves.
+
+- **Gentle snowfall** on the overview: a few soft flakes behind the cards. Not in exercises and not in the evening (evening scene).
+- **Radio scene in winter:** by day snow falls outside the window and the hills are snowy; snow on the window sill and frost patterns in the window corners. In Advent a **Norwegian paper star** („julestjerne“) hangs in the window (until 13 January), and on the table there is an **Advent candlestick** – one more candle burns per Advent Sunday (the Advent Sundays are calculated for every year).
+- **Norwegian Advent calendar** („Norsk julekalender“) on the overview from 1 to 24 December (all doors until 6 January): every day a word or phrase about Christmas and winter in Norway with read-aloud, example sentence, translation and a culture fact (nisse, pepperkaker, mørketid, lussekatter, „Grevinnen og hovmesteren“ …); „In meinen Wortschatz“ saves the word in the dictionary. Opened doors are remembered on the device.
+- **Seasonal greetings:** „God jul“ until 26 December, „Godt nyttår“ until 6 January, then „God vinter“ until the end of February.
+- English: all new texts translated (gemma4:12b, 6 by hand); the calendar is included in the review document for native speakers.
+- Tests: `tests/unit/season.test.ts` (winter period, 4th Advent Sunday in several years, candles per Advent Sunday incl. 1st Advent in November, star until 13 January, calendar until 6 January, greetings, switch). In the HTML version with the clock set to 10 December 2026: greeting, snowfall by day/not in the evening, star, 2 candles, calendar (door 10 open, 11 locked, word saved in the vocabulary).
+
 ## 0.18.2 – 2026-12-10
 
 - **Update notice in the phone app:** when a new version has been loaded in the background, the app shows „Neue Version geladen. Dein Lernfortschritt bleibt erhalten.“ with the button **„Neu starten“**. The app also checks for new versions when it comes back to the foreground and every hour while it stays open. Learning progress stays (it is stored separately from the app files).

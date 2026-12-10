@@ -1,0 +1,135 @@
+/**
+ * Norwegian Advent calendar on the overview (0.19.0): 24 doors, one opens per day (device date, also offline).
+ * Each door: word with read-aloud, meaning, example sentence and culture fact; the word can be added to the own
+ * vocabulary (POST /api/vocabulary, works in all versions). Opened doors are remembered on the device.
+ */
+import { useState } from 'react';
+import { LuBookmarkPlus, LuCheck, LuGift, LuLock } from 'react-icons/lu';
+import { JULEKALENDER, type CalendarDoor } from '../../content/julekalender.ts';
+import { errorMessage, post } from '../lib/api.ts';
+import { cx } from '../lib/format.ts';
+import { localizeContent } from '../i18n/content.ts';
+import { t } from '../i18n/index.ts';
+import { RichText } from './RichText.tsx';
+import { Button, Card, No, SpeakButton } from './ui.tsx';
+
+const storeKey = (year: number): string => `norsk.julekalender.${year}`;
+
+function loadOpened(year: number): number[] {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(storeKey(year)) ?? '[]') as unknown;
+    return Array.isArray(v) ? v.filter((x): x is number => typeof x === 'number') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function AdventCalendar({ day, now = new Date() }: { /** highest door that may be opened */ day: number; now?: Date }) {
+  // the calendar of the current Advent season: in January still the one of the previous year
+  const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  const [opened, setOpened] = useState<number[]>(() => loadOpened(year));
+  const [selected, setSelected] = useState<number | null>(null);
+  const open = (d: number): void => {
+    setSelected(d);
+    if (!opened.includes(d)) {
+      const next = [...opened, d];
+      setOpened(next);
+      try {
+        window.localStorage.setItem(storeKey(year), JSON.stringify(next));
+      } catch {
+        /* without storage the doors only stay open until reload */
+      }
+    }
+  };
+  const door = selected ? JULEKALENDER.find((x) => x.day === selected) : null;
+  return (
+    <Card data-testid="advent-calendar">
+      <div className="mb-1 flex items-center gap-2">
+        <LuGift className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
+        <h2 className="font-semibold">
+          <span lang="nb">Norsk julekalender</span>
+        </h2>
+      </div>
+      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Jeden Tag im Dezember ein Wort rund um Weihnachten und Winter in Norwegen.')}</p>
+      <ol className="grid grid-cols-6 gap-1.5 sm:gap-2" aria-label={t('Türchen des Adventskalenders')}>
+        {JULEKALENDER.map((d) => {
+          const locked = d.day > day;
+          const isOpen = opened.includes(d.day);
+          const today = d.day === day && !isOpen;
+          return (
+            <li key={d.day}>
+              <button
+                type="button"
+                disabled={locked}
+                onClick={() => open(d.day)}
+                aria-pressed={selected === d.day}
+                aria-label={locked ? t('Türchen {0} – noch geschlossen', { 0: d.day }) : isOpen ? t('Türchen {0}: {1}', { 0: d.day, 1: d.word }) : t('Türchen {0} öffnen', { 0: d.day })}
+                className={cx(
+                  'flex aspect-square w-full flex-col items-center justify-center rounded-lg border text-sm font-semibold transition-colors focus-visible:outline-3',
+                  locked && 'cursor-not-allowed border-line text-forest-soft/60 dark:border-night-line dark:text-night-muted/60',
+                  !locked && isOpen && 'border-sage bg-sage-soft text-forest dark:border-night-line-strong dark:bg-night-line dark:text-night-text',
+                  !locked && !isOpen && 'border-sand-strong bg-sand-soft text-sand-strong hover:bg-sand/30 dark:border-sand dark:bg-sand/15 dark:text-sand',
+                  today && 'ring-2 ring-fjord-strong ring-offset-1 dark:ring-sage dark:ring-offset-night-card',
+                  selected === d.day && 'ring-2 ring-forest dark:ring-night-text',
+                )}
+              >
+                <span>{d.day}</span>
+                {locked ? <LuLock className="h-3 w-3" aria-hidden /> : isOpen ? <LuCheck className="h-3 w-3" aria-hidden /> : null}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {door ? <DoorContent key={door.day} door={door} /> : <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">{t('Tippe auf ein Türchen, um es zu öffnen.')}</p>}
+    </Card>
+  );
+}
+
+function DoorContent({ door }: { door: CalendarDoor }) {
+  const d = localizeContent(door);
+  const [state, setState] = useState<'' | 'saving' | 'saved' | 'error'>('');
+  const [error, setError] = useState('');
+  const save = async (): Promise<void> => {
+    setState('saving');
+    try {
+      const body = { lemma: door.word, pos: door.pos, gender: door.gender, meaningDe: door.meaning, example: { no: door.example[0], de: door.example[1] }, note: 'Norsk julekalender' };
+      const r = await post<{ status: string }>('/api/vocabulary', body);
+      // a word with the same spelling but another meaning: save it anyway (the calendar meaning is the intended one)
+      if (r.status === 'possible_duplicate') await post('/api/vocabulary', { ...body, force: true });
+      setState('saved');
+    } catch (e) {
+      setError(errorMessage(e));
+      setState('error');
+    }
+  };
+  return (
+    <div className="mt-4 space-y-3 rounded-xl bg-sage-soft p-4 dark:bg-night-line" data-testid="advent-door">
+      <p className="text-xs font-semibold tracking-wide text-fjord-strong uppercase dark:text-sage">{t('{0}. Dezember', { 0: door.day })}</p>
+      <div className="flex items-center gap-2">
+        <SpeakButton text={door.word} />
+        <No className="text-xl font-semibold">{door.word}</No>
+        <span className="text-sm text-forest-soft dark:text-night-muted">– {d.meaning}</span>
+      </div>
+      <div className="flex items-start gap-2 text-sm">
+        <SpeakButton text={door.example[0]} />
+        <p>
+          <No className="font-medium">{door.example[0]}</No>
+          <span className="block text-forest-soft dark:text-night-muted">{d.example[1]}</span>
+        </p>
+      </div>
+      <p className="text-sm">
+        <RichText text={d.fact} />
+      </p>
+      {state === 'saved' ? (
+        <p className="flex items-center gap-1 text-sm text-success">
+          <LuCheck className="h-4 w-4" aria-hidden /> {t('Im Wortschatz gespeichert.')}
+        </p>
+      ) : (
+        <Button size="sm" variant="secondary" icon={LuBookmarkPlus} loading={state === 'saving'} onClick={() => void save()}>
+          {t('In meinen Wortschatz')}
+        </Button>
+      )}
+      {state === 'error' ? <p className="text-sm text-danger">{error}</p> : null}
+    </div>
+  );
+}

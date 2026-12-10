@@ -204,7 +204,93 @@ function Leg({ hip, knee, foot, color }: { hip: readonly [number, number]; knee:
   );
 }
 
-export function RadioScene({ playing, night = false }: { playing: boolean; /** evening scene (19:00–7:00) */ night?: boolean }) {
+/** Winter design (0.19.0): which winter details the scene shows (from lib/season.ts). */
+export interface SceneSeason {
+  winter: boolean;
+  /** lit Advent candles 0–4 (0 = no Advent candlestick) */
+  candles: number;
+  /** paper star in the window */
+  star: boolean;
+}
+const NO_SEASON: SceneSeason = { winter: false, candles: 0, star: false };
+
+const WINDOW_SNOW: [number, number, number, number][] = [
+  // x, radius, duration (s), delay (s)
+  [156, 1.3, 7, 0], [164, 1, 9, -3], [173, 1.6, 8, -5], [183, 1.1, 10, -1], [192, 1.4, 7.5, -6], [201, 1, 9.5, -2],
+  [210, 1.5, 8.5, -4], [229, 1.2, 7, -6.5], [238, 1.6, 9, -1.5], [247, 1, 8, -3.5], [256, 1.3, 10, -7], [265, 1.1, 7.5, -2.5],
+  [274, 1.5, 9, -5.5], [283, 1.2, 8, -0.5], [289, 1, 10, -4.5],
+];
+
+/** Winter outside the window: snowy hills, frost in the corners, by day falling snow. */
+function WinterWindow({ night }: { night: boolean }) {
+  const snow = night ? '#B9C6D2' : '#F4F8FA';
+  const frost = night ? 'rgba(220,232,242,0.55)' : 'rgba(255,255,255,0.85)';
+  return (
+    <g data-testid="radio-winter">
+      {/* snow on the hills and the near mountain foot */}
+      <path d="M 150 80 Q 184 70 220 80 Q 252 72 292 79 L 292 83 Q 252 77 220 84 Q 184 75 150 84 Z" fill={snow} />
+      {/* frost patterns in the window corners */}
+      <g stroke={frost} strokeWidth={0.9} strokeLinecap="round" fill="none">
+        <path d="M 150 8 Q 161 10 166 22 M 150 8 Q 152 19 164 24 M 150 14 L 157 17 M 156 8 L 159 15 M 150 20 L 154 21 M 162 8 L 163 12" />
+        <path d="M 292 86 Q 281 84 276 72 M 292 86 Q 290 75 278 70 M 292 80 L 285 77 M 286 86 L 283 79 M 292 74 L 288 73" />
+      </g>
+      {/* falling snow by day */}
+      {night
+        ? null
+        : WINDOW_SNOW.map(([x, r, dur, delay]) => (
+            <circle key={x} className="radio-snow" cx={x} cy={8} r={r} fill="#FFFFFF" style={{ animationDuration: `${dur}s`, animationDelay: `${delay}s` }} />
+          ))}
+    </g>
+  );
+}
+
+/** Norwegian paper star hanging in the window in Advent („julestjerne“). */
+function PaperStar({ night }: { night: boolean }) {
+  const cx = 243;
+  const cy = 24;
+  const points = Array.from({ length: 16 }, (_, i) => {
+    const a = (Math.PI / 8) * i - Math.PI / 2;
+    const r = i % 2 === 0 ? 9 : 4.2;
+    return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+  return (
+    <g data-testid="radio-star">
+      <path d={`M ${cx} 8 L ${cx} 15`} stroke={OUT} strokeWidth={1} />
+      {night ? <circle cx={cx} cy={cy} r={14} fill={N.glow} opacity={0.45} /> : null}
+      <polygon points={points} fill={night ? '#FFE3A3' : '#F3C96B'} {...stroke} strokeWidth={1.3} />
+      <circle cx={cx} cy={cy} r={2.2} fill={night ? '#FFF6D8' : '#FBE3A6'} />
+    </g>
+  );
+}
+
+/** Advent candlestick with four candles; `lit` of them burn (one more per Advent Sunday). */
+function AdventCandles({ lit, night }: { lit: number; night: boolean }) {
+  const xs = [186, 199, 212, 225];
+  return (
+    <g data-testid="radio-advent" data-lit={lit}>
+      {xs.map((x, i) =>
+        i < lit ? (
+          <g key={x}>
+            {night ? <circle cx={x + 2.5} cy={81} r={7} fill={N.glow} opacity={0.3} /> : null}
+            <g className="radio-flame" style={{ transformOrigin: `${x + 2.5}px 85px`, animationDelay: `${-i * 0.4}s` }}>
+              <path d={`M ${x + 2.5} 77 Q ${x + 5.5} 81 ${x + 2.5} 85 Q ${x - 0.5} 81 ${x + 2.5} 77 Z`} fill={N.flame} {...stroke} strokeWidth={0.9} />
+              <path d={`M ${x + 2.5} 79.8 Q ${x + 3.7} 82 ${x + 2.5} 84 Q ${x + 1.3} 82 ${x + 2.5} 79.8 Z`} fill={N.flameCore} />
+            </g>
+          </g>
+        ) : null,
+      )}
+      {xs.map((x) => (
+        <g key={`c${x}`}>
+          <path d={`M ${x + 2.5} 85 L ${x + 2.5} 87.5`} stroke={OUT} strokeWidth={1} strokeLinecap="round" />
+          <rect x={x} y={87} width={5} height={10} rx={0.8} fill={N.candle} {...stroke} strokeWidth={1.3} />
+        </g>
+      ))}
+      <rect x={180} y={96.5} width={56} height={3.8} rx={1.5} fill={C.bronze} {...stroke} strokeWidth={1.3} />
+    </g>
+  );
+}
+
+export function RadioScene({ playing, night = false, season = NO_SEASON }: { playing: boolean; /** evening scene (19:00–7:00) */ night?: boolean; /** winter design */ season?: SceneSeason }) {
   const id = `rs${useId().replace(/:/g, '')}`;
   const label = night
     ? playing
@@ -220,12 +306,17 @@ export function RadioScene({ playing, night = false }: { playing: boolean; /** e
       <clipPath id={`${id}-window`}>
         <rect x={150} y={8} width={142} height={78} rx={4} />
       </clipPath>
-      <g clipPath={`url(#${id}-window)`}>{night ? <NightWindow id={id} playing={playing} /> : <DayWindow />}</g>
+      <g clipPath={`url(#${id}-window)`}>
+        {night ? <NightWindow id={id} playing={playing} /> : <DayWindow />}
+        {season.winter ? <WinterWindow night={night} /> : null}
+      </g>
       <rect x={150} y={8} width={142} height={78} rx={4} fill="none" {...stroke} />
       <path d="M 221 8 L 221 86 M 150 47 L 292 47" stroke={C.woodDark} strokeWidth={2.6} />
       <rect x={150} y={8} width={142} height={78} rx={4} fill="none" {...stroke} />
+      {season.star ? <PaperStar night={night} /> : null}
       {/* window sill with Viking helmet */}
       <path d="M 144 88 L 298 88" {...stroke} strokeWidth={4} />
+      {season.winter ? <path d="M 146 86.5 Q 149 82.8 156 83.6 L 286 83.6 Q 295 83 296.5 86.5 Z" fill="#FFFFFF" {...stroke} strokeWidth={1.1} /> : null}
       <g transform="translate(166 87) scale(0.36)">
         <path d="M -26 -2 C -26 -24 -13 -33 1 -33 C 15 -33 28 -23 28 -2 Z" fill={C.steel} {...stroke} strokeWidth={4.5} />
         <path d="M -29.5 -8 Q 0 -2 30 -10 L 30 -1 Q 0 7 -29.5 1 Z" fill={C.bronze} {...stroke} strokeWidth={4.5} />
@@ -292,9 +383,10 @@ export function RadioScene({ playing, night = false }: { playing: boolean; /** e
       {night ? (
         <>
           <PendantLamp />
-          <Candle />
+          {season.candles > 0 ? null : <Candle />}
         </>
       ) : null}
+      {season.candles > 0 ? <AdventCandles lit={season.candles} night={night} /> : null}
 
       {/* cup (steams while listening to the radio) */}
       {playing ? (

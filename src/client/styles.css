@@ -171,13 +171,35 @@
 }
 .radio-flame { animation: radio-flame 1.7s ease-in-out infinite; }
 
+/* Winter design (0.19.0): gentle snowfall behind the cards on the overview, snow outside the radio window */
+.snowfall { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.snowflake {
+  position: absolute; top: -12px; border-radius: 9999px;
+  background: #A3BACB; box-shadow: 0 0 3px rgba(163, 186, 203, 0.7);
+  animation: snowflake-fall linear infinite;
+}
+.dark .snowflake { background: #E9EEF2; box-shadow: 0 0 3px rgba(233, 238, 242, 0.5); }
+@keyframes snowflake-fall {
+  0% { transform: translate(0, -5vh); }
+  50% { transform: translate(var(--drift, 20px), 50vh); }
+  100% { transform: translate(0, 105vh); }
+}
+@keyframes radio-snow {
+  0% { transform: translateY(-6px); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(82px); opacity: 0.9; }
+}
+.radio-snow { animation: radio-snow linear infinite; transform-box: view-box; }
+
 /* Reduced motion: system setting or app setting */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .radio-note, .radio-head, .radio-steam, .radio-aurora, .radio-flame { animation: none !important; }
+  .radio-note, .radio-head, .radio-steam, .radio-aurora, .radio-flame, .radio-snow { animation: none !important; }
+  .snowfall { display: none; }
 }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
-.reduce-motion .radio-note, .reduce-motion .radio-head, .reduce-motion .radio-steam, .reduce-motion .radio-aurora, .reduce-motion .radio-flame { animation: none !important; }
+.reduce-motion .radio-note, .reduce-motion .radio-head, .reduce-motion .radio-steam, .reduce-motion .radio-aurora, .reduce-motion .radio-flame, .reduce-motion .radio-snow { animation: none !important; }
+.reduce-motion .snowfall { display: none; }

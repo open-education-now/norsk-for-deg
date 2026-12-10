@@ -4,6 +4,12 @@
  * Maintenance: review list `npm run uebersetzung:pruefen` → fill in the column „Korrektur“ → `npm run uebersetzung:uebernehmen`.
  */
 export const EN_FIXES: Record<string, string> = {
+  "In Bergen wird jedes Jahr die „Pepperkakebyen“ aufgebaut – eine ganze Stadt aus Lebkuchen, gebaut von Kindern, Schulen und Firmen.": "Every year in Bergen the „Pepperkakebyen“ is built – a whole town made of gingerbread, built by children, schools and companies.",
+  "Der „nisse“ ist ein kleiner Hofgeist mit roter Mütze. Damit er gute Laune behält, stellt man ihm an Heiligabend eine Schale Grütze hin.": "The „nisse“ is a small farm spirit with a red cap. To keep him in a good mood, people put out a bowl of porridge for him on Christmas Eve.",
+  "Man „geht“ auf Skiern: „gå på ski“. Skilaufen ist in Norwegen so selbstverständlich, dass man scherzhaft sagt, Norweger würden „med ski på beina“ geboren.": "In Norwegian you „walk“ on skis: „gå på ski“. Skiing is so natural in Norway that people joke that Norwegians are born „med ski på beina“ (with skis on their feet).",
+  "Die meisten Norweger essen an Heiligabend „ribbe“ mit knuspriger Schwarte. Im Westen des Landes gibt es oft „pinnekjøtt“: gesalzene, getrocknete Lammrippen.": "Most Norwegians eat „ribbe“ with crispy crackling on Christmas Eve. In the west of the country people often have „pinnekjøtt“: salted, dried lamb ribs.",
+  "Am 23. Dezember sehen wir „Dinner for One“ im Fernsehen.": "On 23 December we watch „Dinner for One“ on TV.",
+  "Am „kleinen Heiligabend“ wird oft der Baum geschmückt, und viele schauen den englischen Sketch „Dinner for One“ – auf Norwegisch „Grevinnen og hovmesteren“.": "On „little Christmas Eve“ the tree is often decorated, and many people watch the English sketch „Dinner for One“ – in Norwegian „Grevinnen og hovmesteren“.",
   "uns = oss.": "us = oss.",
   "ihr = dere; ihn = ham (auch „han“ ist erlaubt).": "you (plural) = dere; him = ham („han“ is also allowed).",
   "arbeiten = jobbe/arbeide → jobber/arbeider.": "to work = jobbe/arbeide → jobber/arbeider.",

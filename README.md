@@ -17,7 +17,7 @@ see below). There are two variants:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Phone app](#phone-app-installable-without-ai).
 
-> **Status:** version 0.18.2 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.19.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -43,6 +43,9 @@ see below). There are two variants:
   mistakes; with AI every practice run creates 10 new exercises on the topic.
 - **Norway**: five topic worlds (housing, work, everyday life, culture, authorities) with phrases, role plays for
   the AI tutor, writing tasks and specialist vocabulary.
+- **Winter design** (1 December to the end of February, can be switched off in the settings): gentle snowfall on
+  the overview, a winter radio scene with a Norwegian paper star and Advent candles, the **Norwegian Advent
+  calendar** (24 words with example and culture fact, can be added to the vocabulary) and seasonal greetings.
 - **Error journal** that automatically feeds into the next plan.
 - **Statistics** only from real data (study time, accuracy, active/passive vocabulary, competence profile).
 - **AI tutor** – also as a sidebar in the study session (reveals the solution only after your answer); it knows
