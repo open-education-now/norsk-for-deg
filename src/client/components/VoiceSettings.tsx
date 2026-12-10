@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { LuVolume2 } from 'react-icons/lu';
-import { autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, preferredDeviceVoice, preferredServerVoice, serverTts, serverVoiceNames, setAutoRead, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
+import { AUDIO_CACHE, autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, preferredDeviceVoice, preferredServerVoice, prerenderInfo, serverTts, serverVoiceNames, setAutoRead, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
 import { Button, Card, Field, Select } from './ui.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -28,6 +28,68 @@ export function DialogueVoiceHint() {
         ? t('Auf diesem Gerät gibt es keine männliche norwegische Stimme – Männerrollen klingen deshalb nur tiefer. iPhone/iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Norwegisch → „Henrik“ laden. Windows: in Microsoft Edge gibt es „Finn“. Danach die Seite neu laden.')
         : t('Auf diesem Gerät gibt es keine weibliche norwegische Stimme – Frauenrollen klingen deshalb nur höher. iPhone/iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Norwegisch → „Nora“ laden. Windows: in Microsoft Edge gibt es „Pernille“ und „Iselin“. Danach die Seite neu laden.')}
     </p>
+  );
+}
+
+/**
+ * Phone app (0.23.0): recordings with Piper voices – stored when first played; here all at once for offline use.
+ */
+function PrerenderOffline() {
+  const info = prerenderInfo();
+  const [stored, setStored] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const count = async (): Promise<void> => {
+    if (!info || !('caches' in window)) return;
+    const keys = await (await caches.open(AUDIO_CACHE)).keys();
+    setStored(keys.filter((r) => r.url.endsWith('.mp3')).length);
+  };
+  useEffect(() => {
+    void count();
+  }, []);
+  if (!info) return null;
+  const total = info.files.length;
+  const mb = info.bytes ? Math.round(info.bytes / 1024 / 1024) : null;
+  const loadAll = async (): Promise<void> => {
+    setBusy(true);
+    setError(false);
+    const cache = await caches.open(AUDIO_CACHE);
+    const have = new Set((await cache.keys()).map((r) => r.url));
+    const todo = info.files.map((k) => new URL(`${info.base}${k}.mp3`, window.location.href).href).filter((u) => !have.has(u));
+    let failed = false;
+    // four at a time; the service worker stores every file
+    await Promise.all(
+      Array.from({ length: 4 }, async () => {
+        for (let url = todo.shift(); url; url = todo.shift()) {
+          try {
+            const r = await fetch(url);
+            if (!r.ok) failed = true;
+            else if (!navigator.serviceWorker?.controller) await cache.put(url, r);
+          } catch {
+            failed = true;
+          }
+          setStored((n) => (n ?? 0) + 1);
+        }
+      }),
+    );
+    await count();
+    setError(failed);
+    setBusy(false);
+  };
+  return (
+    <div className="mt-5 rounded-xl bg-sage-soft px-4 py-3 text-sm dark:bg-night-line" data-testid="prerender-offline">
+      <p className="font-medium">{t('Aufnahmen mit Frauen- und Männerstimmen')}</p>
+      <p className="mt-1 text-forest-soft dark:text-night-muted">
+        {t('Dialoge, Hörtexte, Wörter und Beispielsätze sind mit Piper-Stimmen aufgenommen. Jede Aufnahme wird beim ersten Abspielen gespeichert – oder hier alle auf einmal für unterwegs ohne Internet.')}
+      </p>
+      <p className="mt-2" data-testid="prerender-count">
+        {t('Offline gespeichert: {0} von {1}', { 0: Math.min(stored ?? 0, total), 1: total })}
+      </p>
+      <Button variant="secondary" size="sm" className="mt-2" loading={busy} disabled={busy || (stored ?? 0) >= total} onClick={() => void loadAll()}>
+        {mb ? t('Alle Aufnahmen speichern (ca. {0} MB)', { 0: mb }) : t('Alle Aufnahmen speichern')}
+      </Button>
+      {error ? <p className="mt-2 text-danger">{t('Nicht alle Aufnahmen konnten geladen werden. Bitte später mit Internet noch einmal versuchen.')}</p> : null}
+    </div>
   );
 }
 
@@ -62,7 +124,7 @@ export function VoiceSettings({ id }: { id?: string }) {
               </option>
             ))
           ) : (
-            <option value="auto">{t('Automatisch – beste norwegische Stimme des Geräts')}</option>
+            <option value="auto">{prerenderInfo() ? t('Automatisch – Aufnahmen mit Piper-Stimmen') : t('Automatisch – beste norwegische Stimme des Geräts')}</option>
           )}
           {voices.map((v) => (
             <option key={v.voiceURI} value={v.voiceURI}>
@@ -78,9 +140,12 @@ export function VoiceSettings({ id }: { id?: string }) {
         {t('Probehören')}
       </Button>
 
-      <div className="mt-3">
-        <DialogueVoiceHint />
-      </div>
+      <PrerenderOffline />
+      {prerenderInfo() ? null : (
+        <div className="mt-3">
+          <DialogueVoiceHint />
+        </div>
+      )}
       <label className="mt-5 flex items-start gap-3 text-sm">
         <input
           type="checkbox"

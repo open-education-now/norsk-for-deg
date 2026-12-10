@@ -37,3 +37,24 @@ export function speakerOrder(lines: ReadingLine[]): Map<string, number> {
   }
   return order;
 }
+
+/**
+ * Lines to read aloud for a text (0.23.0, before inline in components/Speech.tsx): a dialogue with speakers
+ * („Kari: …“) as lines with speaker, narration lines without; null = no dialogue (read as one text).
+ * Also used by scripts/vertonen.ts so that the recordings match exactly what the app reads.
+ */
+export function dialogueSpeech(text: string): { text: string; speaker: string }[] | null {
+  const lines = parseDialogue(text);
+  const rows = text.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
+  const spoken = lines
+    ? lines.flatMap((l) => (l.kind === 'speaker' ? [{ text: l.text, speaker: l.speaker }] : l.kind === 'text' ? [{ text: l.text, speaker: '' }] : []))
+    : rows.length > 1 && rows.every((r) => /^[\p{Lu}][\p{L} ]{0,24}: \S/u.test(r))
+      ? rows.map((r) => ({ speaker: r.slice(0, r.indexOf(':')), text: r.slice(r.indexOf(':') + 1).trim() }))
+      : null;
+  return spoken?.some((l) => l.speaker) ? spoken : null;
+}
+
+/** Lines of a reading text for „Dialog vorlesen“ (components/ReadingText.tsx). */
+export function readingSpeech(lines: ReadingLine[]): { text: string; speaker: string }[] {
+  return lines.flatMap((l) => (l.kind === 'speaker' ? [{ text: l.text, speaker: l.speaker }] : l.kind === 'text' ? [{ text: l.text, speaker: '' }] : []));
+}

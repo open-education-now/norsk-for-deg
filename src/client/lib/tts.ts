@@ -8,6 +8,7 @@
  * device has different voices.
  */
 import { assignVoices, voiceFamily, voiceGender, voicePitch, type Gender } from '../../domain/voice-gender.ts';
+import { audioKey, DEFAULT_PRERENDER_VOICE, dialogueKeys, type PrerenderManifest } from '../../domain/prerender.ts';
 
 const VOICE_KEY = 'norsk.deviceVoice';
 const AUTO_KEY = 'norsk.autoRead';
@@ -171,7 +172,7 @@ function useServer(): boolean {
 }
 
 export function ttsSupported(): boolean {
-  return serverTts() || browserTts();
+  return serverTts() || browserTts() || !!prerender;
 }
 
 export function norwegianVoice(): SpeechSynthesisVoice | null {
@@ -181,7 +182,7 @@ export function norwegianVoice(): SpeechSynthesisVoice | null {
 
 /** Can Norwegian be read aloud (server voice or Norwegian browser voice)? */
 export function hasNorwegianVoice(): boolean {
-  return serverTts() || norwegianVoice() !== null;
+  return serverTts() || (!!prerender && !useDeviceVoice()) || norwegianVoice() !== null;
 }
 
 export function onVoicesChanged(cb: () => void): () => void {
@@ -290,6 +291,87 @@ function playServer(items: { text: string; voice: number }[], rate: number, opts
   };
 }
 
+// ───────────── Recordings of the phone app (0.23.0, scripts/vertonen.ts) ─────────────
+
+let prerender: { manifest: PrerenderManifest; files: Set<string>; base: string } | null = null;
+
+/** Loads the list of recordings (phone app: ./audio/index.json). Without it the device voice reads as before. */
+export async function loadPrerender(base = './audio/'): Promise<void> {
+  try {
+    const r = await fetch(`${base}index.json`);
+    if (!r.ok) return;
+    const m = (await r.json()) as PrerenderManifest;
+    if (m?.version !== 1 || !Array.isArray(m.files) || !Array.isArray(m.voices) || !m.voices.length) return;
+    prerender = { manifest: m, files: new Set(m.files), base };
+    cachedVoice = undefined;
+    for (const l of listeners) l();
+  } catch {
+    // offline without stored list or no recordings – device voice
+  }
+}
+
+/** Recordings of the app (for „offline laden“ in the settings); null = none. */
+export function prerenderInfo(): { base: string; files: string[]; bytes: number | null } | null {
+  return prerender ? { base: prerender.base, files: [...prerender.files], bytes: prerender.manifest.bytes ?? null } : null;
+}
+
+/** Cache of the recordings in the service worker (scripts/build-lib.ts, sw.js). */
+export const AUDIO_CACHE = 'norsk-audio-1';
+
+/** Recordings are used unless Piper runs on the PC or a device voice was chosen explicitly. */
+function usePrerender(): boolean {
+  return !!prerender && !serverTts() && !useDeviceVoice();
+}
+
+function singleKey(text: string): string | null {
+  if (!usePrerender()) return null;
+  const v = prerender!.manifest.voices[DEFAULT_PRERENDER_VOICE];
+  const key = v ? audioKey(v.id, text) : null;
+  return key && prerender!.files.has(key) ? key : null;
+}
+
+/** Plays recordings one after another through the shared audio element (unlocked on the iPhone after the first tap). */
+function playFiles(keys: string[], rate: number, opts: { onLine?: (i: number) => void; onEnd?: () => void }): () => void {
+  current?.();
+  const el = audioElement();
+  const token = ++playToken;
+  let finished = false;
+  const finish = (): void => {
+    if (finished) return;
+    finished = true;
+    if (current === finish) current = null;
+    if (token === playToken) {
+      el.onended = null;
+      el.onerror = null;
+    }
+    opts.onEnd?.();
+  };
+  current = finish;
+  // recorded at normal speed (0.9) – other speeds via the playback rate, pitch stays the same
+  const speed = Math.min(2, Math.max(0.5, rate / DEFAULT_RATE));
+  const playAt = (i: number): void => {
+    if (token !== playToken || finished) return;
+    const key = keys[i];
+    if (!key) return finish();
+    el.onended = () => playAt(i + 1);
+    el.onerror = () => finish();
+    el.src = `${prerender?.base ?? './audio/'}${key}.mp3`;
+    el.defaultPlaybackRate = speed;
+    el.playbackRate = speed;
+    opts.onLine?.(i);
+    // play() directly in the click the first time (iPhone) – no await before it
+    void el.play().catch(() => finish());
+  };
+  playAt(0);
+  return () => {
+    if (token === playToken) {
+      playToken++;
+      el.pause();
+    }
+    finish();
+  };
+}
+
 /** Running dialogue (speakLines): every new playback or a stop ends it completely, not just the current line. */
 let dialogToken = 0;
 
@@ -321,6 +403,14 @@ export function releaseAudio(): void {
 // ───────────── Public functions ─────────────
 
 export function speak(text: string, rate = getRate(), opts: { voice?: SpeechSynthesisVoice; pitch?: number; onEnd?: () => void; serverVoice?: number } = {}): boolean {
+  // 0.23.0: recording of the phone app, if there is one for this text
+  const key = opts.voice ? null : singleKey(text);
+  if (key) {
+    dialogToken++;
+    if (browserTts()) window.speechSynthesis.cancel();
+    playFiles([key], rate, { onEnd: opts.onEnd });
+    return true;
+  }
   if (useServer()) {
     if (browserTts()) window.speechSynthesis.cancel();
     playServer([{ text, voice: opts.serverVoice ?? preferredServerVoice() }], rate, { onEnd: opts.onEnd });
@@ -348,6 +438,24 @@ export function speak(text: string, rate = getRate(), opts: { voice?: SpeechSynt
  * Returns a stop function.
  */
 export function speakLines(lines: { text: string; speaker: string }[], opts: { rate?: number; onLine?: (i: number) => void; onEnd?: () => void } = {}): () => void {
+  // 0.23.0: recordings with female and male voices – only if every line of the dialogue is recorded
+  const keys = usePrerender() ? dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k)) : null;
+  if (keys) {
+    stopSpeaking();
+    const token = ++dialogToken;
+    let ended = false;
+    const stop = playFiles(keys, opts.rate ?? getRate(), {
+      onLine: (i) => {
+        if (token === dialogToken) opts.onLine?.(i);
+      },
+      onEnd: () => {
+        if (ended) return;
+        ended = true;
+        opts.onEnd?.();
+      },
+    });
+    return stop;
+  }
   const voices = dialogueVoices();
   if (!voices.length || !lines.length) return () => undefined;
   const assigned = assignVoices([...new Set(lines.map((l) => l.speaker))], voices);

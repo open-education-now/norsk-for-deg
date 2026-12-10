@@ -197,6 +197,11 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `shared` counts only earlier speakers of the same gender. Role-voice settings were removed again in 0.22.1: iOS
   Safari exposes only built-in voices (no downloaded ones) to web apps. Returning to the app after ≥ 10 s in the
   background counts as a new start (`RESUME_AS_START_MS` in App.tsx).
+- 0.23.0: recordings for the phone app: `npm run vertonen` (`scripts/vertonen.ts`, Piper + lamejs `lame.all.js` via vm)
+  → `public/app-audio/<key>.mp3` + `index.json`, copied to `dist/public/app/audio` by `buildMobileApp`. Keys and
+  voice distribution in `domain/prerender.ts`; client `loadPrerender`/`playFiles`/`usePrerender` in `lib/tts.ts`
+  (speak/speakLines use recordings first); sw.js caches `audio/` in `norsk-audio-1` with range responses.
+  **After content changes: run `npm run vertonen` and commit public/app-audio.**
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

@@ -7,7 +7,7 @@ import { LuKeyboard, LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'rea
 import { cx } from '../lib/format.ts';
 import { type AppleMicMode, isAppleMobile, keyboardDictation, recognize, setAppleMicMode, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { DEFAULT_RATE, hasNorwegianVoice, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
-import { parseDialogue } from '../../domain/dialogue.ts';
+import { dialogueSpeech } from '../../domain/dialogue.ts';
 import { Alert, Button, useAutoRead } from './ui.tsx';
 import { t as tr } from '../i18n/index.ts';
 
@@ -89,14 +89,8 @@ export function ListenControl({ text, label = tr("Anhören"), auto = false }: { 
           }
           setPlaying(true);
           // Dialogue („Kari: …“ / „Knut: …“ per line) with distributed voices, otherwise one voice
-          const lines = parseDialogue(text);
-          const rows = text.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
-          const spoken = lines
-            ? lines.flatMap((l) => (l.kind === 'speaker' ? [{ text: l.text, speaker: l.speaker }] : l.kind === 'text' ? [{ text: l.text, speaker: '' }] : []))
-            : rows.length > 1 && rows.every((r) => /^[\p{Lu}][\p{L} ]{0,24}: \S/u.test(r))
-              ? rows.map((r) => ({ speaker: r.slice(0, r.indexOf(':')), text: r.slice(r.indexOf(':') + 1).trim() }))
-              : null;
-          if (spoken?.some((l) => l.speaker)) speakLines(spoken, { rate, onEnd: () => setPlaying(false) });
+          const spoken = dialogueSpeech(text);
+          if (spoken) speakLines(spoken, { rate, onEnd: () => setPlaying(false) });
           else speak(text, rate, { onEnd: () => setPlaying(false) });
         }}
       >

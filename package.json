@@ -1,6 +1,6 @@
 {
   "name": "norsk-sprakcoach",
-  "version": "0.22.1",
+  "version": "0.23.0",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Norsk for Deg: persönliche, adaptive KI-Lernplattform für Norwegisch (Bokmål)",
@@ -24,6 +24,7 @@
     "typecheck:offline": "tsc -p tsconfig.offline.json --noEmit",
     "lint": "tsx scripts/lint.ts",
     "content:review": "tsx scripts/inhalte-pruefung.ts",
+    "vertonen": "tsx scripts/vertonen.ts",
     "uebersetzung:pruefen": "tsx scripts/uebersetzung-pruefen.ts",
     "content:duplicates": "tsx scripts/doppelte-aufgaben.ts",
     "uebersetzung:uebernehmen": "tsx scripts/uebersetzung-uebernehmen.ts",
@@ -42,6 +43,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "esbuild": "0.28.2",
+    "lamejs": "^1.2.1",
     "playwright": "1.63.0",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.12",

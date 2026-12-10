@@ -9,6 +9,7 @@ import { ApiError, setLocalHandler } from './lib/api.ts';
 import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
 import { loadState, requestPersistence, saveState } from './local/storage.ts';
 import { watchForUpdates } from './lib/app-update.ts';
+import { loadPrerender } from './lib/tts.ts';
 
 async function boot(): Promise<void> {
   const el = document.getElementById('root');
@@ -58,6 +59,9 @@ async function boot(): Promise<void> {
 void boot();
 
 // Phone app: register offline storage (only possible under https or localhost); 0.18.2: notice on new versions
+// 0.23.0: phone app – recordings with Piper voices (female and male), see scripts/vertonen.ts
+if (document.documentElement.dataset.app === 'mobile') void loadPrerender();
+
 if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker

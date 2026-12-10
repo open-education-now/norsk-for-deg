@@ -4,7 +4,7 @@ import { LuEye, LuEyeOff, LuSquare, LuUsers } from 'react-icons/lu';
 import { hasNorwegianVoice, onVoicesChanged, speakLines, ttsSupported } from '../lib/tts.ts';
 import { Button, Card, No, SpeakButton } from './ui.tsx';
 import { ClickableText } from './ClickableText.tsx';
-import { parseDialogue, speakerOrder, withoutSpeakers, type ReadingLine } from '../../domain/dialogue.ts';
+import { parseDialogue, readingSpeech, speakerOrder, withoutSpeakers, type ReadingLine } from '../../domain/dialogue.ts';
 import { cx } from '../lib/format.ts';
 import { t } from '../i18n/index.ts';
 
@@ -65,7 +65,7 @@ function ReadAloud({ text }: { text: string }) {
       stop.current?.();
       return;
     }
-    const spoken = lines.flatMap((l) => (l.kind === 'speaker' ? [{ text: l.text, speaker: l.speaker }] : l.kind === 'text' ? [{ text: l.text, speaker: '' }] : []));
+    const spoken = readingSpeech(lines);
     setPlaying(true);
     stop.current = speakLines(spoken, { onEnd: () => setPlaying(false) });
   };

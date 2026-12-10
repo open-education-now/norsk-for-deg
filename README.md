@@ -17,7 +17,7 @@ see below). There are two variants:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Phone app](#phone-app-installable-without-ai).
 
-> **Status:** version 0.22.1 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.23.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -48,6 +48,8 @@ see below). There are two variants:
   calendar** (24 words with example and culture fact, can be added to the vocabulary) and seasonal greetings.
 - **Arrangeable overview:** „Übersicht anpassen“ moves the overview sections up or down and hides what is not needed
   (per device).
+- **Recordings in the phone app:** dialogues, listening texts, words and example sentences are voiced with Piper
+  (female and male voices, datasets CC0) and work offline – independent of the voices of the device.
 - **Error journal** that automatically feeds into the next plan.
 - **Statistics** only from real data (study time, accuracy, active/passive vocabulary, competence profile).
 - **AI tutor** – also as a sidebar in the study session (reveals the solution only after your answer); it knows

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.0 – 2026-12-10
+
+- **Recordings with female and male voices in the phone app:** Safari on the iPhone only gives web apps the built-in „Nora“. Now 1541 Norwegian texts – dialogues and listening texts (each person with their own Piper voice, women female, men male), exercise listening texts, reading texts, words, example sentences, phrases, writing models and the julekalender – are voiced once with Piper on the PC and shipped as MP3 (19 MB, about 86 min.). The app plays the recording wherever there is one, otherwise the device voice reads as before; a dialogue is played from recordings only if every line is recorded. Speeds via the playback rate. Without a Norwegian device voice (e.g. some Android phones) the recordings work too.
+- **Offline:** every recording is stored when first played (own cache that survives app updates, with byte ranges for Safari); Settings → „Vorlesestimme“ → „Alle Aufnahmen speichern (ca. 19 MB)“ stores all at once. „Automatisch“ uses the recordings; a device voice chosen explicitly there switches them off. On the PC with Piper the live voices stay as before.
+- `npm run vertonen` (scripts/vertonen.ts): renders only new/changed texts, removes files no longer needed, writes `public/app-audio/index.json`. Uses the voices from tools/piper and lamejs (new dev dependency, MP3 encoder, only on the PC). Voices nvcc and Talesyntese: datasets CC0 (Språkbanken, model cards on Hugging Face).
+- Shared logic: `domain/prerender.ts` (keys, voice distribution like on the PC), `dialogueSpeech`/`readingSpeech` in `domain/dialogue.ts` (the app and the script read exactly the same lines).
+- Tests: unit `tests/unit/prerender.test.ts`; checked in the phone-app build with service worker at phone size: lesson dialogue plays the recordings one after another, „Alle Aufnahmen speichern“ → 1541 of 1541, then offline a listening dialogue still plays from the stored recordings, no script errors. Not tested: real iPhone/Safari (range responses from the service worker are built in but only checked in Chromium); the sound of the recordings was not listened to by me.
+
 ## 0.22.1 – 2026-12-10
 
 - **Voice selection for female/male roles removed again** (and the list of found voices): on the iPhone, Safari passes only the built-in „Nora“ to web apps – downloaded voices such as „Nora (Erweitert)“ or „Henrik“ never appear, so the choice had no effect there. What stays: one voice per person in dialogues (best quality) and different pitches when there is only one voice.

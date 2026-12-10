@@ -172,6 +172,9 @@ export async function buildMobileApp(): Promise<string> {
     ],
   };
   fs.writeFileSync(path.join(appDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
+  // 0.23.0: recordings (scripts/vertonen.ts) – not part of the install, stored when first played or via the settings
+  const audioSrc = path.join(root, 'public/app-audio');
+  if (fs.existsSync(audioSrc)) fs.cpSync(audioSrc, path.join(appDir, 'audio'), { recursive: true });
   const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`)];
   // Service worker: store app files on install, afterwards always serve from the cache first (offline).
   // New version = new cache name → updated on the next start with a connection to the PC.
@@ -195,11 +198,53 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('norsk-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// 0.23.0: recordings – own cache that survives app updates (file names = content hash, never change)
+const AUDIO = 'norsk-audio-1';
+const AUDIO_PATH = new URL('./audio/', self.location).pathname;
+/** Part of a file for range requests – Safari (iPhone) loads audio in pieces and expects 206 responses. */
+async function ranged(req, res) {
+  const range = req.headers.get('range');
+  if (!range || !res.ok) return res;
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /bytes=(\\d*)-(\\d*)/.exec(range);
+  let start = m && m[1] ? Number(m[1]) : 0;
+  let end = m && m[2] ? Number(m[2]) : size - 1;
+  if (m && !m[1] && m[2]) { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  end = Math.min(end, size - 1);
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': 'bytes ' + start + '-' + end + '/' + size, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+}
+async function audio(req, url) {
+  const cache = await caches.open(AUDIO);
+  const plain = new Request(url.origin + url.pathname);
+  // list of recordings: network first (new versions), offline from the cache
+  if (url.pathname.endsWith('/index.json')) {
+    try {
+      const res = await fetch(plain, { cache: 'no-cache' });
+      if (res.ok) await cache.put(plain, res.clone());
+      return res;
+    } catch {
+      return (await cache.match(plain)) || Response.error();
+    }
+  }
+  let hit = await cache.match(plain);
+  if (!hit) {
+    const res = await fetch(plain);
+    if (!res.ok) return res;
+    await cache.put(plain, res.clone());
+    hit = res;
+  }
+  return ranged(req, hit);
+}
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   // Only own app files; radio (NRK) and everything else goes straight to the network
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(new URL('./', self.location).pathname)) return;
+  if (url.pathname.startsWith(AUDIO_PATH)) {
+    e.respondWith(audio(req, url));
+    return;
+  }
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).catch(() => caches.match('./index.html'))),
   );
