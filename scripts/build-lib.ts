@@ -68,7 +68,8 @@ export const clientOptions: BuildOptions = {
   jsx: 'automatic',
   sourcemap: true,
   minify: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
+  // 0.18.2: app version for the settings and the update notice
+  define: { 'process.env.NODE_ENV': '"production"', __APP_VERSION__: JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }).version) },
   logLevel: 'warning',
 };
 

@@ -17,7 +17,7 @@ see below). There are two variants:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Phone app](#phone-app-installable-without-ai).
 
-> **Status:** version 0.18.1 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.18.2 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -205,8 +205,15 @@ After installation it runs **without the PC and without internet** (only the rad
 4. Open the app once from the home screen while you are online and wait a few seconds – after that it also
    works **offline**, like a normal app.
 
-Your learning progress is stored **only on your phone** – nothing is sent to GitHub or anywhere else. Updates
-arrive automatically the next time you open the app with internet. On the iPhone you speak with the
+Your learning progress is stored **only on your phone** – nothing is sent to GitHub or anywhere else.
+
+**Updates:** a new version loads automatically in the background when you open the app with internet. The app
+then shows „Neue Version geladen“ – tap **„Neu starten“** (or close and reopen the app). Your learning progress
+stays: it is stored separately from the app files. The app version is shown at the bottom of the settings.
+Progress is only lost if you delete the app from the home screen, clear the browser's website data, or use the app
+only in a browser tab (not installed) and do not open it for weeks – so install it, and download a backup now and
+then (Settings → Daten). The app from your PC address and the one from GitHub are separate apps: move your progress
+with backup and restore. On the iPhone you speak with the
 **keyboard dictation** (microphone key on the keyboard); add the Norwegian keyboard once under Settings →
 General → Keyboard → Keyboards.
 

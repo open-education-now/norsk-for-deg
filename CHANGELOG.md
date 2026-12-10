@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.2 – 2026-12-10
+
+- **Update notice in the phone app:** when a new version has been loaded in the background, the app shows „Neue Version geladen. Dein Lernfortschritt bleibt erhalten.“ with the button **„Neu starten“**. The app also checks for new versions when it comes back to the foreground and every hour while it stays open. Learning progress stays (it is stored separately from the app files).
+- **App version in the settings** (bottom line: „App-Version 0.18.2 · Lerninhalte Version 13“).
+- README: how updates work and when progress could be lost (deleting the app, clearing website data, different address).
+- Tests: `tests/unit/app-update.test.ts` (notice only for real updates, not on the first installation; check when coming back to the foreground). In the browser: app installed from a simulated sub-address, a new version published there, notice shown, „Neu starten“ → new version active, lesson at the same step with the given answer.
+
 ## 0.18.1 – 2026-12-10
 
 - **README:** the phone app can be opened directly via the link **https://open-education-now.github.io/norsk-for-deg/** – right at the top of the README and as the first option in the section „Phone app“, with short steps for iPhone and Android. Installing from your own PC is described below as the second option.

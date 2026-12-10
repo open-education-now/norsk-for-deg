@@ -8,6 +8,7 @@ import { App } from './App.tsx';
 import { ApiError, setLocalHandler } from './lib/api.ts';
 import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
 import { loadState, requestPersistence, saveState } from './local/storage.ts';
+import { watchForUpdates } from './lib/app-update.ts';
 
 async function boot(): Promise<void> {
   const el = document.getElementById('root');
@@ -56,9 +57,12 @@ async function boot(): Promise<void> {
 
 void boot();
 
-// Phone app: register offline storage (only possible under https or localhost)
+// Phone app: register offline storage (only possible under https or localhost); 0.18.2: notice on new versions
 if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((reg) => watchForUpdates(reg))
+      .catch(() => undefined);
   });
 }

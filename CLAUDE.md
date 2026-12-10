@@ -177,6 +177,9 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `forms.<lessonId>`, request `practiceId: 'forms'` → completed + current lesson, in plan-input.ts and local/backend.ts),
   writing model texts (`content/writing.ts`, `writingModelFor`), guided dialogues (`content/dialogues.ts`,
   `components/GuidedDialogue.tsx`). New Norwegian content: add it to `scripts/lerntexte.ts` and the review document.
+- 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
+  `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
+  (`APP_VERSION`, shown in the settings).
 - 0.17.3: phone app as a static website via GitHub Pages (`.github/workflows/phone-app-pages.yml`, publishes
   `dist/public/app`). The phone app must keep working from a sub-address (relative paths, hash routes, `./sw.js`).
 - 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);

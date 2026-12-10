@@ -12,6 +12,7 @@ import { PhoneAppCard } from '../components/PhoneAppCard.tsx';
 import { LANG_LABELS, LANGS, locale, t, translated, type Lang } from '../i18n/index.ts';
 import { useLang } from '../components/LanguageSwitch.tsx';
 import { TOUR_RESTART_EVENT } from '../components/Tour.tsx';
+import { APP_VERSION } from '../lib/app-update.ts';
 import { navigate } from '../lib/router.tsx';
 
 const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
@@ -345,7 +346,7 @@ export function SettingsPage() {
           </div>
         ) : null}
         <Card className="bg-transparent shadow-none lg:col-span-2">
-          <p className="text-xs text-forest-soft dark:text-night-muted">{t("Lerninhalte Version ")}{me.content.version}. {t(me.content.source)}
+          <p className="text-xs text-forest-soft dark:text-night-muted">{t('App-Version {0}', { 0: APP_VERSION })} · {t("Lerninhalte Version ")}{me.content.version}. {t(me.content.source)}
           </p>
         </Card>
       </div>

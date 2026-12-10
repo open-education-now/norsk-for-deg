@@ -12,6 +12,7 @@ import { Spinner, ErrorBlock } from './components/ui.tsx';
 import { LoginPage } from './pages/Login.tsx';
 import { LanguageChoicePage } from './pages/LanguageChoice.tsx';
 import { Tour, TOUR_RESTART_EVENT } from './components/Tour.tsx';
+import { UpdateNotice } from './components/UpdateNotice.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
 import { PathPage } from './pages/Path.tsx';
 import { LessonPage } from './pages/Lesson.tsx';
@@ -173,6 +174,8 @@ export function App() {
     <LangContext.Provider value={langCtx}>
       <Splash />
       {renderContent()}
+      {/* Phone app (0.18.2): notice when a new version has been loaded */}
+      <UpdateNotice />
     </LangContext.Provider>
   );
 
