@@ -35,14 +35,7 @@ export function voiceGender(name: string): Gender | null {
  * Unknown roles alternately get the other gender than the person before.
  * Returned per speaker: index of the voice, how often it was already assigned (then change pitch) and the gender.
  */
-export function assignVoices(
-  speakers: string[],
-  voices: {
-    gender: Gender | null;
-    /** 0 = preferred source (e.g. chosen device voices), 1 = supplement */ tier?: number;
-    /** 0.22.0: chosen in the settings for female/male roles – used first for speakers of this gender */ role?: Gender;
-  }[],
-): Map<string, { voice: number; shared: number; gender: Gender }> {
+export function assignVoices(speakers: string[], voices: { gender: Gender | null; /** 0 = preferred source (e.g. chosen device voices), 1 = supplement */ tier?: number }[]): Map<string, { voice: number; shared: number; gender: Gender }> {
   const out = new Map<string, { voice: number; shared: number; gender: Gender }>();
   const uses = voices.map(() => 0);
   // 0.22.0: „shared“ counts earlier speakers of the same gender on this voice – a woman after a man on „Nora“
@@ -55,7 +48,7 @@ export function assignVoices(
     // 0.15.7: every name gets „its“ voice (computed from the name) – Kari always sounds the same, Silje different.
     // Precedence: matching gender, still free in the dialogue; among several candidates the name decides.
     const order = voices
-      .map((v, i) => ({ i, score: (v.role === wanted ? -1 : v.gender === wanted ? 0 : v.gender === null ? 1 : 2) + uses[i]! * 3 }))
+      .map((v, i) => ({ i, score: (v.gender === wanted ? 0 : v.gender === null ? 1 : 2) + uses[i]! * 3 }))
       .sort((a, b) => a.score - b.score || a.i - b.i);
     const top = order.filter((o) => o.score === order[0]?.score);
     const minTier = Math.min(...top.map((o) => voices[o.i]!.tier ?? 0));

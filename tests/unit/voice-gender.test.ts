@@ -58,15 +58,7 @@ test('0.22.0: „Nora“ and „Nora (Erweitert)“ are the same person', () => 
   assert.notEqual(voiceFamily('Henrik'), voiceFamily('Nora'));
 });
 
-test('0.22.0: a voice chosen for a role is used first for that role; two speakers never share voice and pitch', () => {
-  const voices = [
-    { gender: 'f' as const, tier: 0 },
-    { gender: 'f' as const, tier: 0, role: 'f' as const },
-    { gender: 'm' as const, tier: 0, role: 'm' as const },
-  ];
-  const a = assignVoices(['Kari', 'Ola'], voices);
-  assert.equal(a.get('Kari')!.voice, 1);
-  assert.equal(a.get('Ola')!.voice, 2);
+test('0.22.0: two speakers never share voice and pitch', () => {
   // only one voice on the device: the second person gets another pitch
   const one = assignVoices(['Kari', 'Silje'], [{ gender: 'f' as const }]);
   const k = one.get('Kari')!;

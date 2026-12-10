@@ -120,58 +120,27 @@ export function setPreferredServerVoice(index: number | null): void {
   }
 }
 
-type DialogueVoice = ({ kind: 'device'; voice: SpeechSynthesisVoice; gender: Gender | null } | { kind: 'server'; index: number; name: string; gender: Gender | null }) & { tier?: number; role?: Gender };
-
-// ───────────── Voices for female and male roles in dialogues (0.22.0, per device) ─────────────
-
-const ROLE_KEY = { f: 'norsk.dialogVoice.f', m: 'norsk.dialogVoice.m' } as const;
-
-/** Chosen voice for female/male roles: device voiceURI, „piper:<index>“ or null = automatic. */
-export function roleVoice(g: Gender): string | null {
-  try {
-    return window.localStorage.getItem(ROLE_KEY[g]) || null;
-  } catch {
-    return null;
-  }
-}
-
-export function setRoleVoice(g: Gender, value: string | null): void {
-  try {
-    if (value) window.localStorage.setItem(ROLE_KEY[g], value);
-    else window.localStorage.removeItem(ROLE_KEY[g]);
-  } catch {
-    /* without storage the choice only lasts until reload */
-  }
-  for (const l of listeners) l();
-}
+type DialogueVoice = ({ kind: 'device'; voice: SpeechSynthesisVoice; gender: Gender | null } | { kind: 'server'; index: number; name: string; gender: Gender | null }) & { tier?: number };
 
 /**
- * Voices for dialogues: the Norwegian device voices – one per person, the best quality – and, if Piper is running,
- * the server voices. Voices chosen for female/male roles in the settings come first for these roles.
- * Two speakers always sound different: other voice, or the same voice with a clearly different pitch.
+ * Voices for dialogues: the Norwegian device voices – one per person, the best quality (0.22.0) – and, if Piper is
+ * running, the server voices. Two speakers always sound different: other voice, or the same voice with a clearly
+ * different pitch.
  */
 function dialogueVoices(): DialogueVoice[] {
-  const chosen = new Set([roleVoice('f'), roleVoice('m')].filter((x): x is string => !!x));
   const families = new Map<string, SpeechSynthesisVoice>();
-  // explicitly chosen voices first, then by quality (norwegianVoices is sorted) – one voice per person
-  const ordered = norwegianVoices();
-  for (const v of [...ordered.filter((x) => chosen.has(x.voiceURI)), ...ordered]) {
+  // norwegianVoices is sorted by quality – one voice per person
+  for (const v of norwegianVoices()) {
     const fam = voiceFamily(v.name) || v.voiceURI;
     if (!families.has(fam)) families.set(fam, v);
   }
-  const roleOf = (key: string): Gender | undefined => (roleVoice('f') === key ? 'f' : roleVoice('m') === key ? 'm' : undefined);
-  const device: DialogueVoice[] = [...families.values()].map((v) => ({ kind: 'device', voice: v, gender: voiceGender(v.name), role: roleOf(v.voiceURI) }));
-  const server: DialogueVoice[] = serverTts() ? serverVoices.map((name, index) => ({ kind: 'server', index, name, gender: voiceGender(name) ?? 'm', role: roleOf(`piper:${index}`) })) : [];
+  const device: DialogueVoice[] = [...families.values()].map((v) => ({ kind: 'device', voice: v, gender: voiceGender(v.name) }));
+  const server: DialogueVoice[] = serverTts() ? serverVoices.map((name, index) => ({ kind: 'server', index, name, gender: voiceGender(name) ?? 'm' })) : [];
   // preferred source first (tier 0) – the other one only fills in if no suitable voice is free there
   const [first, second] = useServer() ? [server, device] : [device, server];
   return [...first.map((v) => ({ ...v, tier: 0 })), ...second.map((v) => ({ ...v, tier: 1 }))];
 }
 
-/** Short sample for the settings: a woman or a man introduces themself with the voice the dialogues would use. */
-export function speakRoleSample(g: Gender): () => void {
-  const line = g === 'f' ? { speaker: 'Kari', text: 'Hei! Jeg heter Kari. Hvordan går det?' } : { speaker: 'Ola', text: 'Hei! Jeg heter Ola. Det går bra, takk.' };
-  return speakLines([line]);
-}
 
 /** Which voice speaks whom? (for the display under „Hören“ and in the settings) */
 export function dialogueVoiceSummary(): { female: number; male: number; unknown: number } {
@@ -233,13 +202,6 @@ export function onVoicesChanged(cb: () => void): () => void {
     window.speechSynthesis.removeEventListener('voiceschanged', handler);
     document.removeEventListener('visibilitychange', onVisible);
   };
-}
-
-/** Read the device voices again (button „Neu suchen“ in the settings, 0.22.0). */
-export function refreshVoices(): void {
-  cachedVoice = undefined;
-  if (browserTts()) window.speechSynthesis.getVoices();
-  for (const l of listeners) l();
 }
 
 /** All Norwegian browser voices (for different speakers in dialogues); the chosen one first. */

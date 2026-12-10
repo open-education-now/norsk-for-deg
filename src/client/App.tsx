@@ -46,6 +46,9 @@ function applySettings(me: Me | null): void {
   }
 }
 
+/** Time in the background after which returning to the app counts as a new start (0.22.1). */
+const RESUME_AS_START_MS = 10_000;
+
 const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/', () => <DashboardPage />],
   ['/pfad', () => <PathPage />],
@@ -92,6 +95,17 @@ export function App() {
   // 0.21.0: as long as the welcome flow is not completed (skipping does not count), the language page comes again
   // on every start of the app – once per start, followed by the welcome flow
   const [askedThisStart, setAskedThisStart] = useState(false);
+  // 0.22.1: the phone keeps the app in the background – opening it again is a start for the person, but the page
+  // is not reloaded. After at least 10 seconds in the background the language page counts as not asked yet.
+  useEffect(() => {
+    let hiddenAt = 0;
+    const onVisibility = (): void => {
+      if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt >= RESUME_AS_START_MS) setAskedThisStart(false);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
   const chooseLang = useCallback(
     (next: Lang) => {
       markLangChosen(next);

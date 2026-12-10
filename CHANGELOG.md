@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.1 – 2026-12-10
+
+- **Voice selection for female/male roles removed again** (and the list of found voices): on the iPhone, Safari passes only the built-in „Nora“ to web apps – downloaded voices such as „Nora (Erweitert)“ or „Henrik“ never appear, so the choice had no effect there. What stays: one voice per person in dialogues (best quality) and different pitches when there is only one voice.
+- **Language page also when returning to the app:** the phone keeps the app in the background and does not reload it when it is opened again – so the language page (welcome flow not completed) did not come again. Now returning after at least 10 seconds in the background counts as a new start too.
+- Tests: e2e (HTML version) extended – skip welcome → 11 s in the background → language page again; unit/i18n adjusted to the removal.
+
 ## 0.22.0 – 2026-12-10
 
 - **Voices found on the device in the settings:** Settings → „Vorlesestimme“ → „Stimmen in Dialogen“ lists all Norwegian voices the app gets from the device (with „weiblich/männlich“ if known); „Neu suchen“ reads them again (e.g. after downloading a voice).

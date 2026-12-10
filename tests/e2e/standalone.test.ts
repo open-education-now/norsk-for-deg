@@ -31,7 +31,18 @@ after(async () => {
 test('0.21.0: welcome skipped → language page and welcome flow again on the next start, until completed', async () => {
   const c = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
   const p = await c.newPage();
+  await p.clock.install();
   await p.goto(url);
+  await p.getByTestId('choose-lang-de').click();
+  await p.getByRole('button', { name: 'Überspringen' }).click();
+  await p.getByText('Heute lernen').waitFor();
+  // 0.22.1: back from the background after a while (the phone does not reload the app) – also a new start
+  // as a string: tsx would otherwise insert a helper (__name) that does not exist in the page
+  const visibility = (state: string) =>
+    p.evaluate(`Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => '${state}' }); document.dispatchEvent(new Event('visibilitychange'));`);
+  await visibility('hidden');
+  await p.clock.fastForward(11_000);
+  await visibility('visible');
   await p.getByTestId('choose-lang-de').click();
   await p.getByRole('button', { name: 'Überspringen' }).click();
   await p.getByText('Heute lernen').waitFor();

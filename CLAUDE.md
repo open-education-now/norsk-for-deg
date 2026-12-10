@@ -193,9 +193,10 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   page + welcome flow on every start (`askedThisStart` in App.tsx). Device voice ranking `voiceQuality` in `lib/tts.ts`
   (premium > enhanced > standard). Placement: a skipped listening exercise is replaced (`replacementFor` in
   `domain/placement.ts`). E2E tests complete the welcome flow (skipping brings the language page back).
-- 0.22.0: role voices `roleVoice`/`setRoleVoice` (`norsk.dialogVoice.f|m`, device voiceURI or `piper:<i>`) in `lib/tts.ts`;
-  `dialogueVoices` keeps one voice per person (`voiceFamily` in `domain/voice-gender.ts`, best quality), `role` wins in
-  `assignVoices`; `shared` counts only earlier speakers of the same gender. Settings UI in `VoiceSettings.tsx` (`RoleVoice`).
+- 0.22.0/0.22.1: `dialogueVoices` keeps one voice per person (`voiceFamily` in `domain/voice-gender.ts`, best quality);
+  `shared` counts only earlier speakers of the same gender. Role-voice settings were removed again in 0.22.1: iOS
+  Safari exposes only built-in voices (no downloaded ones) to web apps. Returning to the app after ≥ 10 s in the
+  background counts as a new start (`RESUME_AS_START_MS` in App.tsx).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).
