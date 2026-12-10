@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.1 – 2026-12-10
+
+- **README:** the phone app can be opened directly via the link **https://open-education-now.github.io/norsk-for-deg/** – right at the top of the README and as the first option in the section „Phone app“, with short steps for iPhone and Android. Installing from your own PC is described below as the second option.
+
 ## 0.18.0 – 2026-12-10
 
 More to learn without AI – for the HTML version and the phone app, but also useful with AI.

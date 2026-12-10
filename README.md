@@ -13,7 +13,11 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.18.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> 📱 **Try it on your phone right now – no installation of anything on a PC:**
+> **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
+> Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Phone app](#phone-app-installable-without-ai).
+
+> **Status:** version 0.18.1 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -189,20 +193,36 @@ exercises, flashcards, form training, listening, reading, grammar, writing with 
 dialogues and radio, but **no AI tutor** and no Piper voices.
 After installation it runs **without the PC and without internet** (only the radio needs internet).
 
-**Without your PC – from the web (GitHub Pages):** the phone app is a static website and needs no server. The
-GitHub workflow `.github/workflows/phone-app-pages.yml` builds it on every push and publishes it at
-`https://<owner>.github.io/<repository>/` (enable once: repository Settings → Pages → Source „GitHub Actions“).
-Open that address on the phone and continue with step 3 below. Learning progress stays on the phone; nothing is
-sent to GitHub.
+### Install on your phone – the easy way (no PC needed)
 
-**From your PC in the same Wi-Fi:**
+**👉 [https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
+
+1. Open the link above **on your phone** – on the iPhone in **Safari**, on Android in **Chrome**.
+2. Choose your language and tap through the short welcome.
+3. Add it to your home screen:
+   - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.
+   - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“).
+4. Open the app once from the home screen while you are online and wait a few seconds – after that it also
+   works **offline**, like a normal app.
+
+Your learning progress is stored **only on your phone** – nothing is sent to GitHub or anywhere else. Updates
+arrive automatically the next time you open the app with internet. On the iPhone you speak with the
+**keyboard dictation** (microphone key on the keyboard); add the Norwegian keyboard once under Settings →
+General → Keyboard → Keyboards.
+
+*For your own fork:* the GitHub workflow `.github/workflows/phone-app-pages.yml` builds the phone app on every push
+and publishes it at `https://<owner>.github.io/<repository>/` (enable once: repository Settings → Pages → Source
+„GitHub Actions“).
+
+### Install from your own PC in the same Wi-Fi
+
+Only needed if you run the full version on your PC and want the app from there:
 
 1. On the PC run `netzwerk.bat` (phone and PC in the same Wi-Fi). On the iPhone install the certificate once
    (see „Microphone on the phone“) – the app needs an https connection.
 2. On the phone open `https://<PC address>:3443/app/` (shown in the start window and under Settings →
    „Als App aufs Handy“).
-3. **iPhone (Safari):** share icon → „Add to Home Screen“. **Android (Chrome):** menu ⋮ → „Install app“.
-4. Open the app once with Wi-Fi. Afterwards it starts from the home screen like a normal app, also offline.
+3. Add it to the home screen as described above and open it once with Wi-Fi.
 
 The learning progress is stored only on the phone and is not linked to the PC account. Backup and restore:
 in the app under Settings → data. Technically: installable web app (manifest, icons, service worker) under
