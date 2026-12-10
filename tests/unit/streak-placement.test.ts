@@ -90,26 +90,51 @@ test('Placement: all wrong → no level; view without solution', () => {
   assert.equal(lessonsToPlace(content.lessons, 'A0').length, content.lessons.filter((l) => l.level === 'A0').length);
 });
 
-test('Placement: a skipped listening exercise does not count; other exercises cannot be skipped', () => {
+const right = (id: string) => {
+  const e = byId.get(id)!;
+  const sol = e.solution as any;
+  return e.type === 'multiple_choice' ? { index: sol.correctIndex } : e.type === 'cloze' ? { blanks: sol.blanks.map((b: string[]) => b[0]) } : e.type === 'error_detection' ? { index: sol.errorIndex } : e.type === 'word_order' ? { tokens: sol.order ?? sol.tokens ?? [] } : null;
+};
+
+test('Placement (0.21.0): a skipped listening exercise is replaced by one without listening; others cannot be skipped', () => {
   let s = startPlacement(src, 'skip');
-  const ids = s.blocks[0]!.exerciseIds;
+  const ids = [...s.blocks[0]!.exerciseIds];
   const listenId = ids.find((id) => byId.get(id)!.area === 'listening')!;
   const other = ids.find((id) => byId.get(id)!.area !== 'listening')!;
-  const right = (id: string) => {
-    const e = byId.get(id)!;
-    const sol = e.solution as any;
-    return e.type === 'multiple_choice' ? { index: sol.correctIndex } : e.type === 'cloze' ? { blanks: sol.blanks.map((b: string[]) => b[0]) } : e.type === 'error_detection' ? { index: sol.errorIndex } : null;
-  };
   // „skip“ on a non-listening exercise counts as wrong
   s = answerPlacement(s, src, other, null, { skipped: true });
-  for (const id of ids) {
-    if (id === other) continue;
+  let replacement = '';
+  for (let guard = 0; guard < 10 && !placementView(s, src).done && placementView(s, src).level === 'A0'; guard++) {
+    const view = placementView(s, src);
+    const id = view.current!.id;
     if (id === listenId) {
-      assert.equal(placementView(s, src).canSkip, placementView(s, src).current?.id === listenId);
+      assert.equal(view.canSkip, true);
       s = answerPlacement(s, src, id, null, { skipped: true });
+      const after = placementView(s, src);
+      replacement = after.current!.id;
+      assert.notEqual(replacement, listenId);
+      const r = byId.get(replacement)!;
+      assert.equal(r.level, 'A0');
+      assert.notEqual(r.area, 'listening', 'replacement without listening');
+      assert.ok(!ids.includes(replacement), 'replacement not yet in the test');
+      assert.equal(after.position, view.position, 'same position in the level');
+      assert.equal(after.canSkip, false);
     } else s = answerPlacement(s, src, id, right(id) ?? {});
   }
+  assert.ok(replacement, 'the listening exercise was replaced');
   const b = placementView(s, src).blocks[0]!;
+  assert.equal(b.skipped, 0);
+  assert.equal(b.total, 5);
+  assert.ok(!(listenId in s.blocks[0]!.answers), 'the skipped exercise is not in the answers');
+});
+
+test('Placement: without a replacement left, a skipped listening exercise does not count (as before)', () => {
+  const first = startPlacement(src, 'skip').blocks[0]!.exerciseIds;
+  const small = buildPlacementSources(content.exercises.filter((e) => first.includes(e.id)), content.lessons, content.listening);
+  let s = startPlacement(small, 'skip');
+  const ids = s.blocks[0]!.exerciseIds;
+  for (const id of ids) s = byId.get(id)!.area === 'listening' ? answerPlacement(s, small, id, null, { skipped: true }) : answerPlacement(s, small, id, right(id) ?? {});
+  const b = placementView(s, small).blocks[0]!;
   assert.equal(b.skipped, 1);
-  assert.equal(b.total, 4);
+  assert.equal(b.total, ids.length - 1);
 });

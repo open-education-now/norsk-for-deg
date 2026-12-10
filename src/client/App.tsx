@@ -89,11 +89,16 @@ export function App() {
   const langCtx = useMemo(() => ({ lang, setLang }), [lang, setLang]);
   // First start of this device (0.17.0): choose the language before the sign-in / welcome flow
   const [chosen, setChosen] = useState(langChosen);
+  // 0.21.0: as long as the welcome flow is not completed (skipping does not count), the language page comes again
+  // on every start of the app – once per start, followed by the welcome flow
+  const [askedThisStart, setAskedThisStart] = useState(false);
   const chooseLang = useCallback(
     (next: Lang) => {
       markLangChosen(next);
       setLang(next);
       setChosen(true);
+      setAskedThisStart(true);
+      if (me?.profile?.welcomeDone === false) navigate('/willkommen', { replace: true });
       // HTML version/phone app: there is no registration – the choice becomes the account default directly
       if (me?.mode === 'local' && me.settings) void put('/api/settings', { ...me.settings, uiLanguage: next }).catch(() => undefined);
     },
@@ -186,6 +191,8 @@ export function App() {
     if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
     // HTML version/phone app: no sign-in – the language page comes before the welcome flow
     if (!chosen && me?.mode === 'local' && needsOnboarding) return <LanguageChoicePage onChoose={chooseLang} />;
+    // 0.21.0: welcome flow not completed (skipped or left) – language page again at the start, then the welcome flow
+    if (me?.profile?.welcomeDone === false && !askedThisStart) return <LanguageChoicePage onChoose={chooseLang} />;
     let page: ReactElement = <NotFoundPage />;
     for (const [pattern, render] of ROUTES) {
       const params = matchPath(pattern, path);

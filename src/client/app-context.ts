@@ -22,7 +22,7 @@ export interface Settings {
 
 export interface Me {
   user: { id: string; username: string; isAdmin?: boolean };
-  profile: { displayName: string; targetLevel: string; goal: string; profession: string; interests: string[]; /** false = welcome flow not completed yet */ onboarded?: boolean; /** false = show the app tour (0.17.0) */ tourDone?: boolean } | null;
+  profile: { displayName: string; targetLevel: string; goal: string; profession: string; interests: string[]; /** false = welcome flow not completed yet */ onboarded?: boolean; /** false = welcome flow skipped or not finished (0.21.0) */ welcomeDone?: boolean; /** false = show the app tour (0.17.0) */ tourDone?: boolean } | null;
   settings: Settings | null;
   ai: { configured: boolean };
   /** Speech output via the server (Piper); missing in the HTML version */

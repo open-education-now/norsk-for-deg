@@ -26,7 +26,9 @@ before(async () => {
   await page.getByLabel('Benutzername').fill('kari');
   await page.getByLabel('Passwort').fill('geheim123');
   await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
-  await page.getByRole('button', { name: 'Überspringen' }).click();
+  // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
+  await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await page.getByText('Heute lernen').waitFor();
   // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
   await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();

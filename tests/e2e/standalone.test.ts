@@ -28,13 +28,35 @@ after(async () => {
   await browser?.close();
 });
 
+test('0.21.0: welcome skipped → language page and welcome flow again on the next start, until completed', async () => {
+  const c = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
+  const p = await c.newPage();
+  await p.goto(url);
+  await p.getByTestId('choose-lang-de').click();
+  await p.getByRole('button', { name: 'Überspringen' }).click();
+  await p.getByText('Heute lernen').waitFor();
+  await p.reload();
+  // skipped = not completed: the language page comes again, then the welcome flow
+  await p.getByTestId('choose-lang-en').click();
+  await p.getByRole('heading', { name: 'Great to have you here' }).waitFor();
+  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Next' }).click();
+  await p.getByRole('button', { name: /I’m a complete beginner/ }).click();
+  await p.getByText('Learn today').first().waitFor();
+  await p.reload();
+  await p.getByText('Learn today').first().waitFor();
+  assert.equal(await p.getByTestId('choose-lang-de').count(), 0, 'completed: no language page any more');
+  await c.close();
+});
+
 test('HTML version starts without server and without sign-in', async () => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
-  // 0.17.0: first start – choose the language, then skip the welcome flow
+  // 0.17.0: first start – choose the language, then the welcome flow
   await page.getByTestId('choose-lang-de').click();
-  await page.getByRole('button', { name: 'Überspringen' }).click();
+  // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
+  await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await page.getByText('Heute lernen').waitFor();
   // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
   await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();

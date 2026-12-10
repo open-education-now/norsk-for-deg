@@ -77,7 +77,7 @@ test('Migration 3 makes the oldest account admin in an existing database; tool f
   }
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u2', 'spaeter', ?, '2026-02-01T00:00:00Z')", hashPassword('geheim123'));
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u1', 'erst', ?, '2026-01-01T00:00:00Z')", hashPassword('geheim123'));
-  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.deepEqual(listUsers(db).map((u) => [u.username, u.isAdmin]), [['erst', true], ['spaeter', false]]);
   resetPassword(db, 'SPAETER', 'NeuesPasswort1');
   assert.throws(() => deleteUser(db, 'erst', null), /letzte Admin/);
@@ -97,9 +97,13 @@ test('Migration 11 (0.17.0): accounts that already did the welcome flow do not g
     db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, 'x', '2026-12-01T00:00:00Z')", id, id);
     db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at, onboarded_at) VALUES (?, ?, 'Reisen', '2026-12-01', '2026-12-01', ?)", id, id, onboarded);
   }
-  assert.deepEqual(migrate(db), [11]);
+  assert.deepEqual(migrate(db), [11, 12]);
   const tour = (id: string) => db.get<{ tour_done_at: string | null }>('SELECT tour_done_at FROM profiles WHERE user_id = ?', id)?.tour_done_at;
   assert.equal(tour('alt'), '2026-12-01T10:00:00Z');
   assert.equal(tour('neu'), null);
+  // Migration 12 (0.21.0): accounts onboarded before count as „welcome completed“ (no language page again)
+  const welcome = (id: string) => db.get<{ welcome_done_at: string | null }>('SELECT welcome_done_at FROM profiles WHERE user_id = ?', id)?.welcome_done_at;
+  assert.equal(welcome('alt'), '2026-12-01T10:00:00Z');
+  assert.equal(welcome('neu'), null);
   db.close();
 });

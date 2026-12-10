@@ -48,3 +48,39 @@ test('every name keeps its voice, two people in a dialogue never share the same 
     for (const n of d) assert.equal(voices[m.get(n)!.voice]!.gender, m.get(n)!.gender);
   }
 });
+
+// ───────────── 0.22.0: voices for female/male roles, one voice per person ─────────────
+import { voiceFamily } from '../../src/domain/voice-gender.ts';
+
+test('0.22.0: „Nora“ and „Nora (Erweitert)“ are the same person', () => {
+  assert.equal(voiceFamily('Nora (Erweitert)'), voiceFamily('Nora'));
+  assert.equal(voiceFamily('Nora (Enhanced)'), 'nora');
+  assert.notEqual(voiceFamily('Henrik'), voiceFamily('Nora'));
+});
+
+test('0.22.0: a voice chosen for a role is used first for that role; two speakers never share voice and pitch', () => {
+  const voices = [
+    { gender: 'f' as const, tier: 0 },
+    { gender: 'f' as const, tier: 0, role: 'f' as const },
+    { gender: 'm' as const, tier: 0, role: 'm' as const },
+  ];
+  const a = assignVoices(['Kari', 'Ola'], voices);
+  assert.equal(a.get('Kari')!.voice, 1);
+  assert.equal(a.get('Ola')!.voice, 2);
+  // only one voice on the device: the second person gets another pitch
+  const one = assignVoices(['Kari', 'Silje'], [{ gender: 'f' as const }]);
+  const k = one.get('Kari')!;
+  const s = one.get('Silje')!;
+  assert.equal(k.voice, s.voice);
+  assert.notEqual(voicePitch(k.gender, 'f', k.shared), voicePitch(s.gender, 'f', s.shared));
+  const mixed = assignVoices(['Kari', 'Ola'], [{ gender: 'f' as const }]);
+  assert.notEqual(voicePitch('f', 'f', mixed.get('Kari')!.shared), voicePitch('m', 'f', mixed.get('Ola')!.shared));
+});
+
+test('0.22.0: with only one female voice a woman keeps the natural pitch after a man; two men still differ', () => {
+  const a = assignVoices(['Knut', 'Silje'], [{ gender: 'f' as const }]);
+  assert.equal(voicePitch('m', 'f', a.get('Knut')!.shared), 0.7);
+  assert.equal(voicePitch('f', 'f', a.get('Silje')!.shared), 1);
+  const men = assignVoices(['Knut', 'Ola'], [{ gender: 'f' as const }]);
+  assert.notEqual(voicePitch('m', 'f', men.get('Knut')!.shared), voicePitch('m', 'f', men.get('Ola')!.shared));
+});

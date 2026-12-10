@@ -35,9 +35,19 @@ export function voiceGender(name: string): Gender | null {
  * Unknown roles alternately get the other gender than the person before.
  * Returned per speaker: index of the voice, how often it was already assigned (then change pitch) and the gender.
  */
-export function assignVoices(speakers: string[], voices: { gender: Gender | null; /** 0 = preferred source (e.g. chosen device voices), 1 = supplement */ tier?: number }[]): Map<string, { voice: number; shared: number; gender: Gender }> {
+export function assignVoices(
+  speakers: string[],
+  voices: {
+    gender: Gender | null;
+    /** 0 = preferred source (e.g. chosen device voices), 1 = supplement */ tier?: number;
+    /** 0.22.0: chosen in the settings for female/male roles – used first for speakers of this gender */ role?: Gender;
+  }[],
+): Map<string, { voice: number; shared: number; gender: Gender }> {
   const out = new Map<string, { voice: number; shared: number; gender: Gender }>();
   const uses = voices.map(() => 0);
+  // 0.22.0: „shared“ counts earlier speakers of the same gender on this voice – a woman after a man on „Nora“
+  // keeps the natural pitch (the man already sounds lower)
+  const sameGenderUses = voices.map(() => ({ f: 0, m: 0 }));
   let last: Gender | null = null;
   for (const sp of speakers) {
     if (out.has(sp)) continue;
@@ -45,17 +55,32 @@ export function assignVoices(speakers: string[], voices: { gender: Gender | null
     // 0.15.7: every name gets „its“ voice (computed from the name) – Kari always sounds the same, Silje different.
     // Precedence: matching gender, still free in the dialogue; among several candidates the name decides.
     const order = voices
-      .map((v, i) => ({ i, score: (v.gender === wanted ? 0 : v.gender === null ? 1 : 2) + uses[i]! * 3 }))
+      .map((v, i) => ({ i, score: (v.role === wanted ? -1 : v.gender === wanted ? 0 : v.gender === null ? 1 : 2) + uses[i]! * 3 }))
       .sort((a, b) => a.score - b.score || a.i - b.i);
     const top = order.filter((o) => o.score === order[0]?.score);
     const minTier = Math.min(...top.map((o) => voices[o.i]!.tier ?? 0));
     const best = top.filter((o) => (voices[o.i]!.tier ?? 0) === minTier);
     const pick = best.length ? best[nameHash(sp) % best.length]!.i : 0;
-    out.set(sp, { voice: pick, shared: uses[pick]!, gender: wanted });
+    out.set(sp, { voice: pick, shared: sameGenderUses[pick]![wanted], gender: wanted });
     uses[pick]!++;
+    sameGenderUses[pick]![wanted]++;
     last = wanted;
   }
   return out;
+}
+
+/**
+ * The „person“ behind a voice (0.22.0): „Nora“, „Nora (Erweitert)“ and „Nora (Premium)“ are the same speaker in
+ * different quality. In dialogues only the best of them is used – otherwise two roles could get „Nora“ and
+ * „Nora (Erweitert)“ and sound like one person.
+ */
+export function voiceFamily(name: string): string {
+  return name
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/\b(enhanced|premium|compact|erweitert|verbessert|forbedret|kompakt)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLocaleLowerCase('nb-NO');
 }
 
 /** Stable number from a name (same name → same voice, on every device). */
@@ -70,6 +95,7 @@ export function nameHash(name: string): number {
  * further people on the same voice alternately higher/lower. Some online voices (e.g. Edge) ignore this.
  */
 export function voicePitch(speaker: Gender, voice: Gender | null, shared: number): number {
-  if (voice && voice !== speaker) return speaker === 'm' ? 0.7 : 1.35;
+  // 0.22.0: a second person of the same gender on a voice of the other gender is shifted further
+  if (voice && voice !== speaker) return speaker === 'm' ? (shared ? 0.55 : 0.7) : shared ? 1.5 : 1.35;
   return shared ? ([1.25, 0.8, 1.45][(shared - 1) % 3] ?? 1) : 1;
 }

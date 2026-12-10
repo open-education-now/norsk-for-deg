@@ -5,7 +5,8 @@
  * plus – if available – a reading exercise (with the lesson's reading text) and a listening exercise
  * (with listening text, situation and speakers). Each exercise thus contains everything needed to answer.
  * Anyone with at least 4 of 5 correct gets the next level; otherwise the test ends.
- * Listening exercises may be skipped (e.g. without a Norwegian voice) – they then do not count.
+ * Listening exercises may be skipped (e.g. without a Norwegian voice). 0.21.0: a suitable exercise of the same level
+ * without listening takes their place (reading or grammar/vocabulary); only if there is none left, they do not count.
  * The result is the highest level passed. Deliberately no solutions during the test.
  */
 import type { Exercise } from './exercise-schema.ts';
@@ -123,6 +124,24 @@ export function pickPlacementItems(src: PlacementSources, level: string, seed: s
   return [...picked, ...extras.map((e) => e.id)];
 }
 
+/**
+ * Replacement for a skipped listening exercise (0.21.0): an exercise of the same level without listening that is not
+ * in the test yet – a reading exercise if the block has none, otherwise grammar/vocabulary, preferably from a lesson
+ * that is not in the block yet. Deterministic per test (seed). null = nothing left.
+ */
+export function replacementFor(state: PlacementState, src: PlacementSources, level: string, skippedId: string): string | null {
+  const used = new Set(state.blocks.flatMap((b) => b.exerciseIds));
+  const byId = new Map(src.exercises.map((e) => [e.id, e]));
+  const block = state.blocks[state.blocks.length - 1];
+  const blockLessons = new Set((block?.exerciseIds ?? []).map((id) => byId.get(id)?.lessonId).filter(Boolean));
+  const hasReading = (block?.exerciseIds ?? []).some((id) => byId.get(id)?.area === 'reading');
+  const candidates = src.exercises.filter((e) => e.level === level && !used.has(e.id) && (kindOf(e, src) === 'core' || kindOf(e, src) === 'reading'));
+  if (candidates.length === 0) return null;
+  const rank = (e: Exercise): number => (kindOf(e, src) === 'reading' ? (hasReading ? 2 : 0) : blockLessons.has(e.lessonId) ? 1 : 0);
+  const mixed = shuffle(candidates, `${state.seed}:${level}:ersatz:${skippedId}`);
+  return [...mixed].sort((a, b) => rank(a) - rank(b))[0]!.id;
+}
+
 export function startPlacement(src: PlacementSources, seed: string): PlacementState {
   for (const level of PLACEMENT_LEVELS) {
     const ids = pickPlacementItems(src, level, seed);
@@ -152,6 +171,14 @@ export function answerPlacement(state: PlacementState, src: PlacementSources, ex
   const byId = new Map(src.exercises.map((e) => [e.id, e]));
   const ex = byId.get(exerciseId);
   const skip = Boolean(opts.skipped) && ex?.area === 'listening';
+  if (skip) {
+    // 0.21.0: a suitable exercise without listening takes the place of the skipped one (same position in the block)
+    const other = replacementFor(state, src, block.level, exerciseId);
+    if (other) {
+      const exerciseIds = block.exerciseIds.map((id) => (id === exerciseId ? other : id));
+      return { ...state, blocks: [...state.blocks.slice(0, -1), { ...block, exerciseIds }] };
+    }
+  }
   const answers = { ...block.answers, [exerciseId]: skip ? SKIPPED : (answer ?? null) };
   const blocks = [...state.blocks.slice(0, -1), { ...block, answers }];
   if (Object.keys(answers).length < block.exerciseIds.length) return { ...state, blocks };

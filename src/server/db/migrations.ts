@@ -406,4 +406,12 @@ ALTER TABLE vocabulary ADD COLUMN antonyms TEXT NOT NULL DEFAULT '[]';`,
     sql: `ALTER TABLE profiles ADD COLUMN tour_done_at TEXT;
 UPDATE profiles SET tour_done_at = onboarded_at WHERE onboarded_at IS NOT NULL;`,
   },
+  {
+    id: 12,
+    name: 'welcome_completed',
+    // 0.21.0: welcome flow really completed (not skipped). As long as it is not, the language page and the welcome
+    // flow appear again on every start. Accounts that were onboarded before count as completed (no nagging).
+    sql: `ALTER TABLE profiles ADD COLUMN welcome_done_at TEXT;
+UPDATE profiles SET welcome_done_at = onboarded_at WHERE onboarded_at IS NOT NULL;`,
+  },
 ];

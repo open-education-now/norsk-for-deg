@@ -99,7 +99,7 @@ export function PlacementPage() {
             <li>{t("Der Test beginnt ganz leicht (A0) und wird Niveau für Niveau schwerer – je 5 Aufgaben.")}</li>
             <li>{t("Mit mindestens 4 von 5 richtigen Antworten geht es zum nächsten Niveau, sonst ist der Test zu Ende.")}</li>
             <li>{t("Während des Tests siehst du keine Lösungen. Wenn du etwas nicht weißt, wähle „Weiß ich nicht“ – raten verfälscht das Ergebnis.")}</li>
-            <li>{t("Je Niveau ist eine Höraufgabe dabei, ab A1 auch eine Leseaufgabe (der Text steht direkt dabei). Kannst du gerade nichts anhören, überspringst du die Höraufgabe – sie zählt dann nicht mit.")}</li>
+            <li>{t("Je Niveau ist eine Höraufgabe dabei, ab A1 auch eine Leseaufgabe (der Text steht direkt dabei). Kannst du gerade nichts anhören, bekommst du stattdessen eine Aufgabe ohne Hören.")}</li>
             <li>{t("Dauer: etwa 5–15 Minuten. Am Ende entscheidest du, ob Lektionen übersprungen werden. Das lässt sich in den Einstellungen zurücknehmen.")}</li>
           </ul>
         </Card>

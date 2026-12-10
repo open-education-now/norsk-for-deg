@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.22.0 – 2026-12-10
+
+- **Voices found on the device in the settings:** Settings → „Vorlesestimme“ → „Stimmen in Dialogen“ lists all Norwegian voices the app gets from the device (with „weiblich/männlich“ if known); „Neu suchen“ reads them again (e.g. after downloading a voice).
+- **Voice for female roles and for male roles:** two selections (automatic, a device voice or – on the PC – a Piper voice), each with „probehören“. Stored per device. A voice chosen for a role is used first for speakers of that role.
+- **Dialogues always with two different voices:** „Nora“ and „Nora (Erweitert)“ count as the same person – only the best of them is used, so two roles do not get two qualities of the same voice. If there is only one voice, the second person sounds clearly higher or lower; a woman after a man on a female voice keeps the natural pitch, and even two men on a female voice sound different.
+- Tests: unit (`voiceFamily`, role precedence, pitches with only one voice); checked in the phone-app build with simulated iPhone voices: settings list the found voices, Henrik chosen for male roles; the lesson dialogue Knut/Silje alternates Henrik/„Nora (Erweitert)“ – with only Nora: Knut lower (0.7), Silje normal (1.0). Not tested on a real iPhone.
+
+## 0.21.0 – 2026-12-10
+
+- **Language page until the welcome flow is completed:** as long as „Velkommen“ has not been completed (skipping does not count), the language page appears again on every start of the app, followed by the welcome flow. Completing it ends this. Server: migration 12 (`profiles.welcome_done_at`); accounts onboarded before count as completed, so nobody gets the page unexpectedly. Same in the HTML version/phone app (`welcomeDoneAt`).
+- **Better device voice automatically (iPhone „Nora (Erweitert)“):** „Automatisch“ used to take the first Norwegian voice of the list – usually the plain „Nora“, even after downloading „Nora (Erweitert)“. Now the best voice is chosen (premium before enhanced before standard), also for dialogues. When the app comes back to the foreground (e.g. after downloading a voice in the iPhone settings), the voice list is read again. A voice chosen explicitly under Settings → „Vorlesestimme“ stays chosen.
+- **Placement test – „Kann ich gerade nicht anhören“:** instead of only leaving out the listening exercise (it then did not count), a suitable exercise of the same level without listening takes its place (a reading exercise if the level has none yet, otherwise grammar/vocabulary from another lesson). Only if none is left, it does not count as before.
+- Tests: migration 12 and `welcomeDone` (integration), replacement in the placement test incl. the fallback (unit), voice ranking (unit), new e2e: HTML version – skip welcome → reload → language page and welcome flow again → completed → reload without language page. E2E tests now complete the welcome flow instead of skipping it.
+- Not tested: real iPhone – whether Safari passes downloaded enhanced voices to web apps at all is up to Apple; the voice list under Settings → „Vorlesestimme“ shows which voices the app gets.
+
 ## 0.20.2 – 2026-12-10
 
 - **„Übersicht anpassen“ as a window over the page:** on the iPhone the automatic scrolling of 0.20.1 did not bring the panel into view. Now it opens as a dialog over the page – on the phone as a sheet from the bottom, on wide screens centred – so it is visible wherever the page is scrolled. „Fertig“ (always visible at the bottom of the window), Escape or a tap next to the window close it; then the overview shows from the top. The page behind does not scroll while it is open; the focus stays on the button you tapped.

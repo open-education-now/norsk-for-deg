@@ -127,7 +127,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const s = db.get<Record<string, string | number>>('SELECT * FROM user_settings WHERE user_id = ?', user.id);
     return {
       user,
-      profile: p ? { displayName: p.display_name, targetLevel: p.target_level, goal: p.goal, profession: p.profession, interests: json.parse(p.interests, []), onboarded: Boolean(p.onboarded_at), tourDone: Boolean(p.tour_done_at) } : null,
+      profile: p ? { displayName: p.display_name, targetLevel: p.target_level, goal: p.goal, profession: p.profession, interests: json.parse(p.interests, []), onboarded: Boolean(p.onboarded_at), welcomeDone: Boolean(p.welcome_done_at), tourDone: Boolean(p.tour_done_at) } : null,
       settings: s
         ? {
             aiMode: s.ai_mode,
@@ -230,7 +230,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const now = nowIso();
     db.tx(() => {
       if (!('skip' in b)) {
-        db.run('UPDATE profiles SET display_name = ?, target_level = ?, goal = ?, profession = ?, interests = ?, updated_at = ? WHERE user_id = ?', b.displayName, b.targetLevel, b.goal, b.profession, json.str(b.interests), now, user.id);
+        db.run('UPDATE profiles SET display_name = ?, target_level = ?, goal = ?, profession = ?, interests = ?, welcome_done_at = ?, updated_at = ? WHERE user_id = ?', b.displayName, b.targetLevel, b.goal, b.profession, json.str(b.interests), now, now, user.id);
         db.run('UPDATE user_settings SET daily_goal_minutes = ?, updated_at = ? WHERE user_id = ?', b.dailyGoalMinutes, now, user.id);
       }
       db.run('UPDATE profiles SET onboarded_at = COALESCE(onboarded_at, ?) WHERE user_id = ?', now, user.id);

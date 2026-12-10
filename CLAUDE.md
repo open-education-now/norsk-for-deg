@@ -189,6 +189,13 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   otherwise one column in DOM order. **New overview cards:** add the id to `DASHBOARD_CARDS` (default position),
   `cardLabel` and `cardWeight`. 0.20.2: the panel is a dialog (`arrange-backdrop`/`arrange-sheet`
   in styles.css; scrolling to an inline panel failed on the iPhone), „Fertig“ scrolls to the top.
+- 0.21.0: `profile.welcomeDone` (migration 12 `welcome_done_at`, local `welcomeDoneAt`): not completed (skipped) → language
+  page + welcome flow on every start (`askedThisStart` in App.tsx). Device voice ranking `voiceQuality` in `lib/tts.ts`
+  (premium > enhanced > standard). Placement: a skipped listening exercise is replaced (`replacementFor` in
+  `domain/placement.ts`). E2E tests complete the welcome flow (skipping brings the language page back).
+- 0.22.0: role voices `roleVoice`/`setRoleVoice` (`norsk.dialogVoice.f|m`, device voiceURI or `piper:<i>`) in `lib/tts.ts`;
+  `dialogueVoices` keeps one voice per person (`voiceFamily` in `domain/voice-gender.ts`, best quality), `role` wins in
+  `assignVoices`; `shared` counts only earlier speakers of the same gender. Settings UI in `VoiceSettings.tsx` (`RoleVoice`).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

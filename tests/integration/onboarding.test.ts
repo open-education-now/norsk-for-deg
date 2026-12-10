@@ -22,12 +22,14 @@ after(async () => {
 
 test('Welcome: a new account is not set up; the answers are saved', async () => {
   assert.equal((await c.get('/api/me')).data.profile.onboarded, false);
+  assert.equal((await c.get('/api/me')).data.profile.welcomeDone, false);
   const bad = await c.post('/api/onboarding', { displayName: '', targetLevel: 'B2', goal: '', profession: '', interests: [], dailyGoalMinutes: 10 });
   assert.equal(bad.status, 400);
   const r = await c.post('/api/onboarding', { displayName: 'Ola', targetLevel: 'B1', goal: 'Arbeit in Norwegen', profession: 'Pflege', interests: ['Natur'], dailyGoalMinutes: 15 });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   const me = (await c.get('/api/me')).data;
   assert.equal(me.profile.onboarded, true);
+  assert.equal(me.profile.welcomeDone, true, '0.21.0: completed welcome flow');
   assert.equal(me.profile.displayName, 'Ola');
   assert.equal(me.profile.targetLevel, 'B1');
   assert.deepEqual(me.profile.interests, ['Natur']);
@@ -126,6 +128,9 @@ test('App tour: open for a new account, done after finishing, can be started aga
   assert.equal((await n.get('/api/me')).data.profile.tourDone, false);
   await n.post('/api/onboarding', { skip: true });
   assert.equal((await n.get('/api/me')).data.profile.tourDone, false, 'the welcome flow does not end the tour');
+  // 0.21.0: skipping is not completing – the language page and welcome flow come again at the next start
+  assert.equal((await n.get('/api/me')).data.profile.onboarded, true);
+  assert.equal((await n.get('/api/me')).data.profile.welcomeDone, false);
   assert.equal((await n.post('/api/tour', { done: true })).status, 200);
   assert.equal((await n.get('/api/me')).data.profile.tourDone, true);
   assert.equal((await n.post('/api/tour', { done: false })).status, 200);

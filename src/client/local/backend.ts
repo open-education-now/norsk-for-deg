@@ -53,6 +53,8 @@ interface Profile {
   onboardedAt?: string;
   /** App tour seen (0.17.0); null = not yet. Missing in older data – then it counts as seen if the welcome flow was done. */
   tourDoneAt?: string | null;
+  /** Welcome flow completed, not skipped (0.21.0); null = not yet. Missing in older data – then like onboardedAt. */
+  welcomeDoneAt?: string | null;
 }
 interface Card extends FsrsCard {
   id: string;
@@ -161,7 +163,7 @@ export function emptyData(): LocalData {
     format: 'norsk-local-backup',
     version: 1,
     createdAt: new Date().toISOString(),
-    profile: { displayName: 'Du', targetLevel: 'B2', goal: 'Leben und Arbeiten in Norwegen', profession: '', interests: [], tourDoneAt: null },
+    profile: { displayName: 'Du', targetLevel: 'B2', goal: 'Leben und Arbeiten in Norwegen', profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
     settings: { aiMode: 'balanced', correctionMode: 'immediate', monthlyBudgetUsd: 0, defaultMinutes: 15, maxNewCards: 15, theme: 'light', fontScale: 1, reducedMotion: false, ttsEnabled: true },
     lessonProgress: {},
     userVocab: {},
@@ -768,6 +770,11 @@ export class LocalBackend {
     const view = placementView(t.state, placementSrc);
     return { id: t.id, status: t.status, createdAt: t.createdAt, ...view, unlockCount: lessonsToPlace(lessons, view.resultLevel).length };
   }
+  private welcomeDone(): boolean {
+    const p = this.data.profile;
+    return 'welcomeDoneAt' in p ? Boolean(p.welcomeDoneAt) : this.onboarded();
+  }
+
   private tourDone(): boolean {
     const p = this.data.profile;
     return 'tourDoneAt' in p ? Boolean(p.tourDoneAt) : this.onboarded();
@@ -885,11 +892,11 @@ export class LocalBackend {
     // Account
     if (is('GET', 'auth', 'status')) return R({ hasUsers: true, registrationOpen: false });
     if (is('GET', 'me'))
-      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), tourDone: this.tourDone() }, settings: { ...this.data.settings, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? 'de' }, ai: { configured: false }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
+      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), welcomeDone: this.welcomeDone(), tourDone: this.tourDone() }, settings: { ...this.data.settings, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? 'de' }, ai: { configured: false }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
     if (is('PUT', 'profile')) {
       const name = String(b.displayName ?? '').trim();
       if (!name) fail(400, 'Bitte einen Namen angeben.', 'validation');
-      this.data.profile = { displayName: name.slice(0, 60), targetLevel: String(b.targetLevel ?? 'B2'), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as string[]).slice(0, 12) : [], ...(this.data.profile.onboardedAt ? { onboardedAt: this.data.profile.onboardedAt } : {}), ...('tourDoneAt' in this.data.profile ? { tourDoneAt: this.data.profile.tourDoneAt ?? null } : {}) };
+      this.data.profile = { displayName: name.slice(0, 60), targetLevel: String(b.targetLevel ?? 'B2'), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as string[]).slice(0, 12) : [], ...(this.data.profile.onboardedAt ? { onboardedAt: this.data.profile.onboardedAt } : {}), ...('tourDoneAt' in this.data.profile ? { tourDoneAt: this.data.profile.tourDoneAt ?? null } : {}), ...('welcomeDoneAt' in this.data.profile ? { welcomeDoneAt: this.data.profile.welcomeDoneAt ?? null } : {}) };
       return R({ ok: true }, true);
     }
     if (is('PUT', 'settings')) {
@@ -915,7 +922,7 @@ export class LocalBackend {
       if (b.skip !== true) {
         const name = String(b.displayName ?? '').trim();
         if (!name || !['A2', 'B1', 'B2', 'C1'].includes(String(b.targetLevel))) fail(400, 'Ungültige Eingabe.', 'validation');
-        this.data.profile = { ...this.data.profile, displayName: name.slice(0, 60), targetLevel: String(b.targetLevel), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as unknown[]).map(String).slice(0, 12) : [] };
+        this.data.profile = { ...this.data.profile, displayName: name.slice(0, 60), targetLevel: String(b.targetLevel), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as unknown[]).map(String).slice(0, 12) : [], welcomeDoneAt: nowIso() };
         this.data.settings = { ...this.data.settings, dailyGoalMinutes: num(b.dailyGoalMinutes, 1, 240) };
       }
       this.data.profile = { ...this.data.profile, onboardedAt: this.data.profile.onboardedAt ?? nowIso() };
