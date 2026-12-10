@@ -155,6 +155,10 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `PastStep` in `Session.tsx`. English: Norwegian → German translations expect English answers (`content/english-answers.ts`,
   `exerciseForLang`, `meaningAnswers`; **add new no_de exercises there**, a test checks this). Due-vocabulary notice
   `components/ReviewNotice.tsx`. CONTENT_VERSION 12 (17 ambiguous tasks fixed).
+- 0.16.3: speech recognition robust for Safari/iPhone (`lib/stt.ts`: shared recognition object, `STT_TIMING` silence stop and
+  end watchdog, interim text as result, `stop(true)` discards); `releaseAudio()` in `lib/tts.ts` before every microphone start.
+- 0.16.4: `watchCertificates` in `server/certs.ts` (every 30 s, network change → renew + `setSecureContext`, no restart);
+  `wantedIps` keeps earlier addresses in the certificate (max. 8).
 
 ## Ideas
 

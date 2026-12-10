@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
 import { recognize, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
-import { DEFAULT_RATE, hasNorwegianVoice, onVoicesChanged, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
+import { DEFAULT_RATE, hasNorwegianVoice, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import { parseDialogue } from '../../domain/dialogue.ts';
 import { Alert, Button, useAutoRead } from './ui.tsx';
 import { t as tr } from '../i18n/index.ts';
@@ -144,9 +144,9 @@ export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen' }:
   const [consent, setConsent] = useState(sttConsent);
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
-  const stopRef = useRef<(() => void) | null>(null);
+  const stopRef = useRef<((discard?: boolean) => void) | null>(null);
   useEffect(() => {
-    return () => stopRef.current?.();
+    return () => stopRef.current?.(true);
   }, []);
   if (sttAvailability() !== 'ok') return <SttUnavailable />;
   if (!consent) return <SttConsent onDone={() => setConsent(true)} />;
@@ -163,7 +163,7 @@ export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen' }:
             return;
           }
           setError('');
-          stopSpeaking();
+          releaseAudio();
           setListening(true);
           stopRef.current = recognize({
             onInterim: (t) => onInterim?.(t),

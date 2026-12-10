@@ -92,46 +92,170 @@ export function setMicLanguage(v: MicLanguage): void {
   }
 }
 
-/** Starts a recognition (default Norwegian). Returns a stop function. */
+/**
+ * Timings against the iPhone problems (0.16.3): Safari often does not end a recognition by itself, sometimes never
+ * reports „end“ and never marks results as final. Without these safeguards the microphone button stayed in
+ * „listening“ after the first use and further taps did nothing.
+ */
+export const STT_TIMING = {
+  /** stop after this much silence once something was heard */
+  silenceMs: 2000,
+  /** stop at the latest after this time */
+  maxMs: 15000,
+  /** if „end“ does not come after a stop, end it ourselves */
+  endWatchdogMs: 1500,
+};
+
+/**
+ * One recognition object for the whole page. Safari on the iPhone often only recognises with the first object it
+ * created; every further `new webkitSpeechRecognition()` then hears nothing. A fresh object is only created when the
+ * old one is stuck.
+ */
+let shared: Recognition | null = null;
+/** the running recognition, so that a new start ends it cleanly first */
+let active: { cancel: () => void } | null = null;
+
+/** For tests: forget the shared object. */
+export function resetRecognitionForTests(): void {
+  active = null;
+  shared = null;
+}
+
+/**
+ * Starts a recognition (default Norwegian). Returns a stop function: without an argument the recognised text is
+ * still delivered, `stop(true)` discards it (e.g. when the page is left).
+ */
 export function recognize(
   cb: { onInterim?: (text: string) => void; onFinal: (text: string) => void; onError?: (message: string) => void; onEnd?: () => void },
   language: MicLanguage = 'no',
-): () => void {
+): (discard?: boolean) => void {
   const C = ctor();
   if (!C) {
     cb.onError?.(t("Dein Browser unterstützt keine Spracherkennung."));
     cb.onEnd?.();
     return () => undefined;
   }
-  const rec = new C();
-  rec.lang = langCode(language);
-  rec.interimResults = true;
-  rec.continuous = false;
-  rec.maxAlternatives = 1;
+  // a recognition that is still running is ended first; its object is not reused (late events)
+  if (active) {
+    active.cancel();
+    shared = null;
+  }
+  let rec = shared ?? new C();
+  shared = rec;
+
   let finalText = '';
-  rec.onresult = (e) => {
-    let interim = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i]!;
-      if (r.isFinal) finalText += r[0].transcript;
-      else interim += r[0].transcript;
-    }
-    if (interim) cb.onInterim?.(finalText + interim);
+  let interimText = '';
+  let ended = false;
+  let stopRequested = false;
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  let silenceTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearTimers = (): void => {
+    for (const id of timers) clearTimeout(id);
+    timers.length = 0;
+    if (silenceTimer) clearTimeout(silenceTimer);
+    silenceTimer = null;
   };
-  rec.onerror = (e) => {
-    const raw = ERRORS[e.error];
-    const msg = raw === undefined ? t(`Spracherkennung fehlgeschlagen (${e.error}).`) : raw && t(raw);
-    if (msg) cb.onError?.(msg);
+  const detach = (r: Recognition): void => {
+    r.onresult = null;
+    r.onerror = null;
+    r.onend = null;
   };
-  rec.onend = () => {
-    if (finalText.trim()) cb.onFinal(finalText.trim());
+  const finish = (deliver: boolean): void => {
+    if (ended) return;
+    ended = true;
+    clearTimers();
+    detach(rec);
+    if (active === handle) active = null;
+    // Safari sometimes never marks results as final – then the last interim text counts
+    const text = (finalText + interimText).trim();
+    if (deliver && text) cb.onFinal(text);
     cb.onEnd?.();
   };
+  const requestStop = (): void => {
+    if (ended || stopRequested) return;
+    stopRequested = true;
+    try {
+      rec.stop();
+    } catch {
+      // already stopped
+    }
+    timers.push(
+      setTimeout(() => {
+        // „end“ did not come: free the object and finish ourselves
+        try {
+          rec.abort();
+        } catch {
+          // already ended
+        }
+        if (shared === rec) shared = null;
+        finish(true);
+      }, STT_TIMING.endWatchdogMs),
+    );
+  };
+  const handle = {
+    cancel: () => {
+      // finish first (detaches the handlers), so that the „end“ of abort() delivers nothing
+      const r = rec;
+      finish(false);
+      try {
+        r.abort();
+      } catch {
+        // already ended
+      }
+    },
+  };
+
+  const attach = (r: Recognition): void => {
+    r.lang = langCode(language);
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = 1;
+    r.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i]!;
+        if (res.isFinal) finalText += res[0].transcript;
+        else interim += res[0].transcript;
+      }
+      interimText = interim;
+      const shown = (finalText + interim).trim();
+      if (shown) cb.onInterim?.(shown);
+      // after a pause in speaking end it ourselves (Safari often keeps listening)
+      if (silenceTimer) clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(requestStop, STT_TIMING.silenceMs);
+    };
+    r.onerror = (e) => {
+      // „aborted“ after our own stop is normal; without a stop the user should know that it was interrupted
+      if (e.error === 'aborted' && stopRequested) return;
+      const raw = e.error === 'aborted' ? 'Die Spracherkennung wurde unterbrochen. Tippe noch einmal auf das Mikrofon.' : ERRORS[e.error];
+      const msg = raw === undefined ? t(`Spracherkennung fehlgeschlagen (${e.error}).`) : raw && t(raw);
+      if (msg) cb.onError?.(msg);
+      // after an error the object may be unusable (iPhone) – create a new one next time
+      if (e.error !== 'no-speech' && shared === r) shared = null;
+    };
+    r.onend = () => finish(true);
+  };
+
+  attach(rec);
   try {
     rec.start();
   } catch {
-    cb.onError?.(t("Die Spracherkennung konnte nicht gestartet werden."));
-    cb.onEnd?.();
+    // the shared object is still busy or broken: try once with a new one
+    detach(rec);
+    rec = new C();
+    shared = rec;
+    attach(rec);
+    try {
+      rec.start();
+    } catch {
+      shared = null;
+      ended = true;
+      cb.onError?.(t("Die Spracherkennung konnte nicht gestartet werden."));
+      cb.onEnd?.();
+      return () => undefined;
+    }
   }
-  return () => rec.stop();
+  active = handle;
+  timers.push(setTimeout(requestStop, STT_TIMING.maxMs));
+  return (discard = false) => (discard ? handle.cancel() : requestStop());
 }

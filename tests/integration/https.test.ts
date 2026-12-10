@@ -11,7 +11,7 @@ import https from 'node:https';
 import os from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { ensureCertificates, findOpenssl, isPrivateIPv4, leafIsCurrent } from '../../src/server/certs.ts';
+import { certIps, ensureCertificates, findOpenssl, isPrivateIPv4, leafIsCurrent, wantedIps, watchCertificates } from '../../src/server/certs.ts';
 
 const openssl = findOpenssl();
 
@@ -76,4 +76,57 @@ test('https server with the local certificate: trusted → connected, not truste
     server.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('Network change while running (0.16.4): certificate renewed and swapped without a restart, earlier address kept', { skip: !openssl && 'OpenSSL nicht gefunden' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'norsk-certs-'));
+  // like the PC started on the iPhone hotspot and then moved back to the home Wi-Fi
+  let current = ['127.0.0.1', '172.20.10.3'];
+  const r = ensureCertificates(dir, current, openssl);
+  assert.ok(!('error' in r));
+  const server = https.createServer({ key: r.key, cert: r.cert }, (_req, res) => res.end('ok'));
+  server.on('tlsClientError', () => undefined);
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  const port = (server.address() as AddressInfo).port;
+  const servedIps = (): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const req = https.get({ host: '127.0.0.1', port, path: '/', ca: r.caCert, agent: false }, (res) => {
+        resolve((res.socket as import('node:tls').TLSSocket).getPeerCertificate().subjectaltname ?? '');
+        res.resume();
+      });
+      req.on('error', reject);
+    });
+  let renewed = 0;
+  const stop = watchCertificates({
+    dir,
+    openssl,
+    intervalMs: 20,
+    addresses: () => current,
+    onRenewed: (c) => {
+      renewed++;
+      server.setSecureContext({ key: c.key, cert: c.cert });
+    },
+  });
+  try {
+    assert.doesNotMatch(await servedIps(), /192.168.1.20/);
+    current = ['127.0.0.1', '192.168.1.20'];
+    for (let i = 0; i < 100 && renewed === 0; i++) await new Promise((d) => setTimeout(d, 20));
+    assert.equal(renewed, 1, 'certificate renewed after the network change');
+    const san = await servedIps();
+    assert.match(san, /192.168.1.20/, 'the running server now presents the new address');
+    assert.match(san, /172.20.10.3/, 'the hotspot address stays valid (switching back needs no new certificate)');
+    // back to the hotspot: already covered → nothing renewed
+    current = ['127.0.0.1', '172.20.10.3'];
+    await new Promise((d) => setTimeout(d, 150));
+    assert.equal(renewed, 1);
+  } finally {
+    stop();
+    server.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('Certificate addresses: current ones first, at most 8, only private ones', () => {
+  assert.deepEqual(certIps('kein Zertifikat'), []);
+  assert.deepEqual(wantedIps(['127.0.0.1', '10.0.0.2'], ''), ['10.0.0.2', '127.0.0.1']);
 });

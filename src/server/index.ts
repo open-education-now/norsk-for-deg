@@ -4,7 +4,7 @@ import https from 'node:https';
 import path from 'node:path';
 import { loadConfig } from './config.ts';
 import { createApp } from './app.ts';
-import { CA_NAME, ensureCertificates, lanAddresses, type Certificates } from './certs.ts';
+import { CA_NAME, ensureCertificates, lanAddresses, watchCertificates, type Certificates } from './certs.ts';
 import { autoBackup } from './db/backup.ts';
 import { Db } from './db/database.ts';
 
@@ -33,8 +33,9 @@ const { handler, db, tts } = createApp({ config, db: database });
 const lanMode = config.HOST === '0.0.0.0';
 let certs: Certificates | null = null;
 let httpsInfo = '';
+const certsDir = path.resolve(config.root, config.CERTS_DIR);
 if ((lanMode && config.HTTPS === 'auto') || config.HTTPS === 'on') {
-  const r = ensureCertificates(path.resolve(config.root, config.CERTS_DIR), lanAddresses());
+  const r = ensureCertificates(certsDir, lanAddresses());
   if ('error' in r) httpsInfo = r.error;
   else certs = r;
 }
@@ -60,6 +61,19 @@ if (certs) {
   });
   secure.listen(config.HTTPS_PORT, config.HOST, () => {
     httpsRunning = true;
+  });
+  // 0.16.4: network change while running (Wi-Fi ↔ hotspot) → matching certificate without a restart
+  const secureServer = secure;
+  watchCertificates({
+    dir: certsDir,
+    onRenewed: (renewed) => {
+      certs = renewed;
+      secureServer.setSecureContext({ key: renewed.key, cert: renewed.cert });
+      const lan = renewed.ips.filter((ip) => !ip.startsWith('127.'));
+      const apps = lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}/app/`).join('  ') || '(keine Netzwerkadresse)';
+      process.stdout.write(`  Netzwerk gewechselt – Zertifikat erneuert. Handy-App: ${apps}\n`);
+    },
+    onError: (message) => process.stderr.write(`  Netzwerk gewechselt, Zertifikat nicht erneuert: ${message}\n`),
   });
 }
 

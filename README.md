@@ -13,7 +13,7 @@ see below). There are two variants:
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
 - **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
 
-> **Status:** version 0.16.2 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.16.4 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -284,8 +284,9 @@ Once on the iPhone:
 3. **Settings → General → About → Certificate Trust Settings** → switch on „Norsk for Deg lokal“.
 4. Open Norsk via the **https address with :3443** – now the microphone works too.
 
-If the PC changes networks, Norsk only renews the server certificate at the next start; nothing has to be
-reinstalled on the phone. To switch off: `HTTPS=off` in `.env`. To remove on the iPhone: Settings → General →
+If the PC changes networks (e.g. Wi-Fi ↔ phone hotspot), the running Norsk notices it within about 30 seconds and
+renews the server certificate by itself – no restart, nothing has to be reinstalled on the phone. Earlier addresses
+stay valid, so switching back needs no new certificate. To switch off: `HTTPS=off` in `.env`. To remove on the iPhone: Settings → General →
 VPN & Device Management → delete the profile.
 
 ## License

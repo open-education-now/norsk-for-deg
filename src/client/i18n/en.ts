@@ -240,6 +240,7 @@ export const EN: Record<string, string> = {
     'The AI creates new exercises at your level. Each one is checked against the schema; invalid ones are discarded.',
   'Die letzten 7 Tage': 'The last 7 days',
   'Die Spracherkennung konnte nicht gestartet werden.': 'Speech recognition could not be started.',
+  'Die Spracherkennung wurde unterbrochen. Tippe noch einmal auf das Mikrofon.': 'Speech recognition was interrupted. Tap the microphone again.',
   'Die Übung hat noch nicht begonnen.': 'The exercise has not started yet.',
   'Diese Seite gibt es nicht.': 'This page does not exist.',
   'Diesen Hörtext gibt es nicht': 'This listening text does not exist',

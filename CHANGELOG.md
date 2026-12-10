@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.16.4 – 2026-12-10
+
+- **Network change without a restart:** if the PC changes the network while Norsk is running (e.g. from the home Wi-Fi to the iPhone hotspot or back), the https certificate no longer matched the new address – the phone then refused the connection, and the phone app could no longer load and store updates until Norsk was restarted. Now the server checks the addresses every 30 seconds, renews the certificate if needed and swaps it on the fly. The window shows „Netzwerk gewechselt – Zertifikat erneuert“ with the new phone app address.
+- Earlier addresses stay in the certificate (at most 8), so switching back and forth needs no new certificate. Nothing has to be reinstalled on the phone (the certificate authority stays the same).
+- Tests: a real https server whose address „changes“ while running presents the new address afterwards and keeps the old one. Not tested with a real network change on the PC or with the iPhone.
+
+## 0.16.3 – 2026-12-10
+
+- **Microphone on the phone works more than once:** on the iPhone the microphone often only worked once per exercise. Safari often does not end the recognition by itself, sometimes never reports the end and never marks the result as final – the button then stayed on „listening“ and further taps did nothing. Now:
+  - the app uses one recognition object per page (Safari often only recognises with the first one),
+  - stops by itself after 2 seconds of silence (at the latest after 15 seconds),
+  - finishes the recognition itself if Safari does not report the end,
+  - takes the last recognised text even if it was never marked as final,
+  - releases the audio playback before the microphone starts (a paused sentence playback blocked the next recognition on the iPhone),
+  - shows a message instead of silence if the recognition was interrupted.
+- When leaving a page a running recognition is discarded (no answer is sent afterwards).
+- Tests: `tests/unit/stt.test.ts` with a test double imitating Safari's behaviour. Not tested on a real iPhone.
+
 ## 0.16.2 – 2026-12-10
 
 - **Published as open project:** all documentation (README, architecture, decisions, backlog, level standards, changelog), code comments, test names and the example configuration are now in English so that everyone can understand the project. Interface texts (German source keys), learning content and AI prompts stay German by design.

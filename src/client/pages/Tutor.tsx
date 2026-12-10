@@ -7,7 +7,7 @@ import { plainText } from '../../domain/rich-text.ts';
 import { del, errorMessage, post, postStream, put } from '../lib/api.ts';
 import { takeHandoff } from '../lib/handoff.ts';
 import { type MicLanguage, micLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
-import { getRate, speak, stopSpeaking } from '../lib/tts.ts';
+import { getRate, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
 import { setVoiceMode, voiceMode } from '../lib/voice-mode.ts';
 import { SttConsent, SttUnavailable, useVoice } from '../components/Speech.tsx';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -127,9 +127,9 @@ function TutorMic({ onText, disabled, exercise = false }: { onText: (t: string) 
   const [error, setError] = useState('');
   // In conversation exercises you answer in Norwegian – Norwegian is preset there
   const [lang, setLang] = useState<MicLanguage>(() => (exercise ? 'no' : micLanguage()));
-  const stopRef = useRef<(() => void) | null>(null);
+  const stopRef = useRef<((discard?: boolean) => void) | null>(null);
   useEffect(() => {
-    return () => stopRef.current?.();
+    return () => stopRef.current?.(true);
   }, []);
   const choose = (v: MicLanguage): void => {
     setLang(v);
@@ -144,7 +144,7 @@ function TutorMic({ onText, disabled, exercise = false }: { onText: (t: string) 
     if (!sttConsent()) return setPanel('consent');
     setPanel('');
     setError('');
-    stopSpeaking();
+    releaseAudio();
     setListening(true);
     stopRef.current = recognize(
       {

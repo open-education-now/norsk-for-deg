@@ -265,6 +265,23 @@ export function stopSpeaking(): void {
   if (browserTts()) window.speechSynthesis.cancel();
 }
 
+/**
+ * Before the microphone starts (0.16.3): stop all output and detach the audio source. On the iPhone a paused
+ * audio element keeps the audio session in playback mode, and the next speech recognition then often hears nothing.
+ * The element itself is kept, so it stays unlocked for later playback.
+ */
+export function releaseAudio(): void {
+  stopSpeaking();
+  if (audio) {
+    audio.removeAttribute('src');
+    try {
+      audio.load();
+    } catch {
+      // nothing to release
+    }
+  }
+}
+
 // ───────────── Public functions ─────────────
 
 export function speak(text: string, rate = getRate(), opts: { voice?: SpeechSynthesisVoice; pitch?: number; onEnd?: () => void; serverVoice?: number } = {}): boolean {
