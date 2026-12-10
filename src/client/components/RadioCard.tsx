@@ -12,6 +12,7 @@ import { Button, Card, Select } from './ui.tsx';
 import { t } from '../i18n/index.ts';
 import { RADIO_HOST } from '../../domain/radio.ts';
 import { RadioScene } from './RadioScene.tsx';
+import { useNightTime } from '../lib/daytime.ts';
 
 const STATIONS = [
   { id: 'p2', name: 'NRK P2', hint: 'Kultur, Gespräche und Nachrichten – viel gesprochenes Norwegisch.' },
@@ -35,6 +36,8 @@ function storedStation(): StationId {
 }
 
 export function RadioCard() {
+  // Evening scene by the device time (same trigger as the dark splash animation)
+  const night = useNightTime();
   const [station, setStation] = useState<StationId>(storedStation);
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -88,11 +91,18 @@ export function RadioCard() {
       <button
         type="button"
         onClick={() => (active ? stop() : play(station))}
-        className="mb-4 block w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sage-soft to-snow px-2 pt-2 transition-colors hover:from-sage dark:from-night-muted dark:to-night-line-strong dark:hover:from-night-text"
+        className={
+          night
+            ? // Evening (0.17.2): the scene brings its own room (wall, lamp light) – no padding, same colour behind it
+              'mb-4 block w-full overflow-hidden rounded-2xl transition-opacity hover:opacity-90'
+            : 'mb-4 block w-full overflow-hidden rounded-2xl bg-gradient-to-b from-sage-soft to-snow px-2 pt-2 transition-colors hover:from-sage dark:from-night-muted dark:to-night-line-strong dark:hover:from-night-text'
+        }
         aria-label={active ? t('Radio stoppen') : t('{0} abspielen', { 0: info.name })}
         data-testid="radio-scene"
+        data-night={night}
+        style={night ? { background: '#2E3550' } : undefined}
       >
-        <RadioScene playing={state === 'playing'} />
+        <RadioScene playing={state === 'playing'} night={night} />
       </button>
       <div className="flex flex-wrap items-center gap-3">
         <Select value={station} onChange={(e: { target: { value: string } }) => choose(e.target.value as StationId)} aria-label={t("Sender")} className="w-auto">

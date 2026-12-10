@@ -15,6 +15,7 @@
  * - skipped with „reduce animations“ (system setting or app setting)
  * - click or key press skips it; the app loads in the background meanwhile
  */
+import { isNightTime } from '../lib/daytime.ts';
 import { useEffect, useRef, useState } from 'react';
 
 export const PRODUCT_NAME = 'Norsk for Deg';
@@ -59,10 +60,8 @@ const HELMET_GRIP = { x: 20, y: -4 };
 const LEG_SWING = 28;
 /** Knee bend when grabbing the helmet (degrees per thigh). */
 const CROUCH = 50;
-/** Dark background during this time (device time). */
-const NIGHT_FROM = 19;
-const NIGHT_UNTIL = 7;
-export const isNightTime = (d: Date = new Date()): boolean => d.getHours() >= NIGHT_FROM || d.getHours() < NIGHT_UNTIL;
+/** Dark background in the evening/at night (device time) – shared with the radio scene, see lib/daytime.ts. */
+export { isNightTime } from '../lib/daytime.ts';
 /** Distance the figure walks while fading in (about 3 font sizes). */
 const WALK_IN = 300;
 const FADE_IN_MS = 450;

@@ -157,14 +157,27 @@
   100% { transform: translateY(-6px); opacity: 0; }
 }
 .radio-steam { animation: radio-steam 2.2s ease-in-out infinite; }
+/* Evening scene (0.17.2): northern lights sway while the radio plays, the candle flickers softly */
+@keyframes radio-aurora {
+  0%, 100% { transform: translateX(0) skewX(0deg); opacity: 0.65; }
+  50% { transform: translateX(-5px) skewX(-6deg); opacity: 1; }
+}
+.radio-aurora { animation: radio-aurora 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes radio-flame {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(0.94, 1.1); }
+  60% { transform: scale(1.05, 0.93); }
+  80% { transform: scale(0.97, 1.05); }
+}
+.radio-flame { animation: radio-flame 1.7s ease-in-out infinite; }
 
 /* Reduced motion: system setting or app setting */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .radio-note, .radio-head, .radio-steam { animation: none !important; }
+  .radio-note, .radio-head, .radio-steam, .radio-aurora, .radio-flame { animation: none !important; }
 }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
-.reduce-motion .radio-note, .reduce-motion .radio-head, .reduce-motion .radio-steam { animation: none !important; }
+.reduce-motion .radio-note, .reduce-motion .radio-head, .reduce-motion .radio-steam, .reduce-motion .radio-aurora, .reduce-motion .radio-flame { animation: none !important; }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.2 – 2026-12-10
+
+- **Radio scene in the evening:** from 19:00 to 7:00 (device time – the same trigger that already shows the start animation on a dark background) the radio shows an evening scene: night sky with stars, crescent moon and **northern lights** over the mountains, moon reflection in the fjord, a dusky kitchen with a **pendant lamp** and its warm pool of light, and a **candle** on the table. While the radio plays, the northern lights sway gently, the notes rise (light against the night sky) and the cup steams; the candle flickers softly. With „reduce motion“ everything stands still.
+- The scene switches by itself at 19:00 and 7:00, even while the app stays open (checked every minute). The light/dark design of the app stays independent of it.
+- The time trigger now lives in `src/client/lib/daytime.ts` (`isNightTime`, `useNightTime`) and is shared by the splash animation and the radio.
+- Tests: `tests/unit/daytime.test.ts` (times 18:59/19:00/6:59/7:00, same trigger for splash and radio); browser test with the clock set to 21:30 and 12:00 and the switch at 19:00 while the page is open.
+
 ## 0.17.1 – 2026-12-10
 
 - **Radio scene redrawn:** the figure now has legs – thighs on the seat, knees under the table edge, lower legs and shoes on the floor (the far leg slightly darker for depth). The chair is shown cleanly from the side (backrest slightly tilted directly behind the back, seat, back and front leg with a stretcher). Before, the table top ran through the seat and the figure, which hid the legs and made the chair look wrong. In dark mode the scene now has a light, muted background („lit kitchen in the evening“) – the dark outlines of chair, table and floor were almost invisible before.

@@ -241,6 +241,8 @@ export const EN: Record<string, string> = {
   'Die letzten 7 Tage': 'The last 7 days',
   'Die Spracherkennung konnte nicht gestartet werden.': 'Speech recognition could not be started.',
   'Jetzt du.': 'Your turn.',
+  'Figur sitzt abends am Küchentisch, hört Radio und schaut auf die Nordlichter': 'Figure sits at the kitchen table in the evening, listens to the radio and looks at the northern lights',
+  'Figur sitzt abends am Küchentisch und schaut auf die Nordlichter, das Radio ist aus': 'Figure sits at the kitchen table in the evening and looks at the northern lights, the radio is off',
   'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.': 'Written editorially with Claude (Anthropic), as of 2026-12; a review by a Norwegian teacher is recommended.',
   'Willkommen bei Norsk for Deg!': 'Welcome to Norsk for Deg!',
   'Eine kurze Tour (etwa eine Minute) zeigt dir, wo du was findest. Du kannst sie jederzeit überspringen und später in den Einstellungen noch einmal ansehen.': 'A short tour (about one minute) shows you where to find what. You can skip it at any time and watch it again later in the settings.',

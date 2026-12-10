@@ -115,3 +115,27 @@ test('HTML version: mobile view without horizontal overflow', async () => {
     assert.ok(overflow <= 1, `Überlaufen auf ${r}: ${overflow}px`);
   }
 });
+
+test('HTML version (0.17.2): radio scene in the evening with northern lights, by day without; switches at 19:00 while open', async () => {
+  for (const [time, night] of [['2026-12-10T21:30:00', 'true'], ['2026-12-10T12:00:00', 'false']] as const) {
+    const p = await ctx.newPage();
+    await p.clock.setFixedTime(new Date(time));
+    await p.goto(url);
+    const scene = p.getByTestId('radio-scene');
+    await scene.waitFor();
+    assert.equal(await scene.getAttribute('data-night'), night, time);
+    assert.match((await p.locator('svg[data-night]').getAttribute('aria-label')) ?? '', night === 'true' ? /Nordlichter/ : /Berge/);
+    if (night === 'true') await scene.screenshot({ path: path.join(shots, 'html-radio-evening.png') });
+    await p.close();
+  }
+  // open shortly before 19:00 – the scene switches by itself (checked every minute)
+  const p = await ctx.newPage();
+  await p.clock.install({ time: new Date('2026-12-10T18:59:30') });
+  await p.goto(url);
+  const scene = p.getByTestId('radio-scene');
+  await scene.waitFor();
+  assert.equal(await scene.getAttribute('data-night'), 'false');
+  await p.clock.runFor(61_000);
+  await p.waitForFunction(() => document.querySelector('[data-testid="radio-scene"]')?.getAttribute('data-night') === 'true');
+  await p.close();
+});

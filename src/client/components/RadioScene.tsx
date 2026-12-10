@@ -3,7 +3,10 @@
  * window at the mountains. On the table are a cup and the radio, the Viking helmet lies on the window sill.
  * While the radio plays, the head bobs slightly, the figure smiles, notes rise and the cup steams
  * (no animation with „reduce motion“). Colours and outlines as in components/Splash.tsx.
+ * Evening (0.17.2, from 19:00 to 7:00 like the dark splash, `lib/daytime.ts`): night sky with stars, crescent moon and
+ * northern lights (they dance while the radio plays), dusky kitchen with a pendant lamp and a flickering candle.
  */
+import { useId } from 'react';
 import { t } from '../i18n/index.ts';
 
 const OUT = '#1f2a26';
@@ -32,17 +35,153 @@ const C = {
   snow: '#FFFFFF',
   sun: '#F3D36B',
 };
+/** Evening colours (0.17.2) */
+const N = {
+  skyTop: '#152139',
+  skyBottom: '#2C4569',
+  star: '#FFFFFF',
+  moon: '#F4EFD6',
+  aurora: '#7CF0B4',
+  auroraBlue: '#6FD3E8',
+  mountainFar: '#33475E',
+  mountain: '#26394C',
+  snow: '#C9D6E2',
+  fjord: '#22405A',
+  hill: '#1C2F27',
+  wallTop: '#2E3550',
+  wallBottom: '#615749',
+  floor: '#6E604F',
+  glow: '#FFD98A',
+  shade: '#D9B27A',
+  candle: '#F3EBD8',
+  flame: '#FFC14D',
+  flameCore: '#FFF1C2',
+};
+
+/** Window by day: sun, cloud, mountains, fjord. */
+function DayWindow() {
+  return (
+    <>
+      <rect x={150} y={8} width={142} height={78} fill={C.sky} />
+      <circle cx={268} cy={24} r={7} fill={C.sun} />
+      <path d="M 176 24 q 4 -6 10 -2 q 6 -5 11 1 q 5 0 4 5 l -25 0 q -4 -3 0 -4 z" fill={C.snow} opacity={0.9} />
+      {/* distant mountain range */}
+      <path d="M 150 62 L 170 44 L 184 54 L 206 30 L 226 50 L 244 38 L 262 54 L 280 42 L 292 50 L 292 86 L 150 86 Z" fill={C.mountainFar} />
+      {/* near mountains with snow */}
+      <path d="M 150 72 L 178 40 L 196 58 L 220 34 L 244 62 L 266 46 L 292 70 L 292 86 L 150 86 Z" fill={C.mountain} {...stroke} strokeWidth={1.4} />
+      <path d="M 171 48 L 178 40 L 185 48 L 181 46 L 178 49 L 174 46 Z" fill={C.snow} />
+      <path d="M 212 43 L 220 34 L 228 43 L 224 41 L 220 45 L 216 41 Z" fill={C.snow} />
+      <path d="M 260 52 L 266 46 L 272 52 L 269 50 L 266 53 L 263 50 Z" fill={C.snow} />
+      {/* fjord and green hills in front */}
+      <rect x={150} y={74} width={142} height={6} fill="#8DB6C4" />
+      <path d="M 150 80 Q 184 70 220 80 Q 252 72 292 79 L 292 86 L 150 86 Z" fill={C.hill} />
+    </>
+  );
+}
+
+const STARS: [number, number, number][] = [
+  [158, 14, 1], [171, 29, 0.8], [189, 17, 1.1], [204, 11, 0.8], [214, 25, 0.7], [237, 19, 1], [251, 11, 0.8], [283, 33, 0.9], [229, 31, 0.7], [196, 35, 0.8], [282, 12, 1.1], [163, 39, 0.7],
+];
+
+/** Window in the evening: stars, crescent moon, northern lights over the mountains, moon reflection in the fjord. */
+function NightWindow({ id, playing }: { id: string; playing: boolean }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={N.skyTop} />
+          <stop offset="1" stopColor={N.skyBottom} />
+        </linearGradient>
+        <filter id={`${id}-soft`} x="-10%" y="-40%" width="120%" height="180%">
+          <feGaussianBlur stdDeviation="1.6" />
+        </filter>
+      </defs>
+      <rect x={150} y={8} width={142} height={78} fill={`url(#${id}-sky)`} />
+      {STARS.map(([x, y, r]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={N.star} opacity={0.85} />
+      ))}
+      {/* northern lights: soft green/turquoise bands, they move while the radio plays */}
+      <g className={playing ? 'radio-aurora' : undefined} filter={`url(#${id}-soft)`} opacity={0.8}>
+        <path d="M 150 44 C 168 26 184 40 202 30 S 236 18 254 28 S 280 34 296 20" fill="none" stroke={N.aurora} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+        <path d="M 156 52 C 176 38 194 50 214 40 S 248 30 268 40 S 286 42 296 34" fill="none" stroke={N.auroraBlue} strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+        <path d="M 182 34 L 184 46 M 206 27 L 207 40 M 236 22 L 236 35 M 262 29 L 261 41" stroke={N.aurora} strokeWidth={2.2} strokeLinecap="round" opacity={0.5} />
+      </g>
+      {/* crescent moon */}
+      <circle cx={270} cy={20} r={7} fill={N.moon} />
+      <circle cx={273.5} cy={17.5} r={6.2} fill={N.skyTop} />
+      {/* mountains in the moonlight */}
+      <path d="M 150 62 L 170 44 L 184 54 L 206 30 L 226 50 L 244 38 L 262 54 L 280 42 L 292 50 L 292 86 L 150 86 Z" fill={N.mountainFar} />
+      <path d="M 150 72 L 178 40 L 196 58 L 220 34 L 244 62 L 266 46 L 292 70 L 292 86 L 150 86 Z" fill={N.mountain} {...stroke} strokeWidth={1.4} />
+      <path d="M 171 48 L 178 40 L 185 48 L 181 46 L 178 49 L 174 46 Z" fill={N.snow} />
+      <path d="M 212 43 L 220 34 L 228 43 L 224 41 L 220 45 L 216 41 Z" fill={N.snow} />
+      <path d="M 260 52 L 266 46 L 272 52 L 269 50 L 266 53 L 263 50 Z" fill={N.snow} />
+      <rect x={150} y={74} width={142} height={6} fill={N.fjord} />
+      <path d="M 262 76 L 276 76 M 265 78.5 L 273 78.5" stroke={N.moon} strokeWidth={1} strokeLinecap="round" opacity={0.6} />
+      <path d="M 150 80 Q 184 70 220 80 Q 252 72 292 79 L 292 86 L 150 86 Z" fill={N.hill} />
+    </>
+  );
+}
+
+/** Evening kitchen behind everything: dusky wall, warm light of the pendant lamp, lighter floor. */
+function NightRoom({ id }: { id: string }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-wall`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={N.wallTop} />
+          <stop offset="1" stopColor={N.wallBottom} />
+        </linearGradient>
+        <radialGradient id={`${id}-glow`} cx="122" cy="34" r="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={N.glow} stopOpacity={0.55} />
+          <stop offset="0.45" stopColor={N.glow} stopOpacity={0.22} />
+          <stop offset="1" stopColor={N.glow} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <rect x={-10} y={-10} width={340} height={160} fill={`url(#${id}-wall)`} />
+      <rect x={-10} y={133} width={340} height={20} fill={N.floor} />
+      <rect x={-10} y={-10} width={340} height={160} fill={`url(#${id}-glow)`} />
+    </>
+  );
+}
+
+/** Pendant lamp above the table (evening). */
+function PendantLamp() {
+  return (
+    <g>
+      <path d="M 122 -2 L 122 14" stroke={OUT} strokeWidth={1.4} />
+      <path d="M 112 25 L 115 15.5 Q 122 12.5 129 15.5 L 132 25 Z" fill={N.shade} {...stroke} strokeWidth={1.6} />
+      <path d="M 118 25 A 4 3.2 0 0 0 126 25 Z" fill={N.flameCore} {...stroke} strokeWidth={1.2} />
+    </g>
+  );
+}
+
+/** Candle on the table (evening), the flame flickers softly. */
+function Candle() {
+  return (
+    <g>
+      <circle cx={210} cy={80} r={9} fill={N.glow} opacity={0.3} />
+      <g className="radio-flame" style={{ transformOrigin: '210px 84px' }}>
+        <path d="M 210 75 Q 214 80 210 84 Q 206 80 210 75 Z" fill={N.flame} {...stroke} strokeWidth={1} />
+        <path d="M 210 78.5 Q 211.6 81 210 83 Q 208.4 81 210 78.5 Z" fill={N.flameCore} />
+      </g>
+      <path d="M 210 84 L 210 87" stroke={OUT} strokeWidth={1.2} strokeLinecap="round" />
+      <rect x={207} y={86.5} width={6} height={12.5} rx={1} fill={N.candle} {...stroke} strokeWidth={1.6} />
+      <ellipse cx={210} cy={99.2} rx={6.5} ry={1.9} fill={C.bronze} {...stroke} strokeWidth={1.4} />
+    </g>
+  );
+}
 const stroke = { stroke: OUT, strokeWidth: 2, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 
-function Note({ x, y, delay, double = false }: { x: number; y: number; delay: number; double?: boolean }) {
+function Note({ x, y, delay, double = false, color = OUT }: { x: number; y: number; delay: number; double?: boolean; /** light in the evening (dark sky) */ color?: string }) {
+  const stroke = { stroke: color, strokeWidth: 2, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
   return (
     <g className="radio-note" style={{ animationDelay: `${delay}s` }}>
       <g transform={`translate(${x} ${y})`}>
-        <ellipse cx={0} cy={0} rx={3.4} ry={2.6} transform="rotate(-20)" fill={OUT} />
+        <ellipse cx={0} cy={0} rx={3.4} ry={2.6} transform="rotate(-20)" fill={color} />
         <path d="M 3 -1 L 3 -14" {...stroke} />
         {double ? (
           <>
-            <ellipse cx={9} cy={-2} rx={3.4} ry={2.6} transform="rotate(-20 9 -2)" fill={OUT} />
+            <ellipse cx={9} cy={-2} rx={3.4} ry={2.6} transform="rotate(-20 9 -2)" fill={color} />
             <path d="M 12 -3 L 12 -16 M 3 -14 L 12 -16" {...stroke} strokeWidth={2.6} />
           </>
         ) : (
@@ -66,28 +205,23 @@ function Leg({ hip, knee, foot, color }: { hip: readonly [number, number]; knee:
   );
 }
 
-export function RadioScene({ playing }: { playing: boolean }) {
+export function RadioScene({ playing, night = false }: { playing: boolean; /** evening scene (19:00–7:00) */ night?: boolean }) {
+  const id = `rs${useId().replace(/:/g, '')}`;
+  const label = night
+    ? playing
+      ? t('Figur sitzt abends am Küchentisch, hört Radio und schaut auf die Nordlichter')
+      : t('Figur sitzt abends am Küchentisch und schaut auf die Nordlichter, das Radio ist aus')
+    : playing
+      ? t('Figur sitzt am Küchentisch, hört Radio und schaut auf die Berge')
+      : t('Figur sitzt am Küchentisch und schaut auf die Berge, das Radio ist aus');
   return (
-    <svg viewBox="0 0 320 140" className="h-auto w-full" role="img" aria-label={playing ? t('Figur sitzt am Küchentisch, hört Radio und schaut auf die Berge') : t('Figur sitzt am Küchentisch und schaut auf die Berge, das Radio ist aus')} data-playing={playing}>
+    <svg viewBox="0 0 320 140" className="h-auto w-full" role="img" aria-label={label} data-playing={playing} data-night={night}>
+      {night ? <NightRoom id={id} /> : null}
       {/* Window with mountains */}
-      <clipPath id="radio-window">
+      <clipPath id={`${id}-window`}>
         <rect x={150} y={8} width={142} height={78} rx={4} />
       </clipPath>
-      <g clipPath="url(#radio-window)">
-        <rect x={150} y={8} width={142} height={78} fill={C.sky} />
-        <circle cx={268} cy={24} r={7} fill={C.sun} />
-        <path d="M 176 24 q 4 -6 10 -2 q 6 -5 11 1 q 5 0 4 5 l -25 0 q -4 -3 0 -4 z" fill={C.snow} opacity={0.9} />
-        {/* distant mountain range */}
-        <path d="M 150 62 L 170 44 L 184 54 L 206 30 L 226 50 L 244 38 L 262 54 L 280 42 L 292 50 L 292 86 L 150 86 Z" fill={C.mountainFar} />
-        {/* near mountains with snow */}
-        <path d="M 150 72 L 178 40 L 196 58 L 220 34 L 244 62 L 266 46 L 292 70 L 292 86 L 150 86 Z" fill={C.mountain} {...stroke} strokeWidth={1.4} />
-        <path d="M 171 48 L 178 40 L 185 48 L 181 46 L 178 49 L 174 46 Z" fill={C.snow} />
-        <path d="M 212 43 L 220 34 L 228 43 L 224 41 L 220 45 L 216 41 Z" fill={C.snow} />
-        <path d="M 260 52 L 266 46 L 272 52 L 269 50 L 266 53 L 263 50 Z" fill={C.snow} />
-        {/* fjord and green hills in front */}
-        <rect x={150} y={74} width={142} height={6} fill="#8DB6C4" />
-        <path d="M 150 80 Q 184 70 220 80 Q 252 72 292 79 L 292 86 L 150 86 Z" fill={C.hill} />
-      </g>
+      <g clipPath={`url(#${id}-window)`}>{night ? <NightWindow id={id} playing={playing} /> : <DayWindow />}</g>
       <rect x={150} y={8} width={142} height={78} rx={4} fill="none" {...stroke} />
       <path d="M 221 8 L 221 86 M 150 47 L 292 47" stroke={C.woodDark} strokeWidth={2.6} />
       <rect x={150} y={8} width={142} height={78} rx={4} fill="none" {...stroke} />
@@ -101,7 +235,7 @@ export function RadioScene({ playing }: { playing: boolean }) {
       </g>
 
       {/* floor */}
-      <path d="M 4 133 L 316 133" {...stroke} strokeWidth={1.6} opacity={0.35} />
+      <path d="M 4 133 L 316 133" {...stroke} strokeWidth={1.6} opacity={night ? 0.6 : 0.35} />
 
       {/*
         Chair in side view (0.17.1): backrest slightly tilted backwards directly behind the back, seat under the
@@ -120,10 +254,10 @@ export function RadioScene({ playing }: { playing: boolean }) {
       <g transform="translate(0 6)">
         {/* Figure: upper body in a Norwegian sweater, looking right towards the window */}
         <path d="M 78 103 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 103 Z" fill={C.shirt} {...stroke} />
-        <clipPath id="radio-torso">
+        <clipPath id={`${id}-torso`}>
           <path d="M 78 103 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 103 Z" />
         </clipPath>
-        <g clipPath="url(#radio-torso)">
+        <g clipPath={`url(#${id}-torso)`}>
           <rect x={74} y={74} width={40} height={6} fill={C.sheet} />
           {[82, 90, 98, 106].map((x) => (
             <path key={x} d={`M ${x} 74.5 L ${x + 2.5} 77 L ${x} 79.5 L ${x - 2.5} 77 Z`} fill={C.red} />
@@ -157,6 +291,12 @@ export function RadioScene({ playing }: { playing: boolean }) {
       {/* table – starts in front of the figure, the knees are under its edge */}
       <rect x={113} y={100} width={187} height={7} rx={2} fill={C.wood} {...stroke} />
       <path d="M 140 107 L 140 133 M 288 107 L 288 133" {...stroke} strokeWidth={4} />
+      {night ? (
+        <>
+          <PendantLamp />
+          <Candle />
+        </>
+      ) : null}
 
       {/* cup (steams while listening to the radio) */}
       {playing ? (
@@ -182,9 +322,9 @@ export function RadioScene({ playing }: { playing: boolean }) {
       {/* notes rise from the radio */}
       {playing ? (
         <g>
-          <Note x={232} y={72} delay={0} />
-          <Note x={220} y={64} delay={0.8} double />
-          <Note x={236} y={56} delay={1.6} />
+          <Note x={232} y={72} delay={0} color={night ? N.moon : OUT} />
+          <Note x={220} y={64} delay={0.8} double color={night ? N.moon : OUT} />
+          <Note x={236} y={56} delay={1.6} color={night ? N.moon : OUT} />
         </g>
       ) : null}
     </svg>
