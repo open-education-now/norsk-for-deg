@@ -26,6 +26,7 @@ import { WRITING_MODELS } from '../src/content/writing.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
 import { NORSKPROVE } from '../src/content/norskprove.ts';
 import { STORIES } from '../src/content/stories.ts';
+import { CULTURE, PEOPLE, REGIONS, TIMELINE, YEAR } from '../src/content/kultur.ts';
 import { displayLemma } from '../src/server/services/content.ts';
 import { TtsService, asciiJson } from '../src/server/tts.ts';
 import { dialogueSpeech, parseDialogue, readingSpeech, withoutSpeakers } from '../src/domain/dialogue.ts';
@@ -126,6 +127,8 @@ for (const st of STORIES) {
   if (lines) dialogue(readingSpeech(lines));
   else single(withoutSpeakers(st.text));
 }
+// 0.26.0: „Norge kort fortalt“ – every field „no“ (words, examples, phrases, year moments, people)
+walk([TIMELINE, CULTURE, REGIONS, YEAR, PEOPLE]);
 for (const d of JULEKALENDER) {
   single(d.word);
   single(d.example[0]);

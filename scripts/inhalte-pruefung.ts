@@ -15,6 +15,7 @@ import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
 import { NORSKPROVE } from '../src/content/norskprove.ts';
 import { STORIES } from '../src/content/stories.ts';
+import { CULTURE, CULTURE_QUIZ, PEOPLE, REGIONS, TIMELINE, YEAR } from '../src/content/kultur.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const c = loadContent();
@@ -253,6 +254,26 @@ for (const st of STORIES) {
   }
   md.push('');
 }
+
+// 0.26.0: „Norge kort fortalt“ – Norwegian words/sentences and the quiz
+md.push('## Kultur & Geschichte', '', '- [ ] Norwegische Wörter, Sätze und Quizfragen geprüft', '');
+const kuRows: [string, string, string][] = [
+  ...TIMELINE.map((s): [string, string, string] => [s.id, s.word.no, s.word.de]),
+  ...CULTURE.flatMap((c): [string, string, string][] => [[c.id, c.no, c.de], [`${c.id}.beispiel`, c.example.no, c.example.de]]),
+  ...REGIONS.map((r): [string, string, string] => [r.id, r.phrase.no, r.phrase.de]),
+  ...YEAR.map((m): [string, string, string] => [m.id, m.no, m.de]),
+  ...PEOPLE.map((p): [string, string, string] => [p.id, p.line.no, p.line.de]),
+];
+for (const [id, no, de] of kuRows) {
+  md.push(`- ${esc(no)} – ${esc(de)}`);
+  csv.push(['Kultur', '', `kultur.${id}`, no, de, '']);
+}
+md.push('');
+for (const qq of CULTURE_QUIZ) {
+  md.push(`- ${esc(qq.q)} → ${qq.options.map((o, i) => (i === qq.correct ? `**${esc(o)}**` : esc(o))).join(' / ')}`);
+  csv.push(['Kultur', 'Quiz', qq.id, qq.q, qq.options.join(' | '), qq.options[qq.correct] ?? '']);
+}
+md.push('');
 
 // 0.19.0: Advent calendar
 md.push('## Julekalender (Adventskalender)', '', '- [ ] Wörter, Sätze und Kulturhinweise geprüft', '', '| Tag | Norwegisch | Deutsch | Kulturhinweis |', '|---|---|---|---|');

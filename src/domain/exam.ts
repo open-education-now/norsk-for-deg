@@ -4,13 +4,14 @@
  */
 import { NORSKPROVE, type ExamLevel, type ExamQuestion, type ExamSet } from '../content/norskprove.ts';
 import { STORIES, type Story } from '../content/stories.ts';
+import { CULTURE_QUIZ } from '../content/kultur.ts';
 
 export type PublicQuestion = Omit<ExamQuestion, 'correct'>;
 const strip = (q: ExamQuestion): PublicQuestion => ({ id: q.id, q: q.q, options: q.options });
 
 /** All questions by id (exam and stories). */
 const QUESTIONS: Map<string, ExamQuestion> = new Map(
-  [...NORSKPROVE.flatMap((s) => [...s.reading, ...s.listening].flatMap((t) => t.questions)), ...STORIES.flatMap((s) => s.questions)].map((q) => [q.id, q]),
+  [...NORSKPROVE.flatMap((s) => [...s.reading, ...s.listening].flatMap((t) => t.questions)), ...STORIES.flatMap((s) => s.questions), ...CULTURE_QUIZ].map((q) => [q.id, q]),
 );
 
 export const EXAM_LEVELS: ExamLevel[] = NORSKPROVE.map((s) => s.level);

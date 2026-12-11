@@ -151,6 +151,36 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   await c.close();
 });
 
+test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked via the API', async () => {
+  const c = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
+  const p = await c.newPage();
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(url);
+  await p.getByTestId('choose-lang-de').click();
+  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
+  await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
+  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await p.getByRole('link', { name: 'Kultur & Geschichte' }).first().click();
+  await p.getByTestId('kultur-timeline').waitFor();
+  assert.equal(await p.getByTestId('kultur-timeline').locator('li').count(), 13);
+  // flip card: the back side is inert until flipped
+  const card = p.getByTestId('flip-dugnad');
+  assert.notEqual(await card.locator('.flip-back').getAttribute('inert'), null, 'back side not reachable before flipping');
+  await card.getByRole('button', { name: /dugnad – umdrehen/ }).click();
+  assert.equal(await card.locator('.flip-back').getAttribute('inert'), null);
+  await card.getByRole('button', { name: 'Zurück zur Vorderseite' }).click();
+  assert.notEqual(await card.locator('.flip-back').getAttribute('inert'), null, 'front side again');
+  // quiz: answer everything with the first option
+  const quiz = p.getByTestId('kultur-quiz');
+  for (const g of await quiz.getByRole('radiogroup').all()) await g.getByRole('radio').first().click();
+  await quiz.getByRole('button', { name: 'Antworten prüfen' }).click();
+  await quiz.getByText(/\d von 8 richtig/).waitFor();
+  assert.equal(await quiz.getByLabel('richtige Antwort').count(), 8, 'the correct answer is shown for every question');
+  assert.deepEqual(errors, []);
+  await c.close();
+});
+
 test('HTML version starts without server and without sign-in', async () => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

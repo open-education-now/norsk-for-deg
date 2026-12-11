@@ -1,6 +1,6 @@
 # Backlog & implementation status
 
-As of 2026-12-11 · version 0.25.0
+As of 2026-12-11 · version 0.26.0
 Legend: ✅ implemented and tested · 🟡 partial / with deviation · ⏳ open (stays in the backlog)
 
 The IDs refer to the original requirements catalogue (German, not part of this repository).
@@ -75,6 +75,7 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 | NO-01 | ✅ | Five topic worlds (housing/moving, job/career, everyday life/supplies, culture/integration, authorities/administration) with lessons from A1 to C1. |
 | NO-02 | ✅ | Flat hunting, viewing, rental communication, transport, doctor, appointments, job ads, application, interview, meetings, presentation, e-mails, small talk; bank (A2) and health system (B1) as own lessons. |
 | NO-03 | ✅ | Job from the profile → the AI tutor creates specialist vocabulary; saved specialist vocabulary (0.14.0): the AI suggests terms, the selection is saved with cards. |
+| NO-05 | ✅ | „Kultur & Geschichte“ (0.26.0, `content/kultur.ts`, `pages/Culture.tsx`, `GET /api/kultur`): timeline in 13 stops, 13 flip cards „typisch norsk“, five regions arranged like a map with dialect notes, the year in Norway, eight famous people, numbers, quiz in Norwegian (solutions via `/api/questions/:id/check`). Every Norwegian word/sentence with a recording. Facts deliberately rounded; not reviewed by a native speaker. |
 | NO-04 | 🟡 | Culture, holidays, friluftsliv, idioms, politics & society; factual questions only as links to official sources, authority scenarios fictional. Regional variants only in role plays and the dialect lesson (C1). |
 
 ## Data, technology, quality

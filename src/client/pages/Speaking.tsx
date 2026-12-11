@@ -9,7 +9,7 @@ import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
-import { setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
+import { keyboardDictation, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { setVoiceMode } from '../lib/voice-mode.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Select, Spinner } from '../components/ui.tsx';
 import { DictationHint, MicButton, SttConsent, SttUnavailable, useDictation, VoiceHint } from '../components/Speech.tsx';
@@ -131,7 +131,7 @@ export function SpeakingPage() {
           ) : null}
           <Card>
             <h2 className="mb-1 font-semibold">{t("Nachsprechen")}</h2>
-            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Hör dir den Satz an, sprich ihn nach und sieh, welche Wörter erkannt wurden. Ohne Mikrofon kannst du den Satz laut sprechen und anschließend tippen.")}</p>
+            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{keyboardDictation() ? t("Hör dir den Satz an, sprich ihn mit der Diktierfunktion deiner Tastatur nach und sieh, welche Wörter erkannt wurden. Du kannst ihn auch eintippen.") : t("Hör dir den Satz an, sprich ihn nach und sieh, welche Wörter erkannt wurden. Ohne Mikrofon kannst du den Satz laut sprechen und anschließend tippen.")}</p>
             {starter.conflictUi}
             {starter.error ? <p className="mb-2 text-sm text-danger">{starter.error}</p> : null}
             <ul className="space-y-2">
@@ -187,7 +187,7 @@ export function SpeakingPage() {
         <div className="space-y-4">
           <Card>
             <h2 className="mb-3 flex items-center gap-2 font-semibold">
-              <LuMic className="h-4 w-4" aria-hidden />{t(" Mikrofon & Spracherkennung")}</h2>
+              <LuMic className="h-4 w-4" aria-hidden />{keyboardDictation() ? t("Diktierfunktion testen") : t(" Mikrofon & Spracherkennung")}</h2>
             <MicSetup />
           </Card>
           <VoiceHint compact />

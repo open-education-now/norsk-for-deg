@@ -1,3 +1,4 @@
+import { CulturePage } from './pages/Culture.tsx';
 import { NorskproveExamPage, NorskproveOverviewPage } from './pages/Norskprove.tsx';
 import { StoryPage } from './pages/Story.tsx';
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
@@ -60,6 +61,7 @@ const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/tutor/:id', (p) => <TutorPage conversationId={p.id as string} />],
   ['/wortschatz', () => <VocabularyPage />],
   ['/norskprove', () => <NorskproveOverviewPage />],
+  ['/kultur', () => <CulturePage />],
   ['/norskprove/:level', (p) => <NorskproveExamPage level={p.level as string} />],
   ['/lesen/geschichte/:id', (p) => <StoryPage id={p.id as string} />],
   ['/grammatik', () => <GrammarListPage />],

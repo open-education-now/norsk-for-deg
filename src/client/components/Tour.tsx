@@ -60,6 +60,11 @@ export const TOUR_STEPS: Step[] = [
     needsAi: true,
   },
   {
+    title: 'Kultur & Geschichte',
+    text: 'Norwegens Geschichte und Kultur kurz erklärt – mit Zeitstrahl, Karten zum Umdrehen und einem kleinen Quiz.',
+    targets: [link('/kultur'), MORE],
+  },
+  {
     title: 'Norskprøve',
     text: 'Übungsprüfungen für A2, B1 und B2 im Stil der offiziellen Norwegischprüfung – Lesen, Hören, Schreiben und Sprechen.',
     targets: [link('/norskprove'), MORE],

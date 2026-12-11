@@ -7,7 +7,7 @@ import { LuCheck, LuInfo, LuRotateCcw, LuX } from 'react-icons/lu';
 import { cx } from '../../lib/format.ts';
 import { Button, Input, insertAtCursor, No, SpecialChars, SpeakButton, Textarea } from '../ui.tsx';
 import { DictationHint, ListenControl, MicButton, useDictation } from '../Speech.tsx';
-import { sttAvailability } from '../../lib/stt.ts';
+import { keyboardDictation, sttAvailability } from '../../lib/stt.ts';
 import { getLang, t as tr } from '../../i18n/index.ts';
 
 export interface PublicExercise {
@@ -529,8 +529,13 @@ export const HOW_TO: Record<string, string> = {
   speak: 'Tippe auf das Mikrofon und sprich den Satz laut nach. Ohne Mikrofon kannst du ihn auch eintippen.',
 };
 
+/** iPhone/Android (keyboard dictation, 0.16.6/0.25.0): the speaking hint without the app's microphone. */
+const HOW_TO_DICTATION: Record<string, string> = {
+  speak: 'Hör dir den Satz an, tippe ins Feld und sprich ihn mit dem Mikrofon deiner Tastatur nach (norwegische Tastatur wählen). Du kannst ihn auch eintippen.',
+};
+
 export function ExerciseInput(props: Props) {
-  const how = HOW_TO[props.ex.type];
+  const how = (keyboardDictation() ? HOW_TO_DICTATION[props.ex.type] : undefined) ?? HOW_TO[props.ex.type];
   const inner = <ExerciseInputInner {...props} />;
   const input = (
     <div className="space-y-4">

@@ -5,6 +5,7 @@
  * Persistence: IndexedDB (see storage.ts). AI functions are deliberately
  * disabled here because an API key would not be protected in the browser (TECH-03).
  */
+import { publicCulture } from '../../content/kultur.ts';
 import { FORMS_PRACTICE, formsPracticeId } from '../../content/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { pickNextLesson } from '../../domain/next-lesson.ts';
@@ -1044,6 +1045,7 @@ export class LocalBackend {
       if (model === null) fail(404, 'Diese Schreibaufgabe gibt es nicht.', 'not_found');
       return R({ model });
     }
+    if (is('GET', 'kultur')) return R(publicCulture());
     if (is('GET', 'stories')) return R({ stories: publicStories() });
     if (is('GET', 'stories', '*')) {
       const st = publicStory(p[1] as string);

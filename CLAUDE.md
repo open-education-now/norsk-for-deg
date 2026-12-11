@@ -217,6 +217,10 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   safe in the HTML version/phone app (`lib/data-safety.ts`, `components/DataSafetyNotice.tsx`: home-screen notice,
   backup reminder every 14 days). Android uses the keyboard dictation like the iPhone (`dictationDevice()`/`isAndroid()` in
   `lib/stt.ts`, `AndroidDictationHint` in Speech.tsx); the WebKit workaround stays iPhone-only (`isAppleMobile`).
+- 0.26.0: „Kultur & Geschichte“ (`/kultur`, `pages/Culture.tsx`, content `content/kultur.ts` with `publicCulture()`, quiz ids
+  `ku-q*` in `QUESTIONS` of `domain/exam.ts`). Styles `kultur-hero`, `timeline`, `flip-card` (back side `inert`),
+  `region-map` (grid areas per region id), `year-strip` in styles.css. Speaking hints follow the dictation mode
+  (`HOW_TO_DICTATION` in ExerciseInput.tsx).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

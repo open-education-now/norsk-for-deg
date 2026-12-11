@@ -56,8 +56,8 @@ export function ExamQuestions({ questions, answers, results, onAnswer }: { quest
                       'flex items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors focus-visible:outline-3 disabled:cursor-default',
                       !results && chosen && 'border-fjord-strong bg-sage dark:bg-fjord/30',
                       !results && !chosen && 'border-line-strong bg-white hover:bg-sage-soft dark:border-night-line-strong dark:bg-night dark:hover:bg-night-line',
-                      right && 'border-success bg-success/10',
-                      wrong && 'border-danger bg-danger/10',
+                      right && 'border-success bg-success-soft dark:bg-success/20',
+                      wrong && 'border-danger bg-danger-soft dark:bg-danger/20',
                       results && !right && !wrong && 'border-line opacity-70 dark:border-night-line',
                     )}
                   >

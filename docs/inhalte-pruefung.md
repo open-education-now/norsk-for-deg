@@ -4847,6 +4847,80 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - Hvorfor stemte ikke dataene med virkeligheten? → Fordi tallene var feil skrevet inn. / **Fordi viktige aktiviteter ikke ble registrert som utlån.** / Fordi biblioteket hadde stengt. / Fordi Jørgen hadde brukt feil modell.
 - Hva betyr «Det vi ikke teller, risikerer vi å miste»? → Man bør slutte å måle ting. / **Verdier som ikke måles, kan lett bli oversett og forsvinne.** / Alle tall er upålitelige. / Biblioteket må telle bøkene oftere.
 
+## Kultur & Geschichte
+
+- [ ] Norwegische Wörter, Sätze und Quizfragen geprüft
+
+- helleristning – Felszeichnung
+- vikingskip – Wikingerschiff
+- kongerike – Königreich
+- kirke – Kirche
+- svartedauden – der Schwarze Tod
+- skriftspråk – Schriftsprache
+- grunnloven – die Verfassung
+- selvstendig – unabhängig
+- stemmerett – Wahlrecht
+- motstandsbevegelsen – die Widerstandsbewegung
+- oljefondet – der Ölfonds
+- folkeavstemning – Volksabstimmung
+- åpenhet – Offenheit
+- friluftsliv – Leben an der frischen Luft
+- Skal vi gå på tur i helgen? – Wollen wir am Wochenende eine Tour machen?
+- allemannsretten – das Jedermannsrecht
+- Her kan vi telte i natt. – Hier können wir heute Nacht zelten.
+- koselig – gemütlich
+- Så koselig å se deg! – Wie schön, dich zu sehen!
+- dugnad – gemeinsamer Arbeitseinsatz
+- Det er dugnad på lørdag. – Am Samstag ist Arbeitseinsatz.
+- janteloven – das Gesetz von Jante
+- Han skryter aldri. – Er gibt nie an.
+- matpakke – das Pausenbrot
+- Har du med deg matpakke? – Hast du ein Pausenbrot dabei?
+- brunost – brauner Käse
+- Kan du sende meg osten? – Kannst du mir den Käse reichen?
+- hytta – die Hütte
+- Vi drar på hytta i påsken. – Wir fahren an Ostern in die Hütte.
+- Det finnes ikke dårlig vær, bare dårlige klær. – Es gibt kein schlechtes Wetter, nur schlechte Kleidung.
+- Husk regntøyet! – Denk an die Regenkleidung!
+- Takk for maten! – Danke für das Essen!
+- Velbekomme! – Gern geschehen! (Antwort darauf)
+- fredagstaco – Freitags-Taco
+- Det er fredag – vi lager taco! – Es ist Freitag – wir machen Tacos!
+- påskekrim – Oster-Krimi
+- Hvem er morderen? – Wer ist der Mörder?
+- russen – die Abschlussschüler
+- Russen feirer hele mai. – Die Abschlussschüler feiern den ganzen Mai.
+- Har du sett nordlyset? – Hast du das Nordlicht gesehen?
+- Vi skal besøke Nidarosdomen. – Wir besuchen den Nidarosdom.
+- Det regner igjen i Bergen. – In Bergen regnet es schon wieder.
+- Skal vi ta trikken til sentrum? – Nehmen wir die Straßenbahn ins Zentrum?
+- Vi bader i sjøen hver dag. – Wir baden jeden Tag im Meer.
+- mørketid og nordlys – Dunkelzeit und Nordlicht
+- samefolkets dag – Tag des samischen Volkes
+- påske – Ostern
+- syttende mai – Nationalfeiertag
+- sankthansaften – Mittsommerabend
+- fellesferie – gemeinsame Sommerferien
+- bærtur og elgjakt – Beerensammeln und Elchjagd
+- julebord og julaften – Weihnachtsfeier und Heiligabend
+- Ibsen skrev skuespill. – Ibsen schrieb Theaterstücke.
+- Munch malte «Skrik». – Munch malte „Der Schrei“.
+- Grieg kom fra Bergen. – Grieg kam aus Bergen.
+- Nansen gikk over Grønland på ski. – Nansen durchquerte Grönland auf Skiern.
+- Amundsen kom først til Sydpolen. – Amundsen kam als Erster zum Südpol.
+- Undset fikk Nobelprisen i litteratur. – Undset bekam den Nobelpreis für Literatur.
+- Heyerdahl seilte over Stillehavet. – Heyerdahl segelte über den Pazifik.
+- Hun vant mange gull i langrenn. – Sie gewann viele Goldmedaillen im Langlauf.
+
+- Når er Norges nasjonaldag? → 1. mai / **17. mai** / 23. juni / 6. februar
+- I hvilken by står Nidarosdomen? → Bergen / Tromsø / **Trondheim** / Stavanger
+- Hvem kom først til Sydpolen? → **Roald Amundsen** / Fridtjof Nansen / Thor Heyerdahl / Edvard Grieg
+- Hva er en dugnad? → En type ost / En fest om sommeren / En båt fra vikingtiden / **Naboer som jobber sammen gratis**
+- Hvilket år fikk Norge grunnloven? → 1349 / **1814** / 1905 / 1969
+- Hva fant man i Nordsjøen i 1969? → **olje** / gull / et vikingskip / en ny øy
+- Hvem malte «Skrik»? → Henrik Ibsen / Sigrid Undset / Edvard Grieg / **Edvard Munch**
+- Hva sier du etter middagen? → God morgen! / **Takk for maten!** / Ha det bra! / Unnskyld!
+
 ## Julekalender (Adventskalender)
 
 - [ ] Wörter, Sätze und Kulturhinweise geprüft

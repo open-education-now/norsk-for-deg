@@ -2,6 +2,7 @@
  * Server routes (TECH-02). Every route validates input with Zod and checks
  * ownership via the user_id of the signed-in person.
  */
+import { publicCulture } from '../content/kultur.ts';
 import { z } from 'zod';
 import { ERROR_CATEGORIES, errorCategorySchema } from '../domain/exercise-schema.ts';
 import { MINUTE_OPTIONS } from '../domain/planner.ts';
@@ -620,6 +621,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     if (model === null) throw new HttpError(404, 'Diese Schreibaufgabe gibt es nicht.', 'not_found');
     return { model };
   });
+  // 0.26.0: „Norge kort fortalt“ (history and culture; quiz solutions only via /api/questions/:id/check)
+  r.get('/api/kultur', () => publicCulture());
   r.get('/api/stories', () => ({ stories: publicStories() }));
   r.get('/api/stories/:id', ({ params }) => {
     const s = publicStory(params.id as string);

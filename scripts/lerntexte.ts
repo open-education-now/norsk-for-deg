@@ -10,6 +10,7 @@ import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
 import { NORSKPROVE } from '../src/content/norskprove.ts';
 import { STORIES } from '../src/content/stories.ts';
+import { CULTURE, FACTS, PEOPLE, REGIONS, TIMELINE, YEAR } from '../src/content/kultur.ts';
 
 export interface LearningText {
   text: string;
@@ -100,6 +101,16 @@ export function learningTexts(): LearningText[] {
     for (const s of set.speaking) add(s.hint, 'Sprechen', `Norskprøve ${set.level} · Sprechaufgabe · Hinweis`);
   }
   for (const st of STORIES) add(st.teaser, 'Übung', `Geschichte ${st.level} „${st.title}“ · Kurzbeschreibung`);
+  // 0.26.0: „Norge kort fortalt“ (history and culture)
+  const ku = (x: string | undefined, where: string): void => {
+    if (x) add(x, 'Norwegen', `Kultur & Geschichte · ${where}`);
+  };
+  for (const s of TIMELINE) for (const x of [s.year, s.era, s.title, s.text, s.word.de]) ku(x, `Zeitreise ${s.year}`);
+  for (const c of CULTURE) for (const x of [c.de, c.text, c.example.de, c.tip]) ku(x, `Typisch norsk „${c.no}“`);
+  for (const r of REGIONS) for (const x of [r.direction, r.text, r.sound, r.phrase.de]) ku(x, `Landesteil ${r.name}`);
+  for (const m of YEAR) for (const x of [m.when, m.de, m.text]) ku(x, `Jahr „${m.no}“`);
+  for (const p of PEOPLE) for (const x of [p.years, p.role, p.text, p.line.de]) ku(x, `Köpfe ${p.name}`);
+  for (const f of FACTS) for (const x of [f.label, f.note]) ku(x, 'In Zahlen');
   // 0.19.0: Advent calendar (meaning, translation of the example, culture fact)
   for (const d of JULEKALENDER) {
     add(d.meaning, 'Wortschatz', `Julekalender ${d.day} „${d.word}“ · Bedeutung`);

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.26.0 – 2026-12-11
+
+- **New: „Kultur & Geschichte“** (menu „Anwenden“, tour step) – „Norge kort fortalt“, Norway's history and culture in bite-sized pieces:
+  - **Zeitreise in 13 Stationen** from the Ice Age to 2011 as a timeline – each stop with a Norwegian word to listen to.
+  - **Typisch norsk:** 13 cards to flip (friluftsliv, allemannsretten, koselig, dugnad, janteloven, matpakke, brunost, hytta, „Takk for maten!“ …) – front: the word, back: explanation, example sentence, tip.
+  - **Fünf Landesteile** arranged like on the map with a compass – what the region is like, how people speak there, places, a sentence.
+  - **Ein Jahr in Norwegen** (dark season, Sámi National Day, Easter, 17 May, Midsummer, summer holiday, autumn, Christmas), **eight famous people**, **Norway in numbers** and a **quiz in Norwegian** (8 questions, checked like all exercises).
+  - Fjord landscape at the top – at night with northern lights (moves only without „Bewegung reduzieren“). 56 new recordings (CosyVoice).
+- **Speaking hints with the keyboard dictation:** on iPhone and Android, „So geht's“ for repeat-aloud exercises and the „Nachsprechen“ text on the „Sprechen“ page no longer mention the app microphone but explain the keyboard microphone; the test box there is called „Diktierfunktion testen“.
+- Correct/wrong answers in the Norskprøve, the stories and the quiz are coloured more clearly (light green/light red).
+- Tested: typecheck, lint, 303 unit/integration tests (new: culture content and quiz without solutions in the view), build, 28 e2e (new: culture page in the HTML version – 13 stops, flip card front/back, quiz with all solutions shown after checking); in the browser on the PC server: desktop and phone size, light/dark, night hero, no horizontal scrolling on the phone; 56 new recordings, all 1637 plausible in the length check. Not tested: the page by day (sun instead of northern lights only seen in the code), real iPhone/Android; I did not listen to the new recordings. History and culture texts are written by me (facts deliberately rounded), not reviewed by a native speaker or historian.
+
 ## 0.25.0 – 2026-12-11
 
 - **Norskprøve training:** new area „Norskprøve“ (menu „Anwenden“, tour step) with practice tests for A2, B1 and B2 in the style of the official Norwegian test – four parts one after another:

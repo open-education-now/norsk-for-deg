@@ -4,7 +4,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
-import { LuGraduationCap,
+import { LuScrollText, LuGraduationCap,
   LuBookOpen,
   LuChartLine,
   LuHeadphones,
@@ -77,6 +77,8 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/tutor', label: 'KI-Tutor', icon: LuSparkles },
       { to: '/norwegen', label: 'Norwegen', icon: LuMountain },
+      // 0.26.0: history and culture, short and to the point
+      { to: '/kultur', label: 'Kultur & Geschichte', short: 'Kultur', icon: LuScrollText },
       // 0.25.0: practice tests in the style of the official Norwegian test
       { to: '/norskprove', label: 'Norskprøve', icon: LuGraduationCap },
     ],
