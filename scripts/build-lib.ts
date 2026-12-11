@@ -174,7 +174,7 @@ export async function buildMobileApp(): Promise<string> {
   fs.writeFileSync(path.join(appDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
   // 0.23.0: recordings (scripts/vertonen.ts) – not part of the install, stored when first played or via the settings
   const audioSrc = path.join(root, 'public/app-audio');
-  if (fs.existsSync(audioSrc)) fs.cpSync(audioSrc, path.join(appDir, 'audio'), { recursive: true });
+  if (fs.existsSync(audioSrc)) fs.cpSync(audioSrc, path.join(appDir, 'audio'), { recursive: true, filter: (f) => path.basename(f) !== '.release' });
   const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`)];
   // Service worker: store app files on install, afterwards always serve from the cache first (offline).
   // New version = new cache name → updated on the next start with a connection to the PC.

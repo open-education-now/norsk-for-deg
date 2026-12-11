@@ -17,7 +17,7 @@ import { buildPlannerInput, type PlanRequest } from './plan-input.ts';
 import { evaluateLesson, recordAttempt, revealSolution, rowToAttempt, type AttemptRecord, type LessonEvaluation } from './progress.ts';
 import { checkDueAfterFail, checkOutcome } from '../../domain/check.ts';
 
-export type SessionMode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice';
+export type SessionMode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
 
 export interface StepResult {
   status: 'done' | 'answered' | 'revealed' | 'skipped' | 'reviewed';

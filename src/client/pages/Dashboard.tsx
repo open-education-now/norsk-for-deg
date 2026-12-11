@@ -19,6 +19,7 @@ import { ALWAYS_VISIBLE, loadLayout, moveCard, normalizeLayout, saveLayout, setH
 import { useSeason } from '../lib/season.ts';
 import { useNightTime } from '../lib/daytime.ts';
 import { ReviewNotice } from '../components/ReviewNotice.tsx';
+import { DataSafetyNotice } from '../components/DataSafetyNotice.tsx';
 import { locale, t, tText } from '../i18n/index.ts';
 import { BLOCK_RATIOS } from '../../domain/planner.ts';
 
@@ -423,6 +424,8 @@ export function DashboardPage() {
 
       {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
       {season.winter && !night ? <Snowfall /> : null}
+      {/* 0.25.0: HTML version / phone app – progress only in the browser: home screen and backup */}
+      {me.mode === 'local' ? <DataSafetyNotice hasProgress={data.totalActiveMinutes > 0 || data.lessonsCompleted > 0 || data.attempts30d > 0} phoneApp={document.documentElement.dataset.app === 'mobile'} /> : null}
       <ReviewNotice userId={me.user.id} due={data.dueCards} starter={starter} />
 
       {data.activeSession ? (

@@ -14,6 +14,7 @@ import { useLang } from '../components/LanguageSwitch.tsx';
 import { TOUR_RESTART_EVENT } from '../components/Tour.tsx';
 import { APP_VERSION } from '../lib/app-update.ts';
 import { setWinterDesign, winterDesignEnabled } from '../lib/season.ts';
+import { markBackup } from '../lib/data-safety.ts';
 import { navigate } from '../lib/router.tsx';
 
 const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
@@ -277,7 +278,7 @@ export function SettingsPage() {
             ) : null}
             <div>
               <p className="mb-2 text-sm">{local ? t("Backup mit deinem kompletten Lernstand (zum Wiederherstellen oder Umziehen in einen anderen Browser).") : t("Vollständiger Export aller Lerndaten als JSON (Versuche, Karten, Reviews, Sitzungen, Fehler, Gespräche, KI-Nutzung).")}</p>
-              <Button variant="secondary" icon={LuDownload} onClick={() => void downloadFile('/api/export', `norsk-${local ? 'backup' : 'export'}-${new Date().toISOString().slice(0, 10)}.json`, 'application/json')}>
+              <Button variant="secondary" icon={LuDownload} onClick={() => void downloadFile('/api/export', `norsk-${local ? 'backup' : 'export'}-${new Date().toISOString().slice(0, 10)}.json`, 'application/json').then(() => (local ? markBackup() : undefined))}>
                 {local ? t("Backup herunterladen") : t("JSON-Export herunterladen")}
               </Button>
             </div>

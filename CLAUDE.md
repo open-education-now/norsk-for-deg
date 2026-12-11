@@ -161,7 +161,7 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   (`STT_TIMING`), interim text as result, `stop(true)` discards. `releaseAudio()` in `lib/tts.ts` before every microphone start.
 - 0.16.6: iPhone/iPad use the **keyboard dictation** by default (`keyboardDictation`/`appleMicMode` in `lib/stt.ts`,
   `useDictation` + `DictationHint` in `components/Speech.tsx`; used in the speak exercise, `MicSetup`, `TutorMic`).
-  New microphone places must offer the dictation field on the iPhone too.
+  New microphone places must offer the dictation field on the iPhone (and since 0.25.0 Android) too.
 - 0.17.0: language page on the first start of a device (`pages/LanguageChoice.tsx`, `langChosen`/`markLangChosen` in
   `i18n/index.ts`; registration takes `uiLanguage`). App tour after the welcome flow (`components/Tour.tsx`, steps in
   `TOUR_STEPS`, targets via `a[href]`/`data-tour`; `profiles.tour_done_at`, migration 11, `POST /api/tour`,
@@ -201,7 +201,8 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   → `public/app-audio/<key>.mp3` + `index.json`, copied to `dist/public/app/audio` by `buildMobileApp`. Keys and
   voice distribution in `domain/prerender.ts`; client `loadPrerender`/`playFiles`/`usePrerender` in `lib/tts.ts`
   (speak/speakLines use recordings first); sw.js caches `audio/` in `norsk-audio-1` with range responses.
-  **After content changes: run `npm run vertonen` and commit public/app-audio.**
+  **After content changes: `npm run vertonen`, `npm run audio:paket`, commit `audio-release.json`, `npm run audio:hochladen`
+  before the push** (0.25.0: recordings in a GitHub release, not in Git; `scripts/audio-release.ts`, docs/VERTONUNG.md).
   0.24.0: recordings with CosyVoice 3 + cosy-norwegian (default engine; `scripts/cosy_render.py`, setup and licences in
   `docs/VERTONUNG.md`, models in `tools/cosyvoice`, not in Git); six voices `cosy-frau-a…cosy-mann-c`, manifest `credits`
   shown in the settings; `npm run vertonen -- --check` checks all lengths. Attribution CC BY-NC 4.0 must stay visible.
@@ -209,6 +210,13 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   „Wiederholen“ (same step, client only – card-back has no side effects) or „Weiter“ = rating 1.
   0.23.1: the phone app uses no device voices (`isPhoneApp()` in `browserTts`); buttons via `canSpeak`/`canSpeakLines`
   only with a recording; settings in the phone app without voice selection.
+- 0.25.0: Norskprøve training (`content/norskprove.ts`, `domain/exam.ts`, `pages/Norskprove.tsx`, routes `/api/norskprove*`,
+  `/api/questions/:id/check` – also for the stories `content/stories.ts`, `pages/Story.tsx`, `/api/stories*`); German hints/
+  checklists/teasers go through `localizeContent` (EN in `en-korrekturen.ts`). Mistake repetition (`domain/mistakes.ts`,
+  planner block `mistake`, session mode `mistakes`, `mistakePool` in plan-input.ts and local/backend.ts). Keeping progress
+  safe in the HTML version/phone app (`lib/data-safety.ts`, `components/DataSafetyNotice.tsx`: home-screen notice,
+  backup reminder every 14 days). Android uses the keyboard dictation like the iPhone (`dictationDevice()`/`isAndroid()` in
+  `lib/stt.ts`, `AndroidDictationHint` in Speech.tsx); the WebKit workaround stays iPhone-only (`isAppleMobile`).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

@@ -254,7 +254,15 @@ function ErrorsTab() {
       <ErrorFilterBar status={status} setStatus={setStatus} filter={filter} setFilter={setFilter} shown={shown.length} total={data?.length ?? 0} />
       {cats.length ? (
         <div className="flex justify-end">
-          <Button icon={LuPlay} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'mixed', focusCategories: cats })}>{isFilterActive(filter) ? tr("Auswahl gezielt üben (10 Min.)") : tr("Fehler gezielt üben (10 Min.)")}</Button>
+          {/* 0.25.0: without a filter the exact exercises answered wrongly come back (mistake repetition); with a
+              filter or only tutor/writing mistakes the planner weights the chosen error types as before */}
+          <Button
+            icon={LuPlay}
+            loading={starter.busy}
+            onClick={() => void (!isFilterActive(filter) && shown.some((e) => e.status === 'open' && e.source === 'exercise') ? starter.start(10, { mode: 'mistakes' }) : starter.start(10, { mode: 'mixed', focusCategories: cats }))}
+          >
+            {isFilterActive(filter) ? tr("Auswahl gezielt üben (10 Min.)") : tr("Fehler gezielt üben (10 Min.)")}
+          </Button>
         </div>
       ) : null}
       {starter.conflictUi}

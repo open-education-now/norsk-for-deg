@@ -3,6 +3,7 @@
  * adding to the dictionary, read-aloud, translation and (with AI) sentence-by-sentence translation,
  * summary and comprehension questions. Imported texts count as data, not as instructions.
  */
+import { localizeContent } from '../i18n/content.ts';
 import { useState, type FormEvent } from 'react';
 import { LuChevronDown, LuFileText, LuLock, LuPlus, LuSparkles, LuTrash2 } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -69,6 +70,31 @@ function ImportForm({ onDone }: { onDone: (id: string) => void }) {
   );
 }
 
+/** Stories from B1 upwards (0.25.0) – free reading, not tied to lessons. */
+function StoriesCard() {
+  const { data } = useApi<{ stories: { id: string; level: string; title: string; teaser: string; questions: number }[] }>('/api/stories');
+  if (!data?.stories.length) return null;
+  return (
+    <Card data-testid="stories">
+      <h2 className="mb-1 font-semibold">{tr('Geschichten ab B1')}</h2>
+      <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{tr('Längere Texte, die nach und nach schwerer werden – mit Aufnahmen und Verständnisfragen.')}</p>
+      <ul className="space-y-2">
+        {data.stories.map((s) => (
+          <li key={s.id}>
+            <Link to={`/lesen/geschichte/${s.id}`} className="flex items-start gap-3 rounded-xl border border-line p-3 hover:bg-sage-soft/50 dark:border-night-line dark:hover:bg-night-line">
+              <Badge tone="outline">{s.level}</Badge>
+              <span className="min-w-0 flex-1">
+                <span lang="nb" className="block font-medium">{s.title}</span>
+                <span className="block text-xs text-forest-soft dark:text-night-muted">{localizeContent({ teaser: s.teaser }).teaser}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 export function ReadingPage() {
   useDocumentTitle('Lesen');
   const { data, error, loading, reload } = useApi<Overview>('/api/reading');
@@ -127,6 +153,7 @@ export function ReadingPage() {
           ) : null}
         </div>
         <div className="space-y-4">
+          <StoriesCard />
           <Card>
             <h2 className="mb-3 font-semibold">{tr("Eigene Texte")}</h2>
             {data.ownTexts.length === 0 ? <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{tr("Noch keine eigenen Texte.")}</p> : null}

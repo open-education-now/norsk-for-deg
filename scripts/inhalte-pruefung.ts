@@ -13,6 +13,8 @@ import type { Exercise } from '../src/domain/exercise-schema.ts';
 import { WRITING_MODELS } from '../src/content/writing.ts';
 import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
+import { NORSKPROVE } from '../src/content/norskprove.ts';
+import { STORIES } from '../src/content/stories.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const c = loadContent();
@@ -215,6 +217,40 @@ for (const d of GUIDED_DIALOGUES) {
       csv.push([area, `${d.scenarioId}.${i + 1}`, 'Antwortvorschlag', no, de, '']);
     }
   });
+  md.push('');
+}
+
+// 0.25.0: Norskprøve training and stories
+md.push('## Norskprøve-Training', '', '- [ ] Texte, Fragen, Antwortoptionen und Mustertexte geprüft', '');
+for (const set of NORSKPROVE) {
+  md.push(`### ${set.level}`, '');
+  for (const t of [...set.reading, ...set.listening]) {
+    const body = 'text' in t ? t.text : t.lines.map((l) => (l.speaker ? `${l.speaker}: ${l.no}` : l.no)).join('\n');
+    md.push(`**${esc(t.title)}**`, '', esc(body).replace(/\n/g, '  \n'), '');
+    csv.push(['Norskprøve', set.level, t.id, body, '', '']);
+    for (const qq of t.questions) {
+      md.push(`- ${esc(qq.q)} → ${qq.options.map((o, i) => (i === qq.correct ? `**${esc(o)}**` : esc(o))).join(' / ')}`);
+      csv.push(['Norskprøve', set.level, qq.id, qq.q, qq.options.join(' | '), qq.options[qq.correct] ?? '']);
+    }
+    md.push('');
+  }
+  for (const w of set.writing) {
+    md.push(`**Schreiben:** ${esc(w.task)}`, '', `Mustertext: ${esc(w.model).replace(/\n/g, '  \n')}`, '');
+    csv.push(['Norskprøve', set.level, w.id, w.task, w.model, '']);
+  }
+  for (const s of set.speaking) {
+    md.push(`**Sprechen:** ${esc(s.task)} – ${s.phrases.map(esc).join(' / ')}`, '');
+    csv.push(['Norskprøve', set.level, s.id, s.task, s.phrases.join(' | '), '']);
+  }
+}
+md.push('## Geschichten ab B1', '', '- [ ] Texte und Fragen geprüft', '');
+for (const st of STORIES) {
+  md.push(`### ${st.level}: ${esc(st.title)}`, '', esc(st.text).replace(/\n/g, '  \n'), '');
+  csv.push(['Geschichte', st.level, st.id, st.text, '', '']);
+  for (const qq of st.questions) {
+    md.push(`- ${esc(qq.q)} → ${qq.options.map((o, i) => (i === qq.correct ? `**${esc(o)}**` : esc(o))).join(' / ')}`);
+    csv.push(['Geschichte', st.level, qq.id, qq.q, qq.options.join(' | '), qq.options[qq.correct] ?? '']);
+  }
   md.push('');
 }
 

@@ -103,6 +103,54 @@ test('0.23.3: flashcard – rating only after a correct answer; „Wiederholen�
   await c.close();
 });
 
+test('0.25.0: Norskprøve practice test A2 from start to result; story with questions', async () => {
+  const c = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
+  const p = await c.newPage();
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(url);
+  await p.getByTestId('choose-lang-de').click();
+  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
+  await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
+  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await p.getByRole('link', { name: 'Norskprøve' }).first().click();
+  await p.getByTestId('exam-level-A2').getByRole('button', { name: 'Übungsprüfung starten' }).click();
+  // reading: answer every question with the first option, hand in → solutions shown
+  await p.getByTestId('question-np-a2-l1-1').waitFor();
+  for (const g of await p.getByRole('radiogroup').all()) await g.getByRole('radio').first().click();
+  await p.getByTestId('exam-hand-in').click();
+  await p.getByText(/von 9 richtig/).waitFor();
+  assert.equal(await p.getByTestId('question-np-a2-l1-1').getByLabel('richtige Antwort').count(), 1);
+  await p.getByTestId('exam-next').click();
+  // listening: hand in without answers (the solutions are still shown)
+  await p.getByTestId('exam-hand-in').click();
+  await p.getByText(/von 6 richtig/).waitFor();
+  await p.getByTestId('exam-next').click();
+  // writing: model text only after own text
+  const w = p.getByTestId('writing-np-a2-s1');
+  assert.ok(await w.getByRole('button', { name: 'Mustertext zeigen' }).isDisabled());
+  await w.getByLabel('Dein Text').fill('Hei Anne! Jeg er syk i dag og har feber. Jeg kommer tilbake på torsdag. Kan noen sende rapporten til kunden? Hilsen Ahmed');
+  await w.getByRole('button', { name: 'Mustertext zeigen' }).click();
+  await w.getByText('Mustertext').waitFor();
+  await p.getByTestId('exam-next').click();
+  await p.getByTestId('speaking-np-a2-m1').getByRole('button', { name: /Sprechzeit starten/ }).click();
+  await p.getByTestId('exam-next').click();
+  const summary = p.getByTestId('exam-summary');
+  await summary.waitFor();
+  assert.match(await summary.innerText(), /Lesen\s+\d+ \/ 9/);
+  await p.goto(`${url}#/norskprove`);
+  await p.getByTestId('exam-results').waitFor();
+  // story: questions are checked
+  await p.goto(`${url}#/lesen`);
+  await p.getByTestId('stories').getByRole('link', { name: /Den første vinteren/ }).click();
+  const qs = p.getByTestId('story-questions');
+  for (const g of await qs.getByRole('radiogroup').all()) await g.getByRole('radio').nth(1).click();
+  await qs.getByRole('button', { name: 'Antworten prüfen' }).click();
+  await qs.getByText('3 von 3 richtig').waitFor();
+  assert.deepEqual(errors, []);
+  await c.close();
+});
+
 test('HTML version starts without server and without sign-in', async () => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

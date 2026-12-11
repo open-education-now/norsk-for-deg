@@ -1,6 +1,6 @@
 # Backlog & implementation status
 
-As of 2026-12-10 · version 0.24.0
+As of 2026-12-11 · version 0.25.0
 Legend: ✅ implemented and tested · 🟡 partial / with deviation · ⏳ open (stays in the backlog)
 
 The IDs refer to the original requirements catalogue (German, not part of this repository).
@@ -64,6 +64,8 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 | H-01 | ✅ | 13 dialogues A0–C1, speech output via Piper on your own PC (11 open-source voices, matched to names and gender) or device voices, speed, sentence repetition, optional transcript/translation, comprehension questions, dictations. P2 dialects/podcasts ⏳. |
 | S-01, S-02 | ✅ | Browser speech recognition (nb-NO). Consent with privacy notice, can be withdrawn; repeat aloud (no pronunciation score), guided/free dialogues (guided dialogues also without AI since 0.18.0, `content/dialogues.ts`), exam simulation, error analysis via conversation review; text fallback without microphone. Since 0.16.6 keyboard dictation by default on iPhone/iPad (text field + instructions; the app microphone with the 0.16.5 workaround stays selectable). 0.16.5 workaround for WebKit bug 321436 on iPhone/iPad (spoken cue „Jetzt du.“ before every further recording, recordings are never cut; other browsers: stop after 2 s of silence, own end if the browser reports none) – tested with test doubles, not yet on a real iPhone. Only in a secure context (127.0.0.1/https) – network mode offers https with a local certificate on its own port 3443. |
 | L-01 | ✅ | 38 lesson reading texts (dialogues with speaker names), clickable words (lemma, meaning, forms, adding to the dictionary, AI meaning in context), sentence translation, summary, questions, read aloud, import of own texts (treated as data). |
+| NP-01 | ✅ | Norskprøve training (0.25.0): practice tests A2, B1, B2 (`content/norskprove.ts`, `domain/exam.ts`, `pages/Norskprove.tsx`) – reading and listening checked automatically after handing in a part (solutions only from `POST /api/questions/:id/check`), writing with word counter, checklist and model text (only after own text), speaking with timer and phrases; suggested times shown, not enforced; results only on the device. Self-written tasks, not official, not reviewed by a native speaker. |
+| L-02 | ✅ | Stories B1–C1 (0.25.0, `content/stories.ts`, `/lesen/geschichte/:id`): six texts with clickable words, recordings and comprehension questions. |
 | W-01 | 🟡 | Free text with AI feedback (original/correction/reasons/6 criteria) – tested with mock and local model. Task catalogue with 11 suggestions + 10 writing tasks in „Norway“. Since 0.18.0 every task has a model text with translation, a checklist and useful phrases (`content/writing.ts`); without AI the learner compares with the model text. |
 
 ## Living & working in Norway (P1/P2)
@@ -144,7 +146,7 @@ Details per version: `CHANGELOG.md`.
 
 ## Next steps
 
-1. Pre-render audio for the phone app (Piper offline) – open decision.
+1. Optional: transfer progress between devices via QR code (0.25.0 only has the backup reminder).
 2. Install the phone app on a real iPhone/Android and test the microphone over https.
 3. Have the content reviewed by a native speaker (`docs/inhalte-pruefung.csv`).
 4. More lessons per level; synonyms/antonyms for more words.

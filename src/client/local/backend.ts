@@ -18,6 +18,8 @@ import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type Mastery
 import { estimateStepSeconds, exercisePriority, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
 import { ApiError } from '../lib/api.ts';
 import { dailyProgress } from '../../domain/streak.ts';
+import { mistakeExercises, type MistakeAttempt } from '../../domain/mistakes.ts';
+import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../../domain/exam.ts';
 import { answerPlacement, buildPlacementSources, lessonsToPlace, placementView, startPlacement, type PlacementState } from '../../domain/placement.ts';
 import { LEARNER_NAME, personalize, sentenceName } from '../../domain/personalize.ts';
 import { checkDueAfterCompletion, checkDueAfterFail, checkOutcome, pickCheckExercises } from '../../domain/check.ts';
@@ -121,7 +123,7 @@ interface StepResult {
   scheduledDays?: number;
   evaluation?: Evaluation;
 }
-type Mode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice';
+type Mode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
 interface Session {
   id: string;
   status: 'active' | 'paused' | 'completed' | 'abandoned';
@@ -579,6 +581,7 @@ export class LocalBackend {
       nextLesson: next,
       grammarPool: this.candidates((e) => !!e.grammarTopicId && grammarIds.includes(e.grammarTopicId) && !exclude.has(e.id)),
       applicationPool: this.candidates((e) => !!e.lessonId && completed.has(e.lessonId) && e.type !== 'flashcard' && !exclude.has(e.id)),
+      mistakePool: this.mistakePool(req.mode, now, exclude, !!req.practiceId),
       errorWeights: this.errorWeights(now),
       masteryBySkill: this.masteryBySkill(),
       ...(req.focusCategories ? { focusCategories: req.focusCategories } : {}),
@@ -586,6 +589,17 @@ export class LocalBackend {
       // exercises with the same content not twice per session (0.15.4)
       dupKeys: Object.fromEntries(content.exercises.filter((e) => next?.pendingExerciseIds.includes(e.id)).map((e) => [e.id, exerciseDupKey(e)])),
     };
+  }
+
+  /** Own mistakes (0.25.0, as on the server): due ones in mixed sessions, all not yet learned with „Fehler üben“. */
+  private mistakePool(mode: string, now: Date, exclude: Set<string>, practice: boolean): CandidateExercise[] {
+    if (practice || !(mode === 'mixed' || mode === 'mistakes')) return [];
+    const wrong = new Set(this.data.attempts.filter((a) => a.result === 'incorrect' || a.result === 'almost').map((a) => a.exerciseId));
+    const byExercise = new Map<string, MistakeAttempt[]>();
+    for (const a of this.data.attempts) if (wrong.has(a.exerciseId)) byExercise.set(a.exerciseId, [...(byExercise.get(a.exerciseId) ?? []), { result: a.result, at: a.createdAt }]);
+    const ids = mistakeExercises(byExercise, now, { all: mode === 'mistakes' });
+    const byId = new Map(this.candidates((e) => ids.includes(e.id) && e.type !== 'flashcard' && !exclude.has(e.id)).map((c) => [c.id, c]));
+    return ids.map((id) => byId.get(id)).filter((c): c is CandidateExercise => !!c);
   }
 
   /** Oldest due competence check including exercises (as on the server). */
@@ -1018,6 +1032,29 @@ export class LocalBackend {
     // Listening, speaking, reading
     if (is('GET', 'listening')) return R({ items: content.listening.map((i) => ({ ...i, stats: this.setStats(i.exerciseIds) })) });
     if (is('GET', 'speaking')) return R({ sets: content.speaking.map((x) => ({ ...x, stats: this.setStats(x.exerciseIds) })), scenarios: content.speakingScenarios });
+    // Norskprøve training and stories (0.25.0) – same as on the server (domain/exam.ts)
+    if (is('GET', 'norskprove')) return R({ levels: examOverview() });
+    if (is('GET', 'norskprove', '*')) {
+      const e = publicExam(p[1] as string);
+      if (!e) fail(404, 'Diese Übungsprüfung gibt es nicht.', 'not_found');
+      return R(e);
+    }
+    if (is('POST', 'norskprove', 'writing', '*', 'model')) {
+      const model = writingModel(p[2] as string);
+      if (model === null) fail(404, 'Diese Schreibaufgabe gibt es nicht.', 'not_found');
+      return R({ model });
+    }
+    if (is('GET', 'stories')) return R({ stories: publicStories() });
+    if (is('GET', 'stories', '*')) {
+      const st = publicStory(p[1] as string);
+      if (!st) fail(404, 'Diese Geschichte gibt es nicht.', 'not_found');
+      return R(st);
+    }
+    if (is('POST', 'questions', '*', 'check')) {
+      const r2 = checkQuestion(p[1] as string, num(b.answer, 0, 9));
+      if (!r2) fail(404, 'Diese Frage gibt es nicht.', 'not_found');
+      return R(r2);
+    }
     if (is('GET', 'reading')) {
       const completed = this.completed();
       return R({
@@ -1093,7 +1130,7 @@ export class LocalBackend {
     // Sessions
     if (is('POST', 'sessions')) {
       const minutes = num(b.minutes, 1, 240);
-      const mode = (['mixed', 'reviews', 'lesson', 'grammar', 'practice'].includes(String(b.mode)) ? b.mode : 'mixed') as Mode;
+      const mode = (['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes'].includes(String(b.mode)) ? b.mode : 'mixed') as Mode;
       return R(
         this.createSession({
           minutes,

@@ -130,6 +130,17 @@ export function isAppleMobile(): boolean {
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints ?? 0) > 1);
 }
 
+/** Android phone or tablet (0.25.0: uses the keyboard dictation like the iPhone – owner's decision). */
+export function isAndroid(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /Android/i.test(navigator.userAgent || '');
+}
+
+/** Phones/tablets that speak via the keyboard dictation by default: iPhone/iPad and (since 0.25.0) Android. */
+export function dictationDevice(): boolean {
+  return isAppleMobile() || isAndroid();
+}
+
 /** iPhone: number of recognitions started since the page was loaded (the first one needs no cue) */
 let appleSessions = 0;
 /** iPhone: a recognition is still running in the browser (even if the button was already released) */
@@ -377,7 +388,7 @@ export function setAppleMicMode(v: AppleMicMode): void {
   }
 }
 
-/** Use the keyboard dictation instead of the app's microphone? (only iPhone/iPad, by default yes) */
+/** Use the keyboard dictation instead of the app's microphone? (iPhone/iPad and Android, by default yes) */
 export function keyboardDictation(): boolean {
-  return isAppleMobile() && appleMicMode() === 'dictation';
+  return dictationDevice() && appleMicMode() === 'dictation';
 }

@@ -14,6 +14,20 @@ import { dueCardIds, newCardIds, newCardsIntroducedToday } from './cards.ts';
 import { allGrammar, allLessons, completedLessonIds, isLessonUnlocked, type LessonDto } from './content.ts';
 import { latestAttempts } from './progress.ts';
 import { pickCheckExercises } from '../../domain/check.ts';
+import { mistakeExercises, type MistakeAttempt } from '../../domain/mistakes.ts';
+import type { GradeResult } from '../../domain/exercise-schema.ts';
+
+/** Attempts of all exercises that were ever answered wrongly (mistake repetition, 0.25.0). */
+function mistakeAttempts(db: Db, userId: string): Map<string, MistakeAttempt[]> {
+  const rows = db.all<{ exercise_id: string; result: string; created_at: string }>(
+    `SELECT exercise_id, result, created_at FROM attempts WHERE user_id = ? AND exercise_id IN (
+       SELECT exercise_id FROM attempts WHERE user_id = ? AND result IN ('incorrect', 'almost')) ORDER BY created_at`,
+    userId, userId,
+  );
+  const m = new Map<string, MistakeAttempt[]>();
+  for (const r of rows) m.set(r.exercise_id, [...(m.get(r.exercise_id) ?? []), { result: r.result as GradeResult, at: r.created_at }]);
+  return m;
+}
 
 const DAY = 86_400_000;
 
@@ -193,6 +207,12 @@ export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now:
 
   const exclude = req.excludeExerciseIds ?? new Set<string>();
   const excludeCards = req.excludeCardIds ?? new Set<string>();
+  // 0.25.0: own mistakes – due ones in mixed sessions, all not yet learned ones with „Fehler üben“
+  const mistakeIds = req.practiceId || !(req.mode === 'mixed' || req.mode === 'mistakes') ? [] : mistakeExercises(mistakeAttempts(db, userId), now, { all: req.mode === 'mistakes' });
+  const mistakeById = new Map(
+    (mistakeIds.length ? candidates(db, userId, `type != 'flashcard' AND id IN (${mistakeIds.map(() => '?').join(',')})`, mistakeIds) : []).map((c) => [c.id, c]),
+  );
+  const mistakePool = mistakeIds.map((id) => mistakeById.get(id)).filter((c): c is CandidateExercise => !!c && !exclude.has(c.id));
   const remainingNew = Math.max(0, req.maxNewCards - newCardsIntroducedToday(db, userId, now));
   if (nextLesson) {
     const keep = nextLesson.pendingExerciseIds.map((id, i) => ({ id, t: nextLesson!.pendingExerciseTypes[i] })).filter((x) => !exclude.has(x.id));
@@ -213,6 +233,7 @@ export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now:
     nextLesson,
     grammarPool: grammarPool.filter((e) => !exclude.has(e.id)),
     applicationPool: req.practiceId ? [] : applicationPool.filter((e) => !exclude.has(e.id)),
+    mistakePool,
     errorWeights: errorWeights(db, userId, now),
     masteryBySkill: masteryBySkill(db, userId),
     ...(req.focusCategories ? { focusCategories: req.focusCategories } : {}),

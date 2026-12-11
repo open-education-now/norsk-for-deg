@@ -7,7 +7,7 @@
  */
 import type { ErrorCategory, ExerciseType } from './exercise-schema.ts';
 
-export type PlanBlock = 'review' | 'new' | 'grammar' | 'application' | 'retry' | 'check';
+export type PlanBlock = 'review' | 'new' | 'grammar' | 'application' | 'retry' | 'check' | 'mistake';
 
 export type PlanStep =
   | { kind: 'intro'; lessonId: string; block: 'new' }
@@ -39,13 +39,16 @@ export interface LessonCandidate {
 export interface PlannerInput {
   minutes: number;
   now: Date;
-  mode: 'mixed' | 'reviews' | 'lesson' | 'grammar';
+  /** 0.25.0: 'mistakes' = only the own mistakes (exercises answered wrongly, not yet learned) */
+  mode: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'mistakes';
   dueCardIds: string[];
   newCardIds: string[];
   maxNewCards: number;
   nextLesson: LessonCandidate | null;
   grammarPool: CandidateExercise[];
   applicationPool: CandidateExercise[];
+  /** 0.25.0: exercises from the mistake repetition (domain/mistakes.ts), oldest mistake first */
+  mistakePool?: CandidateExercise[];
   /** Error pressure per category: unresolved mistakes / relevant attempts (0..1+) */
   errorWeights: Partial<Record<ErrorCategory, number>>;
   /** Mastery value per skill (0..1), missing = unknown */
@@ -136,6 +139,7 @@ export function planSession(input: PlannerInput): PlanResult {
   if (input.mode === 'reviews') ratios = { review: 1, new: 0, grammar: 0, application: 0 };
   if (input.mode === 'lesson') ratios = { review: 0, new: 1, grammar: 0, application: 0 };
   if (input.mode === 'grammar') ratios = { review: 0, new: 0, grammar: 1, application: 0 };
+  if (input.mode === 'mistakes') ratios = { review: 0, new: 0, grammar: 0, application: 0 };
 
   const budget = {
     review: Math.round(total * ratios.review),
@@ -209,6 +213,28 @@ export function planSession(input: PlannerInput): PlanResult {
     reasons.push(`Kompetenz-Check zu „${input.check.title}“: Sitzt die Lektion nach ein paar Tagen noch?`);
   }
 
+  // 1c) Own mistakes (0.25.0): due repetitions first – in mixed sessions up to half of the application share
+  // (at least one exercise), with „Fehler üben“ the whole time. Kept in the order of the mistakes (oldest first).
+  let mistakeSpent = 0;
+  const mistakes = (input.mistakePool ?? []).filter((e) => !used.has(e.id) && !(e.dupKey && usedKeys.has(e.dupKey)));
+  if (mistakes.length && (input.mode === 'mixed' || input.mode === 'mistakes')) {
+    // half of the nominal application share – independent of how many application exercises are unlocked
+    const limit = input.mode === 'mistakes' ? total : Math.max(Math.round((total * BLOCK_RATIOS.application) / 2), SECONDS_BY_TYPE[mistakes[0]!.type]);
+    let n = 0;
+    for (const e of mistakes) {
+      const cost = SECONDS_BY_TYPE[e.type];
+      if (mistakeSpent + cost > limit) continue;
+      if (e.dupKey && usedKeys.has(e.dupKey)) continue;
+      steps.push({ kind: 'exercise', exerciseId: e.id, block: 'mistake' });
+      used.add(e.id);
+      if (e.dupKey) usedKeys.add(e.dupKey);
+      mistakeSpent += cost;
+      n++;
+    }
+    if (input.mode === 'mixed') budget.application = Math.max(0, budget.application - mistakeSpent);
+    if (n) reasons.push(`${n} Aufgabe(n) wiederholen, die du früher falsch hattest.`);
+  }
+
   // 2) New content: next unlocked lesson
   let newSpent = 0;
   const lesson = input.nextLesson;
@@ -251,7 +277,7 @@ export function planSession(input: PlannerInput): PlanResult {
   const a = pickExercises(input.applicationPool, budget.application, input, used, usedKeys);
   for (const id of a.ids) steps.push({ kind: 'exercise', exerciseId: id, block: 'application' });
 
-  const estimatedSeconds = reviewSpent + checkSpent + newSpent + g.spent + a.spent;
+  const estimatedSeconds = reviewSpent + checkSpent + mistakeSpent + newSpent + g.spent + a.spent;
   if (steps.length === 0) reasons.push('Für diese Auswahl gibt es gerade keine passenden Inhalte.');
   else if (estimatedSeconds < total * 0.6) reasons.push('Es sind weniger Inhalte freigeschaltet, als in die gewählte Zeit passen würden.');
   return { steps, budgetSeconds: budget, estimatedSeconds, reasons };

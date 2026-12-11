@@ -83,7 +83,7 @@ export const TYPE_LABELS: Record<string, string> = translated({
   noun_inflection: 'Substantivformen',
 });
 
-export const BLOCK_LABELS: Record<string, string> = translated({ review: 'Wiederholung', new: 'Neu', grammar: 'Grammatik', application: 'Anwendung', retry: 'Nochmal', check: 'Kompetenz-Check' });
+export const BLOCK_LABELS: Record<string, string> = translated({ review: 'Wiederholung', new: 'Neu', grammar: 'Grammatik', application: 'Anwendung', retry: 'Nochmal', check: 'Kompetenz-Check', mistake: 'Fehler wiederholen' });
 
 export const pct = (v: number | null | undefined): string => (v === null || v === undefined ? '–' : `${Math.round(v * 100)} %`);
 

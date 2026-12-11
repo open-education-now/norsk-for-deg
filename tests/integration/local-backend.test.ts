@@ -252,3 +252,16 @@ test('HTML version (0.17.0): app tour once for new data, not for older data that
   old.profile.onboardedAt = '2026-12-01T10:00:00Z';
   assert.equal(me(new LocalBackend(old)).profile.tourDone, true);
 });
+
+test('0.25.0: „Fehler üben“ – the exercise answered wrongly comes back in its own block (HTML version / phone app)', () => {
+  const b = new LocalBackend(emptyData());
+  const c = (m: string, p: string, body?: unknown): any => b.handle(m, p, body).data;
+  let v = c('POST', '/api/sessions', { minutes: 15, mode: 'lesson', lessonId: 'a0-01', replace: true });
+  v = c('POST', `/api/sessions/${v.id}/advance`, { from: 0 });
+  const e = ex.get(v.current.exercise.id)!;
+  c('POST', `/api/sessions/${v.id}/steps/${v.cursor}/answer`, { requestId: rid(), answer: wrongAnswer(e, v.current.exercise) });
+  const m = c('POST', '/api/sessions', { minutes: 10, mode: 'mistakes', replace: true });
+  const steps = c('GET', `/api/sessions/${m.id}`).steps;
+  assert.equal(steps.length, 1, JSON.stringify(steps.map((s: any) => s.kind)));
+  assert.equal(steps[0].block, 'mistake');
+});

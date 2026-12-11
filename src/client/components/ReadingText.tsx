@@ -49,7 +49,7 @@ export function ReadingBody({ text }: { text: string }) {
  * Read a dialogue aloud with distributed voices (feedback 2026-12-07): female and male roles get matching voices.
  * Texts without speakers keep the normal read-aloud button.
  */
-function ReadAloud({ text }: { text: string }) {
+export function ReadAloud({ text }: { text: string }) {
   const lines = parseDialogue(text);
   const [, setTick] = useState(0);
   const [playing, setPlaying] = useState(false);

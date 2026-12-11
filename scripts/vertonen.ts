@@ -24,6 +24,8 @@ import { loadContent } from '../src/content/index.ts';
 import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 import { WRITING_MODELS } from '../src/content/writing.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
+import { NORSKPROVE } from '../src/content/norskprove.ts';
+import { STORIES } from '../src/content/stories.ts';
 import { displayLemma } from '../src/server/services/content.ts';
 import { TtsService, asciiJson } from '../src/server/tts.ts';
 import { dialogueSpeech, parseDialogue, readingSpeech, withoutSpeakers } from '../src/domain/dialogue.ts';
@@ -117,6 +119,13 @@ for (const e of c.exercises) {
   else single(listen);
 }
 for (const m of WRITING_MODELS) single(m.model);
+// 0.25.0: Norskprøve listening (as played by the exam page: speakLines) and stories (ReadAloud)
+for (const set of NORSKPROVE) for (const l of set.listening) dialogue(l.lines.map((x) => ({ text: x.no, speaker: x.speaker })));
+for (const st of STORIES) {
+  const lines = parseDialogue(st.text);
+  if (lines) dialogue(readingSpeech(lines));
+  else single(withoutSpeakers(st.text));
+}
 for (const d of JULEKALENDER) {
   single(d.word);
   single(d.example[0]);

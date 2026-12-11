@@ -8,6 +8,8 @@ import { SOLUTION_DE } from '../src/content/solution-translations.ts';
 import { WRITING_MODELS } from '../src/content/writing.ts';
 import { GUIDED_DIALOGUES } from '../src/content/dialogues.ts';
 import { JULEKALENDER } from '../src/content/julekalender.ts';
+import { NORSKPROVE } from '../src/content/norskprove.ts';
+import { STORIES } from '../src/content/stories.ts';
 
 export interface LearningText {
   text: string;
@@ -89,6 +91,15 @@ export function learningTexts(): LearningText[] {
       tu.answers.forEach(([no, de]) => add(de, 'Sprechen', `Dialog ${d.scenarioId} · Antwort „${no}“`));
     });
   }
+  // 0.25.0: Norskprøve training (German hints and checklists) and stories (teaser)
+  for (const set of NORSKPROVE) {
+    for (const w of set.writing) {
+      add(w.hint, 'Schreiben', `Norskprøve ${set.level} · Schreibaufgabe · Hinweis`);
+      for (const c of w.checklist) add(c, 'Schreiben', `Norskprøve ${set.level} · Schreibaufgabe · Checkliste`);
+    }
+    for (const s of set.speaking) add(s.hint, 'Sprechen', `Norskprøve ${set.level} · Sprechaufgabe · Hinweis`);
+  }
+  for (const st of STORIES) add(st.teaser, 'Übung', `Geschichte ${st.level} „${st.title}“ · Kurzbeschreibung`);
   // 0.19.0: Advent calendar (meaning, translation of the example, culture fact)
   for (const d of JULEKALENDER) {
     add(d.meaning, 'Wortschatz', `Julekalender ${d.day} „${d.word}“ · Bedeutung`);

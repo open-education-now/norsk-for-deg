@@ -60,6 +60,11 @@ export const TOUR_STEPS: Step[] = [
     needsAi: true,
   },
   {
+    title: 'Norskprøve',
+    text: 'Übungsprüfungen für A2, B1 und B2 im Stil der offiziellen Norwegischprüfung – Lesen, Hören, Schreiben und Sprechen.',
+    targets: [link('/norskprove'), MORE],
+  },
+  {
     title: 'Fortschritt',
     text: 'Hier siehst du, was du schon kannst – und im Fehlerjournal, woran du noch arbeiten solltest.',
     targets: [link('/fortschritt'), MORE],

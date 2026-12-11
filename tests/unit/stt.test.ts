@@ -285,9 +285,14 @@ describe('iPhone: keyboard dictation instead of the app microphone (0.16.6)', ()
     assert.ok(stt.keyboardDictation());
   });
 
-  it('PC and Android keep the app microphone', () => {
+  it('Android uses the keyboard dictation like the iPhone (0.25.0), the PC keeps the app microphone', () => {
     setDevice('Mozilla/5.0 (Linux; Android 15) Chrome/140.0 Mobile');
-    assert.ok(!stt.keyboardDictation());
+    assert.ok(stt.isAndroid());
+    assert.ok(stt.keyboardDictation());
+    assert.ok(!stt.isAppleMobile(), 'no iPhone workaround on Android');
+    stt.setAppleMicMode('app');
+    assert.ok(!stt.keyboardDictation(), 'app microphone selectable on Android too');
+    stt.setAppleMicMode('dictation');
     setDevice('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0');
     assert.ok(!stt.keyboardDictation());
   });

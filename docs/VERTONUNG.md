@@ -55,3 +55,19 @@ with the transcript):
 `npm run vertonen` writes the jobs, `scripts/cosy_render.py` renders them on the graphics card (about 0.45 s per
 second of speech on an RTX 5070 Ti), the script converts to MP3 (48 kbit/s, lamejs) and writes `index.json`.
 A recording whose length does not fit the text is rendered again up to three times and reported as „AUFFAELLIG“.
+
+## Recordings outside Git (since 0.25.0)
+
+`public/app-audio/` is no longer in Git (`.gitignore`) – the recordings would make every content change grow the history
+by megabytes. Instead they live in a GitHub release (prerelease, tag `audio-<hash of index.json>`):
+
+```bash
+npm run vertonen            # render new/changed texts
+npm run vertonen -- --check # all lengths plausible?
+npm run audio:paket         # app-audio.tar.gz + audio-release.json (tag, SHA-256, size) – commit audio-release.json
+npm run audio:hochladen     # creates the release and uploads the package (GitHub login via Git Credential Manager)
+npm run audio:holen         # downloads the package named in audio-release.json, checks SHA-256, extracts it
+```
+
+The Pages workflow runs `npm run audio:holen` before the build. Order when publishing: upload the package first,
+then push – otherwise the Pages build does not find it. Older recordings are still in the existing Git history.

@@ -10,7 +10,7 @@ import { t } from '../i18n/index.ts';
 const OPTIONS = [5, 15, 30, 60, 90];
 
 export interface StartOptions {
-  mode?: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice';
+  mode?: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
   lessonId?: string;
   grammarTopicId?: string;
   practiceId?: string;

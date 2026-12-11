@@ -48,6 +48,7 @@ import { masteryLabel } from '../domain/mastery.ts';
 import { MAX_TTS_CHARS, sendAudio, type TtsService } from './tts.ts';
 import { answerPlacementTest, applyPlacementTest, cancelPlacementTest, placementOverview, startPlacementTest, undoPlacement } from './services/placement.ts';
 import { DAILY_GOAL_OPTIONS } from '../domain/streak.ts';
+import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../domain/exam.ts';
 import { IMPORT_MAX_CHARS, parseVocabularyCsv, sameWord } from '../domain/csv-import.ts';
 
 const requestId = z.string().min(8).max(80);
@@ -325,7 +326,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const b = await body(
       z.object({
         minutes,
-        mode: z.enum(['mixed', 'reviews', 'lesson', 'grammar', 'practice']).default('mixed'),
+        mode: z.enum(['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes']).default('mixed'),
         lessonId: z.string().max(40).optional(),
         grammarTopicId: z.string().max(60).optional(),
         practiceId: z.string().max(60).optional(),
@@ -607,6 +608,31 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   // ───────────── Listening, speaking, reading (H-01, S-01/S-02, L-01) ─────────────
   r.get('/api/listening', ({ user }) => ({ items: listeningOverview(db, user.id) }));
   r.get('/api/speaking', ({ user }) => speakingOverview(db, user.id));
+  // ───────────── Norskprøve training and stories (0.25.0, domain/exam.ts) ─────────────
+  r.get('/api/norskprove', () => ({ levels: examOverview() }));
+  r.get('/api/norskprove/:level', ({ params }) => {
+    const e = publicExam(params.level as string);
+    if (!e) throw new HttpError(404, 'Diese Übungsprüfung gibt es nicht.', 'not_found');
+    return e;
+  });
+  r.post('/api/norskprove/writing/:id/model', ({ params }) => {
+    const model = writingModel(params.id as string);
+    if (model === null) throw new HttpError(404, 'Diese Schreibaufgabe gibt es nicht.', 'not_found');
+    return { model };
+  });
+  r.get('/api/stories', () => ({ stories: publicStories() }));
+  r.get('/api/stories/:id', ({ params }) => {
+    const s = publicStory(params.id as string);
+    if (!s) throw new HttpError(404, 'Diese Geschichte gibt es nicht.', 'not_found');
+    return s;
+  });
+  r.post('/api/questions/:id/check', async ({ params, body }) => {
+    const b = await body(z.object({ answer: z.number().int().min(0).max(9) }));
+    const r2 = checkQuestion(params.id as string, b.answer);
+    if (!r2) throw new HttpError(404, 'Diese Frage gibt es nicht.', 'not_found');
+    return r2;
+  });
+
   r.get('/api/reading', ({ user }) => readingOverview(db, user.id));
   r.get('/api/reading/lookup', ({ user, query }) => {
     const w = (query.get('w') ?? '').trim().slice(0, 60);

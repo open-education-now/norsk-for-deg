@@ -4612,6 +4612,241 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Antwort | Hvordan foregår opplæringen de første ukene? | Wie läuft die Einarbeitung in den ersten Wochen ab? |
 | Antwort | Får nye ansatte en fadder eller mentor? | Bekommen neue Mitarbeiter einen Paten oder Mentor? |
 
+## Norskprøve-Training
+
+- [ ] Texte, Fragen, Antwortoptionen und Mustertexte geprüft
+
+### A2
+
+**Oppslag i oppgangen**
+
+Hei alle sammen! Vi skal male trappeoppgangen neste uke, fra mandag til onsdag. Vær så snill å ikke sette sko, sykler eller barnevogner i gangen disse dagene. Malingen lukter litt, så det er lurt å holde døra til leiligheten lukket. Har du spørsmål, kan du ringe vaktmesteren, Ole, på telefon 412 33 908. Hilsen styret
+
+- Hva skal skje neste uke? → **Trappeoppgangen skal males.** / Heisen skal repareres. / Det blir fest i gården. / Vaktmesteren skal flytte.
+- Hva skal beboerne gjøre? → Male sin egen dør. / **Ikke ha ting i gangen.** / Ringe styret hver dag. / Åpne vinduene i leiligheten.
+- Hvorfor bør man holde døra lukket? → Fordi det er kaldt. / Fordi barna sover. / **Fordi malingen lukter.** / Fordi det kommer tyver.
+
+**En melding fra Lise**
+
+Hei Karin! Takk for sist! Jeg lurer på om du vil være med på kino på lørdag. Filmen begynner klokka 19.30, men vi kan spise pizza først, kanskje klokka 18? Jeg har allerede kjøpt én billett, men det er mange ledige plasser. Si fra innen torsdag, så kjøper jeg billett til deg også. Klem fra Lise
+
+- Hva vil Lise? → Låne penger av Karin. / **Gå på kino med Karin.** / Lage pizza hjemme. / Selge en billett.
+- Når foreslår Lise at de spiser? → **Klokka 18.** / Klokka 19.30. / På torsdag. / Etter filmen.
+- Hva må Karin gjøre før torsdag? → Kjøpe billett selv. / Ringe kinoen. / **Svare Lise.** / Bestille bord.
+
+**Åpningstider på biblioteket**
+
+Biblioteket i Storgata er åpent mandag til fredag fra klokka 10 til 19, og på lørdag fra 10 til 15. På søndag er det stengt. I sommerferien, fra 1. juli til 10. august, stenger vi klokka 16 alle hverdager. Du kan låne bøker, filmer og spill gratis med lånekort. Lånekort får du i skranken. Husk å ta med legitimasjon.
+
+- Når er biblioteket stengt? → På lørdag. / **På søndag.** / På mandag. / Hver kveld etter 15.
+- Hva skjer i sommerferien? → Biblioteket er stengt hele tiden. / Biblioteket åpner klokka 16. / **Biblioteket stenger tidligere.** / Det koster penger å låne.
+- Hva trenger du for å få lånekort? → **Legitimasjon.** / Penger. / En bok. / Et brev fra jobben.
+
+**På legekontoret**
+
+Hanne: Hei, jeg vil gjerne bestille time hos legen. Per: Ja, hva gjelder det? Hanne: Jeg har hatt vondt i halsen i en uke. Per: Vi har en ledig time på tirsdag klokka ti. Passer det? Hanne: Nei, da er jeg på jobb. Har dere noe på ettermiddagen? Per: Ja, onsdag klokka halv fire. Hanne: Det passer fint. Tusen takk!
+
+- Hvorfor vil Hanne til legen? → Hun har vondt i magen. / **Hun har vondt i halsen.** / Hun trenger en attest. / Hun har brukket armen.
+- Når får Hanne time? → Tirsdag klokka ti. / **Onsdag klokka halv fire.** / Onsdag klokka ti. / Tirsdag klokka halv fire.
+
+**Melding på toget**
+
+Neste stasjon er Drammen. På grunn av sporarbeid er toget cirka femten minutter forsinket. Passasjerer som skal videre til Kongsberg, må bytte til buss i Drammen. Bussen går fra plassen foran stasjonen. Vi beklager forsinkelsen.
+
+- Hvorfor er toget forsinket? → Det er snø på sporet. / **Det er sporarbeid.** / Toget er fullt. / Det er for få konduktører.
+- Hva må passasjerer til Kongsberg gjøre? → Bli sittende på toget. / Ta neste tog. / **Bytte til buss i Drammen.** / Kjøpe ny billett.
+
+**I butikken**
+
+Ola: Unnskyld, har dere denne jakka i størrelse large? Kari: Et øyeblikk, jeg skal sjekke. Nei, dessverre, vi har bare medium og small. Ola: Så synd. Kan dere bestille den? Kari: Ja, den kommer om tre dager. Vil du betale nå eller når du henter den? Ola: Jeg betaler når jeg henter den.
+
+- Hva er problemet? → Jakka er for dyr. / **Butikken har ikke riktig størrelse.** / Jakka har feil farge. / Butikken er stengt.
+- Når betaler Ola? → Nå med en gang. / Om en uke. / **Når han henter jakka.** / Han betaler ikke.
+
+**Schreiben:** Du kan ikke komme på jobb i dag fordi du er syk. Skriv en melding til sjefen din. Fortell hvorfor du ikke kommer, når du tror du er tilbake, og hva kollegene må gjøre i dag.
+
+Mustertext: Hei Anne! Jeg er dessverre syk i dag og har feber, så jeg kan ikke komme på jobb. Jeg tror jeg er tilbake på torsdag. Kan noen sende rapporten til kunden i dag? Den ligger i mappen min. Ring meg gjerne hvis det er noe. Hilsen Ahmed
+
+**Schreiben:** Du har nettopp flyttet til en ny by. Skriv en e-post til en venn. Fortell om leiligheten din, om byen og hva du gjør i fritiden.
+
+Mustertext: Hei Jonas! Nå bor jeg i Trondheim. Leiligheten min er liten, men lys og fin, og den har en balkong med utsikt over fjorden. Byen er ikke så stor, og jeg sykler til jobben hver dag. I fritiden går jeg på tur i marka, og på onsdager trener jeg håndball. Det er mange hyggelige folk her. Når kommer du på besøk? Hilsen Sara
+
+**Sprechen:** Fortell om deg selv: Hvor kommer du fra, hvor bor du, og hva gjør du til daglig? – Jeg kommer fra … / Nå bor jeg i … / Til daglig jobber jeg som … / I fritiden liker jeg å …
+
+**Sprechen:** Beskriv en vanlig dag for deg. Hva gjør du om morgenen, om ettermiddagen og om kvelden? – Først står jeg opp klokka … / Så spiser jeg frokost og … / Etterpå … / Om kvelden pleier jeg å …
+
+### B1
+
+**Ny ordning for avfall**
+
+Fra 1. mars får alle husstander i kommunen en ny beholder for matavfall. Matavfallet blir brukt til å lage biogass, som driver kommunens busser. Beholderen blir tømt hver uke, mens restavfallet bare blir hentet annenhver uke. Poser til matavfall er gratis og kan hentes på biblioteket eller på servicetorget. Kommunen minner om at plast og papir fortsatt skal sorteres som før. De som ikke sorterer riktig, kan få et varsel. Hvis feilen gjentar seg, kan avfallet bli stående igjen.
+
+- Hva blir matavfallet brukt til? → Til å gjødsle parker. / **Til å lage drivstoff til busser.** / Til å varme opp skoler. / Det blir kastet sammen med restavfallet.
+- Hvor ofte blir restavfallet hentet etter 1. mars? → Hver dag. / Hver uke. / **Annenhver uke.** / En gang i måneden.
+- Hva kan skje hvis man sorterer feil flere ganger? → Man får gratis poser. / **Avfallet blir ikke hentet.** / Man må flytte. / Man må betale for bussen.
+
+**Stillingsannonse**
+
+Kafé Fjordlys søker servitør i 60 prosent stilling fra august. Vi er en travel kafé midt i sentrum med mange turister om sommeren. Arbeidstiden er hovedsakelig ettermiddag og kveld, og annenhver helg. Vi ønsker oss en person som er serviceinnstilt, liker å jobbe i team og snakker godt norsk og engelsk. Erfaring fra restaurant er en fordel, men ikke et krav – vi gir opplæring. Søknad med CV sendes innen 15. juni til daglig leder Marit Hansen.
+
+- Hva slags stilling er det? → En fast heltidsstilling. / **En deltidsstilling.** / En sommerjobb i juni. / En lederstilling.
+- Hva er riktig om erfaring? → Man må ha jobbet i restaurant før. / **Erfaring er ønsket, men ikke nødvendig.** / Man må ha utdanning som kokk. / Erfaring er ikke viktig i det hele tatt.
+- Når jobber man vanligvis? → Bare om morgenen. / Mandag til fredag fra 8 til 16. / **Ettermiddag, kveld og noen helger.** / Bare i helgene.
+
+**Leserinnlegg: Mer lys i parken**
+
+Jeg går ofte gjennom Bjølsenparken når jeg kommer hjem fra jobb. Om vinteren er det helt mørkt der allerede klokka fire. Mange, både unge og eldre, sier at de føler seg utrygge, og flere velger derfor en lengre vei rundt parken. Kommunen har lovet bedre belysning i flere år, men ingenting har skjedd. Det koster ikke mye å sette opp noen lyktestolper, og det ville gjort hverdagen tryggere for mange. Jeg håper politikerne tar dette på alvor før neste vinter. Ingrid Solheim
+
+- Hva er Ingrids hovedpoeng? → Parken bør stenges om vinteren. / **Parken trenger bedre lys.** / Det er for mange folk i parken. / Kommunen bruker for mye penger.
+- Hvorfor går noen en lengre vei? → Fordi parken er stengt. / **Fordi de føler seg utrygge.** / Fordi veien er finere. / Fordi de vil trene.
+- Hva mener Ingrid om kostnaden? → Det blir veldig dyrt. / **Det koster ikke så mye.** / Beboerne må betale. / Hun vet ikke.
+
+**Samtale med sjefen**
+
+Silje: Har du tid et øyeblikk? Jeg lurte på om jeg kan få fri neste fredag. Knut: Neste fredag? Da har vi jo møte med kunden fra Bergen. Silje: Ja, jeg vet det. Men søsteren min gifter seg, og bryllupet er i Tromsø. Knut: Det forstår jeg. Kan du forberede presentasjonen på torsdag, så kan Erik ta møtet? Silje: Ja, det kan jeg gjøre. Jeg sender den til Erik torsdag ettermiddag. Knut: Flott. Da får du fri. Og gratulerer til søsteren din!
+
+- Hvorfor vil Silje ha fri? → Hun skal på ferie. / **Søsteren hennes skal gifte seg.** / Hun er syk. / Hun skal flytte til Tromsø.
+- Hva blir løsningen? → Møtet blir avlyst. / Silje tar møtet på telefon. / **Erik tar møtet, og Silje forbereder presentasjonen.** / Knut tar møtet alene.
+- Når sender Silje presentasjonen? → Fredag morgen. / **Torsdag ettermiddag.** / Etter bryllupet. / Med en gang.
+
+**Værmelding**
+
+I morgen blir det skiftende vær på Østlandet. Det blir sol om morgenen, men utover dagen kommer det skyer og regnbyger fra vest. Temperaturen ligger mellom åtte og tolv grader. I fjellet kan regnet gå over i sludd, og det blåser kuling. Vi anbefaler ikke lange fjellturer i morgen. Til helgen blir det tørrere og mildere.
+
+- Hvordan blir været i morgen? → Sol hele dagen. / **Sol først, så skyer og regn.** / Snø over hele Østlandet. / Tåke og vindstille.
+- Hva anbefaler meteorologen? → Å bade i sjøen. / **Å ikke gå lange turer i fjellet.** / Å bli hjemme hele helgen. / Å kjøre forsiktig i snøen.
+
+**På NAV-kontoret**
+
+Anders: Hei, jeg mistet jobben forrige uke og lurer på hva jeg må gjøre nå. Mette: Det første du må gjøre, er å registrere deg som arbeidssøker på nettsidene våre. Anders: Kan jeg få dagpenger? Mette: Det kommer an på hvor mye du har tjent det siste året. Du må sende en søknad, og så får du svar etter noen uker. Anders: Må jeg sende noe hver måned? Mette: Ja, du må sende et meldekort annenhver uke. Ellers stopper utbetalingen.
+
+- Hva må Anders gjøre først? → Sende meldekort. / **Registrere seg som arbeidssøker.** / Ringe den gamle sjefen. / Søke om ny jobb hos NAV.
+- Hva skjer hvis han ikke sender meldekort? → Han får mer penger. / Han må komme på kontoret. / **Utbetalingen stopper.** / Ingenting.
+
+**Schreiben:** Du har bestilt en sofa på nett. Den kom to uker for sent, og den har en flekk. Skriv en klage til butikken. Fortell hva som har skjedd, hvordan du opplevde det, og hva du ønsker at butikken skal gjøre.
+
+Mustertext: Til kundeservice Jeg bestilte en grå sofa (varenummer 4471) i nettbutikken deres 3. mai. Dere lovet levering innen ti dager, men sofaen kom først 31. mai. Jeg måtte ta fri fra jobben to ganger fordi leveringen ble utsatt. Da jeg pakket ut sofaen, så jeg at den har en stor flekk på det ene setet. Jeg er veldig skuffet, siden sofaen var en gave til meg selv etter flyttingen. Jeg ønsker at dere bytter sofaen så snart som mulig, eller at jeg får et prisavslag på 30 prosent. Jeg legger ved bilder av flekken. Med vennlig hilsen Nadia Rahimi
+
+**Schreiben:** Mange mener at barn bruker for mye tid foran skjermen. Hva mener du? Skriv en tekst der du forteller om dine erfaringer og gir argumenter for din mening.
+
+Mustertext: Jeg mener at mange barn bruker for mye tid foran skjermen, men at skjermen også kan være nyttig. Mine egne barn er åtte og tolv år gamle. De spiller gjerne spill på nettbrettet etter skolen, og det er ikke alltid lett å få dem ut. For det første er det viktig at barn beveger seg, og det gjør de lite foran en skjerm. For det andre sover de dårligere hvis de ser på skjerm sent om kvelden. Samtidig lærer barn mye på nettet. Datteren min har for eksempel lært mye engelsk gjennom videoer og spill. Alt i alt tror jeg at foreldre bør sette klare grenser, for eksempel ingen skjerm etter klokka åtte, men at skjermen ikke trenger å være forbudt.
+
+**Sprechen:** Fortell om en reise du husker godt. Hvor dro du, hva opplevde du, og hvorfor husker du den? – For noen år siden reiste jeg til … / Det jeg husker best, er … / Det var spesielt fordi … / Hvis jeg kunne, ville jeg …
+
+**Sprechen:** Er det bedre å bo i en stor by eller på et lite sted? Si hva du mener, og begrunn svaret. – Etter min mening … / En fordel med … er at … / På den andre siden … / Derfor foretrekker jeg …
+
+### B2
+
+**Firedagersuke – en løsning for framtiden?**
+
+Flere norske bedrifter har de siste årene testet en arbeidsuke på fire dager med samme lønn. Erfaringene er blandet. Et regnskapsbyrå i Stavanger forteller at de ansatte er mindre syke og mer effektive, og at kundene ikke har merket noen forskjell. Samtidig peker kritikere på at modellen passer dårlig for yrker der noen må være til stede hele tiden, som i helsevesenet og i barnehager. Forskere understreker at det er for tidlig å trekke bastante konklusjoner. Mange forsøk har vart under ett år, og bedriftene som melder seg på, er ofte allerede godt organisert. Det kan dermed være vanskelig å vite om resultatene gjelder for arbeidslivet generelt.
+
+- Hva er riktig om erfaringene med firedagersuke? → De er bare positive. / De er bare negative. / **De er både positive og negative.** / Ingen bedrifter har prøvd det.
+- Hvorfor mener kritikere at modellen ikke passer overalt? → Fordi lønnen blir lavere. / **Fordi noen yrker krever at folk er til stede hele tiden.** / Fordi kundene klager. / Fordi de ansatte blir syke.
+- Hva sier forskerne om resultatene? → De viser at modellen bør innføres overalt. / **De er kanskje ikke representative for hele arbeidslivet.** / De er helt sikre. / Forsøkene har vart for lenge.
+
+**Dugnad – en norsk tradisjon under press**
+
+Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig del av norsk kultur. I borettslag rakes løv og males benker, og i idrettslag selger foreldre vafler og kjører barn til kamper. Likevel melder mange foreninger om at det blir stadig vanskeligere å få folk til å stille opp. En forklaring kan være at hverdagen har blitt mer travel, med lange arbeidsdager og mange aktiviteter. En annen er at flere velger å betale seg ut av dugnaden, for eksempel ved å kjøpe seg fri fra loddsalg. Noen foreninger har derfor begynt å gjøre dugnaden kortere og mer sosial, med mat og musikk, i håp om at flere vil delta.
+
+- Hva er dugnad? → Betalt arbeid i helgene. / **Frivillig arbeid uten lønn for fellesskapet.** / En type idrett. / Et møte i borettslaget.
+- Hvilken forklaring gir teksten på at færre deltar? → Folk har fått mer fritid. / **Hverdagen er blitt mer travel.** / Dugnad er blitt forbudt. / Foreningene betaler for lite.
+- Hva gjør noen foreninger for å få flere med? → **De gjør dugnaden kortere og mer sosial.** / De gir bøter til dem som ikke kommer. / De slutter med dugnad. / De betaler lønn.
+
+**Brev til redaktøren: Bilfritt sentrum**
+
+Byrådet foreslår å stenge hele sentrum for privatbiler fra neste år. Som butikkeier i Kirkegata er jeg bekymret. Mange av kundene mine er eldre og kommer fra bygdene rundt byen, der kollektivtilbudet er dårlig. Hvis de ikke kan parkere i nærheten, frykter jeg at de heller handler på kjøpesenteret utenfor byen. Jeg er ikke imot et grønnere sentrum. Men før man stenger, må det komme flere bussavganger og gode parkeringsplasser ved bygrensen. Ellers risikerer vi et sentrum som er bilfritt, men også folketomt. Tor Eriksen, Lillehammer
+
+- Hva er Tors holdning til forslaget? → Han støtter det uten forbehold. / Han er helt imot et grønnere sentrum. / **Han er bekymret og vil ha tiltak først.** / Han bryr seg ikke.
+- Hva frykter Tor? → **At kundene handler andre steder.** / At det blir for mange syklister. / At butikken hans må flytte til bygda. / At bussene blir for dyre.
+- Hva betyr «bilfritt, men også folketomt»? → Det blir mange folk og ingen biler. / **Det blir verken biler eller folk.** / Det blir flere biler. / Folk bor ikke lenger i sentrum.
+
+**Radiointervju om språklæring**
+
+Hilde: Mange voksne innvandrere sier at det er vanskelig å lære norsk. Hvorfor er det slik? Martin: Det handler ikke bare om språket. Mange har lite tid, de jobber mye, og de har få muligheter til å snakke norsk i hverdagen. Hilde: Hva kan arbeidsgivere gjøre? Martin: De kan for eksempel la ansatte bruke en time i uka av arbeidstiden på språkopplæring. Våre undersøkelser viser at det lønner seg, fordi misforståelser og feil blir færre. Hilde: Og hva med nordmenn flest? Martin: Vi bytter ofte til engelsk for raskt. Det er godt ment, men det tar fra folk muligheten til å øve.
+
+- Hva er ifølge forskeren en viktig grunn til at det er vanskelig å lære norsk? → Norsk grammatikk er umulig. / **Mange har lite tid og få muligheter til å snakke norsk.** / Kursene er for dyre. / Det finnes for få lærebøker.
+- Hva viser undersøkelsene om språkopplæring på jobben? → Det koster bedriftene for mye. / **Det fører til færre feil og misforståelser.** / De ansatte liker det ikke. / Det har ingen effekt.
+- Hva kritiserer forskeren nordmenn for? → At de snakker for fort. / **At de bytter til engelsk for raskt.** / At de bruker dialekt. / At de ikke vil hjelpe.
+
+**Diskusjon i borettslaget**
+
+Ingrid: Jeg synes vi bør installere ladestasjoner for elbiler i garasjen. Halvparten av oss har jo elbil nå. Lars: Ideen er god, men hvem skal betale? Jeg har ikke bil i det hele tatt, og jeg vil ikke at husleia skal øke. Ingrid: Det kan vi løse ved at de som bruker laderne, betaler for strømmen og en del av installasjonen. Lars: Da er jeg mer positiv. Men vi bør få et pristilbud før vi bestemmer oss.
+
+- Hvorfor er Lars skeptisk først? → Han liker ikke elbiler. / **Han er redd for at husleia skal øke.** / Garasjen er for liten. / Han synes strømmen er for dyr.
+- Hva blir de enige om til slutt? → Å installere med en gang. / Å droppe forslaget. / **Å hente inn et pristilbud først.** / Å selge garasjen.
+
+**Nyheter**
+
+Antallet turister som besøker Lofoten om vinteren, er nesten doblet på fem år. Mange kommer for å se nordlyset. Reiselivet ønsker veksten velkommen, men lokalbefolkningen er delt. Flere klager over parkerte bobiler langs veiene og søppel i naturen. Kommunen vurderer nå å innføre en turistavgift, som skal brukes til toaletter, parkeringsplasser og renhold.
+
+- Hvorfor kommer flere turister om vinteren? → For å gå på ski. / **For å se nordlyset.** / For å fiske. / For å feire jul.
+- Hva skal en eventuell turistavgift brukes til? → Til å bygge hoteller. / **Til toaletter, parkering og renhold.** / Til lavere skatt for innbyggerne. / Til reklame for Lofoten.
+
+**Schreiben:** Kommunen vil legge ned den lokale barneskolen og flytte elevene til en større skole i nabobygda. Skriv et leserinnlegg til lokalavisa der du argumenterer for eller mot forslaget.
+
+Mustertext: Behold skolen i bygda vår! Kommunen foreslår å legge ned Nordby skole og flytte elevene til Sørvik. Jeg mener dette er en dårlig løsning, både for barna og for bygda. For det første vil mange barn få over en time på bussen hver dag. Det er tid de heller burde bruke på lek, lekser og søvn. Dessuten blir det vanskeligere for barna å treffe venner etter skolen når de bor langt fra hverandre. For det andre er skolen mer enn et sted for undervisning. Skolens gymsal brukes av idrettslaget, og foreldremøtene er ofte det eneste stedet der naboer møtes. Uten skolen mister bygda et viktig samlingspunkt. Kommunen argumenterer med at en større skole gir et bedre faglig tilbud. Men undersøkelser viser at elevene på små skoler klarer seg minst like godt, fordi lærerne kjenner hver enkelt elev. Derfor ber jeg politikerne om å tenke langsiktig. Hvis skolen forsvinner, flytter småbarnsfamiliene også. Behold skolen – og behold livet i bygda! Linn Berg, Nordby
+
+**Schreiben:** Du har vært med på en språkkafé i ett år og skal skrive en kort rapport til frivilligsentralen. Beskriv hva som har fungert bra, hva som kan bli bedre, og kom med forslag til neste år.
+
+Mustertext: Rapport fra språkkafeen 2026 Språkkafeen har vært holdt hver tirsdag på biblioteket, med i gjennomsnitt femten deltakere. Formålet er å gi innvandrere en uformell arena for å snakke norsk. Det som har fungert best, er de faste frivillige. Deltakerne sier at det er lettere å snakke når de kjenner samtalepartneren. Temakveldene, for eksempel om jul og om jobbsøking, har også vært populære. Et problem har vært at det noen ganger har kommet for få frivillige. Da har gruppene blitt for store, og de mest stille deltakerne har snakket lite. I tillegg har rommet vært for lite i vinterhalvåret. Til neste år foreslår vi derfor å rekruttere flere frivillige gjennom studentorganisasjonene og å dele deltakerne inn i grupper på maks fire personer. Vi foreslår også å be om et større rom på biblioteket. Vi takker alle som har bidratt, og ser fram til et nytt år.
+
+**Sprechen:** Mange mener at hjemmekontor er framtiden. Diskuter fordeler og ulemper, og si hva du selv foretrekker. – Det er flere sider ved denne saken. / På den ene siden … på den andre siden … / Det avhenger av … / Personlig foretrekker jeg …, fordi …
+
+**Sprechen:** Hva kan gjøres for at nye innbyggere skal føle seg velkomne i lokalsamfunnet? Kom med konkrete forslag. – Et godt tiltak kunne vært … / Etter min erfaring … / Det viktigste er kanskje … / Hvis kommunen …, ville flere …
+
+## Geschichten ab B1
+
+- [ ] Texte und Fragen geprüft
+
+### B1: Den første vinteren
+
+Da Amira flyttet til Tromsø i oktober, hadde hun aldri sett snø. Hun hadde hørt om mørketiden, men hun trodde ikke at det ville være så vanskelig. I desember stod hun opp i mørket og gikk hjem fra jobb i mørket. Hun ble trøtt og lei seg, og hun savnet sola hjemme. En dag spurte kollegaen hennes, Tone, om hun ville bli med på ski. «Jeg kan ikke gå på ski», sa Amira. «Det er ikke farlig», svarte Tone. «Vi går i lysløypa, og jeg lærer deg.» Den første turen var ikke lett. Amira falt mange ganger, og hun ble våt og kald. Men da de stod på toppen av bakken, begynte himmelen plutselig å lyse grønt. Det var nordlyset. Etter det gikk Amira på ski to ganger i uka. Hun kjøpte en lampe som ligner på dagslys, og hun begynte å invitere venner hjem på middag. Da sola kom tilbake i januar, stod hele byen ute og så på den. Amira også.
+
+- Hvordan opplevde Amira mørketiden først? → Hun syntes den var koselig. / **Hun ble trøtt og lei seg.** / Hun merket ingen forskjell. / Hun flyttet hjem igjen.
+- Hva skjedde på den første skituren? → Amira gikk veldig fort. / **De så nordlyset.** / Tone ble skadet. / Det var helt lyst ute.
+- Hva gjorde Amira for å få det bedre? → Hun sluttet på jobben. / **Hun gikk på ski, kjøpte en lampe og inviterte venner.** / Hun reiste til Syden. / Hun sov mer om dagen.
+
+### B1: Nabokrangelen
+
+Jon og fru Pedersen hadde vært naboer i tolv år, men de hadde nesten aldri snakket sammen. Mellom hagene deres stod et stort epletre, og hver høst falt eplene ned på Jons plen. En dag ble Jon sint. Han skrev et brev og la det i postkassen til fru Pedersen: «Treet ditt ødelegger plenen min. Kan du felle det?» Dagen etter ringte det på døra. Det var fru Pedersen, med en kurv full av epler. «Mannen min plantet det treet da vi giftet oss», sa hun. «Han døde for to år siden. Jeg klarer ikke å felle det.» Jon visste ikke hva han skulle si. Han hadde ikke visst at hun var alene. «Hva om jeg plukker eplene før de faller?» sa han til slutt. «Så kan vi lage eplemost sammen.» Den høsten laget de tretti flasker eplemost. Noen ga de bort til de andre naboene, og de inviterte alle til grillfest i oktober. Nå snakker hele gata sammen.
+
+- Hvorfor ble Jon sint? → Fru Pedersen spilte høy musikk. / **Eplene falt ned på plenen hans.** / Treet tok lyset fra huset. / Fru Pedersen parkerte feil.
+- Hvorfor ville ikke fru Pedersen felle treet? → Det var for dyrt. / **Mannen hennes hadde plantet det.** / Hun liker å lage syltetøy. / Kommunen hadde forbudt det.
+- Hvordan løste de problemet? → Jon flyttet. / De felte treet sammen. / **Jon plukket eplene, og de laget most sammen.** / De bygde et høyt gjerde.
+
+### B2: Intervjuet
+
+Samir hadde forberedt seg i flere uker. Han hadde lest alt han fant om firmaet, øvd på typiske spørsmål foran speilet og kjøpt en ny skjorte. Stillingen som ingeniør i Bergen var akkurat det han hadde drømt om siden han kom til Norge. Likevel gikk alt galt den morgenen. Toget ble innstilt, og bussen han tok i stedet, satt fast i kø. Han kom tjue minutter for sent, svett og andpusten. Intervjuet ble ledet av en kvinne i femtiårene, som presenterte seg som Ragnhild. Samir beklaget seg flere ganger, men hun bare smilte. «Hvordan løste du problemet da toget ble innstilt?» spurte hun. Samir fortalte ærlig om bussen, om køen og om at han hadde ringt resepsjonen for å si fra. Han hadde også brukt ventetiden til å lese gjennom tegningene han hadde fått tilsendt. «Det er akkurat sånne situasjoner du kommer til å havne i hos oss», sa Ragnhild. «Prosjekter blir sjelden som planlagt. Det viktigste er hvordan man håndterer det.» To dager senere fikk Samir en telefon. Han hadde fått jobben.
+
+- Hvorfor kom Samir for sent? → Han forsov seg. / **Toget ble innstilt, og bussen satt fast i kø.** / Han gikk feil vei. / Intervjuet ble flyttet.
+- Hva ble Ragnhild mest interessert i? → Skjorta hans. / **Hvordan han håndterte problemet.** / Hvor han kom fra. / Karakterene hans.
+- Hva er budskapet i historien? → Man må alltid være presis. / **Det viktigste er hvordan man møter uventede problemer.** / Man bør ikke ta tog i Bergen. / Forberedelse er unødvendig.
+
+### B2: Hytta
+
+Etter at moren døde, stod søsknene Eva, Henrik og Mari overfor et vanskelig valg: hva skulle de gjøre med hytta ved Mjøsa? Henrik, som bodde i Oslo og hadde tre barn, ville beholde den. «Det er der vi har alle minnene våre», sa han. Eva, som bodde i London, var mer praktisk. Hun brukte hytta nesten aldri, og hun syntes det var urettferdig å betale for vedlikehold av noe hun ikke brukte. Mari visste ikke hva hun mente. Hun var glad i hytta, men hun hadde dårlig råd. Diskusjonene ble stadig mer anspente. Gamle konflikter fra barndommen dukket opp igjen, og en kveld la Eva på i sinne midt i en telefonsamtale. Til slutt var det Mari som foreslo en løsning: Henrik kunne kjøpe Evas del, mens Mari beholdt sin og betalte for vedlikeholdet ved å leie ut hytta noen uker om sommeren. Eva skulle få komme dit når hun ville. Den første sommeren etter avtalen kom Eva hjem fra London. Hun ble i hytta i tre uker – lenger enn hun hadde vært der på tjue år.
+
+- Hvorfor ville Eva selge? → Hun trengte penger til et hus. / **Hun brukte hytta nesten aldri.** / Hun likte ikke Mjøsa. / Hun var uvenner med Mari.
+- Hva gjorde diskusjonene vanskelige? → **Gamle konflikter fra barndommen kom tilbake.** / Hytta var i dårlig stand. / Ingen ville ha hytta. / Advokaten krevde mye penger.
+- Hva viser slutten av historien? → At Eva angret på avtalen. / **At Eva fikk et nytt forhold til hytta.** / At hytta ble solgt. / At søsknene ikke snakker sammen lenger.
+
+### C1: Oversetteren
+
+I femten år hadde Leila arbeidet som tolk ved sykehuset, og hun hadde for lengst lært seg å holde sine egne følelser på avstand. Tolkens oppgave er å formidle, ikke å mene, hadde hun lært på kurset, og hun hadde fulgt denne regelen til punkt og prikke. Men samtalen den tirsdagen var annerledes. Den eldre mannen foran henne var fra den samme byen som hun selv, og dialekten hans vekket minner hun trodde var begravet. Da legen forklarte at behandlingen ikke lenger virket, nølte Leila et øyeblikk. Ordene var enkle å oversette, men hun visste at de i mannens kultur sjelden ble sagt så direkte. Hun valgte å oversette nøyaktig. Mannen satt lenge stille. Så takket han henne – ikke legen, men henne – for at hun ikke hadde pyntet på sannheten. På vei hjem tenkte Leila på hvor tynn grensen er mellom å formidle og å forme. Hvert ordvalg er et valg, selv når man tror man bare er et ekko. Kanskje, tenkte hun, er nøytralitet mindre et faktum enn en daglig beslutning.
+
+- Hvilken regel hadde Leila fulgt i arbeidet? → At hun skulle trøste pasientene. / **At tolken skal formidle, ikke mene.** / At hun skulle forkorte vanskelige beskjeder. / At hun bare skulle tolke for folk fra hjembyen.
+- Hvorfor nølte Leila? → Hun forstod ikke legen. / **Hun visste at slike beskjeder sjelden ble gitt så direkte i mannens kultur.** / Hun var syk selv. / Mannen snakket en dialekt hun ikke kjente.
+- Hva innser Leila på slutten? → At hun bør slutte som tolk. / **At nøytralitet er noe man må velge hver dag.** / At legen gjorde en feil. / At oversettelse er en enkel teknisk oppgave.
+
+### C1: Algoritmen
+
+Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgang til mer data enn han noen gang hadde sett: busspassasjerer, søknader om hjemmehjelp, besøk på biblioteket. Oppdraget var tilsynelatende enkelt – å finne ut hvor pengene ga minst effekt. Modellen hans pekte raskt på biblioteksfilialen i Nordbyen. Utlånstallene hadde falt jevnt i ti år, og kostnadene per lån var de høyeste i kommunen. Konklusjonen syntes åpenbar. Likevel valgte Jørgen å tilbringe en ettermiddag der før han leverte rapporten. Han fant ingen travel utlånsskranke, men en lesesal full av ungdom som gjorde lekser, eldre som fikk hjelp med digitale skjemaer, og en språkkafé der to av deltakerne nettopp hadde fått jobb. Ingenting av dette fantes i dataene, for ingenting av det ble registrert som utlån. Rapporten han leverte, var annerledes enn planlagt. Han anbefalte ikke å legge ned filialen, men å begynne å måle det som faktisk skjedde der. «Det vi ikke teller, risikerer vi å miste», skrev han. Politikerne var uenige om konklusjonen, men alle var enige om at spørsmålet var verdt å stille.
+
+- Hva viste modellen til Jørgen? → At filialen i Nordbyen var svært billig. / **At filialen i Nordbyen ga lite igjen for pengene.** / At bussene var for fulle. / At hjemmehjelpen burde legges ned.
+- Hvorfor stemte ikke dataene med virkeligheten? → Fordi tallene var feil skrevet inn. / **Fordi viktige aktiviteter ikke ble registrert som utlån.** / Fordi biblioteket hadde stengt. / Fordi Jørgen hadde brukt feil modell.
+- Hva betyr «Det vi ikke teller, risikerer vi å miste»? → Man bør slutte å måle ting. / **Verdier som ikke måles, kan lett bli oversett og forsvinne.** / Alle tall er upålitelige. / Biblioteket må telle bøkene oftere.
+
 ## Julekalender (Adventskalender)
 
 - [ ] Wörter, Sätze und Kulturhinweise geprüft

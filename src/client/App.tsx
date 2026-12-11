@@ -1,3 +1,5 @@
+import { NorskproveExamPage, NorskproveOverviewPage } from './pages/Norskprove.tsx';
+import { StoryPage } from './pages/Story.tsx';
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { configureServerTts } from './lib/tts.ts';
 import { ApiError, get, onUnauthorized, post, put } from './lib/api.ts';
@@ -57,6 +59,9 @@ const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/tutor', () => <TutorPage />],
   ['/tutor/:id', (p) => <TutorPage conversationId={p.id as string} />],
   ['/wortschatz', () => <VocabularyPage />],
+  ['/norskprove', () => <NorskproveOverviewPage />],
+  ['/norskprove/:level', (p) => <NorskproveExamPage level={p.level as string} />],
+  ['/lesen/geschichte/:id', (p) => <StoryPage id={p.id as string} />],
   ['/grammatik', () => <GrammarListPage />],
   ['/grammatik/:id', (p) => <GrammarTopicPage id={p.id as string} />],
   ['/hoeren', () => <ListeningPage />],

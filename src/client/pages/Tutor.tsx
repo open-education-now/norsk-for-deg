@@ -6,7 +6,7 @@ import { RichText } from '../components/RichText.tsx';
 import { plainText } from '../../domain/rich-text.ts';
 import { del, errorMessage, post, postStream, put } from '../lib/api.ts';
 import { takeHandoff } from '../lib/handoff.ts';
-import { isAppleMobile, type MicLanguage, micLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
+import { dictationDevice, micLanguage, type MicLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { getRate, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
 import { setVoiceMode, voiceMode } from '../lib/voice-mode.ts';
 import { DictationHint, SttConsent, SttUnavailable, useDictation, useVoice } from '../components/Speech.tsx';
@@ -213,7 +213,7 @@ function TutorMic({ onText, disabled, exercise = false, focusInput }: { onText: 
           />
         </div>
       ) : null}
-      {!dictation && isAppleMobile() ? (
+      {!dictation && dictationDevice() ? (
         <Button variant="ghost" size="sm" icon={LuKeyboard} onClick={() => setDictation('dictation')}>{tr("Lieber die Diktierfunktion der Tastatur nutzen")}</Button>
       ) : null}
       {error ? <p className="w-full text-sm text-danger">{error}</p> : null}

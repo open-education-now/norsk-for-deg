@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuKeyboard, LuMic, LuMicOff, LuPause, LuPlay, LuShieldCheck } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
-import { type AppleMicMode, isAppleMobile, keyboardDictation, recognize, setAppleMicMode, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
+import { type AppleMicMode, dictationDevice, isAndroid, keyboardDictation, recognize, setAppleMicMode, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { canSpeak, canSpeakLines, DEFAULT_RATE, hasNorwegianVoice, isPhoneApp, onVoicesChanged, releaseAudio, speak, speakLines, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import { dialogueSpeech } from '../../domain/dialogue.ts';
 import { Alert, Button, useAutoRead } from './ui.tsx';
@@ -146,13 +146,14 @@ export function useDictation(): [boolean, (mode: AppleMicMode) => void] {
     on,
     (mode) => {
       setAppleMicMode(mode);
-      setOn(mode === 'dictation' && isAppleMobile());
+      setOn(mode === 'dictation' && dictationDevice());
     },
   ];
 }
 
 /** Instructions for the keyboard dictation on the iPhone (Apple's dictation is not affected by the Safari bug). */
 export function DictationHint({ norwegian = true, confirm = true, onUseApp }: { norwegian?: boolean; /** mention the confirm button */ confirm?: boolean; onUseApp?: () => void }) {
+  if (isAndroid()) return <AndroidDictationHint norwegian={norwegian} confirm={confirm} onUseApp={onUseApp} />;
   return (
     <div className="rounded-xl border border-line bg-sage-soft/60 px-3 py-2 text-sm dark:border-night-line dark:bg-night-line/60">
       <p className="flex items-start gap-2">
@@ -165,6 +166,29 @@ export function DictationHint({ norwegian = true, confirm = true, onUseApp }: { 
           <li>{tr("Diktierfunktion einschalten: Einstellungen → Allgemein → Tastatur → „Diktierfunktion aktivieren“.")}</li>
           <li>{tr("Norwegische Tastatur hinzufügen: Einstellungen → Allgemein → Tastatur → Tastaturen → Tastatur hinzufügen → „Norwegisch (Bokmål)“.")}</li>
           <li>{tr("Warum nicht das Mikrofon der App? Auf dem iPhone erkennt Safari wegen eines Apple-Fehlers oft nur die erste Aufnahme. Die Diktierfunktion der Tastatur ist davon nicht betroffen.")}</li>
+        </ul>
+        {onUseApp ? (
+          <Button variant="ghost" size="sm" className="-ml-2 mt-1" icon={LuMic} onClick={onUseApp}>{tr("Trotzdem das Mikrofon der App versuchen")}</Button>
+        ) : null}
+      </details>
+    </div>
+  );
+}
+
+/** Instructions for the keyboard dictation on Android (0.25.0; Gboard and most other keyboards have a microphone key). */
+function AndroidDictationHint({ norwegian, confirm, onUseApp }: { norwegian: boolean; confirm: boolean; onUseApp?: () => void }) {
+  return (
+    <div className="rounded-xl border border-line bg-sage-soft/60 px-3 py-2 text-sm dark:border-night-line dark:bg-night-line/60">
+      <p className="flex items-start gap-2">
+        <LuKeyboard className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <span>{!confirm ? tr("So sprichst du auf dem Handy: Tippe ins Feld, wähle die norwegische Tastatur (Weltkugel oder Leertaste lange drücken) und tippe auf das Mikrofon der Tastatur.") : norwegian ? tr("So sprichst du auf dem Handy: Tippe ins Feld, wähle die norwegische Tastatur (Weltkugel oder Leertaste lange drücken) und tippe auf das Mikrofon der Tastatur. Sprich, dann bestätige mit dem Knopf darunter.") : tr("So sprichst du auf dem Handy: Tippe ins Feld und dann auf das Mikrofon der Tastatur. Sprich, dann tippe auf „Senden“.")}</span>
+      </p>
+      <details className="mt-1">
+        <summary className="cursor-pointer text-forest-soft dark:text-night-muted">{tr("Kein Mikrofon auf der Tastatur oder keine norwegische Tastatur?")}</summary>
+        <ul className="mt-1 list-disc space-y-1 pl-5">
+          <li>{tr("Spracheingabe einschalten (Gboard): Tastatur-Einstellungen (Zahnrad) → „Spracheingabe“ → einschalten.")}</li>
+          <li>{tr("Norwegisch hinzufügen (Gboard): Tastatur-Einstellungen → „Sprachen“ → „Tastatur hinzufügen“ → „Norwegisch (Bokmål)“. Bei anderen Tastaturen heißen die Menüs etwas anders.")}</li>
+          <li>{tr("Warum die Tastatur? Die Diktierfunktion der Tastatur braucht keine Mikrofon-Freigabe für die App und funktioniert auch in der Handy-App ohne https.")}</li>
         </ul>
         {onUseApp ? (
           <Button variant="ghost" size="sm" className="-ml-2 mt-1" icon={LuMic} onClick={onUseApp}>{tr("Trotzdem das Mikrofon der App versuchen")}</Button>
@@ -214,7 +238,7 @@ export function MicButton({ onResult, onInterim, disabled, label = 'Sprechen', o
         {listening ? tr("Zuhören … (klicken zum Beenden)") : label}
       </Button>
       {error ? <p className="text-sm text-danger">{error}</p> : null}
-      {onUseDictation && isAppleMobile() ? (
+      {onUseDictation && dictationDevice() ? (
         <Button variant="ghost" size="sm" className="-ml-2" icon={LuKeyboard} onClick={onUseDictation}>{tr("Lieber die Diktierfunktion der Tastatur nutzen")}</Button>
       ) : null}
     </div>
