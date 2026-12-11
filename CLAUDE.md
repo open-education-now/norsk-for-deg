@@ -202,6 +202,9 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   voice distribution in `domain/prerender.ts`; client `loadPrerender`/`playFiles`/`usePrerender` in `lib/tts.ts`
   (speak/speakLines use recordings first); sw.js caches `audio/` in `norsk-audio-1` with range responses.
   **After content changes: run `npm run vertonen` and commit public/app-audio.**
+  0.24.0: recordings with CosyVoice 3 + cosy-norwegian (default engine; `scripts/cosy_render.py`, setup and licences in
+  `docs/VERTONUNG.md`, models in `tools/cosyvoice`, not in Git); six voices `cosy-frau-a…cosy-mann-c`, manifest `credits`
+  shown in the settings; `npm run vertonen -- --check` checks all lengths. Attribution CC BY-NC 4.0 must stay visible.
   0.23.3: flashcards (`ReviewStep` in Session.tsx): rating only after a correct typed answer; wrong/empty →
   „Wiederholen“ (same step, client only – card-back has no side effects) or „Weiter“ = rating 1.
   0.23.1: the phone app uses no device voices (`isPhoneApp()` in `browserTts`); buttons via `canSpeak`/`canSpeakLines`

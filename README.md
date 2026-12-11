@@ -17,7 +17,7 @@ see below). There are two variants:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Phone app](#phone-app-installable-without-ai).
 
-> **Status:** version 0.23.3 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
+> **Status:** version 0.24.0 – all areas usable, content from A0 to C1 (focus A0–A2; B1–C1 with fewer lessons).
 > Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What you can do with it
@@ -48,8 +48,9 @@ see below). There are two variants:
   calendar** (24 words with example and culture fact, can be added to the vocabulary) and seasonal greetings.
 - **Arrangeable overview:** „Übersicht anpassen“ moves the overview sections up or down and hides what is not needed
   (per device).
-- **Recordings in the phone app:** dialogues, listening texts, words and example sentences are voiced with Piper
-  (female and male voices, datasets CC0) and work offline – independent of the voices of the device.
+- **Recordings in the phone app:** dialogues, listening texts, words and example sentences are voiced with natural
+  Norwegian voices (CosyVoice 3 + „cosy-norwegian“, three female and three male voices) and work offline –
+  independent of the voices of the device. How they are made: [`docs/VERTONUNG.md`](docs/VERTONUNG.md).
 - **Error journal** that automatically feeds into the next plan.
 - **Statistics** only from real data (study time, accuracy, active/passive vocabulary, competence profile).
 - **AI tutor** – also as a sidebar in the study session (reveals the solution only after your answer); it knows
@@ -354,3 +355,8 @@ teaching, research, non-profit organisations). Selling it or using it commercial
 Third-party components keep their own licenses: npm dependencies (see `package.json` / `package-lock.json`),
 Piper (MIT) and the Piper voices (MIT / CC0, downloaded separately and not part of this repository),
 the NRK radio streams (property of NRK, only linked).
+
+**Recordings in `public/app-audio`:** created with CosyVoice 3 (Apache-2.0, FunAudioLLM) and the Norwegian fine-tune
+[cosy-norwegian](https://huggingface.co/AlexKjes/cosy-norwegian) by AlexKjes (**CC BY-NC 4.0** – non-commercial use
+only, with attribution); the voices are based on reference recordings from the NST corpus of the National Library of
+Norway (Nasjonalbiblioteket, CC0). Details: [`docs/VERTONUNG.md`](docs/VERTONUNG.md).

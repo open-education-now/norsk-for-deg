@@ -330,8 +330,8 @@ export async function loadPrerender(base = './audio/'): Promise<void> {
 }
 
 /** Recordings of the app (for „offline laden“ in the settings); null = none. */
-export function prerenderInfo(): { base: string; files: string[]; bytes: number | null } | null {
-  return prerender ? { base: prerender.base, files: [...prerender.files], bytes: prerender.manifest.bytes ?? null } : null;
+export function prerenderInfo(): { base: string; files: string[]; bytes: number | null; credits: string | null } | null {
+  return prerender ? { base: prerender.base, files: [...prerender.files], bytes: prerender.manifest.bytes ?? null, credits: prerender.manifest.credits ?? null } : null;
 }
 
 /** Cache of the recordings in the service worker (scripts/build-lib.ts, sw.js). */

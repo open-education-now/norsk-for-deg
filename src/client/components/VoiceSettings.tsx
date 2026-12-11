@@ -80,7 +80,7 @@ function PrerenderOffline() {
     <div className="mt-5 rounded-xl bg-sage-soft px-4 py-3 text-sm dark:bg-night-line" data-testid="prerender-offline">
       <p className="font-medium">{t('Aufnahmen mit Frauen- und Männerstimmen')}</p>
       <p className="mt-1 text-forest-soft dark:text-night-muted">
-        {t('Dialoge, Hörtexte, Wörter und Beispielsätze sind mit Piper-Stimmen aufgenommen. Jede Aufnahme wird beim ersten Abspielen gespeichert – oder hier alle auf einmal für unterwegs ohne Internet.')}
+        {t('Dialoge, Hörtexte, Wörter und Beispielsätze sind mit natürlichen norwegischen Stimmen aufgenommen. Jede Aufnahme wird beim ersten Abspielen gespeichert – oder hier alle auf einmal für unterwegs ohne Internet.')}
       </p>
       <p className="mt-2" data-testid="prerender-count">
         {t('Offline gespeichert: {0} von {1}', { 0: Math.min(stored ?? 0, total), 1: total })}
@@ -89,6 +89,7 @@ function PrerenderOffline() {
         {mb ? t('Alle Aufnahmen speichern (ca. {0} MB)', { 0: mb }) : t('Alle Aufnahmen speichern')}
       </Button>
       {error ? <p className="mt-2 text-danger">{t('Nicht alle Aufnahmen konnten geladen werden. Bitte später mit Internet noch einmal versuchen.')}</p> : null}
+      {info.credits ? <p className="mt-3 text-xs text-forest-soft dark:text-night-muted" data-testid="prerender-credits">{info.credits}</p> : null}
     </div>
   );
 }
@@ -134,7 +135,7 @@ export function VoiceSettings({ id }: { id?: string }) {
     return (
       <Card id={id} className="scroll-mt-28" data-testid="voice-settings-app">
         <h2 className="mb-1 font-semibold">{t('Vorlesestimme')}</h2>
-        <p className="text-sm text-forest-soft dark:text-night-muted">{t('Die Handy-App liest mit aufgenommenen Piper-Stimmen vor – Frauenrollen mit Frauenstimmen, Männerrollen mit Männerstimmen. Die Stimmen des Handys werden nicht verwendet.')}</p>
+        <p className="text-sm text-forest-soft dark:text-night-muted">{t('Die Handy-App liest mit aufgenommenen norwegischen Stimmen vor – Frauenrollen mit Frauenstimmen, Männerrollen mit Männerstimmen. Die Stimmen des Handys werden nicht verwendet.')}</p>
         <PrerenderOffline />
         {autoRead}
       </Card>

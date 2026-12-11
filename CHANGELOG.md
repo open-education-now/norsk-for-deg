@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 – 2026-12-11
+
+- **Natural Norwegian voices in the phone app (CosyVoice):** the recordings of 0.23 (Piper – too fast and partly indistinct) are replaced. All 1538 texts are now voiced with CosyVoice 3 and the Norwegian fine-tune „cosy-norwegian“ – three female and three male voices from the Oslo area (reference recordings from the NST corpus of the Nasjonalbiblioteket, CC0), medium speed (0.9). Dialogues still alternate women's and men's voices; single words and sentences are read by „Frau A“. MP3 at 48 kbit/s, together 34.9 MB (stored when first played, or all at once via „Alle Aufnahmen speichern“).
+- **Licence notice:** CosyVoice 3 (Apache-2.0), cosy-norwegian by AlexKjes (CC BY-NC 4.0 – non-commercial, fits the project licence), NST (CC0) – shown in the phone app under Settings → „Vorlesestimme“, in the README and in `docs/VERTONUNG.md` (also how to set it up again).
+- `npm run vertonen` uses Cosy by default (`--engine=piper` for the old voices); rendering on the graphics card via `scripts/cosy_render.py` (about 45 min for everything on an RTX 5070 Ti). Short texts („hei“, „God morgen!“) use the voice-only mode, silence at the start/end is cut. New `--check`: compares the length of every recording with its text – after the run 10 recordings were cut off (e.g. „Ja, brødet er rett fram.“ 0.3 s) and were rendered again; now 1538 of 1538 plausible.
+- Tested: recordings and check as above; phone-app build at phone size: lesson dialogue plays the recordings, credits shown, no script errors; typecheck, lint, unit/integration, build, e2e. Not tested: real iPhone; I did not listen to the recordings – the length check finds cut-off or runaway recordings, not wrong words or pronunciation.
+
 ## 0.23.3 – 2026-12-10
 
 - **Flashcards: self-assessment only after a correct answer.** „Wie gut wusstest du es?“ appears only if the typed answer was right (also with a typo or æ/ø/å slip). A wrong or empty answer only shows „falsch“ (or „Keine Antwort eingegeben“) with the solution and two buttons:

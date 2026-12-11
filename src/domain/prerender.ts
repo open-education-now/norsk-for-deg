@@ -23,6 +23,8 @@ export interface PrerenderManifest {
   files: string[];
   /** total size of the files in bytes (for „offline speichern“) */
   bytes?: number;
+  /** origin and licences of the voices (shown in the settings, 0.24.0) */
+  credits?: string;
 }
 
 /** Text as it is spoken: without markup, whitespace collapsed (like the server, server/tts.ts). */
