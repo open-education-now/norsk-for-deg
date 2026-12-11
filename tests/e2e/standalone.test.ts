@@ -162,8 +162,16 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
   await p.getByRole('link', { name: 'Kultur & Geschichte' }).first().click();
+  // 0.26.1: seven drop-down chapters, all closed at first
+  await p.getByTestId('chapter-zeit').waitFor();
+  const headers = p.locator('[data-testid^="chapter-"] > h2 > button');
+  assert.equal(await headers.count(), 7);
+  for (const h of await headers.all()) assert.equal(await h.getAttribute('aria-expanded'), 'false');
+  assert.ok(!(await p.getByTestId('kultur-timeline').isVisible()));
+  await p.getByTestId('chapter-zeit').getByRole('button', { name: /Zeitreise/ }).click();
   await p.getByTestId('kultur-timeline').waitFor();
   assert.equal(await p.getByTestId('kultur-timeline').locator('li').count(), 13);
+  await p.getByTestId('chapter-typisch').getByRole('button', { name: /Typisch norsk/ }).first().click();
   // flip card: the back side is inert until flipped
   const card = p.getByTestId('flip-dugnad');
   assert.notEqual(await card.locator('.flip-back').getAttribute('inert'), null, 'back side not reachable before flipping');
@@ -172,11 +180,22 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   await card.getByRole('button', { name: 'Zurück zur Vorderseite' }).click();
   assert.notEqual(await card.locator('.flip-back').getAttribute('inert'), null, 'front side again');
   // quiz: answer everything with the first option
+  await p.getByTestId('chapter-quiz').getByRole('button', { name: /Weißt du es noch/ }).click();
   const quiz = p.getByTestId('kultur-quiz');
   for (const g of await quiz.getByRole('radiogroup').all()) await g.getByRole('radio').first().click();
   await quiz.getByRole('button', { name: 'Antworten prüfen' }).click();
   await quiz.getByText(/\d von 8 richtig/).waitFor();
   assert.equal(await quiz.getByLabel('richtige Antwort').count(), 8, 'the correct answer is shown for every question');
+  // closing keeps the quiz result; the open chapters are remembered after reloading
+  await p.getByTestId('chapter-quiz').getByRole('button', { name: /Weißt du es noch/ }).click();
+  assert.ok(!(await quiz.isVisible()));
+  await p.getByTestId('chapter-quiz').getByRole('button', { name: /Weißt du es noch/ }).click();
+  await quiz.getByText(/\d von 8 richtig/).waitFor();
+  await p.reload();
+  await p.getByTestId('kultur-timeline').waitFor();
+  assert.ok(!(await p.getByTestId('kultur-year').isVisible()), 'unopened chapters stay closed');
+  await p.getByRole('button', { name: 'Alle aufklappen' }).click();
+  await p.getByTestId('kultur-year').waitFor();
   assert.deepEqual(errors, []);
   await c.close();
 });

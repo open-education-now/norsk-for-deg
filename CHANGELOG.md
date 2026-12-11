@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.1 – 2026-12-11
+
+- **„Kultur & Geschichte“ in drop-down chapters:** the seven chapters (Zeitreise, Typisch norsk, Fünf Landesteile, Ein Jahr in Norwegen, Köpfe, In Zahlen, Quiz) are now sections that open and close with a tap – at first all are closed, so the page starts as a calm overview with number, icon, short description and count („13 Stationen“, „8 Fragen“ …). „Alle aufklappen“/„Alle zuklappen“ above them; which chapters are open is remembered on the device. Closing a chapter keeps its state (e.g. the quiz result). The row of chapter buttons below the picture was removed (replaced by the chapter headers).
+- Tested: typecheck, lint, unit/integration tests, build, e2e (culture test extended: 7 closed chapters, opening, quiz result kept after closing, remembered after reloading, „Alle aufklappen“); in the browser on the PC server at PC and phone size (nothing wider than the screen). Not tested: real phone.
+
 ## 0.26.0 – 2026-12-11
 
 - **New: „Kultur & Geschichte“** (menu „Anwenden“, tour step) – „Norge kort fortalt“, Norway's history and culture in bite-sized pieces:

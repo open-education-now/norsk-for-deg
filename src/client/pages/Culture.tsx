@@ -2,11 +2,17 @@
  * „Norge kort fortalt“ (0.26.0): history and culture of Norway in bite-sized pieces – timeline, flip cards
  * „typisch norsk“, the five parts of the country arranged like a map, the year in Norway, famous people,
  * numbers and a small quiz in Norwegian. Every Norwegian word/sentence can be read aloud (recordings in the phone app).
+ * 0.26.1: the chapters are drop-down sections (owner's request), the open ones are remembered per device.
  */
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 import {
+  LuCalendarDays,
+  LuChevronDown,
+  LuChevronsDown,
+  LuChevronsUp,
   LuChurch,
+  LuCircleHelp,
   LuCrown,
   LuEgg,
   LuFlag,
@@ -15,8 +21,12 @@ import {
   LuGift,
   LuGlobe,
   LuHandshake,
+  LuHash,
   LuHeart,
+  LuHourglass,
+  LuLayers,
   LuLeaf,
+  LuMap,
   LuMapPin,
   LuRotateCcw,
   LuSailboat,
@@ -26,6 +36,7 @@ import {
   LuSnowflake,
   LuSun,
   LuTentTree,
+  LuUsers,
   LuVote,
 } from 'react-icons/lu';
 import type { CultureCard, Fact, MomentIcon, Person, Region, Station, StationIcon, YearMoment } from '../../content/kultur.ts';
@@ -64,15 +75,67 @@ const STATION_ICONS: Record<StationIcon, IconType> = {
 };
 const MOMENT_ICONS: Record<MomentIcon, IconType> = { snow: LuSnowflake, 'sun-flag': LuSun, egg: LuEgg, flag: LuFlag, flame: LuFlame, tent: LuTentTree, leaf: LuLeaf, gift: LuGift };
 
-const SECTIONS: [string, string][] = [
-  ['kultur-zeit', 'Zeitreise'],
-  ['kultur-typisch', 'Typisch norsk'],
-  ['kultur-regionen', 'Landesteile'],
-  ['kultur-jahr', 'Das Jahr'],
-  ['kultur-koepfe', 'Köpfe'],
-  ['kultur-zahlen', 'In Zahlen'],
-  ['kultur-quiz', 'Quiz'],
+type ChapterId = 'zeit' | 'typisch' | 'regionen' | 'jahr' | 'koepfe' | 'zahlen' | 'quiz';
+/** The seven chapters as drop-down sections (0.26.1); the count is shown next to the title. */
+const CHAPTERS: { id: ChapterId; icon: IconType; title: string; text: string; count: (d: CultureData) => string }[] = [
+  { id: 'zeit', icon: LuHourglass, title: 'Zeitreise', text: 'Von der Eiszeit bis heute – jede Station mit einem Wort zum Mitnehmen.', count: (d) => t('{0} Stationen', { 0: d.timeline.length }) },
+  { id: 'typisch', icon: LuLayers, title: 'Typisch norsk', text: 'Dreh die Karten um: Was steckt hinter den Wörtern, die du in Norwegen ständig hörst?', count: (d) => t('{0} Karten', { 0: d.culture.length }) },
+  { id: 'regionen', icon: LuMap, title: 'Fünf Landesteile', text: 'Von Nord nach Süd – angeordnet wie auf der Landkarte. Und so klingt es dort.', count: (d) => t('{0} Landesteile', { 0: d.regions.length }) },
+  { id: 'jahr', icon: LuCalendarDays, title: 'Ein Jahr in Norwegen', text: 'Die Feste und Zeiten, über die alle reden – von der Dunkelzeit bis Heiligabend.', count: (d) => t('{0} Zeiten', { 0: d.year.length }) },
+  { id: 'koepfe', icon: LuUsers, title: 'Köpfe, die man kennt', text: 'Acht Menschen, über die in Norwegen jedes Kind etwas weiß.', count: (d) => t('{0} Köpfe', { 0: d.people.length }) },
+  { id: 'zahlen', icon: LuHash, title: 'Norwegen in Zahlen', text: 'Gerundet, damit man sie sich merken kann.', count: (d) => t('{0} Zahlen', { 0: d.facts.length }) },
+  { id: 'quiz', icon: LuCircleHelp, title: 'Weißt du es noch?', text: 'Teste dich – und lerne nebenbei Norwegisch.', count: (d) => t('{0} Fragen', { 0: d.quiz.length }) },
 ];
+
+/** Which chapters are open – remembered per device (all closed at first: a calm overview). */
+const OPEN_KEY = 'norsk.kultur.offen';
+function loadOpen(): ChapterId[] {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(OPEN_KEY) ?? '[]') as unknown;
+    return Array.isArray(v) ? (v.filter((x) => CHAPTERS.some((c) => c.id === x)) as ChapterId[]) : [];
+  } catch {
+    return [];
+  }
+}
+function saveOpen(ids: ChapterId[]): void {
+  try {
+    window.localStorage.setItem(OPEN_KEY, JSON.stringify(ids));
+  } catch {
+    /* without storage only for this visit */
+  }
+}
+
+/** Drop-down chapter: header with number, icon, title, short text and count; the content stays mounted (quiz answers survive closing). */
+function Chapter({ n, chapter, count, open, onToggle, children }: { n: number; chapter: (typeof CHAPTERS)[number]; count: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+  const Icon = chapter.icon;
+  const panelId = `kultur-panel-${chapter.id}`;
+  return (
+    <section id={`kultur-${chapter.id}`} className={cx('scroll-mt-24 rounded-2xl border bg-paper/70 transition-colors dark:bg-night-card/50', open ? 'border-fjord dark:border-fjord' : 'border-line dark:border-night-line')} data-testid={`chapter-${chapter.id}`}>
+      <h2>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="flex w-full items-center gap-3 rounded-2xl px-4 py-4 text-left hover:bg-sage-soft/50 focus-visible:outline-3 sm:gap-4 sm:px-5 dark:hover:bg-night-line/50"
+        >
+          <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-full', open ? 'bg-fjord-strong text-white' : 'bg-sage text-fjord-strong dark:bg-night-line dark:text-sage')} aria-hidden>
+            <Icon className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-semibold uppercase tracking-widest text-fjord-strong dark:text-sage">{t('Kapitel {0}', { 0: n })} · {count}</span>
+            <span className="block font-display text-lg font-semibold sm:text-xl">{t(chapter.title)}</span>
+            <span className="block text-sm text-forest-soft dark:text-night-muted">{t(chapter.text)}</span>
+          </span>
+          <LuChevronDown className={cx('h-5 w-5 shrink-0 text-forest-soft transition-transform motion-reduce:transition-none dark:text-night-muted', open && 'rotate-180')} aria-hidden />
+        </button>
+      </h2>
+      <div id={panelId} hidden={!open} className="min-w-0 px-4 pb-5 pt-1 sm:px-5">
+        {children}
+      </div>
+    </section>
+  );
+}
 
 /** Norwegian word or sentence with read-aloud button. */
 function Say({ no, className }: { no: string; className?: string }) {
@@ -81,16 +144,6 @@ function Say({ no, className }: { no: string; className?: string }) {
       <No className="font-medium">{no}</No>
       <SpeakButton text={no} />
     </span>
-  );
-}
-
-function SectionTitle({ id, kicker, title, text }: { id: string; kicker: string; title: string; text: string }) {
-  return (
-    <header id={id} className="mb-4 scroll-mt-24">
-      <p className="text-xs font-semibold uppercase tracking-widest text-fjord-strong dark:text-sage">{kicker}</p>
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
-      <p className="mt-1 text-sm text-forest-soft dark:text-night-muted">{text}</p>
-    </header>
   );
 }
 
@@ -353,58 +406,47 @@ function Quiz({ questions }: { questions: PublicQuestion[] }) {
 export function CulturePage() {
   useDocumentTitle('Kultur');
   const { data, error, loading, reload } = useApi<CultureData>('/api/kultur');
+  const [open, setOpen] = useState<ChapterId[]>(loadOpen);
+  const update = (ids: ChapterId[]): void => {
+    setOpen(ids);
+    saveOpen(ids);
+  };
+  const toggle = (id: ChapterId): void => update(open.includes(id) ? open.filter((x) => x !== id) : [...open, id]);
+  const setAll = (on: boolean): void => update(on ? CHAPTERS.map((c) => c.id) : []);
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBlock error={error} onRetry={reload} />;
   if (!data) return null;
+  const content: Record<ChapterId, ReactNode> = {
+    zeit: <Timeline stations={data.timeline} />,
+    typisch: (
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {data.culture.map((c) => (
+          <FlipCard key={c.id} card={c} />
+        ))}
+      </ul>
+    ),
+    regionen: <RegionMap regions={data.regions} />,
+    jahr: <YearStrip moments={data.year} />,
+    koepfe: <People people={data.people} />,
+    zahlen: <Facts facts={data.facts} />,
+    quiz: <Quiz questions={data.quiz} />,
+  };
   return (
     <>
       <Hero />
-      <nav className="mb-8 flex flex-wrap gap-2" aria-label={t('Kapitel')}>
-        {SECTIONS.map(([id, label], i) => (
-          <button
-            key={id}
-            type="button"
-            className="rounded-full border border-line-strong px-3 py-1 text-sm hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line-strong dark:hover:bg-night-line"
-            onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          >
-            <span className="mr-1 text-xs text-forest-soft tabular-nums dark:text-night-muted">{i + 1}</span>
-            {t(label)}
-          </button>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-forest-soft dark:text-night-muted">{t('Sieben Kapitel – tippe auf ein Kapitel, um es aufzuklappen.')}</p>
+        <div className="flex gap-1">
+          <Button variant="ghost" size="sm" icon={LuChevronsDown} onClick={() => setAll(true)} disabled={open.length === CHAPTERS.length}>{t('Alle aufklappen')}</Button>
+          <Button variant="ghost" size="sm" icon={LuChevronsUp} onClick={() => setAll(false)} disabled={open.length === 0}>{t('Alle zuklappen')}</Button>
+        </div>
+      </div>
+      <div className="space-y-3">
+        {CHAPTERS.map((c, i) => (
+          <Chapter key={c.id} n={i + 1} chapter={c} count={c.count(data)} open={open.includes(c.id)} onToggle={() => toggle(c.id)}>
+            {content[c.id]}
+          </Chapter>
         ))}
-      </nav>
-      <div className="space-y-12">
-        <section>
-          <SectionTitle id="kultur-zeit" kicker={t('Kapitel {0}', { 0: 1 })} title={t('Zeitreise in 13 Stationen')} text={t('Von der Eiszeit bis heute – jede Station mit einem Wort zum Mitnehmen.')} />
-          <Timeline stations={data.timeline} />
-        </section>
-        <section>
-          <SectionTitle id="kultur-typisch" kicker={t('Kapitel {0}', { 0: 2 })} title={t('Typisch norsk')} text={t('Dreh die Karten um: Was steckt hinter den Wörtern, die du in Norwegen ständig hörst?')} />
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {data.culture.map((c) => (
-              <FlipCard key={c.id} card={c} />
-            ))}
-          </ul>
-        </section>
-        <section>
-          <SectionTitle id="kultur-regionen" kicker={t('Kapitel {0}', { 0: 3 })} title={t('Fünf Landesteile')} text={t('Von Nord nach Süd – angeordnet wie auf der Landkarte. Und so klingt es dort.')} />
-          <RegionMap regions={data.regions} />
-        </section>
-        <section className="min-w-0">
-          <SectionTitle id="kultur-jahr" kicker={t('Kapitel {0}', { 0: 4 })} title={t('Ein Jahr in Norwegen')} text={t('Die Feste und Zeiten, über die alle reden – von der Dunkelzeit bis Heiligabend.')} />
-          <YearStrip moments={data.year} />
-        </section>
-        <section>
-          <SectionTitle id="kultur-koepfe" kicker={t('Kapitel {0}', { 0: 5 })} title={t('Köpfe, die man kennt')} text={t('Acht Menschen, über die in Norwegen jedes Kind etwas weiß.')} />
-          <People people={data.people} />
-        </section>
-        <section>
-          <SectionTitle id="kultur-zahlen" kicker={t('Kapitel {0}', { 0: 6 })} title={t('Norwegen in Zahlen')} text={t('Gerundet, damit man sie sich merken kann.')} />
-          <Facts facts={data.facts} />
-        </section>
-        <section>
-          <SectionTitle id="kultur-quiz" kicker={t('Kapitel {0}', { 0: 7 })} title={t('Weißt du es noch?')} text={t('Teste dich – und lerne nebenbei Norwegisch.')} />
-          <Quiz questions={data.quiz} />
-        </section>
       </div>
     </>
   );

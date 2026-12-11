@@ -220,7 +220,8 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
 - 0.26.0: „Kultur & Geschichte“ (`/kultur`, `pages/Culture.tsx`, content `content/kultur.ts` with `publicCulture()`, quiz ids
   `ku-q*` in `QUESTIONS` of `domain/exam.ts`). Styles `kultur-hero`, `timeline`, `flip-card` (back side `inert`),
   `region-map` (grid areas per region id), `year-strip` in styles.css. Speaking hints follow the dictation mode
-  (`HOW_TO_DICTATION` in ExerciseInput.tsx).
+  (`HOW_TO_DICTATION` in ExerciseInput.tsx). 0.26.1: chapters are drop-down sections (`CHAPTERS`, `Chapter`, open ones in
+  localStorage `norsk.kultur.offen`, content stays mounted via `hidden`).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).
