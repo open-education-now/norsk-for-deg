@@ -231,7 +231,9 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   look-up knows comparison/feminine -a/-ne/imperative. Grammar: `grammar-more.ts` (tables = explanation paragraphs
   starting with „|“, rendered by `GrammarTable`; `tr()` registers English in `GRAMMAR_EN`), new topics in
   `grammar-new.ts` (≥ 14 exercises each, solution translations in `solution-translations-more.ts`), topics sorted
-  by level and unlock lesson in `loadContent`. CONTENT_VERSION 14.
+  by level and unlock lesson in `loadContent`. CONTENT_VERSION 14. 0.27.1: form training only from completed lessons and
+  only taught form types (`FORM_UNLOCK`/`formDrillOpen`/`formsReady` in content/form-drills.ts; `formsReady` in
+  `GET /api/vocabulary` greys out „Formen üben“).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

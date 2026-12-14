@@ -2,6 +2,7 @@
  * Server routes (TECH-02). Every route validates input with Zod and checks
  * ownership via the user_id of the signed-in person.
  */
+import { formsReady } from '../content/form-drills.ts';
 import { publicCulture } from '../content/kultur.ts';
 import { z } from 'zod';
 import { ERROR_CATEGORIES, errorCategorySchema } from '../domain/exercise-schema.ts';
@@ -463,6 +464,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     return {
       items: personalize(rows.map((r) => ({ ...rowToVocab(r), display: displayLemma(rowToVocab(r)), inDictionary: r.in_dict === 1, userNote: r.user_note ?? '', addedFrom: r.added_from, cards: cards.get(r.id) ?? [] })), learnerName(db, user.id)),
       topics,
+      // 0.27.1: form training only after the path has taught the forms
+      formsReady: formsReady(completedLessonIds(db, user.id)),
     };
   });
 

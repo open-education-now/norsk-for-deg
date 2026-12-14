@@ -76,19 +76,28 @@ after(async () => {
   await app.close();
 });
 
-test('Server: form training only with words of completed/current lessons; clear message before that', async () => {
+test('Server: form training only with words of completed lessons and only after the path taught the forms (0.27.1)', async () => {
   const before = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
   assert.equal(before.status, 404);
   assert.match(before.data.error, /Formentraining startet/);
   const me = (await cl.get('/api/me')).data;
-  app.db.run("INSERT INTO lesson_progress (user_id, lesson_id, status, accuracy, completed_at, updated_at) VALUES (?, ?, 'completed', 1, ?, ?)", me.user.id, formLesson.id, new Date().toISOString(), new Date().toISOString());
+  const done = (id: string): void => void app.db.run("INSERT INTO lesson_progress (user_id, lesson_id, status, accuracy, completed_at, updated_at) VALUES (?, ?, 'completed', 1, ?, ?)", me.user.id, id, new Date().toISOString(), new Date().toISOString());
+  done(formLesson.id);
+  // a completed lesson with words is not enough – the forms are taught in „Substantiv“ (a1-03)
+  const early = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
+  assert.equal(early.status, 404, JSON.stringify(early.data));
+  assert.equal((await cl.get('/api/vocabulary')).data.formsReady, false);
+  done('a1-03');
+  assert.equal((await cl.get('/api/vocabulary')).data.formsReady, true);
   const s = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
   assert.equal(s.status, 200, JSON.stringify(s.data));
   assert.ok(s.data.steps.length > 0);
   const cur = (await cl.get(`/api/sessions/${s.data.id}`)).data.current;
   const e = exById.get(cur.exercise.id)!;
   assert.ok(e.id.startsWith('form.'), e.id);
-  assert.equal(e.practiceId, `forms.${formLesson.id}`, 'only words of the completed lesson');
+  assert.ok([`forms.${formLesson.id}`, 'forms.a1-03'].includes(e.practiceId ?? ''), 'only words of completed lessons');
+  const steps = (await cl.get(`/api/sessions/${s.data.id}`)).data.steps as { exerciseId?: string }[];
+  assert.ok(steps.every((st) => !st.exerciseId || exById.get(st.exerciseId)?.skillId !== 'g.preterite'), 'no verb forms before „Flyttedagen“ (a2-02)');
   const r = await cl.post(`/api/sessions/${s.data.id}/steps/0/answer`, { requestId: reqId(), answer: correctAnswer(e, cur.exercise), durationMs: 900 });
   assert.equal(r.data.current.attempt.result, 'correct');
 });
@@ -99,11 +108,15 @@ test('HTML version: form training the same way, without server', () => {
   const be = new LocalBackend(data);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const f = (m: string, p: string, b?: unknown): any => be.handle(m, p, b).data;
+  assert.throws(() => f('POST', '/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE }), /Substantiv/);
+  assert.equal(f('GET', '/api/vocabulary').formsReady, false);
+  data.lessonProgress['a1-03'] = { status: 'completed', accuracy: 1, completedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  assert.equal(f('GET', '/api/vocabulary').formsReady, true);
   const s = f('POST', '/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
   assert.ok(s.steps.length > 0);
   const cur = f('GET', `/api/sessions/${s.id}`).current;
   const e = exById.get(cur.exercise.id)!;
-  assert.equal(e.practiceId, `forms.${formLesson.id}`);
+  assert.ok([`forms.${formLesson.id}`, 'forms.a1-03'].includes(e.practiceId ?? ''));
   const r = f('POST', `/api/sessions/${s.id}/steps/0/answer`, { requestId: 'local-forms-1-abc', answer: correctAnswer(e, cur.exercise), durationMs: 500 });
   assert.equal(r.current.attempt.result, 'correct');
 });

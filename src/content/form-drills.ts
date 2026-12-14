@@ -7,10 +7,36 @@
  * - Verbs: infinitive, present, past, perfect (å kjøre – kjører – kjørte – har kjørt).
  * - Adjectives: en-word, et-word, plural/definite (stor – stort – store).
  * Practice set per lesson: `forms.<lessonId>`; the form training (`FORMS_PRACTICE`) takes the sets of all completed
- * lessons plus the current one. IDs are stable (`form.<vocabulary id in ASCII>`), so progress stays valid.
+ * lessons (since 0.27.1 not the current one) and only the form types the path has taught (`FORM_UNLOCK`). IDs are stable (`form.<vocabulary id in ASCII>`), so progress stays valid.
  */
 import type { Exercise } from '../domain/exercise-schema.ts';
 import type { VocabItem } from './schema.ts';
+
+/**
+ * 0.27.1 (owner's feedback: forms could be practised before the learning path got there): a form type only comes
+ * once the lesson that teaches its grammar is completed – nouns and adjectives with „Substantiv“ (a1-03: g-bestemt,
+ * g-plural, g-adjektiv), verbs with past and perfect with „Flyttedagen“ (a2-02: g-preteritum). Words only from
+ * completed lessons.
+ */
+export const FORM_UNLOCK: Record<string, { lessonId: string; title: string; level: string }> = {
+  'g.plural': { lessonId: 'a1-03', title: 'Substantiv', level: 'A1' },
+  'g.adjectives': { lessonId: 'a1-03', title: 'Substantiv', level: 'A1' },
+  'g.preterite': { lessonId: 'a2-02', title: 'Flyttedagen', level: 'A2' },
+};
+
+/** Is this form exercise (by its skill) already taught by the learning path? */
+export function formDrillOpen(skillId: string, completed: ReadonlySet<string>): boolean {
+  const u = FORM_UNLOCK[skillId];
+  return !!u && completed.has(u.lessonId);
+}
+
+/** Can the form training start at all? */
+export function formsReady(completed: ReadonlySet<string>): boolean {
+  return Object.values(FORM_UNLOCK).some((u) => completed.has(u.lessonId));
+}
+
+export const FORMS_LOCKED_MESSAGE =
+  'Das Formentraining startet nach der Lektion „Substantiv“ (A1) – dort lernst du die Formen der Substantive und Adjektive. Die Verbformen kommen mit „Flyttedagen“ (A2) dazu.';
 
 /** Practice id the client asks for; resolved to the per-lesson sets on the server/in the HTML version. */
 export const FORMS_PRACTICE = 'forms';

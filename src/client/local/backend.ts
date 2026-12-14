@@ -7,7 +7,7 @@
  */
 import { needsListening, noAudioReplacement, type NoAudioCandidate } from '../../domain/no-audio.ts';
 import { publicCulture } from '../../content/kultur.ts';
-import { FORMS_PRACTICE, formsPracticeId } from '../../content/form-drills.ts';
+import { FORMS_LOCKED_MESSAGE, FORMS_PRACTICE, formDrillOpen, formsPracticeId, formsReady } from '../../content/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
@@ -537,12 +537,12 @@ export class LocalBackend {
     if (req.mode === 'practice' || req.practiceId) {
       // Listening/speaking practice set: only these exercises
       const exclude = req.exclude ?? new Set<string>();
-      // Form training (0.18.0): words of all completed lessons plus the current one (as on the server)
+      // Form training (0.18.0; 0.27.1: only completed lessons and taught form types – as on the server)
       if (req.practiceId === FORMS_PRACTICE) {
         const done = this.completed();
-        const sets = new Set([...done, ...[this.nextLesson()?.id].filter((x): x is string => !!x)].map(formsPracticeId));
-        const pool = this.candidates((e) => !!e.practiceId && sets.has(e.practiceId) && !exclude.has(e.id));
-        if (!pool.length) fail(404, 'Das Formentraining startet, sobald du eine Lektion mit Substantiven, Verben oder Adjektiven begonnen hast.', 'not_found');
+        const sets = new Set([...done].map(formsPracticeId));
+        const pool = this.candidates((e) => !!e.practiceId && sets.has(e.practiceId) && !exclude.has(e.id) && formDrillOpen(e.skillId, done));
+        if (!pool.length) fail(404, FORMS_LOCKED_MESSAGE, 'not_found');
         return { minutes: req.minutes, now, mode: 'grammar', dueCardIds: [], newCardIds: [], maxNewCards: 0, nextLesson: null, grammarPool: pool, applicationPool: [], errorWeights: this.errorWeights(now), masteryBySkill: this.masteryBySkill() };
       }
       const pool = this.candidates((e) => e.practiceId === req.practiceId && !exclude.has(e.id));
@@ -1358,7 +1358,7 @@ export class LocalBackend {
           addedFrom: this.data.userVocab[v.id]?.addedFrom ?? null,
           cards: this.data.cards.filter((c) => c.vocabularyId === v.id).map((c) => ({ direction: c.direction, state: c.state, dueAt: c.due, reps: c.reps })),
         }));
-      return R({ items: personalize(items, this.learnerName()), topics: [...new Set(all.map((v) => v.topic))].sort() });
+      return R({ items: personalize(items, this.learnerName()), topics: [...new Set(all.map((v) => v.topic))].sort(), formsReady: formsReady(this.completed()) });
     }
     if (is('POST', 'vocabulary')) {
       const lemma = String(b.lemma ?? '').trim();

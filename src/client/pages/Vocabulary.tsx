@@ -209,7 +209,7 @@ export function VocabularyPage() {
     return () => clearTimeout(t);
   }, [q]);
   const params = new URLSearchParams({ scope, ...(debounced ? { q: debounced } : {}), ...(topic ? { topic } : {}) });
-  const { data, error, loading, reload } = useApi<{ items: Item[]; topics: string[] }>(`/api/vocabulary?${params.toString()}`);
+  const { data, error, loading, reload } = useApi<{ items: Item[]; topics: string[]; formsReady?: boolean }>(`/api/vocabulary?${params.toString()}`);
   const starter = useStarter();
   const items = data ? sortItems(data.items.filter((i) => !level || i.level === level), sort) : [];
   const levels = data ? LEVEL_ORDER.filter((lv) => data.items.some((i) => i.level === lv)) : [];
@@ -230,7 +230,17 @@ export function VocabularyPage() {
             <Button variant="secondary" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
             <Button variant="secondary" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', 'norsk-wortschatz.csv', 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
             {/* 0.18.0: form training from the stored forms – also without AI */}
-            <Button variant="secondary" icon={LuLayers} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'practice', practiceId: FORMS_PRACTICE })} title={tr("Substantive, Verben und Adjektive aus deinen Lektionen in allen Formen üben")}>{tr("Formen üben")}</Button>
+            {/* 0.27.1: only after the learning path has taught the forms (lesson „Substantiv“, A1) */}
+            <Button
+              variant="secondary"
+              icon={LuLayers}
+              loading={starter.busy}
+              disabled={data?.formsReady === false}
+              onClick={() => void starter.start(10, { mode: 'practice', practiceId: FORMS_PRACTICE })}
+              title={data?.formsReady === false ? tr('Ab der Lektion „Substantiv“ (A1) – dort lernst du die Formen.') : tr("Substantive, Verben und Adjektive aus deinen Lektionen in allen Formen üben")}
+            >
+              {data?.formsReady === false ? tr('Formen üben (ab A1 „Substantiv“)') : tr("Formen üben")}
+            </Button>
             <Button loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{tr("Wiederholen")}</Button>
           </>
         }

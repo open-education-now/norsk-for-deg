@@ -2,7 +2,7 @@
  * Builds the inputs for the pure planner from the database (LP-02):
  * mastery values, error rate relative to attempts, last activity, unlocks.
  */
-import { FORMS_PRACTICE, formsPracticeId } from '../../content/form-drills.ts';
+import { FORMS_LOCKED_MESSAGE, FORMS_PRACTICE, formDrillOpen, formsPracticeId } from '../../content/form-drills.ts';
 import type { ErrorCategory, ExerciseType } from '../../domain/exercise-schema.ts';
 import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { masteryScore } from '../../domain/mastery.ts';
@@ -189,16 +189,17 @@ export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now:
     grammarIds = [req.grammarTopicId];
   }
   // Form training (0.18.0): words of all completed lessons plus the current one
-  const formSets = req.practiceId === FORMS_PRACTICE ? [...completed, ...[pickNextLesson(lessons, completed)?.id].filter((x): x is string => !!x)].map(formsPracticeId) : [];
-  if (req.practiceId === FORMS_PRACTICE && formSets.length === 0) throw new HttpError(404, 'Das Formentraining startet, sobald du eine Lektion mit Substantiven, Verben oder Adjektiven begonnen hast.', 'not_found');
+  // 0.27.1: only completed lessons and only the form types the path has taught
+  const formSets = req.practiceId === FORMS_PRACTICE ? [...completed].map(formsPracticeId) : [];
+  if (req.practiceId === FORMS_PRACTICE && formSets.length === 0) throw new HttpError(404, FORMS_LOCKED_MESSAGE, 'not_found');
   const grammarPool = req.practiceId
     ? req.practiceId === FORMS_PRACTICE
-      ? candidates(db, userId, `practice_id IN (${formSets.map(() => '?').join(',')})`, formSets)
+      ? candidates(db, userId, `practice_id IN (${formSets.map(() => '?').join(',')})`, formSets).filter((c) => formDrillOpen(c.skillId, completed))
       : candidates(db, userId, 'practice_id = ?', [req.practiceId])
     : grammarIds.length
       ? candidates(db, userId, `grammar_topic_id IN (${grammarIds.map(() => '?').join(',')})`, grammarIds)
       : [];
-  if (req.practiceId === FORMS_PRACTICE && grammarPool.length === 0) throw new HttpError(404, 'Das Formentraining startet, sobald du eine Lektion mit Substantiven, Verben oder Adjektiven begonnen hast.', 'not_found');
+  if (req.practiceId === FORMS_PRACTICE && grammarPool.length === 0) throw new HttpError(404, FORMS_LOCKED_MESSAGE, 'not_found');
   if (req.practiceId && grammarPool.length === 0) throw new HttpError(404, 'Dieses Übungsset gibt es nicht.', 'not_found');
   const completedIds = [...completed];
   const applicationPool = completedIds.length

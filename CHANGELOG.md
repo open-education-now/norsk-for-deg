@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.1 – 2026-12-14
+
+- **Form training follows the learning path:** „Formen üben“ in the dictionary could be started right away and asked for definite plural, past and perfect forms that the path only teaches later. Now:
+  - only words from **completed** lessons (no longer the current one),
+  - nouns and adjectives only after the lesson „Substantiv“ (A1) – there you learn bilen/biler/bilene and stor/stort/store,
+  - verbs (past, perfect) only after „Flyttedagen“ (A2), where the past tense is introduced.
+  Before that the button is greyed out and says „Formen üben (ab A1 „Substantiv“)“. Lessons skipped via the placement test count as completed.
+- Tested: typecheck, lint, unit/integration tests (form training: locked after an early lesson, open after „Substantiv“, no verb forms before „Flyttedagen“ – server and HTML version), build, e2e. Not tested: real phone.
+
 ## 0.27.0 – 2026-12-14
 
 - **„Kann ich gerade nicht anhören“ everywhere:** in every session (Hören, practice sets, „Heute lernen“) listening exercises have the button – instead of being counted as unanswered, another exercise without sound takes their place (from the same lesson if possible). In the Norskprøve the listening part can be read as text instead (result „Hören (gelesen)“). The placement test already replaced skipped listening exercises.
