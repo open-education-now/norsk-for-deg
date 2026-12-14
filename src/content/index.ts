@@ -2,6 +2,9 @@
  * Competence graph and initial content (DID-01, DID-04). All content is validated here
  * against the schemas; an error prevents the seed.
  */
+import { withMore } from './grammar-more.ts';
+import { grammarTopicsNew } from './grammar-new.ts';
+import { lexiconVocabulary } from './lexicon.ts';
 import { buildFormDrills } from './form-drills.ts';
 import { z } from 'zod';
 import { grammarTopics } from './grammar.ts';
@@ -22,7 +25,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 13;
+export const CONTENT_VERSION = 14;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [
@@ -127,7 +130,9 @@ export function loadContent(): Content {
     return r.data;
   };
   const skills = rawSkills.map((s) => parse(skillSchema, s, `Skill ${s.id}`)).filter((x): x is Skill => !!x);
-  const vocabulary = [...vocabA0, ...vocabA1, ...vocabA2, ...vocabB1, ...vocabB2, ...vocabC1, ...vocabPlus, ...vocabPlus2].map((v) => parse(vocabSchema, v, `Vokabel ${v.id}`)).filter((x): x is VocabItem => !!x);
+  const lessonVocab = [...vocabA0, ...vocabA1, ...vocabA2, ...vocabB1, ...vocabB2, ...vocabC1, ...vocabPlus, ...vocabPlus2];
+  // 0.27.0: basic dictionary – every word of the learning texts that no lesson contains (content/lexicon-data.ts)
+  const vocabulary = [...lessonVocab, ...lexiconVocabulary(lessonVocab)].map((v) => parse(vocabSchema, v, `Vokabel ${v.id}`)).filter((x): x is VocabItem => !!x);
   // Attach synonyms/antonyms; every lemma must occur in the vocabulary
   for (const [lemma, rel] of Object.entries(RELATIONS)) {
     const hits = vocabulary.filter((v) => v.lemma === lemma);
@@ -138,7 +143,17 @@ export function loadContent(): Content {
     }
   }
   const lessons = [...lessonsA0, ...lessonsA1, ...lessonsA2, ...lessonsB1, ...lessonsB2, ...lessonsC1, ...lessonsPlus, ...lessonsPlus2].map((l) => parse(lessonSchema, l, `Lektion ${l.id}`)).filter((x): x is Lesson => !!x);
-  const grammar = [...grammarTopics, ...grammarTopicsPlus].map((g) => parse(grammarTopicSchema, g, `Grammatik ${g.id}`)).filter((x): x is GrammarTopic => !!x);
+  // 0.27.0: fuller explanations (grammar-more.ts), new topics (grammar-new.ts), sorted like the learning path
+  const lessonOrder = new Map(lessons.map((l) => [l.id, l.order]));
+  const LEVEL_RANK = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+  const grammar = [...grammarTopics, ...grammarTopicsPlus, ...grammarTopicsNew]
+    .map((g) => withMore(g))
+    .map((g) => parse(grammarTopicSchema, g, `Grammatik ${g.id}`))
+    .filter((x): x is GrammarTopic => !!x)
+    .sort((a, b) => LEVEL_RANK.indexOf(a.level) - LEVEL_RANK.indexOf(b.level) || (lessonOrder.get(a.unlockLessonId) ?? 0) - (lessonOrder.get(b.unlockLessonId) ?? 0) || a.order - b.order);
+  grammar.forEach((g, i) => {
+    g.order = i + 1;
+  });
 
   // Referential integrity
   const skillIds = new Set(skills.map((s) => s.id));

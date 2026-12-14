@@ -200,6 +200,30 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   await c.close();
 });
 
+test('0.27.0: grammar „Personalpronomen“ with the pronoun table; dictionary finds „hjemme“', async () => {
+  const c = await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
+  const p = await c.newPage();
+  const errors: string[] = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(url);
+  await p.getByTestId('choose-lang-de').click();
+  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
+  await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
+  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await p.goto(`${url}#/grammatik/g-pronomen`);
+  const table = p.getByTestId('grammar-table').first();
+  await table.waitFor();
+  const text = await table.innerText();
+  for (const w of ['jeg', 'meg', 'dem', 'oss', 'henne']) assert.ok(text.includes(w), w);
+  // basic dictionary: „Alle Wörter“ contains words that no lesson has
+  await p.goto(`${url}#/wortschatz`);
+  await p.getByRole('radio', { name: 'Alle Wörter' }).click();
+  await p.getByLabel('Wortschatz durchsuchen').fill('hjemme');
+  await p.getByText('zu Hause', { exact: false }).first().waitFor();
+  assert.deepEqual(errors, []);
+  await c.close();
+});
+
 test('HTML version starts without server and without sign-in', async () => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

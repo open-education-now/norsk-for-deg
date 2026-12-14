@@ -255,6 +255,14 @@ for (const st of STORIES) {
   md.push('');
 }
 
+// 0.27.0: basic dictionary (words without a lesson)
+md.push('## Grundwortschatz (Wörter ohne Lektion)', '', '- [ ] Bedeutungen und Formen geprüft', '');
+for (const v of c.vocabulary.filter((x) => x.id.startsWith('v.lex.'))) {
+  md.push(`- ${esc(v.lemma)} (${v.pos}${v.gender ? `, ${v.gender}` : ''}) – ${esc(v.meaningDe)}${v.forms.length ? ` · ${esc(v.forms.join(', '))}` : ''}`);
+  csv.push(['Grundwortschatz', v.level, v.id, v.lemma, v.meaningDe, v.forms.join(' | ')]);
+}
+md.push('');
+
 // 0.26.0: „Norge kort fortalt“ – Norwegian words/sentences and the quiz
 md.push('## Kultur & Geschichte', '', '- [ ] Norwegische Wörter, Sätze und Quizfragen geprüft', '');
 const kuRows: [string, string, string][] = [

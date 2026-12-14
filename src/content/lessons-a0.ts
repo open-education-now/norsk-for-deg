@@ -112,12 +112,15 @@ export const vocabA0_02: VocabItem[] = [
   v2('kjøkken', 'subst', 'n', 'Küche', { forms: ['et kjøkken', 'kjøkkenet', 'kjøkken', 'kjøkkenene'], note: 'kj → wie „ch“ in „ich“' }),
   v2('hva', 'pron', null, 'was', { note: 'hv → v, das h ist stumm' }),
   v2('hvor', 'adv', null, 'wo; wie (in „hvor mye“)'),
-  v2('hjem', 'adv', null, 'nach Hause', { note: 'hj → j' }),
+  v2('hjem', 'adv', null, 'nach Hause', { note: 'hj → j · wohin? → hjem (nach Hause); wo? → hjemme (zu Hause)', ex: [['Jeg går hjem nå.', 'Ich gehe jetzt nach Hause.']] }),
   v2('å kjøre', 'verb', null, 'fahren (Auto, Bus)', { forms: ['å kjøre', 'kjører', 'kjørte', 'har kjørt'], note: 'kj → wie „ch“ in „ich“' }),
   v2('sjokolade', 'subst', 'm', 'Schokolade', { forms: ['en sjokolade', 'sjokoladen', 'sjokolader', 'sjokoladene'], note: 'sj → „sch“' }),
   v2('skjorte', 'subst', 'f', 'Hemd', { forms: ['ei skjorte / en skjorte', 'skjorta / skjorten', 'skjorter', 'skjortene'], note: 'skj → „sch“' }),
   v2('hjerte', 'subst', 'n', 'Herz', { forms: ['et hjerte', 'hjertet', 'hjerter', 'hjertene'], note: 'hj → j' }),
   v2('hvit', 'adj', null, 'weiß', { forms: ['hvit', 'hvitt', 'hvite'], note: 'hv → v' }),
+  // 0.27.0: „hjemme“ (wo?) and the noun „et hjem“ were missing – look-ups of „hjemme“/„hjemmet“ found only „nach Hause“
+  v2('hjemme', 'adv', null, 'zu Hause', { note: 'wo? → hjemme (zu Hause); wohin? → hjem (nach Hause)', ex: [['Er du hjemme i kveld?', 'Bist du heute Abend zu Hause?']] }),
+  v2('hjem', 'subst', 'n', 'Zuhause, Heim', { forms: ['et hjem', 'hjemmet', 'hjem', 'hjemmene'], note: 'als Substantiv: et hjem = ein Zuhause', ex: [['De har et koselig hjem.', 'Sie haben ein gemütliches Zuhause.']] }),
 ];
 
 const e2 = exercises({ prefix: 'a0-02', level: 'A0', skillId: 'a0.sounds', objective: 'Buchstaben æ, ø, å und wichtige Laute erkennen', lessonId: 'a0-02' });

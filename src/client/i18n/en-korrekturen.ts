@@ -4,6 +4,7 @@
  * Maintenance: review list `npm run uebersetzung:pruefen` → fill in the column „Korrektur“ → `npm run uebersetzung:uebernehmen`.
  */
 export const EN_FIXES: Record<string, string> = {
+  "Erinnere dich an die Antwort und dreh dann die Karte um.": "Think of the answer, then turn the card over.",
   "vor 11 000 Jahren": "11,000 years ago",
   "Steinzeit": "Stone Age",
   "Die ersten Menschen kommen": "The first people arrive",

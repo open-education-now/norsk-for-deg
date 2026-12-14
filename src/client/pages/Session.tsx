@@ -4,7 +4,7 @@
  */
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { LuArrowLeft, LuArrowRight, LuClock, LuEye, LuFlag, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuClock, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
 import { SessionTutor } from '../components/SessionTutor.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { useApp } from '../app-context.ts';
@@ -17,6 +17,7 @@ import { ExerciseInput, type PublicExercise } from '../components/exercises/Exer
 import { Feedback, type Attempt } from '../components/exercises/Feedback.tsx';
 import { ReadingText } from '../components/ReadingText.tsx';
 import { getLang, t, tText } from '../i18n/index.ts';
+import { needsListening } from '../../domain/no-audio.ts';
 
 interface StepSummary {
   index: number;
@@ -335,7 +336,7 @@ function ExerciseStep({ sessionId, cur, busy, act, onNext, elapsed, reload, read
         <h2 className="mb-5 text-lg font-semibold">
           <RichText text={t(ex.instruction)} />
         </h2>
-        <ExerciseInput key={ex.id + String(cur.index)} ex={ex} disabled={done || busy} graded={cur.attempt ? { answer: cur.attempt.answer, result: cur.attempt.result, correctAnswers: cur.attempt.feedback.correctAnswers } : undefined} onSubmit={(answer) => void act(`steps/${cur.index}/answer`, { requestId: requestId(), answer, durationMs: elapsed() })} />
+        <ExerciseInput key={ex.id + String(cur.index)} ex={ex} disabled={done || busy} graded={cur.attempt ? { answer: cur.attempt.answer, result: cur.attempt.result, correctAnswers: cur.attempt.feedback.correctAnswers } : undefined} onSubmit={(answer) => void act(`steps/${cur.index}/answer`, { requestId: requestId(), answer, durationMs: elapsed() })} onFlip={ex.type === 'flashcard' ? () => post<{ back: string }>(`/api/sessions/${sessionId}/steps/${cur.index}/card-back`, {}).then((r) => r.back) : undefined} />
         {!done ? (
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4 dark:border-night-line">
             {ex.hints.length > 0 && hints < ex.hints.length ? (
@@ -348,6 +349,12 @@ function ExerciseStep({ sessionId, cur, busy, act, onNext, elapsed, reload, read
             ) : (
               <Button variant="ghost" size="sm" icon={LuEye} onClick={() => setConfirmReveal(true)}>{t("Lösung zeigen")}</Button>
             )}
+            {needsListening({ type: ex.type, payload: ex.view }) ? (
+              // 0.27.0: not counted – another exercise without sound takes its place
+              <Button variant="ghost" size="sm" icon={LuHeadphoneOff} onClick={() => void act(`steps/${cur.index}/swap`, { noAudio: true })} disabled={busy} data-testid="no-audio">
+                {t('Kann ich gerade nicht anhören')}
+              </Button>
+            ) : null}
             <Button variant="ghost" size="sm" icon={LuShuffle} onClick={() => void act(`steps/${cur.index}/swap`)} disabled={busy} title={t("Andere Aufgabe oder überspringen")}>
               {cur.block === 'grammar' || cur.block === 'application' ? t('Austauschen') : t("Überspringen")}
             </Button>

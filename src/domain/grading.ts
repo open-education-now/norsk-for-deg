@@ -215,12 +215,64 @@ export function speechMatch(recognized: string, target: string): { ratio: number
 type MatchKind = 'exact' | 'typo' | 'special' | 'none';
 
 /**
+ * Typo tolerance (0.27.0, owner's request „weis“ → right, show „weiß“):
+ * - 'de': German/English answers – ß/ss/s and ä/ae spellings are the same; per word one wrong, missing, extra or
+ *   swapped letter from 4 letters, two from 9 letters. Endings do not matter here.
+ * - 'no': Norwegian answers – one letter from 6 letters, never at the word ending (huset/husene) and never æ/ø/å.
+ * - false: no tolerance (gaps, word order – the form itself is being practised).
+ */
+export type Tolerance = false | 'no' | 'de';
+
+/** German spelling variants that are no mistake for a learner: ß = ss, ä/ö/ü = ae/oe/ue. */
+function foldGerman(s: string): string {
+  return s.replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+}
+
+/** Damerau distance (adjacent swap counts as one) with an upper bound. */
+function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, d[i - 2]![j - 2]! + 1);
+      d[i]![j] = v;
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+/** German answer within the tolerance: word by word, the same number of words. */
+function germanTypo(expected: string, given: string): boolean {
+  const e = foldGerman(expected).split(' ');
+  const g = foldGerman(given).split(' ');
+  if (e.length !== g.length) return false;
+  let errors = 0;
+  for (let i = 0; i < e.length; i++) {
+    const x = e[i] ?? '';
+    const y = g[i] ?? '';
+    if (x === y) continue;
+    // „weis“ ↔ „weiss“: s/ss counts as the same spelling
+    if (x.replace(/ss/g, 's') === y.replace(/ss/g, 's')) continue;
+    const len = Math.max(x.length, y.length);
+    const allowed = len >= 9 ? 2 : len >= 4 ? 1 : 0;
+    const dist = editDistance(x, y, allowed);
+    if (dist > allowed) return false;
+    errors += dist;
+  }
+  // a long answer may contain a few slips, a short one only one
+  return errors <= Math.max(1, Math.floor(expected.length / 8));
+}
+
+/**
  * Compares an answer with all allowed variants.
  * - exact: identical after normalisation
- * - typo: exactly one character off for longer answers, not involving æ/ø/å
+ * - typo: small slip within the tolerance (see `Tolerance`) – counts as correct, the right spelling is shown
  * - special: identical only after folding æ/ø/å (NOT counted as correct)
  */
-export function matchAgainst(given: string, accepted: string[], allowTypo: boolean): { kind: MatchKind; best: string } {
+export function matchAgainst(given: string, accepted: string[], allowTypo: boolean | Tolerance): { kind: MatchKind; best: string } {
+  const tolerance: Tolerance = allowTypo === true ? 'no' : allowTypo;
   const g = normalizeAnswer(given);
   if (!g) return { kind: 'none', best: accepted[0] ?? '' };
   for (const a of accepted) if (normalizeAnswer(a) === g) return { kind: 'exact', best: a };
@@ -232,10 +284,16 @@ export function matchAgainst(given: string, accepted: string[], allowTypo: boole
     const n = normalizeAnswer(a);
     if (foldSpecialLetters(n) === foldSpecialLetters(g) && /[æøå]/.test(n + g)) return { kind: 'special', best: a };
   }
-  if (allowTypo) {
+  if (tolerance === 'de') {
     for (const a of accepted) {
       const n = normalizeAnswer(a);
-      if (n.length >= 8 && levenshtein(n, g, 1) === 1) {
+      if (foldGerman(n) === foldGerman(g) || germanTypo(n, g) || (/\(/.test(a) && germanTypo(normalizeAnswer(a.replace(/\([^)]*\)/g, ' ')), g))) return { kind: 'typo', best: a };
+    }
+  }
+  if (tolerance === 'no') {
+    for (const a of accepted) {
+      const n = normalizeAnswer(a);
+      if (n.length >= 6 && levenshtein(n, g, 1) === 1) {
         // the deviation must not involve special letters and must not be a word ending
         const diffInvolvesSpecial = /[æøå]/.test(diffChars(n, g));
         if (!diffInvolvesSpecial && !endingChanged(n, g)) return { kind: 'typo', best: a };
@@ -335,9 +393,11 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
     }
     case 'translation': {
       const a = answerSchemas.translation.parse(rawAnswer);
-      const m = matchAgainst(a.text, translationSolution.parse(ex.solution).accepted, true);
+      // 0.27.0: German answers (no → de) more tolerant than Norwegian ones
+      const direction = translationPayload.safeParse(ex.payload).data?.direction;
+      const m = matchAgainst(a.text, translationSolution.parse(ex.solution).accepted, direction === 'no_de' ? 'de' : 'no');
       if (m.kind === 'exact') return build('correct', 1, ex);
-      if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Gemeint war vermutlich: „${m.best}“.` });
+      if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Richtig – so schreibt man es: „${m.best}“.` });
       if (m.kind === 'special') return build('almost', 0.5, ex, { note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', errorCategory: 'special_letters', reviewable: false });
       // Open translation: other correct wordings are possible → can be re-graded
       return build('incorrect', 0, ex, { reviewable: normalizeAnswer(a.text).length > 0 });

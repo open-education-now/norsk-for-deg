@@ -62,6 +62,13 @@ export function dueCardIds(db: Db, userId: string, now: Date, limit = 500): stri
     .map((r) => r.id);
 }
 
+/** 0.27.0: cards that are due next (not due yet, not new) – for „Wiederholen“ when nothing is due. */
+export function upcomingCardIds(db: Db, userId: string, now: Date, limit = 60): string[] {
+  return db
+    .all<{ id: string }>("SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state != 'new' AND due_at > ? ORDER BY due_at LIMIT ?", userId, now.toISOString(), limit)
+    .map((r) => r.id);
+}
+
 /** New cards: first direction Norwegian→German (recognition), then active. */
 export function newCardIds(db: Db, userId: string, limit: number): string[] {
   return db
@@ -119,7 +126,7 @@ export function cardBack(db: Db, userId: string, cardId: string, typed: string |
   const preview = fsrsScheduler.previewAll(toFsrs(c), now);
   let check: { kind: string; suggestion: Rating } | null = null;
   if (typed && typed.trim()) {
-    const m = matchAgainst(typed, acceptedAnswers(c.direction, v, lang), c.direction === 'no_de');
+    const m = matchAgainst(typed, acceptedAnswers(c.direction, v, lang), c.direction === 'no_de' ? 'de' : 'no');
     check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' ? 2 : 1 };
   }
   return {

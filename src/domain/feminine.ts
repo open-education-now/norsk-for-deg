@@ -18,6 +18,8 @@ const LEMMAS = [
   // work, school
   'lekse', 'rute', 'liste', 'ordbok', 'lærebok', 'kladdebok', 'notatbok', 'kirke', 'mappe', 'plate', 'bøtte', 'kiste', 'vekt', 'eske', 'krone', 'husleie', 'pølse', 'tåke',
   'værmelding', 'fagforening', 'avdeling', 'utdanning', 'regning', 'ordning', 'melding', 'kunngjøring', 'bestilling',
+  // 0.27.0: basic dictionary (content/lexicon-data.ts)
+  'arbeidsuke', 'firedagersuke', 'barnevogn', 'bestevenninne', 'bokhylle', 'bønne', 'elgjakt', 'fjellbygd', 'nabobygd', 'fredagskake', 'lysløype', 'postkasse',
 ];
 
 /** irregular definite forms (stressed ending -e) */

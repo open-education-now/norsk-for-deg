@@ -10,7 +10,7 @@ import type { CandidateExercise, LessonCandidate, PlannerInput } from '../../dom
 import { type Db, json } from '../db/database.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
 import { HttpError } from '../http.ts';
-import { dueCardIds, newCardIds, newCardsIntroducedToday } from './cards.ts';
+import { dueCardIds, newCardIds, newCardsIntroducedToday, upcomingCardIds } from './cards.ts';
 import { allGrammar, allLessons, completedLessonIds, isLessonUnlocked, type LessonDto } from './content.ts';
 import { latestAttempts } from './progress.ts';
 import { pickCheckExercises } from '../../domain/check.ts';
@@ -210,7 +210,12 @@ export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now:
   // 0.25.0: own mistakes – due ones in mixed sessions, all not yet learned ones with „Fehler üben“
   const mistakeIds = req.practiceId || !(req.mode === 'mixed' || req.mode === 'mistakes') ? [] : mistakeExercises(mistakeAttempts(db, userId), now, { all: req.mode === 'mistakes' });
   const mistakeById = new Map(
-    (mistakeIds.length ? candidates(db, userId, `type != 'flashcard' AND id IN (${mistakeIds.map(() => '?').join(',')})`, mistakeIds) : []).map((c) => [c.id, c]),
+    // 0.27.0: „Heute lernen“ only repeats mistakes from completed lessons (or grammar/practice) – open lessons repeat
+    // their own exercises; „Fehler üben“ (mode 'mistakes') takes all
+    (mistakeIds.length
+      ? candidates(db, userId, `type != 'flashcard' AND id IN (${mistakeIds.map(() => '?').join(',')}) ${req.mode === 'mistakes' ? '' : ` AND (lesson_id IS NULL${completedIds.length ? ` OR lesson_id IN (${completedIds.map(() => '?').join(',')})` : ''})`}`, req.mode === 'mistakes' ? mistakeIds : [...mistakeIds, ...completedIds])
+      : []
+    ).map((c) => [c.id, c]),
   );
   const mistakePool = mistakeIds.map((id) => mistakeById.get(id)).filter((c): c is CandidateExercise => !!c && !exclude.has(c.id));
   const remainingNew = Math.max(0, req.maxNewCards - newCardsIntroducedToday(db, userId, now));
@@ -228,6 +233,7 @@ export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now:
     now,
     mode: req.mode,
     dueCardIds: req.practiceId ? [] : dueCardIds(db, userId, now).filter((id) => !excludeCards.has(id)),
+    ...(req.mode === 'reviews' ? { upcomingCardIds: upcomingCardIds(db, userId, now).filter((id) => !excludeCards.has(id)) } : {}),
     newCardIds: req.practiceId ? [] : newCardIds(db, userId, remainingNew + excludeCards.size).filter((id) => !excludeCards.has(id)).slice(0, remainingNew),
     maxNewCards: req.practiceId ? 0 : remainingNew,
     nextLesson,

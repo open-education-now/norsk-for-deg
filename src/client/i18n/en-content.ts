@@ -261,6 +261,13 @@ export const EN_CONTENT: Record<string, string> = {
   // ── Vocabulary topics (the others are lesson topics, see above) ──
   'Begrüßung & Höflichkeit': 'Greetings & politeness',
   'Laute & Schrift': 'Sounds & spelling',
+  Grundwortschatz: 'Basic vocabulary',
+  "denne, dette, disse – auf etwas zeigen (Demonstrativpronomen)": "denne, dette, disse – pointing at things (demonstratives)",
+  "å lese, les! – Infinitiv und Befehlsform": "å lese, les! – infinitive and imperative",
+  "og, men, eller, for, så – Sätze verbinden": "og, men, eller, for, så – joining sentences",
+  "„det“ als Platzhalter: det er, det regner, det finnes": "„det“ as a placeholder: det er, det regner, det finnes",
+  "noen, noe, ingen, alle – unbestimmte Pronomen": "noen, noe, ingen, alle – indefinite pronouns",
+  "i, på, om, for … siden – Zeitangaben": "i, på, om, for … siden – time expressions",
   'Vorstellung & Beruf': 'Introductions & jobs',
   'Dinge & Orte': 'Things & places',
   'Fachsprache Technik': 'Technical language: engineering',

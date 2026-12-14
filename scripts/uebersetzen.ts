@@ -9,6 +9,10 @@
  *   otherwise the entry is discarded (stays German).
  * - Machine-translated, not checked by a native speaker – noted in the file header.
  */
+import { GRAMMAR_EN } from '../src/content/grammar-more.ts';
+import '../src/content/grammar-new.ts';
+import '../src/content/solution-translations-more.ts';
+import { LEXICON_EN } from '../src/content/lexicon.ts';
 import { existsSync, writeFileSync } from 'node:fs';
 import { learningTexts } from './lerntexte.ts';
 import { EN_FIXES } from '../src/client/i18n/en-korrekturen.ts';
@@ -48,7 +52,8 @@ const REDO_GERMAN = args.includes('--redo-german');
 for (const k of Object.keys(done)) if (!de.has(k)) delete done[k];
 for (const [k, v] of Object.entries(done)) if (germanLeftover(k, v) ||(REDO_GERMAN && /\bGerman\b/.test(v))) delete done[k];
 // Never machine-translate texts corrected by hand (en-korrekturen.ts)
-const todo = [...de].filter((s) => done[s] === undefined && EN_FIXES[s] === undefined).slice(0, LIMIT);
+// 0.27.0: the basic dictionary and the grammar additions bring their own English
+const todo = [...de].filter((s) => done[s] === undefined && EN_FIXES[s] === undefined && GRAMMAR_EN[s] === undefined && LEXICON_EN[s] === undefined).slice(0, LIMIT);
 console.log(`${de.size} Texte, ${Object.keys(done).length} schon übersetzt, ${todo.length} offen (Modell ${MODEL})`);
 
 const SYSTEM = `You translate explanations from a Norwegian course into natural, simple English.

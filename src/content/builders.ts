@@ -104,7 +104,7 @@ export function exercises(ctx: Ctx) {
     },
     pairs: (pairs: [string, string][], o: Opts, instruction = 'Ordne die Paare zu.') =>
       make('match_pairs', instruction, { pairs: pairs.map(([left, right]) => ({ left, right })) }, {}, o, 'vocabulary', 'vocabulary'),
-    flash: (front: string, back: string, o: Opts) => make('flashcard', 'Erinnere dich an die Antwort und decke dann auf.', { front, back }, {}, o, 'vocabulary', 'vocabulary'),
+    flash: (front: string, back: string, o: Opts) => make('flashcard', 'Erinnere dich an die Antwort und dreh dann die Karte um.', { front, back }, {}, o, 'vocabulary', 'vocabulary'),
     findError: (sentence: string, errorIndex: number, correction: string, o: Opts) =>
       make('error_detection', 'Welches Wort ist falsch? Wähle es aus.', { tokens: sentence.split(' ') }, { errorIndex, correction }, { diff: 2, ...o }, 'grammar', 'other'),
     conj: (verb: string, meaning: string, cells: [string, ...string[]][], o: Opts) =>

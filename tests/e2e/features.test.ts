@@ -41,7 +41,7 @@ after(async () => {
 test('CSV import in the dictionary; the linked word shows its antonym', async () => {
   await page.goto(`${app.base}/wortschatz`);
   await page.getByRole('button', { name: 'CSV-Import' }).click();
-  await page.locator('input[type=file]').setInputFiles({ name: 'liste.csv', mimeType: 'text/csv', buffer: Buffer.from('Norwegisch;Deutsch\nen sykkel;Fahrrad\nstor;groß\n;leer\n', 'utf8') });
+  await page.locator('input[type=file]').setInputFiles({ name: 'liste.csv', mimeType: 'text/csv', buffer: Buffer.from('Norwegisch;Deutsch\nen kajakk;Kajak\nstor;groß\n;leer\n', 'utf8') });
   await page.getByText('1 neue Wörter angelegt, 1 schon vorhandene übernommen.').waitFor();
   await page.getByText('Zeile 4: Wort oder Bedeutung fehlt.').waitFor();
   await page.getByLabel('Wortschatz durchsuchen').fill('stor');

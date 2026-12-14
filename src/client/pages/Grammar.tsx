@@ -43,6 +43,41 @@ const GRAMMAR_FILTERS: [GrammarFilter, string][] = [
   ['locked', 'Noch gesperrt'],
 ];
 
+/** 0.27.0: explanation paragraphs that start with „|“ are tables (first row = heading). */
+function GrammarTable({ text }: { text: string }) {
+  const rows = text
+    .trim()
+    .split('\n')
+    .map((line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
+  const [head, ...body] = rows;
+  return (
+    <div className="overflow-x-auto rounded-xl border border-line dark:border-night-line" data-testid="grammar-table">
+      <table className="w-full border-collapse text-sm">
+        <thead className="bg-sage-soft dark:bg-night-line">
+          <tr>
+            {(head ?? []).map((c, i) => (
+              <th key={i} scope="col" className="px-3 py-2 text-left font-semibold">
+                <RichText text={c} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((r, ri) => (
+            <tr key={ri} className="border-t border-line dark:border-night-line">
+              {r.map((c, ci) => (
+                <td key={ci} className={ci === 0 ? 'px-3 py-2 font-medium' : 'px-3 py-2'}>
+                  <RichText text={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function GrammarListPage() {
   useDocumentTitle('Grammatik');
   const { data, error, loading, reload } = useApi<Topic[]>('/api/grammar');
@@ -182,11 +217,15 @@ export function GrammarTopicPage({ id }: { id: string }) {
             <h2 className="mb-3 flex items-center gap-2 font-semibold">
               <LuBookOpen className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />{tr(" Erklärung")}</h2>
             <div className="space-y-3 leading-relaxed">
-              {t.explanation.map((p) => (
-                <p key={p}>
-                  <RichText text={p} />
-                </p>
-              ))}
+              {t.explanation.map((p) =>
+                p.trimStart().startsWith('|') ? (
+                  <GrammarTable key={p} text={p} />
+                ) : (
+                  <p key={p}>
+                    <RichText text={p} />
+                  </p>
+                ),
+              )}
             </div>
             {me.ai.configured && me.mode !== 'local' ? (
               <Button variant="secondary" size="sm" icon={LuMessageCircleQuestion} className="mt-4" onClick={() => void askTutor()}>{tr("Mit dem Tutor vertiefen")}</Button>

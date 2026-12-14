@@ -257,7 +257,8 @@ test('Dictionary: create own word, duplicate detection, note, CSV export (V-03)'
 });
 
 test('CSV import: new words created, existing ones only linked, faulty rows reported (V-03, 0.14.0)', async () => {
-  const csv = ['Norwegisch;Deutsch', 'en sykkel;Fahrrad', 'hei;hallo', ';ohne Wort', 'å sykle;Rad fahren', ''].join('\n');
+  // words that are not in the content (0.27.0: the basic dictionary contains „sykkel“/„sykle“ now)
+  const csv = ['Norwegisch;Deutsch', 'en kajakk;Kajak', 'hei;hallo', ';ohne Wort', 'å padle;paddeln', ''].join('\n');
   const r = (await c.post('/api/vocabulary/import', { csv })).data;
   assert.equal(r.created, 2, JSON.stringify(r));
   assert.equal(r.existing, 1, '„hei – hallo“ gibt es schon in den Inhalten');
@@ -268,8 +269,8 @@ test('CSV import: new words created, existing ones only linked, faulty rows repo
   assert.equal(again.existing, 3);
   const stor = (await c.get('/api/vocabulary?scope=all&q=stor')).data.items.find((i: { lemma: string }) => i.lemma === 'stor');
   assert.deepEqual(stor.antonyms, ['liten'], 'Gegenteile kommen aus der Datenbank (Migration 9)');
-  const mine = (await c.get('/api/vocabulary?scope=mine&q=sykkel')).data.items;
-  assert.ok(mine.some((i: { lemma: string; pos: string; gender: string }) => i.lemma === 'sykkel' && i.pos === 'subst' && i.gender === 'm'));
+  const mine = (await c.get('/api/vocabulary?scope=mine&q=kajakk')).data.items;
+  assert.ok(mine.some((i: { lemma: string; pos: string; gender: string }) => i.lemma === 'kajakk' && i.pos === 'subst' && i.gender === 'm'));
 });
 
 test('Ownership check: a second user sees no foreign data (AC-07)', async () => {
@@ -326,4 +327,30 @@ test('„Practise mistakes“ plans no new lesson (0.15.0)', async () => {
   const focused = buildPlannerInput(app.db, userId, { minutes: 10, mode: 'mixed', maxNewCards: 10, focusCategories: ['vocabulary'] });
   assert.ok(normal.nextLesson, 'ohne Fokus gibt es eine nächste Lektion');
   assert.equal(focused.nextLesson, null, 'mit Fokus keine neue Lektion');
+});
+
+test('0.27.0: server – „Kann ich gerade nicht anhören“ and turning a flashcard over', async () => {
+  const { loadContent } = await import('../../src/content/index.ts');
+  const { needsListening } = await import('../../src/domain/no-audio.ts');
+  const now = new Date().toISOString();
+  app.db.run(`INSERT OR REPLACE INTO lesson_progress (user_id, lesson_id, status, accuracy, completed_at, updated_at, placed) VALUES (?, 'a0-01', 'completed', 1, ?, ?, 0)`, userId, now, now);
+  const listening = loadContent().exercises.find((e) => e.practiceId && needsListening(e))!;
+  let v = (await c.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: listening.practiceId, replace: true })).data;
+  if (v.current.kind !== 'exercise') v = (await c.post(`/api/sessions/${v.id}/advance`, { from: v.cursor })).data;
+  const before = v.current.exercise.id;
+  v = (await c.post(`/api/sessions/${v.id}/steps/${v.cursor}/swap`, { noAudio: true })).data;
+  const after = v.current.exercise?.id;
+  assert.ok(after && after !== before, JSON.stringify(v.current));
+  assert.ok(!needsListening(getExercise(app.db, userId, after)), 'replacement needs no sound');
+  assert.equal(v.current.result ?? null, null);
+  // flashcard exercise of lesson a0-01: back side on request
+  let s = (await c.post('/api/sessions', { minutes: 30, mode: 'lesson', lessonId: 'a0-01', lessonScope: 'all', skipIntro: true, replace: true })).data;
+  let guard = 0;
+  while (s.current?.exercise?.type !== 'flashcard' && guard++ < 40) {
+    const cur = s.current;
+    if (cur.kind === 'exercise' && !cur.result) s = (await c.post(`/api/sessions/${s.id}/steps/${cur.index}/answer`, { requestId: reqId(), answer: correctAnswer(getExercise(app.db, userId, cur.exercise.id), cur.exercise) })).data;
+    else s = (await c.post(`/api/sessions/${s.id}/advance`, { from: cur.index })).data;
+  }
+  const back = (await c.post(`/api/sessions/${s.id}/steps/${s.cursor}/card-back`, {})).data.back;
+  assert.equal(back, (getExercise(app.db, userId, s.current.exercise.id).payload as { back: string }).back);
 });

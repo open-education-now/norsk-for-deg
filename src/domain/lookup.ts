@@ -11,7 +11,8 @@ export interface LookupEntry {
   forms: string[];
 }
 
-const ENDINGS = ['ene', 'ane', 'en', 'et', 'er', 'te', 'de', 'a', 'e', 'r', 't', 's'];
+// 0.27.0: also comparison (billigere, viktigste) – longest endings first
+const ENDINGS = ['este', 'ere', 'ene', 'ane', 'ste', 'est', 'en', 'et', 'er', 'te', 'de', 'a', 'e', 'r', 't', 's'];
 
 /** Normalises a single word: lower case, without punctuation/quotes. */
 export function cleanWord(raw: string): string {
@@ -24,7 +25,8 @@ function keys(e: LookupEntry): { exact: Set<string>; phrase: boolean } {
   exact.add(lemma);
   if (lemma.startsWith('å ')) exact.add(lemma.slice(2));
   for (const f of e.forms) {
-    for (const part of f.split('/')) {
+    // 0.27.0: notes in brackets („hvilken (en/ei)“, „mi (ei-Wörter)“) are no forms
+    for (const part of f.replace(/\([^)]*\)/g, ' ').split('/')) {
       const p = normalizeAnswer(part);
       if (!p) continue;
       exact.add(p);
@@ -47,11 +49,17 @@ export function lookupWord<T extends LookupEntry>(raw: string, entries: T[], lim
     if (k.exact.has(w)) score = 3;
     else {
       for (const end of ENDINGS) {
-        if (w.length > end.length + 2 && w.endsWith(end) && k.exact.has(w.slice(0, -end.length))) {
+        // genitive -s also after short words (års → år)
+        if (w.length > end.length + (end === 's' ? 1 : 2) && w.endsWith(end) && k.exact.has(w.slice(0, -end.length))) {
           score = 2;
           break;
         }
       }
+      // 0.27.0: feminine -a for -e words (kantina → kantine), adjectives -ne for -en (slitne → sliten),
+      // imperative = stem (husk → huske, meld → melde)
+      if (!score && w.length >= 4 && w.endsWith('a') && k.exact.has(`${w.slice(0, -1)}e`)) score = 2;
+      if (!score && w.length >= 5 && w.endsWith('ne') && k.exact.has(`${w.slice(0, -2)}en`)) score = 2;
+      if (!score && w.length >= 3 && k.exact.has(`${w}e`)) score = 2;
       if (!score && k.phrase && normalizeAnswer(e.lemma).split(' ').includes(w) && w.length > 3) score = 1;
     }
     if (score) scored.push({ e, score });

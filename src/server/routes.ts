@@ -381,9 +381,11 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const b = await body(z.object({ requestId, rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]), typed: z.string().max(200).nullable().default(null), durationMs: z.number().int().min(0).default(0) }));
     return reviewStep(db, user.id, id, index, b);
   });
-  r.post('/api/sessions/:id/steps/:index/swap', ({ user, params }) => {
+  r.post('/api/sessions/:id/steps/:index/swap', async ({ user, params, body }) => {
     const { id, index } = stepParams(params);
-    return swapStep(db, user.id, id, index, maxNew(user.id));
+    // 0.27.0: { noAudio: true } = „Kann ich gerade nicht anhören“ → exercise without sound instead
+    const b = await body(z.object({ noAudio: z.boolean().optional() }).default({}));
+    return swapStep(db, user.id, id, index, maxNew(user.id), { noAudio: b.noAudio === true });
   });
   r.post('/api/sessions/:id/advance', async ({ user, params, body }) => {
     const b = await body(z.object({ from: z.number().int().min(0), durationMs: z.number().int().min(0).default(0) }));

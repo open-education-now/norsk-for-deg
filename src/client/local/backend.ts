@@ -5,6 +5,7 @@
  * Persistence: IndexedDB (see storage.ts). AI functions are deliberately
  * disabled here because an API key would not be protected in the browser (TECH-03).
  */
+import { needsListening, noAudioReplacement, type NoAudioCandidate } from '../../domain/no-audio.ts';
 import { publicCulture } from '../../content/kultur.ts';
 import { FORMS_PRACTICE, formsPracticeId } from '../../content/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
@@ -461,7 +462,7 @@ export class LocalBackend {
         c.direction === 'de_no'
           ? [...new Set([v.lemma, displayLemma(v), ...(v.forms[0] ?? '').split('/').map((x) => x.trim()).filter(Boolean), ...(v.lemma.startsWith('å ') ? [v.lemma.slice(2)] : [])])]
           : meaningAnswers(v.meaningDe, getLang());
-      const m = matchAgainst(typed, accepted, c.direction === 'no_de');
+      const m = matchAgainst(typed, accepted, c.direction === 'no_de' ? 'de' : 'no');
       check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' ? 2 : 1 };
     }
     return {
@@ -577,6 +578,10 @@ export class LocalBackend {
       now,
       mode: req.mode as PlannerInput['mode'],
       dueCardIds: this.dueCardIds(now).filter((id) => !excludeCards.has(id)),
+      // 0.27.0: as plan-input.ts – „Wiederholen“ with nothing due practises the next cards
+      ...(req.mode === 'reviews'
+        ? { upcomingCardIds: this.data.cards.filter((c) => c.state !== 'new' && c.due > nowIso(now) && !excludeCards.has(c.id)).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 60).map((c) => c.id) }
+        : {}),
       newCardIds: this.newCardIds(remainingNew + excludeCards.size).filter((id) => !excludeCards.has(id)).slice(0, remainingNew),
       maxNewCards: remainingNew,
       nextLesson: next,
@@ -599,7 +604,10 @@ export class LocalBackend {
     const byExercise = new Map<string, MistakeAttempt[]>();
     for (const a of this.data.attempts) if (wrong.has(a.exerciseId)) byExercise.set(a.exerciseId, [...(byExercise.get(a.exerciseId) ?? []), { result: a.result, at: a.createdAt }]);
     const ids = mistakeExercises(byExercise, now, { all: mode === 'mistakes' });
-    const byId = new Map(this.candidates((e) => ids.includes(e.id) && e.type !== 'flashcard' && !exclude.has(e.id)).map((c) => [c.id, c]));
+    // 0.27.0: „Heute lernen“ only repeats mistakes from completed lessons (or grammar/practice) – open lessons repeat
+    // their own exercises; „Fehler üben“ (mode 'mistakes') takes all
+    const done = this.completed();
+    const byId = new Map(this.candidates((e) => ids.includes(e.id) && e.type !== 'flashcard' && !exclude.has(e.id) && (mode === 'mistakes' || !e.lessonId || done.has(e.lessonId))).map((c) => [c.id, c]));
     return ids.map((id) => byId.get(id)).filter((c): c is CandidateExercise => !!c);
   }
 
@@ -1167,6 +1175,13 @@ export class LocalBackend {
       const action = p[4];
       if (action === 'card-back') {
         const step = s.steps[index];
+        if (step && step.kind === 'exercise') {
+          // 0.27.0: flashcard exercise turned over (as services/sessions.ts cardBackForStep)
+          if (index !== s.cursor && !s.results[String(index)]) fail(409, 'Dieser Schritt ist nicht der aktuelle.', 'wrong_step');
+          const ex = this.getExercise(step.exerciseId);
+          if (ex.type !== 'flashcard') fail(400, 'Falscher Schritttyp.', 'wrong_kind');
+          return R({ back: (ex.payload as { back: string }).back });
+        }
         if (!step || step.kind !== 'review') fail(400, 'Falscher Schritttyp.', 'wrong_kind');
         return R(this.cardBack((step as Extract<PlanStep, { kind: 'review' }>).cardId, typeof b.typed === 'string' ? b.typed : null));
       }
@@ -1212,6 +1227,24 @@ export class LocalBackend {
         if (index !== s.cursor) fail(409, 'Dieser Schritt ist nicht der aktuelle.', 'wrong_step');
         const step = s.steps[index];
         if (!step || step.kind === 'intro' || step.kind === 'lesson_complete') fail(400, 'Dieser Schritt kann nicht getauscht werden.');
+        // 0.27.0: „Kann ich gerade nicht anhören“ – same as services/sessions.ts swapStep
+        const cur = step && step.kind === 'exercise' ? exerciseById.get(step.exerciseId) : undefined;
+        if (b.noAudio === true && step && step.kind === 'exercise' && cur && needsListening(cur)) {
+          const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
+          const cand = (e: (typeof content.exercises)[number]): NoAudioCandidate => ({ id: e.id, type: e.type, payload: e.payload, lessonId: e.lessonId ?? null });
+          const sameLesson = cur.lessonId ? content.exercises.filter((e) => e.lessonId === cur.lessonId).map(cand) : [];
+          const input = this.plannerInput({ minutes: 5, mode: 'mixed', exclude: used });
+          const pools = [...[...input.applicationPool, ...input.grammarPool].sort((x, y) => exercisePriority(y, input) - exercisePriority(x, input)).map((c) => c.id), ...(input.nextLesson?.pendingExerciseIds ?? [])]
+            .map((id) => exerciseById.get(id))
+            .filter((e): e is (typeof content.exercises)[number] => !!e)
+            .map(cand);
+          const other = noAudioReplacement(cand(cur), sameLesson, pools, used);
+          if (other) {
+            s.steps[index] = { ...step, exerciseId: other };
+            this.touch(s);
+            return R(this.view(s), true);
+          }
+        }
         if (step && step.kind === 'exercise' && (step.block === 'grammar' || step.block === 'application')) {
           const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
           const input = this.plannerInput({ minutes: 5, mode: 'mixed', exclude: used });

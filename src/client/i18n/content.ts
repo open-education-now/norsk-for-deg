@@ -9,11 +9,16 @@
  */
 import { EN_LEARNING } from './en-learning.ts';
 import { EN_FIXES } from './en-korrekturen.ts';
+import { LEXICON_EN } from '../../content/lexicon.ts';
+import { GRAMMAR_EN } from '../../content/grammar-more.ts';
+import '../../content/grammar-new.ts';
+import '../../content/solution-translations-more.ts';
 import { getLang, t as tUi } from './index.ts';
 import { sentenceName } from '../../domain/personalize.ts';
 
 const PLACEHOLDER = 'Maxim';
-const ALL: Record<string, string> = { ...EN_LEARNING, ...EN_FIXES };
+// 0.27.0: the basic dictionary brings its own English meanings; existing translations take precedence
+const ALL: Record<string, string> = { ...LEXICON_EN, ...EN_LEARNING, ...GRAMMAR_EN, ...EN_FIXES };
 
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

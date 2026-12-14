@@ -3,6 +3,7 @@
  * Translations: the exercise's own fields, the machine-made list `SOLUTION_DE`, lines of the listening dialogues.
  * Content is personalised („Maxim“ → display name) – for the look-up the name is swapped back.
  */
+import { SOLUTION_DE_MORE } from './solution-translations-more.ts';
 import type { Exercise } from '../domain/exercise-schema.ts';
 import { LEARNER_NAME } from '../domain/personalize.ts';
 import { solutionText, type SolutionText } from '../domain/solution-text.ts';
@@ -20,7 +21,7 @@ export function solutionWithTranslation(ex: Exercise, name: string = LEARNER_NAM
   const swap = (s: string, from: string, to: string): string => (from && from !== to ? s.split(from).join(to) : s);
   return solutionText(ex, (no) => {
     const key = swap(no, name, LEARNER_NAME);
-    const de = SOLUTION_DE[key] ?? listeningLines().get(key);
+    const de = SOLUTION_DE[key] ?? SOLUTION_DE_MORE[key] ?? listeningLines().get(key);
     return de === undefined ? undefined : swap(de, LEARNER_NAME, name);
   });
 }

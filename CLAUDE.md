@@ -222,6 +222,16 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `region-map` (grid areas per region id), `year-strip` in styles.css. Speaking hints follow the dictation mode
   (`HOW_TO_DICTATION` in ExerciseInput.tsx). 0.26.1: chapters are drop-down sections (`CHAPTERS`, `Chapter`, open ones in
   localStorage `norsk.kultur.offen`, content stays mounted via `hidden`).
+- 0.27.0: „Kann ich gerade nicht anhören“ in sessions = swap with `{ noAudio: true }` → exercise without sound
+  (`domain/no-audio.ts`: `needsListening`, `noAudioReplacement`; same lesson first), Norskprøve listening as text.
+  Typo tolerance `matchAgainst(…, 'de' | 'no')` (German answers: ß/ss, 1–2 slips per word; Norwegian ≥ 6 letters, never
+  endings or æ/ø/å). Flashcard exercises turn over (`onFlip` → `card-back` also for flashcard exercises).
+  „Wiederholen“ with nothing due → `upcomingCardIds` as 'retry'. „Heute lernen“ repeats mistakes only from completed
+  lessons. Basic dictionary `content/lexicon-data.ts` (one line per word, own English) → `v.lex.*` without lesson;
+  look-up knows comparison/feminine -a/-ne/imperative. Grammar: `grammar-more.ts` (tables = explanation paragraphs
+  starting with „|“, rendered by `GrammarTable`; `tr()` registers English in `GRAMMAR_EN`), new topics in
+  `grammar-new.ts` (≥ 14 exercises each, solution translations in `solution-translations-more.ts`), topics sorted
+  by level and unlock lesson in `loadContent`. CONTENT_VERSION 14.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

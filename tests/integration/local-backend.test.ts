@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { emptyData, LocalBackend, validateBackup } from '../../src/client/local/backend.ts';
 import { loadContent } from '../../src/content/index.ts';
 import { correctAnswer, wrongAnswer } from '../helpers.ts';
+import { needsListening } from '../../src/domain/no-audio.ts';
 
 const ex = new Map(loadContent().exercises.map((e) => [e.id, e]));
 const be = new LocalBackend(emptyData());
@@ -264,4 +265,77 @@ test('0.25.0: „Fehler üben“ – the exercise answered wrongly comes back in
   const steps = c('GET', `/api/sessions/${m.id}`).steps;
   assert.equal(steps.length, 1, JSON.stringify(steps.map((s: any) => s.kind)));
   assert.equal(steps[0].block, 'mistake');
+});
+
+// ── 0.27.0 ──
+const now = new Date().toISOString();
+const completed = { status: 'completed' as const, accuracy: 1, completedAt: now, updatedAt: now };
+
+test('0.27.0: „Kann ich gerade nicht anhören“ replaces a listening exercise with one without sound (not counted)', () => {
+  const data = emptyData();
+  data.lessonProgress['a0-01'] = completed;
+  const b = new LocalBackend(data);
+  const c = (m: string, p: string, body?: unknown): any => b.handle(m, p, body).data;
+  const listening = loadContent().exercises.find((e) => e.practiceId && needsListening(e))!;
+  let v = c('POST', '/api/sessions', { minutes: 10, mode: 'practice', practiceId: listening.practiceId, replace: true });
+  if (v.current.kind !== 'exercise') v = c('POST', `/api/sessions/${v.id}/advance`, { from: v.cursor });
+  const before = v.current.exercise.id;
+  assert.ok(needsListening(ex.get(before)!), 'starts with a listening exercise');
+  v = c('POST', `/api/sessions/${v.id}/steps/${v.cursor}/swap`, { noAudio: true });
+  const after = v.current.exercise?.id;
+  assert.ok(after && after !== before, 'another exercise takes its place');
+  assert.ok(!needsListening(ex.get(after)!), 'the replacement needs no sound');
+  assert.equal(v.current.result ?? null, null, 'nothing counted or skipped');
+  // a beginner without a completed lesson gets an exercise of the current lesson
+  const fresh = new LocalBackend(emptyData());
+  const f = (m: string, p: string, body?: unknown): any => fresh.handle(m, p, body).data;
+  let w = f('POST', '/api/sessions', { minutes: 10, mode: 'practice', practiceId: listening.practiceId, replace: true });
+  if (w.current.kind !== 'exercise') w = f('POST', `/api/sessions/${w.id}/advance`, { from: w.cursor });
+  w = f('POST', `/api/sessions/${w.id}/steps/${w.cursor}/swap`, { noAudio: true });
+  assert.equal(ex.get(w.current.exercise.id)?.lessonId, 'a0-01', JSON.stringify(w.current.result));
+});
+
+test('0.27.0: flashcard exercise – the back side only comes when the card is turned over', () => {
+  const b = new LocalBackend(emptyData());
+  const c = (m: string, p: string, body?: unknown): any => b.handle(m, p, body).data;
+  let v = c('POST', '/api/sessions', { minutes: 30, mode: 'lesson', lessonId: 'a0-01', lessonScope: 'all', skipIntro: true, replace: true });
+  let guard = 0;
+  while (v.current?.exercise?.type !== 'flashcard' && guard++ < 40) {
+    const cur = v.current;
+    if (cur.kind === 'exercise' && !cur.result) v = c('POST', `/api/sessions/${v.id}/steps/${cur.index}/answer`, { requestId: rid(), answer: correctAnswer(ex.get(cur.exercise.id)!, cur.exercise) });
+    else v = c('POST', `/api/sessions/${v.id}/advance`, { from: cur.index });
+  }
+  const card = ex.get(v.current.exercise.id)!;
+  assert.equal(JSON.stringify(v.current.exercise.view).includes((card.payload as { back: string }).back), false, 'back side not in the view (rule 6)');
+  const r = c('POST', `/api/sessions/${v.id}/steps/${v.cursor}/card-back`, {});
+  assert.equal(r.back, (card.payload as { back: string }).back);
+});
+
+test('0.27.0: „Wiederholen“ with nothing due practises the next cards (practice round, schedule unchanged)', () => {
+  const data = emptyData();
+  const b = new LocalBackend(data);
+  const c = (m: string, p: string, body?: unknown): any => b.handle(m, p, body).data;
+  // no cards at all → clear message
+  assert.throws(() => c('POST', '/api/sessions', { minutes: 10, mode: 'reviews' }), /noch keine Karten/);
+  // cards exist, but none is due
+  c('POST', '/api/vocabulary', { lemma: 'kajakk', pos: 'subst', gender: 'm', meaningDe: 'Kajak', forms: [] });
+  const later = new Date(Date.now() + 5 * 86_400_000).toISOString();
+  for (const card of data.cards) Object.assign(card, { state: 'review', due: later });
+  const v = c('POST', '/api/sessions', { minutes: 10, mode: 'reviews', replace: true });
+  const steps = c('GET', `/api/sessions/${v.id}`).steps;
+  assert.ok(steps.length > 0 && steps.every((s: { block: string }) => s.block === 'retry'), JSON.stringify(steps));
+  assert.match(v.reasons.join(' '), /nichts fällig/);
+});
+
+test('0.27.0: „Heute lernen“ repeats mistakes only from completed lessons – „Fehler üben“ takes all', () => {
+  const b = new LocalBackend(emptyData());
+  const c = (m: string, p: string, body?: unknown): any => b.handle(m, p, body).data;
+  let v = c('POST', '/api/sessions', { minutes: 15, mode: 'lesson', lessonId: 'a0-01', replace: true });
+  v = c('POST', `/api/sessions/${v.id}/advance`, { from: 0 });
+  const e = ex.get(v.current.exercise.id)!;
+  c('POST', `/api/sessions/${v.id}/steps/${v.cursor}/answer`, { requestId: rid(), answer: wrongAnswer(e, v.current.exercise) });
+  const mixed = c('POST', '/api/sessions', { minutes: 30, mode: 'mixed', replace: true });
+  assert.ok(!c('GET', `/api/sessions/${mixed.id}`).steps.some((s: { block: string }) => s.block === 'mistake'), 'lesson a0-01 is still open');
+  const m = c('POST', '/api/sessions', { minutes: 10, mode: 'mistakes', replace: true });
+  assert.equal(c('GET', `/api/sessions/${m.id}`).steps[0].block, 'mistake');
 });

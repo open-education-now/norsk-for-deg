@@ -43,6 +43,8 @@ export interface PlannerInput {
   mode: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'mistakes';
   dueCardIds: string[];
   newCardIds: string[];
+  /** 0.27.0: „Wiederholen“ with nothing due – cards that come up next (practice round, does not change the schedule) */
+  upcomingCardIds?: string[];
   maxNewCards: number;
   nextLesson: LessonCandidate | null;
   grammarPool: CandidateExercise[];
@@ -199,6 +201,18 @@ export function planSession(input: PlannerInput): PlanResult {
     newCount++;
   }
   if (input.dueCardIds.length > 0) reasons.push(`${input.dueCardIds.length} fällige Karte(n) priorisiert.`);
+  // 0.27.0: „Wiederholen“ although nothing is due → practise the cards that come up next (block 'retry': the FSRS
+  // schedule stays unchanged), instead of the error „nothing to learn“
+  if (input.mode === 'reviews' && reviewSpent === 0 && (input.upcomingCardIds?.length ?? 0) > 0) {
+    // the review budget was shrunk to 0 for lack of due cards – the whole session time is available
+    for (const id of input.upcomingCardIds ?? []) {
+      if (reviewSpent + SECONDS_PER_REVIEW > total) break;
+      steps.push({ kind: 'review', cardId: id, block: 'retry' });
+      reviewSpent += SECONDS_PER_REVIEW;
+    }
+    budget.review = reviewSpent;
+    reasons.push('Gerade ist nichts fällig – du übst die Wörter, die als Nächstes dran sind. Das verschiebt deinen Wiederholungsplan nicht.');
+  }
 
   // 1b) Competence check: takes time from the application share (it applies what was learned)
   let checkSpent = 0;
@@ -278,7 +292,8 @@ export function planSession(input: PlannerInput): PlanResult {
   for (const id of a.ids) steps.push({ kind: 'exercise', exerciseId: id, block: 'application' });
 
   const estimatedSeconds = reviewSpent + checkSpent + mistakeSpent + newSpent + g.spent + a.spent;
-  if (steps.length === 0) reasons.push('Für diese Auswahl gibt es gerade keine passenden Inhalte.');
+  if (steps.length === 0 && input.mode === 'reviews') reasons.push('Du hast noch keine Karten zum Wiederholen. Schließe eine Lektion ab oder füge im Wörterbuch eigene Wörter hinzu.');
+  else if (steps.length === 0) reasons.push('Für diese Auswahl gibt es gerade keine passenden Inhalte.');
   else if (estimatedSeconds < total * 0.6) reasons.push('Es sind weniger Inhalte freigeschaltet, als in die gewählte Zeit passen würden.');
   return { steps, budgetSeconds: budget, estimatedSeconds, reasons };
 }

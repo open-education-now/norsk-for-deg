@@ -39,6 +39,8 @@ interface StoredResult {
   level: string;
   reading: [number, number];
   listening: [number, number];
+  /** 0.27.0: „Kann ich gerade nicht anhören“ – the listening texts were read instead */
+  listeningAsText?: boolean;
 }
 const RESULTS_KEY = 'norsk.norskprove';
 function loadResults(): StoredResult[] {
@@ -104,7 +106,7 @@ export function NorskproveOverviewPage() {
           <ul className="space-y-1 text-sm" data-testid="exam-results">
             {results.map((r, i) => (
               <li key={i}>
-                {new Date(r.date).toLocaleDateString()} · <Badge tone="outline">{r.level}</Badge> {t('Lesen {0}/{1}', { 0: r.reading[0], 1: r.reading[1] })} · {t('Hören {0}/{1}', { 0: r.listening[0], 1: r.listening[1] })}
+                {new Date(r.date).toLocaleDateString()} · <Badge tone="outline">{r.level}</Badge> {t('Lesen {0}/{1}', { 0: r.reading[0], 1: r.reading[1] })} · {r.listeningAsText ? t('Hören als Lesetext {0}/{1}', { 0: r.listening[0], 1: r.listening[1] }) : t('Hören {0}/{1}', { 0: r.listening[0], 1: r.listening[1] })}
               </li>
             ))}
           </ul>
@@ -283,6 +285,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [done, setDone] = useState(false);
+  const [asText, setAsText] = useState(false);
   useEffect(() => {
     return () => stopSpeaking();
   }, []);
@@ -315,7 +318,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
     const i = PARTS.indexOf(part);
     if (i < PARTS.length - 1) setPart(PARTS[i + 1]!);
     else {
-      saveResult({ date: new Date().toISOString(), level: data.level, reading: score('reading'), listening: score('listening') });
+      saveResult({ date: new Date().toISOString(), level: data.level, reading: score('reading'), listening: score('listening'), ...(asText ? { listeningAsText: true } : {}) });
       setDone(true);
     }
   };
@@ -331,7 +334,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
             const v = verdict(r, n);
             return (
               <div key={p} className="flex flex-wrap items-center gap-3">
-                <span className="w-24 font-medium">{t(PART_LABEL[p])}</span>
+                <span className="w-24 font-medium">{p === 'listening' && asText ? t('Hören (gelesen)') : t(PART_LABEL[p])}</span>
                 <span className="tabular-nums">{r} / {n}</span>
                 <Badge tone={v.tone}>{t('{0}: {1}', { 0: data.level, 1: v.label })}</Badge>
               </div>
@@ -372,6 +375,18 @@ export function NorskproveExamPage({ level }: { level: string }) {
               </Card>
             ))
           : null}
+        {part === 'listening' && !graded ? (
+          asText ? (
+            <Alert tone="info">{t('Du liest die Hörtexte, statt sie anzuhören. Die Fragen bleiben gleich; im Ergebnis steht „Hören (gelesen)“.')}</Alert>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
+              <span className="flex-1">{t('Gerade keine Möglichkeit, etwas anzuhören? Dann lies die Texte stattdessen.')}</span>
+              <Button variant="secondary" size="sm" onClick={() => { stopSpeaking(); setAsText(true); }} data-testid="exam-no-audio">
+                {t('Kann ich gerade nicht anhören')}
+              </Button>
+            </div>
+          )
+        ) : null}
         {part === 'listening'
           ? data.listening.map((l) => (
               <Card key={l.id} className="space-y-4">
@@ -379,9 +394,20 @@ export function NorskproveExamPage({ level }: { level: string }) {
                   <Icon className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden /> {l.title}
                 </h2>
                 <No className="block text-sm italic">{l.situation}</No>
-                <ListeningItem item={l} />
+                {asText ? (
+                  <div className="space-y-1 rounded-xl bg-sage-soft px-4 py-3 text-sm dark:bg-night-line">
+                    {l.lines.map((x, i) => (
+                      <p key={i}>
+                        {x.speaker ? <span className="font-semibold">{x.speaker}: </span> : null}
+                        <No>{x.no}</No>
+                      </p>
+                    ))}
+                  </div>
+                ) : (
+                  <ListeningItem item={l} />
+                )}
                 <ExamQuestions questions={l.questions} answers={answers} results={graded ?? null} onAnswer={answer} />
-                {graded ? (
+                {graded && !asText ? (
                   <details className="text-sm">
                     <summary className="cursor-pointer font-medium text-fjord-strong dark:text-sage">{t('Text zum Mitlesen')}</summary>
                     <div className="mt-2 space-y-1">

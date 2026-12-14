@@ -2,9 +2,9 @@
 
 *English note: this generated document lists all Norwegian content with the German translations used in the app. It is meant for a native-speaker review by someone who reads German, so it is intentionally written in German.*
 
-Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 13). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
+Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 14). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
 
-Umfang: 38 Lektionen, 839 Wörter, 22 Grammatikthemen, 1454 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
+Umfang: 38 Lektionen, 1849 Wörter, 28 Grammatikthemen, 1542 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
 
 ## Worauf bitte achten
 
@@ -132,12 +132,14 @@ Hallo! Ich bin jetzt zu Hause. Die Küche ist klein, aber schön. Ich habe Beere
 | kjøkken (n) | et kjøkken, kjøkkenet, kjøkken, kjøkkenene | Küche |  |
 | hva |  | was |  |
 | hvor |  | wo; wie (in „hvor mye“) |  |
-| hjem |  | nach Hause |  |
+| hjem |  | nach Hause | Jeg går hjem nå. – Ich gehe jetzt nach Hause. |
 | å kjøre | å kjøre, kjører, kjørte, har kjørt | fahren (Auto, Bus) |  |
 | sjokolade (m) | en sjokolade, sjokoladen, sjokolader, sjokoladene | Schokolade |  |
 | skjorte (f) | ei skjorte / en skjorte, skjorta / skjorten, skjorter, skjortene | Hemd |  |
 | hjerte (n) | et hjerte, hjertet, hjerter, hjertene | Herz |  |
 | hvit | hvit, hvitt, hvite | weiß |  |
+| hjemme |  | zu Hause | Er du hjemme i kveld? – Bist du heute Abend zu Hause? |
+| hjem (n) | et hjem, hjemmet, hjem, hjemmene | Zuhause, Heim | De har et koselig hjem. – Sie haben ein gemütliches Zuhause. |
 
 **Übungen**
 
@@ -3017,11 +3019,20 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Vi bor i Oslo. | Wir wohnen in Oslo. |
 | Kjenner du ham? | Kennst du ihn? |
 | Huset er nytt. Det er fint. | Das Haus ist neu. Es ist schön. |
+| Kan du hjelpe meg? | Kannst du mir helfen? |
+| Jeg ringer deg i kveld. | Ich rufe dich heute Abend an. |
+| Vi besøker henne på søndag. | Wir besuchen sie am Sonntag. |
+| Kommer du med oss? | Kommst du mit uns? |
+| Jeg snakker med dem i morgen. | Ich spreche morgen mit ihnen. |
+| Han vasker seg. | Er wäscht sich. |
 
 **Typische Fehler**
 
 - ~~Jeg ser de.~~ → Jeg ser dem. (Objektform von „de“ ist „dem“.)
 - ~~Bilen er ny. Det er rød.~~ → Bilen er ny. Den er rød. (en-Wörter werden mit „den“ wieder aufgenommen.)
+- ~~Kan du hjelpe jeg?~~ → Kan du hjelpe meg? (Als Objekt heißt es „meg“, nie „jeg“.)
+- ~~Hun kommer med vi.~~ → Hun kommer med oss. (Nach einer Präposition steht die Objektform: „med oss“.)
+- ~~Han vasker ham.~~ → Han vasker seg. (Wäscht er sich selbst, heißt es „seg“. „Han vasker ham“ = er wäscht einen anderen Mann.)
 
 **Übungen**
 
@@ -3050,11 +3061,16 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg snakker tysk. | Ich spreche Deutsch. |
 | Hun bor i Tromsø. | Sie wohnt in Tromsø. |
 | Hva gjør du? | Was machst du? |
+| Vi spiser middag klokka fem. | Wir essen um fünf Uhr zu Abend. |
+| Hun vet ikke svaret. | Sie weiß die Antwort nicht. |
+| Jeg holder på å lage mat. | Ich koche gerade. |
 
 **Typische Fehler**
 
 - ~~Han snakke norsk.~~ → Han snakker norsk. (Im Präsens braucht das Verb das -r.)
 - ~~Jeg gjører det.~~ → Jeg gjør det. („gjøre“ ist unregelmäßig.)
+- ~~Jeg er snakker norsk.~~ → Jeg snakker norsk. (Kein „er“ vor dem Verb – „snakker“ allein reicht.)
+- ~~Han viter det.~~ → Han vet det. („å vite“ ist unregelmäßig: vet.)
 
 **Übungen**
 
@@ -3083,10 +3099,16 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg forstår ikke. | Ich verstehe nicht. |
 | I dag jobber jeg ikke. | Heute arbeite ich nicht. |
 | Jeg har ikke tid. | Ich habe keine Zeit. |
+| Jeg drikker ikke kaffe. | Ich trinke keinen Kaffee. |
+| Hun sier at hun ikke har tid. | Sie sagt, dass sie keine Zeit hat. |
+| Har du ikke sett filmen? – Jo! | Hast du den Film nicht gesehen? – Doch! |
+| Vi har ingen barn. | Wir haben keine Kinder. |
 
 **Typische Fehler**
 
 - ~~Jeg ikke snakker norsk.~~ → Jeg snakker ikke norsk. (Im Hauptsatz kommt „ikke“ nach dem Verb.)
+- ~~Hun sier at hun kommer ikke.~~ → Hun sier at hun ikke kommer. (Im Nebensatz steht „ikke“ vor dem Verb.)
+- ~~Kommer du ikke? – Ja!~~ → Kommer du ikke? – Jo! (Widerspruch auf eine verneinte Frage: „jo“ (doch).)
 
 **Übungen**
 
@@ -3106,6 +3128,79 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-negasjon.14` *error_detection* – Han kommer ikke, og jeg kommer ikke også → **falsch: „også“ → heller**
 - `g-negasjon.15` *cloze* – Hun er ___ hjemme nå. (nicht) → **ikke**
 
+### g-preposisjoner · „i“ oder „på“? (Präpositionen) (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg bor i Norge. | Ich wohne in Norwegen. |
+| Hun er på jobb. | Sie ist auf der Arbeit. |
+| Vi går på kino. | Wir gehen ins Kino. |
+| Jeg bor i Tromsø, men jobber på et sykehus. | Ich wohne in Tromsø, arbeite aber in einem Krankenhaus. |
+| Vi drar til Bergen med toget. | Wir fahren mit dem Zug nach Bergen. |
+| Hun er hos tannlegen. | Sie ist beim Zahnarzt. |
+
+**Typische Fehler**
+
+- ~~Jeg er i jobb.~~ → Jeg er på jobb. (Feste Wendung: på jobb.)
+- ~~Vi kommer på juli.~~ → Vi kommer i juli. (Monate → „i“.)
+
+**Übungen**
+
+- `g-preposisjoner.1` *cloze* – Jeg bor ___ Oslo og jobber ___ et kontor. [Wortliste: i, på, til] → **i \| på**
+- `g-preposisjoner.2` *multiple_choice* – „Ich bin auf der Arbeit.“ → Jeg er ___ jobb. \| i / ✓ på / til / med → **på**
+- `g-preposisjoner.3` *multiple_choice* – „Wir gehen ins Kino.“ → Vi går ___ kino. \| i / ✓ på / til / inn → **på**
+- `g-preposisjoner.4` *cloze* – Jeg bor ___ Norge. → **i**
+- `g-preposisjoner.5` *cloze* – Hun jobber ___ et sykehus. → **på**
+- `g-preposisjoner.6` *cloze* – Barna er ___ skolen. → **på**
+- `g-preposisjoner.7` *cloze* – Vi bor ___ Bergen. → **i**
+- `g-preposisjoner.8` *cloze* – Han er ___ jobb. → **på**
+- `g-preposisjoner.9` *cloze* – Boka ligger ___ bordet. → **på**
+- `g-preposisjoner.10` *cloze* – Melken står ___ kjøleskapet. → **i**
+- `g-preposisjoner.11` *multiple_choice* – Vi bor ___ Svalbard. \| i / ✓ på / til → **på**
+- `g-preposisjoner.12` *multiple_choice* – Jeg er født ___ 1990. \| ✓ i / på / til → **i**
+- `g-preposisjoner.13` *error_detection* – Hun studerer i universitetet → **falsch: „i“ → på**
+- `g-preposisjoner.14` *translation* – DE→NO: Meine Schwester wohnt in Schweden. → **Søsteren min bor i Sverige. \|\| Min søster bor i Sverige.**
+- `g-preposisjoner.15` *translation* – DE→NO: Er ist im Büro. → **Han er på kontoret.**
+
+### g-possessiv · min, din, sin – wem gehört was? (Possessivpronomen) (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Broren min bor i Oslo. | Mein Bruder wohnt in Oslo. |
+| Huset vårt er gammelt. | Unser Haus ist alt. |
+| Er det boka di? | Ist das dein Buch? |
+| Hvor er nøklene mine? | Wo sind meine Schlüssel? |
+| Kari besøker moren sin. | Kari besucht ihre (eigene) Mutter. |
+| Huset vårt er gult. | Unser Haus ist gelb. |
+
+**Typische Fehler**
+
+- ~~bil min~~ → bilen min (Nachgestelltes Possessiv braucht die bestimmte Form.)
+- ~~huset min~~ → huset mitt („hus“ ist ein et-Wort → „mitt“.)
+- ~~Ola liker jobben hans.~~ → Ola liker jobben sin. (Meint man Olas eigene Arbeit, heißt es „sin“.)
+
+**Übungen**
+
+- `g-possessiv.1` *multiple_choice* – huset ___ (mein) \| min / ✓ mitt / mine / mi → **mitt**
+- `g-possessiv.2` *cloze* – Bilene ___ er nye. (meine) → **mine**
+- `g-possessiv.3` *word_order* – Huset vårt er gammelt („Unser Haus ist alt.“) → **Huset vårt er gammelt**
+- `g-possessiv.4` *cloze* – Dette er bilen ___. (mein) → **min**
+- `g-possessiv.5` *cloze* – Hvor er boka ___? (dein) → **di / din**
+- `g-possessiv.6` *cloze* – Huset ___ er stort. (unser) → **vårt**
+- `g-possessiv.7` *cloze* – Barna ___ er fem og sju. (mein) → **mine**
+- `g-possessiv.8` *multiple_choice* – Welche Form? „huset ___“ (mein) \| min / mi / ✓ mitt / mine → **mitt**
+- `g-possessiv.9` *multiple_choice* – Ola vasker bilen ___. (sein eigenes Auto) \| hans / ✓ sin / sitt / sine → **sin**
+- `g-possessiv.10` *multiple_choice* – Kari liker bilen ___. (Olas Auto) \| sin / ✓ hans / hennes / sitt → **hans**
+- `g-possessiv.11` *error_detection* – Dette er huset min → **falsch: „min“ → mitt**
+- `g-possessiv.12` *error_detection* – Vennene mitt kommer i kveld → **falsch: „mitt“ → mine**
+- `g-possessiv.13` *translation* – DE→NO: Das ist meine Wohnung. → **Dette er leiligheten min. \|\| Det er leiligheten min. \|\| Dette er min leilighet. \|\| Det er min leilighet.**
+- `g-possessiv.14` *translation* – DE→NO: Wo ist dein Telefon? → **Hvor er telefonen din? \|\| Hvor er mobilen din? \|\| Hvor er din telefon? \|\| Hvor er din mobil?**
+- `g-possessiv.15` *word_order* – Han besøker søsteren sin („Er besucht seine (eigene) Schwester.“) → **Han besøker søsteren sin**
+
 ### g-genus · en, ei, et – das Geschlecht der Nomen (Genus) (A1)
 
 - [ ] Thema geprüft
@@ -3115,10 +3210,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | en stol, ei dør, et bord | ein Stuhl, eine Tür, ein Tisch |
 | Jeg har en leilighet i Oslo. | Ich habe eine Wohnung in Oslo. |
 | Det er et fint land. | Das ist ein schönes Land. |
+| en stol, ei seng, et bord | ein Stuhl, ein Bett, ein Tisch |
+| Vi har en hund og et hus på landet. | Wir haben einen Hund und ein Haus auf dem Land. |
 
 **Typische Fehler**
 
 - ~~en hus~~ → et hus („hus“ ist Neutrum.)
+- ~~en bord~~ → et bord („bord“ ist ein et-Wort, obwohl es im Deutschen „der Tisch“ heißt.)
 
 **Übungen**
 
@@ -3147,10 +3245,15 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Bilen er ny. | Das Auto ist neu. |
 | Huset ligger i byen. | Das Haus liegt in der Stadt. |
 | Jenta heter Sara. | Das Mädchen heißt Sara. |
+| Bilen står ute. | Das Auto steht draußen. |
+| Hvor er boka mi? | Wo ist mein Buch? |
+| Det nye huset er stort. | Das neue Haus ist groß. |
 
 **Typische Fehler**
 
 - ~~det hus~~ → huset (Ohne Adjektiv wird nur angehängt.)
+- ~~den bil~~ → bilen (Ohne Adjektiv: nur die Endung, kein „den“ davor.)
+- ~~den store bil~~ → den store bilen (Mit Adjektiv: „den“ vorne UND -en hinten.)
 
 **Übungen**
 
@@ -3179,10 +3282,14 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | to biler | zwei Autos |
 | Barna leker ute. | Die Kinder spielen draußen. |
 | Jeg har mange bøker. | Ich habe viele Bücher. |
+| Vi har to barn. | Wir haben zwei Kinder. |
+| Husene i gata er gamle. | Die Häuser in der Straße sind alt. |
+| Lærerne er på møte. | Die Lehrer sind in einer Besprechung. |
 
 **Typische Fehler**
 
 - ~~to huser~~ → to hus (Einsilbige et-Wörter bleiben im unbestimmten Plural gleich.)
+- ~~mange mann~~ → mange menn („mann“ hat eine unregelmäßige Mehrzahl.)
 
 **Übungen**
 
@@ -3211,10 +3318,14 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | en stor by | eine große Stadt |
 | et stort land | ein großes Land |
 | Jeg bor i et lite hus. | Ich wohne in einem kleinen Haus. |
+| Jeg har en ny jobb. | Ich habe einen neuen Job. |
+| Det er et lite rom. | Das ist ein kleines Zimmer. |
+| De små barna sover. | Die kleinen Kinder schlafen. |
 
 **Typische Fehler**
 
 - ~~et stor hus~~ → et stort hus (et-Wort → Adjektiv mit -t.)
+- ~~Bilene er stor.~~ → Bilene er store. (Mehrzahl → -e, auch nach „er“.)
 
 **Übungen**
 
@@ -3234,70 +3345,6 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-adjektiv.14` *translation* – DE→NO: Das Wetter ist schön. → **Været er fint. \|\| Været er pent.**
 - `g-adjektiv.15` *translation* – DE→NO: Ich habe ein neues Handy. → **Jeg har en ny mobil. \|\| Jeg har en ny telefon. \|\| Jeg har en ny mobiltelefon.**
 
-### g-possessiv · min, din, sin – wem gehört was? (Possessivpronomen) (A1)
-
-- [ ] Thema geprüft
-
-| Norwegisch | Deutsch |
-|---|---|
-| Broren min bor i Oslo. | Mein Bruder wohnt in Oslo. |
-| Huset vårt er gammelt. | Unser Haus ist alt. |
-| Er det boka di? | Ist das dein Buch? |
-
-**Typische Fehler**
-
-- ~~bil min~~ → bilen min (Nachgestelltes Possessiv braucht die bestimmte Form.)
-
-**Übungen**
-
-- `g-possessiv.1` *multiple_choice* – huset ___ (mein) \| min / ✓ mitt / mine / mi → **mitt**
-- `g-possessiv.2` *cloze* – Bilene ___ er nye. (meine) → **mine**
-- `g-possessiv.3` *word_order* – Huset vårt er gammelt („Unser Haus ist alt.“) → **Huset vårt er gammelt**
-- `g-possessiv.4` *cloze* – Dette er bilen ___. (mein) → **min**
-- `g-possessiv.5` *cloze* – Hvor er boka ___? (dein) → **di / din**
-- `g-possessiv.6` *cloze* – Huset ___ er stort. (unser) → **vårt**
-- `g-possessiv.7` *cloze* – Barna ___ er fem og sju. (mein) → **mine**
-- `g-possessiv.8` *multiple_choice* – Welche Form? „huset ___“ (mein) \| min / mi / ✓ mitt / mine → **mitt**
-- `g-possessiv.9` *multiple_choice* – Ola vasker bilen ___. (sein eigenes Auto) \| hans / ✓ sin / sitt / sine → **sin**
-- `g-possessiv.10` *multiple_choice* – Kari liker bilen ___. (Olas Auto) \| sin / ✓ hans / hennes / sitt → **hans**
-- `g-possessiv.11` *error_detection* – Dette er huset min → **falsch: „min“ → mitt**
-- `g-possessiv.12` *error_detection* – Vennene mitt kommer i kveld → **falsch: „mitt“ → mine**
-- `g-possessiv.13` *translation* – DE→NO: Das ist meine Wohnung. → **Dette er leiligheten min. \|\| Det er leiligheten min. \|\| Dette er min leilighet. \|\| Det er min leilighet.**
-- `g-possessiv.14` *translation* – DE→NO: Wo ist dein Telefon? → **Hvor er telefonen din? \|\| Hvor er mobilen din? \|\| Hvor er din telefon? \|\| Hvor er din mobil?**
-- `g-possessiv.15` *word_order* – Han besøker søsteren sin („Er besucht seine (eigene) Schwester.“) → **Han besøker søsteren sin**
-
-### g-preposisjoner · „i“ oder „på“? (Präpositionen) (A1)
-
-- [ ] Thema geprüft
-
-| Norwegisch | Deutsch |
-|---|---|
-| Jeg bor i Norge. | Ich wohne in Norwegen. |
-| Hun er på jobb. | Sie ist auf der Arbeit. |
-| Vi går på kino. | Wir gehen ins Kino. |
-
-**Typische Fehler**
-
-- ~~Jeg er i jobb.~~ → Jeg er på jobb. (Feste Wendung: på jobb.)
-
-**Übungen**
-
-- `g-preposisjoner.1` *cloze* – Jeg bor ___ Oslo og jobber ___ et kontor. [Wortliste: i, på, til] → **i \| på**
-- `g-preposisjoner.2` *multiple_choice* – „Ich bin auf der Arbeit.“ → Jeg er ___ jobb. \| i / ✓ på / til / med → **på**
-- `g-preposisjoner.3` *multiple_choice* – „Wir gehen ins Kino.“ → Vi går ___ kino. \| i / ✓ på / til / inn → **på**
-- `g-preposisjoner.4` *cloze* – Jeg bor ___ Norge. → **i**
-- `g-preposisjoner.5` *cloze* – Hun jobber ___ et sykehus. → **på**
-- `g-preposisjoner.6` *cloze* – Barna er ___ skolen. → **på**
-- `g-preposisjoner.7` *cloze* – Vi bor ___ Bergen. → **i**
-- `g-preposisjoner.8` *cloze* – Han er ___ jobb. → **på**
-- `g-preposisjoner.9` *cloze* – Boka ligger ___ bordet. → **på**
-- `g-preposisjoner.10` *cloze* – Melken står ___ kjøleskapet. → **i**
-- `g-preposisjoner.11` *multiple_choice* – Vi bor ___ Svalbard. \| i / ✓ på / til → **på**
-- `g-preposisjoner.12` *multiple_choice* – Jeg er født ___ 1990. \| ✓ i / på / til → **i**
-- `g-preposisjoner.13` *error_detection* – Hun studerer i universitetet → **falsch: „i“ → på**
-- `g-preposisjoner.14` *translation* – DE→NO: Meine Schwester wohnt in Schweden. → **Søsteren min bor i Sverige. \|\| Min søster bor i Sverige.**
-- `g-preposisjoner.15` *translation* – DE→NO: Er ist im Büro. → **Han er på kontoret.**
-
 ### g-modalverb · kan, må, vil, skal – Hilfsverben (Modalverben) (A1)
 
 - [ ] Thema geprüft
@@ -3307,10 +3354,16 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg vil bo i Norge. | Ich will in Norwegen wohnen. |
 | Kan du hjelpe meg? | Kannst du mir helfen? |
 | Vi må jobbe i morgen. | Wir müssen morgen arbeiten. |
+| Jeg må jobbe i morgen. | Ich muss morgen arbeiten. |
+| Du bør gå til legen. | Du solltest zum Arzt gehen. |
+| Får jeg sitte her? | Darf ich hier sitzen? |
+| Du trenger ikke å komme. | Du musst nicht kommen. |
 
 **Typische Fehler**
 
 - ~~Jeg vil å lære norsk.~~ → Jeg vil lære norsk. (Kein „å“ nach Modalverben.)
+- ~~Jeg kan å snakke norsk.~~ → Jeg kan snakke norsk. (Nach Modalverben steht kein „å“.)
+- ~~Jeg vil reise i morgen (= ich werde).~~ → Jeg skal reise i morgen. (Für einen Plan nimmt man „skal“.)
 
 **Übungen**
 
@@ -3330,6 +3383,41 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-modalverb.14` *translation* – DE→NO: Ich kann heute nicht kommen. → **Jeg kan ikke komme i dag. \|\| I dag kan jeg ikke komme.**
 - `g-modalverb.15` *translation* – DE→NO: Wir müssen jetzt gehen. → **Vi må gå nå. \|\| Nå må vi gå.**
 
+### g-demonstrativ · denne, dette, disse – auf etwas zeigen (Demonstrativpronomen) (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Hvor mye koster denne jakka? | Wie viel kostet diese Jacke? |
+| Dette huset er fra 1900. | Dieses Haus ist von 1900. |
+| Disse skoene er for små. | Diese Schuhe sind zu klein. |
+| Hva er dette? | Was ist das? |
+
+**Typische Fehler**
+
+- ~~denne bil~~ → denne bilen (Nach „denne“ steht die bestimmte Form.)
+- ~~denne huset~~ → dette huset („hus“ ist ein et-Wort → „dette“.)
+- ~~dette skoene~~ → disse skoene (Mehrzahl → „disse“.)
+
+**Übungen**
+
+- `g-demonstrativ.1` *cloze* – Hvor mye koster ___ jakka? [Wortliste: denne, dette, disse] → **denne**
+- `g-demonstrativ.2` *cloze* – ___ huset er gammelt. [Wortliste: Denne, Dette, Disse] → **Dette**
+- `g-demonstrativ.3` *cloze* – Jeg liker ___ skoene. [Wortliste: denne, dette, disse] → **disse**
+- `g-demonstrativ.4` *multiple_choice* – Was ist richtig? \| ✓ denne bilen / denne bil / dette bilen / disse bil → **denne bilen**
+- `g-demonstrativ.5` *error_detection* – Dette boka er spennende → **falsch: „Dette“ → Denne**
+- `g-demonstrativ.6` *translation* – DE→NO: Diese Wohnung ist schön. → **Denne leiligheten er fin. \|\| Denne leiligheten er pen. \|\| Denne leiligheten er flott.**
+- `g-demonstrativ.7` *cloze* – Hva er ___? – Det er en ostehøvel. → **dette**
+- `g-demonstrativ.8` *word_order* – Disse eplene er søte („Diese Äpfel sind süß.“) → **Disse eplene er søte**
+- `g-demonstrativ.9` *cloze* – ___ bilen er ny. (dieser/diese/dieses) [Wortliste: Denne, Dette, Disse] → **Denne**
+- `g-demonstrativ.10` *cloze* – Hvem er ___ mannen der? (der dort) [Wortliste: den, det, de] → **den**
+- `g-demonstrativ.11` *cloze* – Jeg tar ___ to. (diese) [Wortliste: denne, dette, disse] → **disse**
+- `g-demonstrativ.12` *multiple_choice* – Wie sagt man „dieses Buch“? \| ✓ denne boka / dette boka / denne bok / disse boka → **denne boka**
+- `g-demonstrativ.13` *translation* – DE→NO: Diese Schuhe sind teuer. → **Disse skoene er dyre.**
+- `g-demonstrativ.14` *cloze* – ___ er broren min. (das) → **Dette / Det**
+- `g-demonstrativ.15` *word_order* – Liker du denne jakka („Gefällt dir diese Jacke?“) → **Liker du denne jakka**
+
 ### g-v2 · Das Verb steht an 2. Stelle (V2-Regel) (A1)
 
 - [ ] Thema geprüft
@@ -3339,10 +3427,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | I morgen går jeg på jobb. | Morgen gehe ich zur Arbeit. |
 | Om sommeren bor vi på hytta. | Im Sommer wohnen wir in der Hütte. |
 | Norsk lærer jeg hver dag. | Norwegisch lerne ich jeden Tag. |
+| På lørdag spiller vi fotball. | Am Samstag spielen wir Fußball. |
+| Etter jobb handler jeg mat. | Nach der Arbeit kaufe ich Lebensmittel ein. |
 
 **Typische Fehler**
 
 - ~~I dag jeg jobber.~~ → I dag jobber jeg. (Verb an Position 2.)
+- ~~Etter skolen vi spiser.~~ → Etter skolen spiser vi. (Zeitangabe vorne → Verb, dann Subjekt.)
 
 **Übungen**
 
@@ -3362,6 +3453,41 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-v2.14` *multiple_choice* – „I dag ___ …“ – was steht an 2. Stelle? \| jeg / ✓ spiser / ikke / fisk → **spiser**
 - `g-v2.15` *word_order* – Klokka ti legger hun seg („Um zehn geht sie ins Bett.“) → **Klokka ti legger hun seg \|\| hun legger seg klokka ti**
 
+### g-infinitiv-imperativ · å lese, les! – Infinitiv und Befehlsform (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg liker å gå på tur. | Ich gehe gern wandern. |
+| Vent litt! | Warte kurz! |
+| Husk nøklene! | Denk an die Schlüssel! |
+| La oss spise! | Lass uns essen! |
+
+**Typische Fehler**
+
+- ~~Jeg liker lese.~~ → Jeg liker å lese. (Nach „liker“ kommt „å“ + Infinitiv.)
+- ~~Jeg må å gå.~~ → Jeg må gå. (Nach Modalverben steht kein „å“.)
+- ~~Komme inn!~~ → Kom inn! (Befehlsform ohne -e.)
+
+**Übungen**
+
+- `g-infinitiv-imperativ.1` *cloze* – Jeg liker ___ lese. → **å**
+- `g-infinitiv-imperativ.2` *cloze* – ___ inn! (komme) → **Kom**
+- `g-infinitiv-imperativ.3` *cloze* – ___ litt! (vente) → **Vent**
+- `g-infinitiv-imperativ.4` *multiple_choice* – Was ist richtig? \| ✓ Jeg kan svømme. / Jeg kan å svømme. / Jeg kan svømmer. / Jeg kan å svømmer. → **Jeg kan svømme.**
+- `g-infinitiv-imperativ.5` *error_detection* – Det er vanskelig forstå norsk → **falsch: „forstå“ → å forstå**
+- `g-infinitiv-imperativ.6` *translation* – DE→NO: Denk an die Schlüssel! → **Husk nøklene! \|\| Husk nøklene dine!**
+- `g-infinitiv-imperativ.7` *word_order* – La oss gå på kino („Lass uns ins Kino gehen.“) → **La oss gå på kino**
+- `g-infinitiv-imperativ.8` *cloze* – Hun begynner ___ jobbe klokka åtte. → **å**
+- `g-infinitiv-imperativ.9` *cloze* – Det er hyggelig ___ treffe deg. → **å**
+- `g-infinitiv-imperativ.10` *cloze* – ___ deg! (sette seg) → **Sett**
+- `g-infinitiv-imperativ.11` *cloze* – Vi må ___ nå. (gå) → **gå**
+- `g-infinitiv-imperativ.12` *multiple_choice* – Was ist richtig? \| ✓ Husk å ringe mamma! / Huske å ringe mamma! / Husk ringe mamma! / Husker å ringe mamma! → **Husk å ringe mamma!**
+- `g-infinitiv-imperativ.13` *translation* – DE→NO: Ich versuche, Norwegisch zu sprechen. → **Jeg prøver å snakke norsk.**
+- `g-infinitiv-imperativ.14` *error_detection* – Vær så snill og vente her → **falsch: „vente“ → vent**
+- `g-infinitiv-imperativ.15` *word_order* – Jeg har lyst til å reise („Ich habe Lust zu verreisen.“) → **Jeg har lyst til å reise**
+
 ### g-sporsmal · Fragen stellen (A1)
 
 - [ ] Thema geprüft
@@ -3371,10 +3497,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Hvorfor lærer du norsk? | Warum lernst du Norwegisch? |
 | Bor du i Oslo? | Wohnst du in Oslo? |
 | Hvor mye koster det? | Wie viel kostet das? |
+| Hvem snakker du med? | Mit wem sprichst du? |
+| Hvor mange barn har dere? | Wie viele Kinder habt ihr? |
 
 **Typische Fehler**
 
 - ~~Hvor du bor?~~ → Hvor bor du? (Verb direkt nach dem Fragewort.)
+- ~~Fra hvor kommer du?~~ → Hvor kommer du fra? (Die Präposition steht meist am Ende.)
 
 **Übungen**
 
@@ -3394,6 +3523,74 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-sporsmal.14` *translation* – DE→NO: Wie geht es dir? → **Hvordan går det? \|\| Hvordan har du det?**
 - `g-sporsmal.15` *translation* – DE→NO: Wann fährt der Zug? → **Når går toget?**
 
+### g-konjunksjoner · og, men, eller, for, så – Sätze verbinden (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg er trøtt, men jeg må jobbe. | Ich bin müde, aber ich muss arbeiten. |
+| Skal vi gå på kino eller bli hjemme? | Gehen wir ins Kino oder bleiben wir zu Hause? |
+| Bussen var sen, så jeg kom for sent. | Der Bus war spät dran, also kam ich zu spät. |
+| Hun lærer norsk, for hun vil jobbe i Norge. | Sie lernt Norwegisch, denn sie will in Norwegen arbeiten. |
+
+**Typische Fehler**
+
+- ~~Jeg er trøtt, men må jeg jobbe.~~ → Jeg er trøtt, men jeg må jobbe. (Nach „men“ bleibt die Wortstellung normal.)
+- ~~Det regner. Derfor vi blir hjemme.~~ → Det regner. Derfor blir vi hjemme. („derfor“ gehört zum Satz → das Verb kommt direkt danach.)
+
+**Übungen**
+
+- `g-konjunksjoner.1` *cloze* – Vil du ha kaffe ___ te? [Wortliste: og, men, eller] → **eller**
+- `g-konjunksjoner.2` *cloze* – Det er kaldt, ___ sola skinner. [Wortliste: og, men, eller] → **men**
+- `g-konjunksjoner.3` *cloze* – Jeg tar bussen, ___ bilen er på verkstedet. [Wortliste: for, så, eller] → **for**
+- `g-konjunksjoner.4` *multiple_choice* – Was ist richtig? \| ✓ Det regner, så vi blir hjemme. / Det regner, så blir hjemme vi. / Det regner, vi så blir hjemme. / Det regner så, vi blir hjemme. → **Det regner, så vi blir hjemme.**
+- `g-konjunksjoner.5` *multiple_choice* – Was ist richtig? \| ✓ Derfor blir vi hjemme. / Derfor vi blir hjemme. / Derfor hjemme blir vi. / Hjemme derfor vi blir. → **Derfor blir vi hjemme.**
+- `g-konjunksjoner.6` *word_order* – Jeg er trøtt men jeg må jobbe („Ich bin müde, aber ich muss arbeiten.“) → **Jeg er trøtt men jeg må jobbe**
+- `g-konjunksjoner.7` *translation* – DE→NO: Ich lerne Norwegisch, denn ich wohne in Norwegen. → **Jeg lærer norsk, for jeg bor i Norge. \|\| Jeg lærer norsk fordi jeg bor i Norge. \|\| Jeg lærer norsk, fordi jeg bor i Norge.**
+- `g-konjunksjoner.8` *cloze* – Jeg heter Ali, ___ jeg kommer fra Syria. [Wortliste: og, men, eller] → **og**
+- `g-konjunksjoner.9` *cloze* – Vi kan gå nå, ___ vi kan vente litt. [Wortliste: og, eller, for] → **eller**
+- `g-konjunksjoner.10` *cloze* – Hun er syk, ___ hun blir hjemme. [Wortliste: så, men, eller] → **så**
+- `g-konjunksjoner.11` *multiple_choice* – Was ist richtig? \| ✓ Jeg vil gjerne komme, men jeg har ikke tid. / Jeg vil gjerne komme, men har jeg ikke tid. / Jeg vil gjerne komme, men jeg ikke har tid. / Jeg vil gjerne komme, men ikke jeg har tid. → **Jeg vil gjerne komme, men jeg har ikke tid.**
+- `g-konjunksjoner.12` *word_order* – Først spiser vi så går vi en tur („Zuerst essen wir, dann gehen wir spazieren.“) → **Først spiser vi så går vi en tur**
+- `g-konjunksjoner.13` *translation* – DE→NO: Es ist spät, also gehe ich nach Hause. → **Det er sent, så jeg går hjem. \|\| Det er seint, så jeg går hjem.**
+- `g-konjunksjoner.14` *cloze* – Han bor i Oslo, ___ han jobber i Drammen. [Wortliste: men, så, for] → **men**
+
+### g-det-formell · „det“ als Platzhalter: det er, det regner, det finnes (A1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Det regner i Bergen. | Es regnet in Bergen. |
+| Det er mange turister i Oslo om sommeren. | Im Sommer gibt es viele Touristen in Oslo. |
+| Hvor lang tid tar det? | Wie lange dauert es? |
+| I kveld blir det kaldt. | Heute Abend wird es kalt. |
+
+**Typische Fehler**
+
+- ~~Regner i dag.~~ → Det regner i dag. (Ein Subjekt muss immer da sein.)
+- ~~Det gir mange fjorder i Norge.~~ → Det finnes mange fjorder i Norge. („es gibt“ = „det finnes“ oder „det er“ – nie „det gir“.)
+- ~~I dag det regner.~~ → I dag regner det. (V2: zuerst das Verb, dann „det“.)
+
+**Übungen**
+
+- `g-det-formell.1` *cloze* – ___ regner i dag. → **Det**
+- `g-det-formell.2` *multiple_choice* – Wie sagt man „Es gibt viele Seen in Norwegen“? \| ✓ Det finnes mange innsjøer i Norge. / Det gir mange innsjøer i Norge. / Er mange innsjøer i Norge. / Den finnes mange innsjøer i Norge. → **Det finnes mange innsjøer i Norge.**
+- `g-det-formell.3` *word_order* – I dag er det kaldt („Heute ist es kalt.“) → **I dag er det kaldt**
+- `g-det-formell.4` *cloze* – Hvor lang tid tar ___? → **det**
+- `g-det-formell.5` *error_detection* – Det gir en kafé her → **falsch: „gir“ → er**
+- `g-det-formell.6` *translation* – DE→NO: Es ist spät. → **Det er sent. \|\| Det er seint.**
+- `g-det-formell.7` *translation* – DE→NO: Es schneit in den Bergen. → **Det snør i fjellet. \|\| I fjellet snør det. \|\| Det snør på fjellet.**
+- `g-det-formell.8` *cloze* – Her ___ det mange butikker. [Wortliste: er, gir, har] → **er**
+- `g-det-formell.9` *cloze* – ___ er kaldt ute. → **Det**
+- `g-det-formell.10` *cloze* – I morgen ___ det. (regnen) → **regner**
+- `g-det-formell.11` *multiple_choice* – Wie sagt man „Wie geht es?“ \| ✓ Hvordan går det? / Hvordan går? / Hvordan det går? / Hvordan går den? → **Hvordan går det?**
+- `g-det-formell.12` *cloze* – ___ tar to timer med tog. → **Det**
+- `g-det-formell.13` *word_order* – Nå snør det i fjellet („Jetzt schneit es in den Bergen.“) → **Nå snør det i fjellet**
+- `g-det-formell.14` *translation* – DE→NO: Gibt es hier ein Café? → **Er det en kafé her? \|\| Finnes det en kafé her?**
+- `g-det-formell.15` *multiple_choice* – Welcher Satz ist richtig? \| ✓ Det finnes mange muligheter. / Det gir mange muligheter. / Finnes mange muligheter. / Er mange muligheter det. → **Det finnes mange muligheter.**
+
 ### g-perfektum · Vergangenheit mit „har“: har jobbet (Perfekt, Vorschau A2) (A2)
 
 - [ ] Thema geprüft
@@ -3403,10 +3600,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg har jobbet i dag. | Ich habe heute gearbeitet. |
 | Har du spist? | Hast du gegessen? |
 | Vi har vært i Bergen. | Wir sind in Bergen gewesen. |
+| Vi har bodd her i tre år. | Wir wohnen seit drei Jahren hier. |
 
 **Typische Fehler**
 
 - ~~Jeg har jobbe i dag.~~ → Jeg har jobbet i dag. (Nach „har“ steht das Partizip.)
+- ~~Jeg er reist til Oslo.~~ → Jeg har reist til Oslo. (Perfekt mit „har“.)
+- ~~Jeg har vært i Bergen i fjor.~~ → Jeg var i Bergen i fjor. (Genaue Zeit in der Vergangenheit → Präteritum.)
 
 **Übungen**
 
@@ -3435,10 +3635,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg lærer norsk fordi jeg vil bo i Norge. | Ich lerne Norwegisch, weil ich in Norwegen wohnen will. |
 | Hun sier at hun ikke kommer. | Sie sagt, dass sie nicht kommt. |
 | Når jeg er ferdig, ringer jeg deg. | Wenn ich fertig bin, rufe ich dich an. |
+| Jeg vet at du har rett. | Ich weiß, dass du recht hast. |
+| Når jeg kommer hjem, lager jeg mat. | Wenn ich nach Hause komme, koche ich. |
 
 **Typische Fehler**
 
 - ~~… fordi jeg har ikke tid.~~ → … fordi jeg ikke har tid. (Im Nebensatz steht „ikke“ vor dem Verb.)
+- ~~… fordi jeg syk er.~~ → … fordi jeg er syk. (Das Verb steht nicht am Ende wie im Deutschen.)
 
 **Übungen**
 
@@ -3457,6 +3660,39 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-leddsetning.13` *translation* – DE→NO: Wenn du Zeit hast, komm! → **Hvis du har tid, kom! \|\| Om du har tid, kom! \|\| Dersom du har tid, kom!**
 - `g-leddsetning.14` *word_order* – Når jeg er ferdig ringer jeg deg („Wenn ich fertig bin, rufe ich dich an.“) → **Når jeg er ferdig ringer jeg deg \|\| jeg ringer deg når jeg er ferdig**
 
+### g-ubestemte-pronomen · noen, noe, ingen, alle – unbestimmte Pronomen (A2)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Er det noen der? | Ist da jemand? |
+| Jeg har ikke noe imot det. | Ich habe nichts dagegen. |
+| Ingen vet svaret. | Niemand weiß die Antwort. |
+| Alle snakker om været. | Alle reden über das Wetter. |
+
+**Typische Fehler**
+
+- ~~Jeg har ikke ingen bil.~~ → Jeg har ingen bil. (Keine doppelte Verneinung: „ingen“ oder „ikke noen“.)
+- ~~Jeg har sett ingen.~~ → Jeg har ikke sett noen. (Mit Hilfsverb: „ikke … noen“.)
+
+**Übungen**
+
+- `g-ubestemte-pronomen.1` *cloze* – Er det ___ hjemme? (jemand) → **noen**
+- `g-ubestemte-pronomen.2` *cloze* – Vil du ha ___ å spise? (etwas) → **noe**
+- `g-ubestemte-pronomen.3` *cloze* – ___ svarte på telefonen. (niemand) → **Ingen**
+- `g-ubestemte-pronomen.4` *cloze* – Jeg forstår ___. (nichts) → **ingenting / ikke noe**
+- `g-ubestemte-pronomen.5` *multiple_choice* – Was ist richtig? (Ich habe niemanden gesehen.) \| ✓ Jeg har ikke sett noen. / Jeg har sett ingen. / Jeg har ikke sett ingen. / Jeg har noen ikke sett. → **Jeg har ikke sett noen.**
+- `g-ubestemte-pronomen.6` *cloze* – ___ er velkomne! (alle) → **Alle**
+- `g-ubestemte-pronomen.7` *translation* – DE→NO: Hast du Geschwister? → **Har du noen søsken? \|\| Har du søsken?**
+- `g-ubestemte-pronomen.8` *error_detection* – Jeg har ikke ingen penger → **falsch: „ingen“ → noen**
+- `g-ubestemte-pronomen.9` *cloze* – Jeg har ___ spørsmål. (einige) → **noen**
+- `g-ubestemte-pronomen.10` *cloze* – ___ er klart! (alles) → **Alt**
+- `g-ubestemte-pronomen.11` *cloze* – ___ dag går jeg en tur. (jeden) → **Hver**
+- `g-ubestemte-pronomen.12` *multiple_choice* – Wie sagt man „Ich habe kein Geld“? \| ✓ Jeg har ingen penger. / Jeg har ikke ingen penger. / Jeg har noen penger. / Jeg ingen har penger. → **Jeg har ingen penger.**
+- `g-ubestemte-pronomen.13` *translation* – DE→NO: Niemand ist zu Hause. → **Ingen er hjemme. \|\| Det er ingen hjemme.**
+- `g-ubestemte-pronomen.14` *cloze* – Har du sett ___ av vennene mine? (einen/jemanden) → **noen**
+
 ### g-preteritum · Erzählen, was passiert ist (Präteritum) (A2)
 
 - [ ] Thema geprüft
@@ -3466,11 +3702,14 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | I går spiste vi fisk. | Gestern haben wir Fisch gegessen. |
 | Hun bodde i Bergen i fem år. | Sie hat fünf Jahre in Bergen gewohnt (wohnt nicht mehr dort). |
 | Jeg har bodd i Bergen i fem år. | Ich wohne seit fünf Jahren in Bergen. |
+| I fjor flyttet vi til Norge. | Letztes Jahr sind wir nach Norwegen gezogen. |
+| Hun kom hjem klokka sju. | Sie kam um sieben nach Hause. |
 
 **Typische Fehler**
 
 - ~~I går har jeg jobbet.~~ → I går jobbet jeg. (Mit Zeitpunkt („i går“) steht das Präteritum.)
 - ~~Jeg gådde hjem.~~ → Jeg gikk hjem. („gå“ ist unregelmäßig: gikk.)
+- ~~Han drikket kaffe i går.~~ → Han drakk kaffe i går. („drikke“ ist unregelmäßig: drakk.)
 
 **Übungen**
 
@@ -3501,6 +3740,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Vi skal gifte oss i sommer. | Wir heiraten diesen Sommer. |
 | Skynd deg, bussen går snart! | Beeil dich, der Bus fährt gleich! |
 | De satte seg ved bordet. | Sie setzten sich an den Tisch. |
+| Vi gleder oss til ferien. | Wir freuen uns auf die Ferien. |
+| Barna legger seg klokka åtte. | Die Kinder gehen um acht ins Bett. |
 
 **Typische Fehler**
 
@@ -3535,6 +3776,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Kaffen her er billigere enn på flyplassen. | Der Kaffee hier ist billiger als am Flughafen. |
 | Hun er eldre enn meg. | Sie ist älter als ich. |
 | Det er den beste pizzaen i byen. | Das ist die beste Pizza der Stadt. |
+| Oslo er større enn Bergen. | Oslo ist größer als Bergen. |
+| Det er den beste kaffen i byen. | Das ist der beste Kaffee der Stadt. |
 
 **Typische Fehler**
 
@@ -3569,6 +3812,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Jeg skal begynne på en ny jobb i mars. | Ich fange im März eine neue Stelle an. |
 | Det kommer til å bli travelt. | Es wird stressig werden. |
 | Vi ses i morgen. | Wir sehen uns morgen. |
+| Vi skal flytte i august. | Wir ziehen im August um. |
+| Du kommer til å like Norge. | Norwegen wird dir gefallen. |
 
 **Typische Fehler**
 
@@ -3592,6 +3837,74 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-framtid.14` *translation* – DE→NO: Was machst du am Wochenende? (Plan) → **Hva skal du gjøre i helgen?**
 - `g-framtid.15` *cloze* – Hva ___ du gjøre i sommer? → **skal**
 
+### g-tidsuttrykk · i, på, om, for … siden – Zeitangaben (A2)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Vi ses om en time. | Wir sehen uns in einer Stunde. |
+| Jeg flyttet hit for tre år siden. | Ich bin vor drei Jahren hierhergezogen. |
+| Hun har jobbet her i fem år. | Sie arbeitet seit fünf Jahren hier. |
+| Om morgenen drikker jeg kaffe. | Morgens trinke ich Kaffee. |
+
+**Typische Fehler**
+
+- ~~Jeg kom før to år.~~ → Jeg kom for to år siden. („vor zwei Jahren“ = „for to år siden“.)
+- ~~Jeg har bodd her siden tre år.~~ → Jeg har bodd her i tre år. (Dauer → „i“; „siden“ nur mit einem Zeitpunkt.)
+- ~~på juli~~ → i juli (Monate mit „i“.)
+
+**Übungen**
+
+- `g-tidsuttrykk.1` *cloze* – Toget går ___ ti minutter. (in) [Wortliste: i, om, for] → **om**
+- `g-tidsuttrykk.2` *cloze* – Jeg kom til Norge ___ to år ___. (vor zwei Jahren) → **for \| siden**
+- `g-tidsuttrykk.3` *cloze* – Vi har bodd her ___ fem år. (seit) [Wortliste: i, siden, for] → **i**
+- `g-tidsuttrykk.4` *cloze* – Hun har jobbet her ___ 2021. (seit) [Wortliste: i, siden, om] → **siden**
+- `g-tidsuttrykk.5` *multiple_choice* – Wie sagt man „am Freitag“? \| ✓ på fredag / i fredag / om fredag / til fredag → **på fredag**
+- `g-tidsuttrykk.6` *multiple_choice* – Wie sagt man „im Mai“? \| ✓ i mai / på mai / om mai / for mai → **i mai**
+- `g-tidsuttrykk.7` *translation* – DE→NO: Wir sehen uns in einer Woche. → **Vi ses om en uke. \|\| Vi ses om ei uke.**
+- `g-tidsuttrykk.8` *error_detection* – Jeg flyttet hit før tre år siden → **falsch: „før“ → for**
+- `g-tidsuttrykk.9` *cloze* – Butikken er åpen ___ klokka ni. (bis) [Wortliste: til, om, på] → **til**
+- `g-tidsuttrykk.10` *cloze* – ___ morgenen drikker jeg kaffe. (morgens) [Wortliste: Om, På, I] → **Om**
+- `g-tidsuttrykk.11` *cloze* – Vi skal til Spania ___ sommer. (diesen Sommer) [Wortliste: i, på, om] → **i**
+- `g-tidsuttrykk.12` *multiple_choice* – Wie sagt man „vor einer Woche“? \| ✓ for en uke siden / før en uke / om en uke / i en uke → **for en uke siden**
+- `g-tidsuttrykk.13` *translation* – DE→NO: Ich lerne seit zwei Jahren Norwegisch. → **Jeg har lært norsk i to år.**
+- `g-tidsuttrykk.14` *word_order* – Toget går om fem minutter („Der Zug fährt in fünf Minuten.“) → **Toget går om fem minutter**
+
+### g-passiv · Wenn etwas gemacht wird: „blir sendt“ (Passiv) (B1)
+
+- [ ] Thema geprüft
+
+| Norwegisch | Deutsch |
+|---|---|
+| Søknaden må sendes innen fredag. | Der Antrag muss bis Freitag geschickt werden. |
+| Toget ble innstilt på grunn av snø. | Der Zug wurde wegen Schnee gestrichen. |
+| Huset ble bygget i 1950. | Das Haus wurde 1950 gebaut. |
+| Butikken åpnes klokka ni. | Das Geschäft wird um neun geöffnet. |
+| Han ble kjørt til sykehuset. | Er wurde ins Krankenhaus gefahren. |
+
+**Typische Fehler**
+
+- ~~Skjemaet må bli fylle ut.~~ → Skjemaet må fylles ut. (Nach Modalverb: s-Passiv.)
+
+**Übungen**
+
+- `g-passiv.1` *cloze* – Skjemaet må ___ ut. [Wortliste: fylle, fylles, fylt] → **fylles**
+- `g-passiv.2` *cloze* – Veien ___ stengt i går. [Wortliste: blir, ble, blitt] → **ble**
+- `g-passiv.3` *translation* – NO→DE: Butikken åpnes klokka ti. → **Das Geschäft wird um zehn geöffnet. \|\| Der Laden wird um zehn geöffnet. \|\| Das Geschäft öffnet um zehn. \|\| Der Laden öffnet um zehn. \|\| Das Geschäft öffnet um zehn Uhr. \|\| Der Laden öffnet um zehn Uhr. \|\| Das Geschäft wird um zehn Uhr geöffnet.**
+- `g-passiv.4` *cloze* – Butikken ___ klokka ni. (åpne, s-Passiv) → **åpnes**
+- `g-passiv.5` *cloze* – Søknaden må ___ innen fredag. (sende, s-Passiv) → **sendes**
+- `g-passiv.6` *cloze* – Huset ble ___ i 1950. (bygge) → **bygget / bygd**
+- `g-passiv.7` *cloze* – Brevet ___ sendt i går. (bli, Präteritum) → **ble**
+- `g-passiv.8` *multiple_choice* – Welcher Satz ist Passiv? \| Han sender brevet. / ✓ Brevet blir sendt. / Han har sendt brevet. / Han skal sende brevet. → **Brevet blir sendt.**
+- `g-passiv.9` *multiple_choice* – „Hier wird nicht geraucht.“ \| ✓ Her røykes det ikke. / Her blir røykt ikke. / Her røyker ikke. / Her er røykt ikke. → **Her røykes det ikke.**
+- `g-passiv.10` *error_detection* – Bilen ble reparere i går → **falsch: „reparere“ → reparert**
+- `g-passiv.11` *error_detection* – Skjemaet må fylle ut → **falsch: „fylle“ → fylles**
+- `g-passiv.12` *word_order* – Møtet blir holdt i morgen („Die Besprechung wird morgen abgehalten.“) → **Møtet blir holdt i morgen \|\| i morgen blir møtet holdt**
+- `g-passiv.13` *translation* – DE→NO: Das Paket wurde gestern geliefert. → **Pakken ble levert i går. \|\| I går ble pakken levert.**
+- `g-passiv.14` *translation* – DE→NO: Die Tür wird geschlossen. → **Døra blir stengt. \|\| Døra stenges. \|\| Døren blir stengt. \|\| Døren stenges. \|\| Døra blir lukket. \|\| Døra lukkes. \|\| Døren blir lukket. \|\| Døren lukkes.**
+- `g-passiv.15` *cloze* – Det ___ mye kaffe i Norge. (drikke, s-Passiv) → **drikkes**
+
 ### g-relativ · Sätze mit „som“: der Mann, der … (Relativsätze) (B1)
 
 - [ ] Thema geprüft
@@ -3601,6 +3914,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Kollegaen som jeg jobber med, er fra Polen. | Die Kollegin, mit der ich arbeite, ist aus Polen. |
 | Det er huset vi har kjøpt. | Das ist das Haus, das wir gekauft haben. |
 | Har du noen som kan hjelpe meg? | Hast du jemanden, der mir helfen kann? |
+| Kvinnen som snakker, er sjefen min. | Die Frau, die spricht, ist meine Chefin. |
+| Huset vi kjøpte, er gammelt. | Das Haus, das wir gekauft haben, ist alt. |
 
 **Typische Fehler**
 
@@ -3625,38 +3940,6 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-relativ.14` *translation* – DE→NO: Ich suche das Buch, das ich gekauft habe. → **Jeg leter etter boka som jeg har kjøpt. \|\| Jeg leter etter boka jeg har kjøpt. \|\| Jeg leter etter boken som jeg har kjøpt. \|\| Jeg leter etter boken jeg har kjøpt.**
 - `g-relativ.15` *multiple_choice* – Im Relativsatz steht „ikke“ … \| nach dem Verb / ✓ vor dem Verb / am Satzende / gar nicht → **vor dem Verb**
 
-### g-passiv · Wenn etwas gemacht wird: „blir sendt“ (Passiv) (B1)
-
-- [ ] Thema geprüft
-
-| Norwegisch | Deutsch |
-|---|---|
-| Søknaden må sendes innen fredag. | Der Antrag muss bis Freitag geschickt werden. |
-| Toget ble innstilt på grunn av snø. | Der Zug wurde wegen Schnee gestrichen. |
-| Huset ble bygget i 1950. | Das Haus wurde 1950 gebaut. |
-
-**Typische Fehler**
-
-- ~~Skjemaet må bli fylle ut.~~ → Skjemaet må fylles ut. (Nach Modalverb: s-Passiv.)
-
-**Übungen**
-
-- `g-passiv.1` *cloze* – Skjemaet må ___ ut. [Wortliste: fylle, fylles, fylt] → **fylles**
-- `g-passiv.2` *cloze* – Veien ___ stengt i går. [Wortliste: blir, ble, blitt] → **ble**
-- `g-passiv.3` *translation* – NO→DE: Butikken åpnes klokka ti. → **Das Geschäft wird um zehn geöffnet. \|\| Der Laden wird um zehn geöffnet. \|\| Das Geschäft öffnet um zehn. \|\| Der Laden öffnet um zehn. \|\| Das Geschäft öffnet um zehn Uhr. \|\| Der Laden öffnet um zehn Uhr. \|\| Das Geschäft wird um zehn Uhr geöffnet.**
-- `g-passiv.4` *cloze* – Butikken ___ klokka ni. (åpne, s-Passiv) → **åpnes**
-- `g-passiv.5` *cloze* – Søknaden må ___ innen fredag. (sende, s-Passiv) → **sendes**
-- `g-passiv.6` *cloze* – Huset ble ___ i 1950. (bygge) → **bygget / bygd**
-- `g-passiv.7` *cloze* – Brevet ___ sendt i går. (bli, Präteritum) → **ble**
-- `g-passiv.8` *multiple_choice* – Welcher Satz ist Passiv? \| Han sender brevet. / ✓ Brevet blir sendt. / Han har sendt brevet. / Han skal sende brevet. → **Brevet blir sendt.**
-- `g-passiv.9` *multiple_choice* – „Hier wird nicht geraucht.“ \| ✓ Her røykes det ikke. / Her blir røykt ikke. / Her røyker ikke. / Her er røykt ikke. → **Her røykes det ikke.**
-- `g-passiv.10` *error_detection* – Bilen ble reparere i går → **falsch: „reparere“ → reparert**
-- `g-passiv.11` *error_detection* – Skjemaet må fylle ut → **falsch: „fylle“ → fylles**
-- `g-passiv.12` *word_order* – Møtet blir holdt i morgen („Die Besprechung wird morgen abgehalten.“) → **Møtet blir holdt i morgen \|\| i morgen blir møtet holdt**
-- `g-passiv.13` *translation* – DE→NO: Das Paket wurde gestern geliefert. → **Pakken ble levert i går. \|\| I går ble pakken levert.**
-- `g-passiv.14` *translation* – DE→NO: Die Tür wird geschlossen. → **Døra blir stengt. \|\| Døra stenges. \|\| Døren blir stengt. \|\| Døren stenges. \|\| Døra blir lukket. \|\| Døra lukkes. \|\| Døren blir lukket. \|\| Døren lukkes.**
-- `g-passiv.15` *cloze* – Det ___ mye kaffe i Norge. (drikke, s-Passiv) → **drikkes**
-
 ### g-indirekte-tale · Wiedergeben, was jemand gesagt hat (indirekte Rede) (B1)
 
 - [ ] Thema geprüft
@@ -3666,6 +3949,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Sjefen sa at møtet var flyttet. | Der Chef sagte, die Besprechung sei verlegt worden. |
 | Hun spurte om vi ville ha kaffe. | Sie fragte, ob wir Kaffee wollten. |
 | Jeg lurer på hvor han bor. | Ich frage mich, wo er wohnt. |
+| Hun sa at hun ikke hadde tid. | Sie sagte, sie habe keine Zeit. |
+| Han spurte om vi ville bli med. | Er fragte, ob wir mitkommen wollten. |
 
 **Typische Fehler**
 
@@ -3699,6 +3984,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Hvis jeg var deg, ville jeg søkt på stillingen. | Wenn ich du wäre, würde ich mich auf die Stelle bewerben. |
 | Det hadde vært fint om du kunne sende rapporten i dag. | Es wäre schön, wenn du den Bericht heute schicken könntest. |
 | Hvis vi hadde hatt mer tid, kunne vi testet mer. | Wenn wir mehr Zeit gehabt hätten, hätten wir mehr testen können. |
+| Hvis jeg var deg, ville jeg ringe legen. | Wenn ich du wäre, würde ich den Arzt anrufen. |
+| Kunne du lukke vinduet? | Könntest du das Fenster schließen? |
 
 **Typische Fehler**
 
@@ -4846,6 +5133,1019 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - Hva viste modellen til Jørgen? → At filialen i Nordbyen var svært billig. / **At filialen i Nordbyen ga lite igjen for pengene.** / At bussene var for fulle. / At hjemmehjelpen burde legges ned.
 - Hvorfor stemte ikke dataene med virkeligheten? → Fordi tallene var feil skrevet inn. / **Fordi viktige aktiviteter ikke ble registrert som utlån.** / Fordi biblioteket hadde stengt. / Fordi Jørgen hadde brukt feil modell.
 - Hva betyr «Det vi ikke teller, risikerer vi å miste»? → Man bør slutte å måle ting. / **Verdier som ikke måles, kan lett bli oversett og forsvinne.** / Alle tall er upålitelige. / Biblioteket må telle bøkene oftere.
+
+## Grundwortschatz (Wörter ohne Lektion)
+
+- [ ] Bedeutungen und Formen geprüft
+
+- en (det) – ein, eine (Artikel bei en-Wörtern: en bil)
+- ei (det) – eine (Artikel bei ei-Wörtern: ei bok – darf auch „en“ heißen)
+- et (det) – ein (Artikel bei et-Wörtern: et hus)
+- å (konj) – zu (vor dem Infinitiv: å lese = lesen)
+- administrasjon (subst, m) – Verwaltung · en administrasjon, administrasjonen, administrasjoner, administrasjonene
+- å advare (verb) – warnen · å advare, advarer, advarte, har advart
+- akkurat (adv) – genau; gerade
+- aktivitet (subst, m) – Aktivität · en aktivitet, aktiviteten, aktiviteter, aktivitetene
+- aktiv (adj) – aktiv · aktiv, aktivt, aktive
+- aktuell (adj) – aktuell; infrage kommend · aktuell, aktuelt, aktuelle
+- aldri (adv) – nie
+- alene (adv) – allein
+- allemannsrett (subst, m) – Jedermannsrecht · allemannsretten
+- allerede (adv) – schon, bereits
+- alltid (adv) – immer
+- alminnelig (adj) – allgemein, gewöhnlich · alminnelig, alminnelige
+- alt (pron) – alles
+- alternativ (subst, n) – Alternative, Möglichkeit · et alternativ, alternativet, alternativer, alternativene
+- altså (adv) – also, das heißt
+- alvor (subst, n) – Ernst (ta på alvor = ernst nehmen) · et alvor, alvoret
+- alvorlig (adj) – ernst, schwer · alvorlig, alvorlige
+- an (adv) – an (det kommer an på = es kommt darauf an)
+- å analysere (verb) – analysieren · å analysere, analyserer, analyserte, har analysert
+- å anbefale (verb) – empfehlen · å anbefale, anbefaler, anbefalte, har anbefalt
+- andpusten (adj) – außer Atem · andpusten, andpustne
+- anerkjent (adj) – anerkannt · anerkjent, anerkjente
+- annen (det) – anderer, andere, anderes · annen, annet, andre
+- annenhver (det) – jeder zweite · annenhver, annethvert
+- annerledes (adj) – anders
+- å ansette (verb) – einstellen (Personal) · å ansette, ansetter, ansatte, har ansatt
+- anspent (adj) – angespannt · anspent, anspente
+- ansvarlig (adj) – verantwortlich, verantwortungsvoll · ansvarlig, ansvarlige
+- antall (subst, n) – Anzahl · et antall, antallet
+- antibiotika (subst, pl) – Antibiotika · antibiotika
+- april (subst) – April
+- arabisk (subst) – Arabisch
+- arbeid (subst, n) – Arbeit · et arbeid, arbeidet, arbeider, arbeidene
+- arbeidsdag (subst, m) – Arbeitstag · en arbeidsdag, arbeidsdagen, arbeidsdager, arbeidsdagene
+- arbeidshverdag (subst, m) – Arbeitsalltag · en arbeidshverdag, arbeidshverdagen
+- arbeidsklær (subst, pl) – Arbeitskleidung · arbeidsklær, arbeidsklærne
+- arbeidskultur (subst, m) – Arbeitskultur · en arbeidskultur, arbeidskulturen
+- arbeidsliv (subst, n) – Arbeitsleben, Arbeitswelt · et arbeidsliv, arbeidslivet
+- arbeidssøker (subst, m) – Arbeitssuchende(r) · en arbeidssøker, arbeidssøkeren, arbeidssøkere, arbeidssøkerne
+- arbeidsuke (subst, f) – Arbeitswoche · ei arbeidsuke / en arbeidsuke, arbeidsuka / arbeidsuken, arbeidsuker, arbeidsukene
+- at (konj) – dass
+- august (subst) – August
+- automatisk (adj) – automatisch · automatisk, automatiske
+- avdelingsleder (subst, m) – Abteilungsleiter(in) · en avdelingsleder, avdelingslederen, avdelingsledere, avdelingslederne
+- avdelingsmøte (subst, n) – Abteilungsbesprechung · et avdelingsmøte, avdelingsmøtet, avdelingsmøter, avdelingsmøtene
+- avfall (subst, n) – Abfall · et avfall, avfallet
+- avfukter (subst, m) – Luftentfeuchter · en avfukter, avfukteren, avfuktere, avfukterne
+- å avhenge (verb) – abhängen (av = von) · å avhenge, avhenger, avhang, har avhengt
+- avsender (subst, m) – Absender(in) · en avsender, avsenderen, avsendere, avsenderne
+- å avslutte (verb) – beenden, abschließen · å avslutte, avslutter, avsluttet, har avsluttet
+- å avta (verb) – nachlassen, abnehmen · å avta, avtar, avtok, har avtatt
+- å be (verb) – bitten · å be, ber, ba, har bedt, bes
+- bak (prep) – hinter
+- bakgrunn (subst, m) – Hintergrund · en bakgrunn, bakgrunnen, bakgrunner, bakgrunnene
+- bakgrunnskunnskap (subst, m) – Vorwissen · en bakgrunnskunnskap, bakgrunnskunnskapen
+- bakke (subst, m) – Hügel; Boden · en bakke, bakken, bakker, bakkene
+- bankkonto (subst, m) – Bankkonto · en bankkonto, bankkontoen, bankkontoer, bankkontoene
+- å barbere seg (verb) – sich rasieren · å barbere seg, barberer, barberte, har barbert
+- barndom (subst, m) – Kindheit · en barndom, barndommen
+- barnevogn (subst, f) – Kinderwagen · ei barnevogn / en barnevogn, barnevogna / barnevognen, barnevogner, barnevognene
+- bastant (adj) – kategorisch, entschieden · bastant, bastante
+- bedrift (subst, m) – Betrieb, Firma · en bedrift, bedriften, bedrifter, bedriftene
+- begge (det) – beide
+- å begrave (verb) – begraben · å begrave, begraver, begravde, har begravet
+- å begrunne (verb) – begründen · å begrunne, begrunner, begrunnet, har begrunnet
+- å begynne (verb) – anfangen, beginnen · å begynne, begynner, begynte, har begynt
+- begynnelse (subst, m) – Anfang · en begynnelse, begynnelsen
+- å beholde (verb) – behalten · å beholde, beholder, beholdt, har beholdt
+- beholder (subst, m) – Behälter · en beholder, beholderen, beholdere, beholderne
+- bekymret (adj) – besorgt · bekymret, bekymrede
+- belysning (subst, m) – Beleuchtung · en belysning, belysningen
+- beløp (subst, n) – Betrag · et beløp, beløpet, beløp, beløpene
+- berørt (adj) – betroffen · berørt, berørte
+- å beslutte (verb) – beschließen · å beslutte, beslutter, besluttet, har besluttet
+- besteforeldre (subst, pl) – Großeltern · besteforeldre, besteforeldrene
+- å bestemme (verb) – bestimmen, entscheiden (bestemme seg = sich entscheiden) · å bestemme, bestemmer, bestemte, har bestemt
+- bestevenninne (subst, f) – beste Freundin · ei bestevenninne, bestevenninna, bestevenninner, bestevenninnene
+- besøk (subst, n) – Besuch · et besøk, besøket, besøk, besøkene
+- å besøke (verb) – besuchen · å besøke, besøker, besøkte, har besøkt
+- betydning (subst, m) – Bedeutung · en betydning, betydningen, betydninger, betydningene
+- å bety (verb) – bedeuten · å bety, betyr, betydde, har betydd
+- biblioteksfilial (subst, m) – Zweigstelle der Bibliothek · en biblioteksfilial, biblioteksfilialen
+- bilfri (adj) – autofrei · bilfri, bilfritt, bilfrie
+- biogass (subst, m) – Biogas · en biogass, biogassen
+- blandet (adj) – gemischt · blandet, blandede
+- blant (prep) – unter (inmitten), zwischen (blant annet = unter anderem)
+- blikk (subst, n) – Blick · et blikk, blikket, blikk, blikkene
+- bobil (subst, m) – Wohnmobil · en bobil, bobilen, bobiler, bobilene
+- bokhylle (subst, f) – Bücherregal · ei bokhylle, bokhylla, bokhyller, bokhyllene
+- bokmål (subst, n) – Bokmål (eine der zwei Schriftsprachen) · et bokmål, bokmålet
+- boligområde (subst, n) – Wohngebiet · et boligområde, boligområdet, boligområder, boligområdene
+- bonde (subst, m) – Bauer, Bäuerin · en bonde, bonden, bønder, bøndene
+- bønne (subst, f) – Bohne · ei bønne, bønna, bønner, bønnene
+- bosatt (adj) – wohnhaft · bosatt, bosatte
+- brev (subst, n) – Brief · et brev, brevet, brev, brevene
+- å bruke (verb) – benutzen, verwenden · å bruke, bruker, brukte, har brukt
+- bruk (subst, m) – Gebrauch, Verwendung · en bruk, bruken
+- bryllup (subst, n) – Hochzeit · et bryllup, bryllupet, bryllup, bryllupene
+- brunost (subst, m) – Braunkäse · en brunost, brunosten
+- bussavgang (subst, m) – Busabfahrt · en bussavgang, bussavgangen, bussavganger, bussavgangene
+- busspassasjer (subst, m) – Fahrgast im Bus · en busspassasjer, busspassasjeren, busspassasjerer, busspassasjerene
+- butikkeier (subst, m) – Ladenbesitzer(in) · en butikkeier, butikkeieren, butikkeiere, butikkeierne
+- butikkmedarbeider (subst, m) – Verkäufer(in) · en butikkmedarbeider, butikkmedarbeideren, butikkmedarbeidere, butikkmedarbeiderne
+- byfjell (subst, n) – Hausberg (einer Stadt) · et byfjell, byfjellet, byfjell, byfjellene
+- bygd (subst, f) – Dorf, ländliche Gegend · ei bygd, bygda, bygder, bygdene
+- å bygge (verb) – bauen · å bygge, bygger, bygde, har bygd, har bygget
+- bygg (subst, n) – Gebäude · et bygg, bygget, bygg, byggene
+- byggebransje (subst, m) – Baubranche · en byggebransje, byggebransjen
+- byggefirma (subst, n) – Baufirma · et byggefirma, byggefirmaet, byggefirmaer, byggefirmaene
+- bygrense (subst, m) – Stadtgrenze · en bygrense, bygrensen
+- byråd (subst, n) – Stadtregierung · et byråd, byrådet
+- å burde (verb) – sollen (Rat: du bør = du solltest) · å burde, bør, burde, har burdet
+- både (konj) – sowohl (både … og = sowohl … als auch)
+- cirka (adv) – ungefähr, circa
+- dag (subst, m) – Tag · en dag, dagen, dager, dagene
+- daglig (adj) – täglich (daglig leder = Geschäftsführer) · daglig, daglige
+- dagpenger (subst, pl) – Arbeitslosengeld · dagpenger, dagpengene
+- dagslys (subst, n) – Tageslicht · et dagslys, dagslyset
+- dagtid (subst, m) – Tageszeit (på dagtid = tagsüber) · en dagtid
+- å danne (verb) – bilden · å danne, danner, dannet, har dannet
+- data (subst, pl) – Daten · data, dataene
+- debatt (subst, m) – Debatte · en debatt, debatten, debatter, debattene
+- å debattere (verb) – debattieren · å debattere, debatterer, debatterte, har debattert
+- deg (pron) – dich, dir (Objektform von du)
+- å dekke (verb) – decken, abdecken; übernehmen (Kosten) · å dekke, dekker, dekket, har dekket
+- del (subst, m) – Teil · en del, delen, deler, delene
+- deltaker (subst, m) – Teilnehmer(in) · en deltaker, deltakeren, deltakere, deltakerne
+- å delta (verb) – teilnehmen · å delta, deltar, deltok, har deltatt
+- dem (pron) – sie, ihnen (Objektform von de)
+- den (pron) – er, sie, es (für en-/ei-Wörter)
+- denne (det) – diese(r) (bei en-/ei-Wörtern) · denne, dette, disse
+- der (adv) – dort, da
+- dermed (adv) – damit, somit
+- desember (subst) – Dezember
+- det (pron) – es; das
+- detalj (subst, m) – Detail · en detalj, detaljen, detaljer, detaljene
+- dialektmangfold (subst, n) – Vielfalt der Dialekte · et dialektmangfold, dialektmangfoldet
+- digital (adj) – digital · digital, digitalt, digitale
+- din (det) – dein, deine (din bil, di bok, ditt hus, dine barn) · din, di, ditt, dine
+- diskusjon (subst, m) – Diskussion · en diskusjon, diskusjonen, diskusjoner, diskusjonene
+- å diskutere (verb) – diskutieren · å diskutere, diskuterer, diskuterte, har diskutert
+- dit (adv) – dorthin
+- å doble (verb) – verdoppeln · å doble, dobler, doblet, har doblet
+- drift (subst, m) – Betrieb (laufender) · en drift, driften
+- driftsmelding (subst, m) – Störungsmeldung · en driftsmelding, driftsmeldingen, driftsmeldinger, driftsmeldingene
+- driftssjef (subst, m) – Betriebsleiter(in) · en driftssjef, driftssjefen
+- å drive (verb) – betreiben; antreiben · å drive, driver, drev, har drevet
+- å drømme (verb) – träumen · å drømme, drømmer, drømte, har drømt
+- å dukke opp (verb) – auftauchen · å dukke opp, dukker, dukket, har dukket
+- å dø (verb) – sterben · å dø, dør, døde, har dødd
+- dårlig (adj) – schlecht · dårlig, dårlige
+- effekt (subst, m) – Wirkung · en effekt, effekten, effekter, effektene
+- effektiv (adj) – effizient · effektiv, effektivt, effektive
+- å effektivisere (verb) – effizienter machen · å effektivisere, effektiviserer, effektiviserte, har effektivisert
+- egen (det) – eigen · egen, eget, egne
+- egentlig (adv) – eigentlich
+- ekko (subst, n) – Echo · et ekko, ekkoet
+- eksamen (subst, m) – Prüfung, Examen · en eksamen, eksamenen, eksamener, eksamenene
+- eksisterende (adj) – bestehend
+- elbil (subst, m) – Elektroauto · en elbil, elbilen, elbiler, elbilene
+- eldre (adj) – älter
+- elev (subst, m) – Schüler(in) · en elev, eleven, elever, elevene
+- elgjakt (subst, f) – Elchjagd · ei elgjakt, elgjakta
+- elsykkel (subst, m) – E-Bike · en elsykkel, elsykkelen, elsykler, elsyklene
+- én (num) – ein, eine (betont: genau einer)
+- å endre (verb) – ändern · å endre, endrer, endret, har endret
+- ene (det) – eine(r) (den ene … den andre = der eine … der andere)
+- energiselskap (subst, n) – Energieunternehmen · et energiselskap, energiselskapet, energiselskaper, energiselskapene
+- å engasjere (verb) – beauftragen, engagieren · å engasjere, engasjerer, engasjerte, har engasjert
+- enhver (det) – jeder (beliebige) (for enhver pris = um jeden Preis)
+- enig (adj) – einig, einverstanden · enig, enige
+- enkel (adj) – einfach · enkel, enkelt, enkle
+- enkelte (det) – einzelne, manche
+- ennå (adv) – noch (ikke ennå = noch nicht)
+- eplemost (subst, m) – Apfelsaft · en eplemost, eplemosten
+- epletre (subst, n) – Apfelbaum · et epletre, epletreet, epletrær, epletrærne
+- erfaren (adj) – erfahren · erfaren, erfarent, erfarne
+- å etablere (verb) – einrichten, aufbauen · å etablere, etablerer, etablerte, har etablert
+- etat (subst, m) – Behörde · en etat, etaten, etater, etatene
+- ett (num) – ein, eins (bei et-Wörtern)
+- ettermiddag (subst, m) – Nachmittag · en ettermiddag, ettermiddagen, ettermiddager, ettermiddagene
+- å evaluere (verb) – auswerten · å evaluere, evaluerer, evaluerte, har evaluert
+- evaluering (subst, m) – Auswertung · en evaluering, evalueringen
+- faglig (adj) – fachlich, schulisch · faglig, faglige
+- fagmøte (subst, n) – Fachbesprechung · et fagmøte, fagmøtet, fagmøter, fagmøtene
+- faktisk (adv) – tatsächlich · faktisk, faktiske
+- faktum (subst, n) – Tatsache · et faktum, faktumet, fakta, faktaene
+- å falle (verb) – fallen · å falle, faller, falt, har falt
+- å finne (verb) – finden (det finnes = es gibt) · å finne, finner, fant, har funnet, finnes, fantes
+- farevarsel (subst, n) – Unwetterwarnung · et farevarsel, farevarselet, farevarsler, farevarslene
+- fargekodet (adj) – farbcodiert
+- fargesyn (subst, n) – Farbsehen · et fargesyn, fargesynet
+- farlig (adj) – gefährlich · farlig, farlige
+- feil (subst, m) – Fehler · en feil, feilen, feil, feilene
+- å feire (verb) – feiern · å feire, feirer, feiret, har feiret
+- å felle (verb) – fällen · å felle, feller, felte, har felt
+- fellesferie (subst, m) – gemeinsame Sommerferien · en fellesferie, fellesferien
+- fellesskap (subst, n) – Gemeinschaft · et fellesskap, fellesskapet
+- femtedel (subst, m) – Fünftel · en femtedel, femtedelen, femtedeler, femtedelene
+- femti (num) – fünfzig
+- i femtiårene (phrase) – in den Fünfzigern (Alter)
+- fiberinstallasjon (subst, m) – Glasfaserinstallation · en fiberinstallasjon, fiberinstallasjonen
+- fiberkabel (subst, m) – Glasfaserkabel · en fiberkabel, fiberkabelen, fiberkabler, fiberkablene
+- fibernett (subst, n) – Glasfasernetz · et fibernett, fibernettet
+- fiberskjøting (subst, m) – Spleißen von Glasfasern · en fiberskjøting, fiberskjøtingen
+- fiktiv (adj) – erfunden · fiktiv, fiktivt, fiktive
+- filial (subst, m) – Filiale, Zweigstelle · en filial, filialen, filialer, filialene
+- fin (adj) – schön, fein · fin, fint, fine
+- firedagersuke (subst, f) – Vier-Tage-Woche · ei firedagersuke / en firedagersuke, firedagersuka / firedagersuken
+- firma (subst, n) – Firma · et firma, firmaet, firmaer, firmaene
+- fisk (subst, m) – Fisch · en fisk, fisken, fisker, fiskene
+- fjellbygd (subst, f) – Bergdorf · ei fjellbygd, fjellbygda, fjellbygder, fjellbygdene
+- fjelltur (subst, m) – Bergtour · en fjelltur, fjellturen, fjellturer, fjellturene
+- fjerde (num) – vierte(r)
+- flaske (subst, f) – Flasche · ei flaske, flaska, flasker, flaskene
+- fleksibilitet (subst, m) – Flexibilität · en fleksibilitet, fleksibiliteten
+- flere (det) – mehrere; mehr
+- flest (det) – die meisten (de fleste = die meisten) · flest, fleste
+- flink (adj) – tüchtig, gut (flink til = gut in) · flink, flinkt, flinke
+- flott (adj) – toll, prima · flott, flotte
+- flyplass (subst, m) – Flughafen · en flyplass, flyplassen, flyplasser, flyplassene
+- flytting (subst, m) – Umzug · en flytting, flyttingen, flyttinger, flyttingene
+- folk (subst, n) – Leute; Volk · et folk, folket
+- folkeavstemning (subst, m) – Volksabstimmung · en folkeavstemning, folkeavstemningen, folkeavstemninger, folkeavstemningene
+- folkemøte (subst, n) – Bürgerversammlung · et folkemøte, folkemøtet, folkemøter, folkemøtene
+- folketom (adj) – menschenleer · folketom, folketomt, folketomme
+- for (prep) – für; (for … siden = vor … Zeit)
+- foran (prep) – vor (räumlich)
+- å forberede (verb) – vorbereiten · å forberede, forbereder, forberedte, har forberedt
+- forbindelse (subst, m) – Verbindung · en forbindelse, forbindelsen, forbindelser, forbindelsene
+- å fordele (verb) – verteilen · å fordele, fordeler, fordelte, har fordelt
+- å foregå (verb) – stattfinden, ablaufen · å foregå, foregår, foregikk, har foregått
+- forfatter (subst, m) – Autor(in) · en forfatter, forfatteren, forfattere, forfatterne
+- forhold (subst, n) – Verhältnis; Umstand · et forhold, forholdet, forhold, forholdene
+- å forhåndsstemme (verb) – vorab wählen · å forhåndsstemme, forhåndsstemmer, forhåndsstemte, har forhåndsstemt
+- å forklare (verb) – erklären · å forklare, forklarer, forklarte, har forklart
+- forklaring (subst, m) – Erklärung · en forklaring, forklaringen, forklaringer, forklaringene
+- forkortelse (subst, m) – Abkürzung · en forkortelse, forkortelsen, forkortelser, forkortelsene
+- å forme (verb) – formen · å forme, former, formet, har formet
+- å formidle (verb) – vermitteln · å formidle, formidler, formidlet, har formidlet
+- formulering (subst, m) – Formulierung · en formulering, formuleringen, formuleringer, formuleringene
+- fornøyd (adj) – zufrieden · fornøyd, fornøyde
+- forresten (adv) – übrigens
+- forrige (det) – vorige(r), letzte(r) (forrige uke = letzte Woche)
+- forsikringsordning (subst, m) – Versicherung(sleistung) · en forsikringsordning, forsikringsordningen, forsikringsordninger, forsikringsordningene
+- forsiktig (adj) – vorsichtig · forsiktig, forsiktige
+- forsinkelse (subst, m) – Verspätung · en forsinkelse, forsinkelsen, forsinkelser, forsinkelsene
+- forsker (subst, m) – Forscher(in) · en forsker, forskeren, forskere, forskerne
+- forskjell (subst, m) – Unterschied · en forskjell, forskjellen, forskjeller, forskjellene
+- forskjellig (adj) – verschieden · forskjellig, forskjellige
+- å forsyne (verb) – versorgen · å forsyne, forsyner, forsynte, har forsynt
+- å fortelle (verb) – erzählen · å fortelle, forteller, fortalte, har fortalt, fortell
+- fortløpende (adv) – laufend
+- fortsatt (adv) – immer noch
+- å fortsette (verb) – weitermachen, fortsetzen · å fortsette, fortsetter, fortsatte, har fortsatt
+- forvirret (adj) – verwirrt · forvirret, forvirrede
+- fredagskake (subst, f) – Kuchen am Freitag (im Büro) · ei fredagskake, fredagskaka
+- fredagstaco (subst, m) – Freitags-Taco · en fredagstaco, fredagstacoen
+- frem (adv) – vorwärts, hervor (se frem til = sich freuen auf)
+- å fremstå (verb) – erscheinen, wirken · å fremstå, fremstår, fremstod, har fremstått
+- fri (adj) – frei · fri, fritt, frie
+- fridag (subst, m) – freier Tag · en fridag, fridagen, fridager, fridagene
+- frivillig (adj) – freiwillig · frivillig, frivillige
+- fru (subst) – Frau (Anrede)
+- å frykte (verb) – fürchten · å frykte, frykter, fryktet, har fryktet
+- fuktskade (subst, m) – Feuchtigkeitsschaden · en fuktskade, fuktskaden, fuktskader, fuktskadene
+- å følge (verb) – folgen · å følge, følger, fulgte, har fulgt
+- full (adj) – voll · full, fullt, fulle
+- å fungere (verb) – funktionieren · å fungere, fungerer, fungerte, har fungert
+- å fylle (verb) – füllen; werden (Alter: fylle 30 = 30 werden) · å fylle, fyller, fylte, har fylt
+- færre (det) – weniger
+- født (adj) – geboren
+- følelse (subst, m) – Gefühl · en følelse, følelsen, følelser, følelsene
+- å føle (verb) – fühlen (føle seg = sich fühlen) · å føle, føler, følte, har følt
+- førtini (num) – neunundvierzig
+- å gi (verb) – geben · å gi, gir, ga, har gitt
+- gal (adj) – falsch; verrückt · gal, galt, gale
+- gammeldags (adj) – altmodisch
+- gang (subst, m) – Mal; Flur · en gang, gangen, ganger, gangene
+- ganske (adv) – ziemlich
+- garasje (subst, m) – Garage · en garasje, garasjen, garasjer, garasjene
+- generell (adj) – allgemein · generell, generelt, generelle
+- gjeldende (adj) – geltend, gültig
+- å gjelde (verb) – gelten · å gjelde, gjelder, gjaldt, har gjeldt
+- til gjengjeld (phrase) – im Gegenzug
+- gjennom (prep) – durch
+- gjest (subst, m) – Gast · en gjest, gjesten, gjester, gjestene
+- å glede seg (verb) – sich freuen (glede seg til = sich freuen auf) · å glede seg, gleder, gledet, har gledet
+- godkjent (adj) – genehmigt · godkjent, godkjente
+- grammatikk (subst, m) – Grammatik · en grammatikk, grammatikken
+- gratis (adj) – kostenlos
+- å gratulere (verb) – gratulieren · å gratulere, gratulerer, gratulerte, har gratulert
+- gravearbeid (subst, n) – Grabungsarbeiten · et gravearbeid, gravearbeidet, gravearbeider, gravearbeidene
+- grei (adj) – in Ordnung, unkompliziert (det er greit = das ist okay) · grei, greit, greie
+- grense (subst, m) – Grenze · en grense, grensen, grenser, grensene
+- grep (subst, n) – Griff; Maßnahme · et grep, grepet, grep, grepene
+- grillfest (subst, m) – Grillfest · en grillfest, grillfesten
+- grunn (subst, m) – Grund (på grunn av = wegen) · en grunn, grunnen, grunner, grunnene
+- grunnlov (subst, m) – Verfassung · en grunnlov, grunnloven
+- grunnpilar (subst, m) – Grundpfeiler · en grunnpilar, grunnpilaren
+- gruppe (subst, m) – Gruppe · en gruppe, gruppen, grupper, gruppene
+- grønn (adj) – grün · grønn, grønt, grønne, grønnere
+- guide (subst, m) – Anleitung; Reiseführer(in) · en guide, guiden
+- gull (subst, n) – Gold · et gull, gullet
+- gulv (subst, n) – Fußboden · et gulv, gulvet, gulv, gulvene
+- halsbetennelse (subst, m) – Halsentzündung · en halsbetennelse, halsbetennelsen
+- halvpart (subst, m) – Hälfte · en halvpart, halvparten
+- ham (pron) – ihn, ihm (Objektform von han)
+- å handle (verb) – einkaufen; handeln (handle om = handeln von) · å handle, handler, handlet, har handlet
+- å havne (verb) – landen, geraten · å havne, havner, havnet, har havnet
+- heldig (adj) – glücklich (Glück haben) · heldig, heldige
+- hel (adj) – ganz · hel, helt, hele
+- heller (adv) – lieber; (ikke … heller = auch nicht)
+- helse (subst, m) – Gesundheit · en helse, helsen
+- helsetjeneste (subst, m) – Gesundheitsdienst · en helsetjeneste, helsetjenesten, helsetjenester, helsetjenestene
+- helsevesen (subst, n) – Gesundheitswesen · et helsevesen, helsevesenet
+- hendelse (subst, m) – Vorfall, Ereignis · en hendelse, hendelsen, hendelser, hendelsene
+- hendelsesforløp (subst, n) – Hergang · et hendelsesforløp, hendelsesforløpet
+- i henhold til (phrase) – gemäß
+- henne (pron) – sie, ihr (Objektform von hun)
+- hennes (det) – ihr, ihre (Besitz einer Frau)
+- her (adv) – hier
+- heretter (adv) – von nun an
+- hilsen (subst, m) – Gruß · en hilsen, hilsenen, hilsener, hilsenene
+- himmel (subst, m) – Himmel · en himmel, himmelen, himler, himlene
+- hjelp (subst, m) – Hilfe · en hjelp, hjelpen
+- hjemmefra (adv) – von zu Hause (aus)
+- hjemmehjelp (subst, m) – Haushaltshilfe · en hjemmehjelp, hjemmehjelpen
+- å holde (verb) – halten · å holde, holder, holdt, har holdt
+- holdning (subst, m) – Haltung, Einstellung · en holdning, holdningen, holdninger, holdningene
+- hos (prep) – bei (jemandem)
+- hotell (subst, n) – Hotel · et hotell, hotellet, hoteller, hotellene
+- hovedmål (subst, n) – Hauptziel · et hovedmål, hovedmålet
+- i hovedsak (phrase) – hauptsächlich
+- hovedsakelig (adv) – hauptsächlich
+- hudlege (subst, m) – Hautarzt, Hautärztin · en hudlege, hudlegen
+- humor (subst, m) – Humor · en humor, humoren
+- husdyr (subst, n) – Haustier · et husdyr, husdyret, husdyr, husdyrene
+- hver (det) – jeder, jede (hvert bei et-Wörtern) · hver, hvert
+- hverandre (pron) – einander
+- hverdag (subst, m) – Alltag; Werktag · en hverdag, hverdagen, hverdager, hverdagene
+- å høre (verb) – hören · å høre, hører, hørte, har hørt
+- høy (adj) – hoch; laut · høy, høyt, høye, høyere, høyest, høyeste
+- høyde (subst, m) – Höhe · en høyde, høyden
+- høyst (adv) – höchstens
+- høyttaler (subst, m) – Lautsprecher · en høyttaler, høyttaleren, høyttalere, høyttalerne
+- å håndtere (verb) – handhaben, bewältigen · å håndtere, håndterer, håndterte, har håndtert
+- håp (subst, n) – Hoffnung · et håp, håpet
+- å håpe (verb) – hoffen · å håpe, håper, håpet, har håpet
+- idé (subst, m) – Idee · en idé, ideen, ideer, ideene
+- identitet (subst, m) – Identität · en identitet, identiteten
+- idiom (subst, n) – Redewendung · et idiom, idiomet, idiomer, idiomene
+- igjen (adv) – wieder
+- imot (prep) – gegen; entgegen
+- informasjon (subst, m) – Information · en informasjon, informasjonen
+- å informere (verb) – informieren · å informere, informerer, informerte, har informert
+- infrastruktur (subst, m) – Infrastruktur · en infrastruktur, infrastrukturen
+- ingenting (pron) – nichts
+- inkluderende (adj) – inklusiv, offen
+- innenfor (prep) – innerhalb
+- inngang (subst, m) – Eingang · en inngang, inngangen, innganger, inngangene
+- å innlede (verb) – einleiten · å innlede, innleder, innledet, har innledet
+- å innrømme (verb) – zugeben · å innrømme, innrømmer, innrømmet, har innrømmet
+- innsats (subst, m) – Einsatz · en innsats, innsatsen
+- inntekt (subst, m) – Einkommen · en inntekt, inntekten, inntekter, inntektene
+- inntil (prep) – bis (zu)
+- innvandrerbakgrunn (subst, m) – Migrationshintergrund · en innvandrerbakgrunn
+- å innvende (verb) – einwenden · å innvende, innvender, innvendte, har innvendt
+- å inspirere (verb) – inspirieren · å inspirere, inspirerer, inspirerte, har inspirert
+- å installere (verb) – installieren · å installere, installerer, installerte, har installert
+- interessant (adj) – interessant · interessant, interessante
+- internett (subst, n) – Internet · et internett, internettet
+- internettforbindelse (subst, m) – Internetverbindung · en internettforbindelse, internettforbindelsen
+- intervju (subst, n) – Vorstellungsgespräch; Interview · et intervju, intervjuet, intervjuer, intervjuene
+- intervjuer (subst, m) – Interviewer(in) · en intervjuer, intervjueren, intervjuere, intervjuerne
+- is (subst, m) – Eis (ha is i magen = Ruhe bewahren) · en is, isen
+- janteloven (subst, m) – das Gesetz von Jante · janteloven
+- januar (subst) – Januar
+- jevn (adj) – gleichmäßig · jevn, jevnt, jevne
+- i jobbsammenheng (phrase) – im beruflichen Zusammenhang
+- julaften (subst, m) – Heiligabend · en julaften, julaftenen
+- julebord (subst, n) – Weihnachtsfeier (mit Kollegen) · et julebord, julebordet
+- juli (subst) – Juli
+- juni (subst) – Juni
+- kabelpåvisning (subst, m) – Kabelortung · en kabelpåvisning, kabelpåvisningen
+- kafé (subst, m) – Café · en kafé, kafeen, kafeer, kafeene
+- kaffemaskin (subst, m) – Kaffeemaschine · en kaffemaskin, kaffemaskinen
+- å kalle (verb) – nennen (kalles = heißen, genannt werden) · å kalle, kaller, kalte
+- kamp (subst, m) – Kampf; Spiel (Sport) · en kamp, kampen, kamper, kampene
+- å kunne (verb) – können · å kunne, kan, kunne, har kunnet
+- kart (subst, n) – Landkarte · et kart, kartet, kart, kartene
+- kasserer (subst, m) – Kassierer(in) · en kasserer, kassereren, kasserere, kassererne
+- å kaste (verb) – werfen; wegwerfen · å kaste, kaster, kastet, har kastet, kast
+- katt (subst, m) – Katze · en katt, katten, katter, kattene
+- kirke (subst, f) – Kirche · ei kirke, kirka, kirker, kirkene
+- kjeller (subst, m) – Keller · en kjeller, kjelleren, kjellere, kjellerne
+- kjempegøy (adj) – super lustig, toll
+- å kjenne (verb) – kennen · å kjenne, kjenner, kjente, har kjent
+- kjennetegn (subst, n) – Kennzeichen, Merkmal · et kjennetegn, kjennetegnet, kjennetegn, kjennetegnene
+- kjetting (subst, m) – Kette (Schneekette) · en kjetting, kjettingen, kjettinger, kjettingene
+- kjøpesenter (subst, n) – Einkaufszentrum · et kjøpesenter, kjøpesenteret, kjøpesentre, kjøpesentrene
+- å klare (verb) – schaffen · å klare, klarer, klarte, har klart
+- klasse (subst, m) – Klasse · en klasse, klassen, klasser, klassene
+- klem (subst, m) – Umarmung · en klem, klemmen, klemmer, klemmene
+- klær (subst, pl) – Kleidung · klær, klærne
+- knapt (adv) – kaum
+- kobber (subst, n) – Kupfer · et kobber, kobberet
+- kobling (subst, m) – Verbindung, Kopplung · en kobling, koblingen, koblinger, koblingene
+- kode (subst, m) – Code · en kode, koden, koder, kodene
+- kollektivtilbud (subst, n) – Angebot an Bus und Bahn · et kollektivtilbud, kollektivtilbudet
+- kommunikasjon (subst, m) – Kommunikation · en kommunikasjon, kommunikasjonen
+- å kommunisere (verb) – kommunizieren · å kommunisere, kommuniserer, kommuniserte, har kommunisert
+- å kompensere (verb) – ausgleichen · å kompensere, kompenserer, kompenserte, har kompensert
+- komplett (adj) – vollständig · komplett, komplette
+- konduktør (subst, m) – Schaffner(in) · en konduktør, konduktøren, konduktører, konduktørene
+- konflikt (subst, m) – Konflikt · en konflikt, konflikten, konflikter, konfliktene
+- kongerike (subst, n) – Königreich · et kongerike, kongeriket
+- konklusjon (subst, m) – Schlussfolgerung · en konklusjon, konklusjonen, konklusjoner, konklusjonene
+- konsert (subst, m) – Konzert · en konsert, konserten, konserter, konsertene
+- konsulentfirma (subst, n) – Beratungsfirma · et konsulentfirma, konsulentfirmaet
+- konsultasjon (subst, m) – Sprechstunde, Beratung · en konsultasjon, konsultasjonen
+- kontakt (subst, m) – Kontakt · en kontakt, kontakten
+- kopp (subst, m) – Tasse · en kopp, koppen, kopper, koppene
+- koselig (adj) – gemütlich · koselig, koselige
+- kostnadsberegning (subst, m) – Kostenberechnung · en kostnadsberegning, kostnadsberegningen
+- kr (phrase) – Kronen (Abkürzung von kroner)
+- å kreve (verb) – fordern, verlangen · å kreve, krever, krevde, har krevd
+- krevende (adj) – anspruchsvoll
+- kritikkverdig (adj) – kritikwürdig · kritikkverdig, kritikkverdige
+- kritisk (adj) – kritisch · kritisk, kritiske
+- kuling (subst, m) – starker Wind · en kuling, kulingen
+- kultur (subst, m) – Kultur · en kultur, kulturen, kulturer, kulturene
+- kunde (subst, m) – Kunde, Kundin · en kunde, kunden, kunder, kundene
+- kundesenter (subst, n) – Kundenzentrum · et kundesenter, kundesenteret
+- kundeservice (subst, m) – Kundenservice · en kundeservice, kundeservicen
+- kunnskap (subst, m) – Wissen · en kunnskap, kunnskapen, kunnskaper, kunnskapene
+- kurs (subst, n) – Kurs · et kurs, kurset, kurs, kursene
+- kurv (subst, m) – Korb · en kurv, kurven, kurver, kurvene
+- kvalifisert (adj) – qualifiziert · kvalifisert, kvalifiserte
+- kvensk (subst) – Kvenisch (Minderheitensprache)
+- kvinne (subst, f) – Frau · ei kvinne / en kvinne, kvinna / kvinnen, kvinner, kvinnene
+- kyst (subst, m) – Küste · en kyst, kysten, kyster, kystene
+- kø (subst, m) – Warteschlange · en kø, køen, køer, køene
+- å la (verb) – lassen · å la, lar, lot, har latt
+- lader (subst, m) – Ladegerät · en lader, laderen, ladere, laderne
+- ladestasjon (subst, m) – Ladestation · en ladestasjon, ladestasjonen, ladestasjoner, ladestasjonene
+- lag (subst, n) – Mannschaft, Team · et lag, laget, lag, lagene
+- lang (adj) – lang · lang, langt, lange, lengre, lengst
+- lenger (adv) – länger (ikke lenger = nicht mehr)
+- langrenn (subst, n) – Skilanglauf · et langrenn, langrennet
+- langs (prep) – entlang
+- lastebil (subst, m) – Lastwagen · en lastebil, lastebilen, lastebiler, lastebilene
+- å laste (verb) – laden (laste opp = hochladen) · å laste, laster, lastet, har lastet
+- lav (adj) – niedrig · lav, lavt, lave, lavere, lavest
+- ledelse (subst, m) – Leitung, Führung · en ledelse, ledelsen
+- å lede (verb) – leiten · å lede, leder, ledet, har ledet
+- legebesøk (subst, n) – Arztbesuch · et legebesøk, legebesøket
+- å legge (verb) – legen (legge seg = ins Bett gehen) · å legge, legger, la, har lagt, legg
+- lei (adj) – (lei av = etwas satt haben; lei seg = traurig)
+- leietaker (subst, m) – Mieter(in) · en leietaker, leietakeren, leietakere, leietakerne
+- å leke (verb) – spielen (Kinder) · å leke, leker, lekte, har lekt
+- lesesal (subst, m) – Lesesaal · en lesesal, lesesalen
+- å lete (verb) – suchen (lete etter = suchen nach) · å lete, leter, lette, har lett
+- å ligge (verb) – liegen · å ligge, ligger, lå, har ligget
+- å ligne (verb) – ähneln · å ligne, ligner, lignet, har lignet
+- lik (adj) – gleich, ähnlich · lik, likt, like
+- å like (verb) – mögen · å like, liker, likte, har likt
+- litteratur (subst, m) – Literatur · en litteratur, litteraturen
+- livstruende (adj) – lebensbedrohlich
+- å le (verb) – lachen · å le, ler, lo, har ledd
+- loddsalg (subst, n) – Losverkauf · et loddsalg, loddsalget
+- lokalbefolkning (subst, m) – einheimische Bevölkerung · en lokalbefolkning, lokalbefolkningen
+- lokal (adj) – lokal, örtlich · lokal, lokalt, lokale
+- lokalisert (adj) – gelegen; geortet
+- lokalpolitiker (subst, m) – Lokalpolitiker(in) · en lokalpolitiker, lokalpolitikeren, lokalpolitikere, lokalpolitikerne
+- lokalradio (subst, m) – Lokalradio · en lokalradio, lokalradioen
+- lukket (adj) – geschlossen · lukket, lukkede
+- å lukte (verb) – riechen · å lukte, lukter, luktet, har luktet
+- lunge (subst, m) – Lunge · en lunge, lungen, lunger, lungene
+- lyktestolpe (subst, m) – Laternenpfahl · en lyktestolpe, lyktestolpen, lyktestolper, lyktestolpene
+- lysløype (subst, f) – beleuchtete Loipe · ei lysløype, lysløypa
+- å lytte (verb) – zuhören · å lytte, lytter, lyttet, har lyttet, lyttende
+- lærebok (subst, f) – Lehrbuch · ei lærebok, læreboka, lærebøker, lærebøkene
+- læringspunkt (subst, n) – Lernpunkt, Erkenntnis · et læringspunkt, læringspunktet
+- lærling (subst, m) – Auszubildende(r) · en lærling, lærlingen, lærlinger, lærlingene
+- å løfte (verb) – heben · å løfte, løfter, løftet, har løftet
+- lønnsstatistikk (subst, m) – Lohnstatistik · en lønnsstatistikk, lønnsstatistikken
+- å løpe (verb) – laufen, rennen · å løpe, løper, løp, har løpt
+- i løpet av (phrase) – im Laufe von, innerhalb
+- løv (subst, n) – Laub · et løv, løvet
+- lånekort (subst, n) – Bibliotheksausweis · et lånekort, lånekortet
+- mai (subst) – Mai
+- maling (subst, m) – Farbe (zum Streichen) · en maling, malingen
+- man (pron) – man
+- å mangle (verb) – fehlen · å mangle, mangler, manglet, har manglet
+- mars (subst) – März
+- matavfall (subst, n) – Essensreste, Biomüll · et matavfall, matavfallet
+- medarbeider (subst, m) – Mitarbeiter(in) · en medarbeider, medarbeideren, medarbeidere, medarbeiderne
+- medier (subst, pl) – Medien · medier, mediene
+- medlem (subst, n) – Mitglied · et medlem, medlemmet, medlemmer, medlemmene
+- meg (pron) – mich, mir (Objektform von jeg)
+- meldekort (subst, n) – Meldekarte (beim Arbeitsamt) · et meldekort, meldekortet
+- melding (subst, m) – Nachricht, Meldung · en melding, meldingen, meldinger, meldingene
+- mellom (prep) – zwischen
+- menneske (subst, n) – Mensch · et menneske, mennesket, mennesker, menneskene
+- mer (adv) – mehr
+- å merke (verb) – merken · å merke, merker, merket, har merket
+- mest (adv) – am meisten
+- meteorolog (subst, m) – Meteorologe, Meteorologin · en meteorolog, meteorologen, meteorologer, meteorologene
+- meter (subst, m) – Meter · en meter, meteren, meter, meterne
+- midlertidig (adj) – vorübergehend · midlertidig, midlertidige
+- midt (adv) – mitten
+- mild (adj) – mild · mild, mildt, milde, mildere
+- miljø (subst, n) – Umwelt; Umfeld · et miljø, miljøet
+- milliard (subst, m) – Milliarde · en milliard, milliarden, milliarder, milliardene
+- mindretallsregjering (subst, m) – Minderheitsregierung · en mindretallsregjering
+- minne (subst, n) – Erinnerung · et minne, minnet, minner, minnene
+- å minne (verb) – erinnern (minne om = erinnern an) · å minne, minner, minnet, har minnet
+- minoritetsspråk (subst, n) – Minderheitensprache · et minoritetsspråk
+- minstelønn (subst, m) – Mindestlohn · en minstelønn, minstelønnen
+- minus (subst) – minus
+- misforståelse (subst, m) – Missverständnis · en misforståelse, misforståelsen, misforståelser, misforståelsene
+- å miste (verb) – verlieren · å miste, mister, mistet, har mistet
+- mobil (subst, m) – Handy · en mobil, mobilen, mobiler, mobilene
+- mobilnett (subst, n) – Mobilfunknetz · et mobilnett, mobilnettet
+- mobiltelefon (subst, m) – Mobiltelefon · en mobiltelefon, mobiltelefonen
+- modell (subst, m) – Modell · en modell, modellen, modeller, modellene
+- moderne (adj) – modern
+- morder (subst, m) – Mörder(in) · en morder, morderen, mordere, morderne
+- morgendag (subst, m) – der morgige Tag · morgendagen
+- i morges (phrase) – heute Morgen (vorbei)
+- mormor (subst, f) – Oma (Mutter der Mutter) · ei mormor, mormora
+- mot (prep) – gegen; in Richtung
+- motpart (subst, m) – Gegenseite · en motpart, motparten
+- motsetning (subst, m) – Gegensatz · en motsetning, motsetningen, motsetninger, motsetningene
+- motstandsbevegelse (subst, m) – Widerstandsbewegung · en motstandsbevegelse, motstandsbevegelsen
+- mottaker (subst, m) – Empfänger(in) · en mottaker, mottakeren, mottakere, mottakerne
+- mulig (adj) – möglich · mulig, mulige
+- mulighet (subst, m) – Möglichkeit · en mulighet, muligheten, muligheter, mulighetene
+- muntlig (adj) – mündlich · muntlig, muntlige
+- musikk (subst, m) – Musik · en musikk, musikken
+- mvh (phrase) – Mit freundlichen Grüßen (Abkürzung)
+- mye (adv) – viel
+- mørk (adj) – dunkel · mørk, mørkt, mørke
+- mørke (subst, n) – Dunkelheit · et mørke, mørket
+- mørketid (subst, m) – Dunkelzeit (Polarnacht) · en mørketid, mørketiden
+- å måtte (verb) – müssen · å måtte, må, måtte, har måttet
+- mål (subst, n) – Ziel; Schriftsprache (nynorsk/bokmål) · et mål, målet, mål, målene
+- måleutstyr (subst, n) – Messgeräte · et måleutstyr
+- måling (subst, m) – Messung · en måling, målingen, målinger, målingene
+- månedskort (subst, n) – Monatskarte · et månedskort, månedskortet
+- måte (subst, m) – Art, Weise · en måte, måten, måter, måtene
+- nabobygd (subst, f) – Nachbardorf · ei nabobygd, nabobygda, nabobygder, nabobygdene
+- nabokommune (subst, m) – Nachbargemeinde · en nabokommune, nabokommunen
+- nabolag (subst, n) – Nachbarschaft · et nabolag, nabolaget
+- natur (subst, m) – Natur · en natur, naturen
+- ned (adv) – hinunter, nach unten
+- neppe (adv) – kaum
+- nesten (adv) – fast
+- nett (subst, n) – Netz; Internet · et nett, nettet
+- nettopp (adv) – gerade (eben); genau
+- nettselskap (subst, n) – Netzbetreiber · et nettselskap, nettselskapet
+- nettside (subst, m) – Webseite · en nettside, nettsiden, nettsider, nettsidene
+- nivå (subst, n) – Niveau · et nivå, nivået, nivåer, nivåene
+- node (subst, m) – Knoten (im Netz) · en node, noden, noder, nodene
+- noe (pron) – etwas
+- nordlys (subst, n) – Nordlicht · et nordlys, nordlyset
+- nordmann (subst, m) – Norweger(in) · en nordmann, nordmannen, nordmenn, nordmennene
+- nordover (adv) – nach Norden
+- normal (adj) – normal · normal, normalt, normale
+- norskkunnskaper (subst, pl) – Norwegischkenntnisse · norskkunnskaper
+- norskkurs (subst, n) – Norwegischkurs · et norskkurs, norskkurset
+- november (subst) – November
+- nummer (subst, n) – Nummer · et nummer, nummeret, numre, numrene
+- nylig (adv) – kürzlich
+- nyttig (adj) – nützlich · nyttig, nyttige
+- nyvalg (subst, n) – Neuwahl · et nyvalg
+- nær (adj) – nah
+- nærhet (subst, m) – Nähe (i nærheten = in der Nähe) · en nærhet, nærheten
+- næringsliv (subst, n) – Wirtschaft (die Unternehmen) · et næringsliv, næringslivet
+- nærmeste (adj) – nächste(r)
+- nødvendig (adj) – notwendig · nødvendig, nødvendige
+- nødvendigvis (adv) – unbedingt
+- å nøle (verb) – zögern · å nøle, nøler, nølte, har nølt
+- nøye (adv) – genau, sorgfältig
+- nøytral (adj) – neutral · nøytral, nøytralt, nøytrale
+- nøytralitet (subst, m) – Neutralität · en nøytralitet
+- nå (adv) – jetzt
+- offentlig (adj) – öffentlich · offentlig, offentlige
+- offisiell (adj) – offiziell · offisiell, offisielt, offisielle
+- ofte (adv) – oft
+- oktober (subst) – Oktober
+- oljefond (subst, n) – Ölfonds (Staatsfonds) · oljefondet
+- å omfatte (verb) – umfassen · å omfatte, omfatter, omfattet, har omfattet
+- omlegging (subst, m) – Umstellung · en omlegging, omleggingen
+- omsorg (subst, m) – Fürsorge · en omsorg, omsorgen
+- omtrent (adv) – ungefähr
+- å oppdatere (verb) – aktualisieren · å oppdatere, oppdaterer, oppdaterte, har oppdatert
+- oppdrag (subst, n) – Auftrag · et oppdrag, oppdraget, oppdrag, oppdragene
+- å oppgi (verb) – angeben · å oppgi, oppgir, oppga, har oppgitt
+- opplæringsprogram (subst, n) – Schulungsprogramm · et opplæringsprogram
+- opplært (adj) – geschult
+- å oppløse (verb) – auflösen · å oppløse, oppløser, oppløste, har oppløst
+- oppmerksom (adj) – aufmerksam · oppmerksom, oppmerksomt, oppmerksomme
+- å opprettholde (verb) – aufrechterhalten · å opprettholde, opprettholder, opprettholdt, har opprettholdt
+- å oppstå (verb) – entstehen · å oppstå, oppstår, oppstod, har oppstått
+- opptil (prep) – bis zu
+- å ordne (verb) – ordnen, erledigen · å ordne, ordner, ordnet, har ordnet
+- ordre (subst, m) – Befehl · en ordre, ordren
+- ordvalg (subst, n) – Wortwahl · et ordvalg
+- organisering (subst, m) – Organisation · en organisering, organiseringen
+- organisert (adj) – organisiert
+- oss (pron) – uns (Objektform von vi)
+- overalt (adv) – überall
+- overbevist (adj) – überzeugt
+- overfor (prep) – gegenüber
+- overrasket (adj) – überrascht
+- å oversette (verb) – übersetzen · å oversette, oversetter, oversatte, har oversatt
+- overvåkingssystem (subst, n) – Überwachungssystem · et overvåkingssystem, overvåkingssystemet
+- papir (subst, n) – Papier · et papir, papiret
+- pappa (subst, m) – Papa · en pappa, pappaen
+- par (subst, n) – Paar · et par, paret
+- park (subst, m) – Park · en park, parken, parker, parkene
+- å parkere (verb) – parken · å parkere, parkerer, parkerte, har parkert
+- parkering (subst, m) – Parken; Parkplatz · en parkering, parkeringen
+- parkeringsplass (subst, m) – Parkplatz · en parkeringsplass, parkeringsplassen, parkeringsplasser, parkeringsplassene
+- partikkel (subst, m) – Teilchen · en partikkel, partikkelen, partikler, partiklene
+- pass (subst, n) – Reisepass · et pass, passet
+- passasjer (subst, m) – Fahrgast · en passasjer, passasjeren, passasjerer, passasjerene
+- passiv (subst, m) – Passiv · en passiv
+- å peke (verb) – zeigen (peke på = zeigen auf) · å peke, peker, pekte, har pekt
+- pen (adj) – hübsch, schön · pen, pent, pene
+- pensjon (subst, m) – Rente · en pensjon, pensjonen
+- per (prep) – pro
+- periode (subst, m) – Zeitraum · en periode, perioden, perioder, periodene
+- person (subst, m) – Person · en person, personen, personer, personene
+- personlig (adj) – persönlich · personlig, personlige
+- pizza (subst, m) – Pizza · en pizza, pizzaen
+- å planlegge (verb) – planen · å planlegge, planlegger, planla, har planlagt
+- å plante (verb) – pflanzen · å plante, planter, plantet, har plantet
+- plass (subst, m) – Platz · en plass, plassen, plasser, plassene
+- plast (subst, m) – Plastik · en plast, plasten
+- plen (subst, m) – Rasen · en plen, plenen, plener, plenene
+- plikt (subst, m) – Pflicht · en plikt, plikten, plikter, pliktene
+- å plukke (verb) – pflücken · å plukke, plukker, plukket, har plukket
+- plutselig (adv) – plötzlich
+- podium (subst, n) – Podium · et podium, podiet
+- politiker (subst, m) – Politiker(in) · en politiker, politikeren, politikere, politikerne
+- polsk (subst) – Polnisch
+- positiv (adj) – positiv · positiv, positivt, positive
+- post (subst, m) – Post · en post, posten
+- postkasse (subst, f) – Briefkasten · ei postkasse, postkassa / postkassen, postkasser, postkassene
+- praksis (subst, m) – Praxis · en praksis, praksisen
+- praktisk (adj) – praktisch · praktisk, praktiske
+- å prate (verb) – plaudern · å prate, prater, pratet, har pratet
+- prinsipp (subst, n) – Prinzip · et prinsipp, prinsippet, prinsipper, prinsippene
+- pristilbud (subst, n) – Preisangebot · et pristilbud
+- privatbil (subst, m) – Privatauto · en privatbil, privatbilen, privatbiler, privatbilene
+- problem (subst, n) – Problem · et problem, problemet, problemer, problemene
+- program (subst, n) – Programm · et program, programmet, programmer, programmene
+- prosedyre (subst, m) – Verfahren · en prosedyre, prosedyren
+- prosjekt (subst, n) – Projekt · et prosjekt, prosjektet, prosjekter, prosjektene
+- å publisere (verb) – veröffentlichen · å publisere, publiserer, publiserte, har publisert
+- punkt (subst, n) – Punkt · et punkt, punktet, punkter, punktene
+- å pusse opp (verb) – renovieren · å pusse opp, pusser, pusset, har pusset
+- å pynte (verb) – schmücken · å pynte, pynter, pyntet, har pyntet
+- påske (subst, m) – Ostern · en påske, påsken
+- påskekrim (subst, m) – Oster-Krimi · en påskekrim
+- påtatt (adj) – gekünstelt
+- radio (subst, m) – Radio · en radio, radioen
+- å rake (verb) – rechen · å rake, raker, raket, har raket
+- rapport (subst, m) – Bericht · en rapport, rapporten, rapporter, rapportene
+- rar (adj) – seltsam · rar, rart, rare
+- rask (adj) – schnell · rask, raskt, raske
+- redningsmannskap (subst, n) – Rettungskräfte · et redningsmannskap, redningsmannskaper
+- å redusere (verb) – verringern · å redusere, reduserer, reduserte, har redusert
+- referansekunde (subst, m) – Referenzkunde, Referenzkundin · en referansekunde, referansekunder, referansekundene
+- regel (subst, m) – Regel · en regel, regelen, regler, reglene
+- regelmessig (adj) – regelmäßig
+- regional (adj) – regional · regional, regionalt, regionale
+- region (subst, m) – Region · en region, regionen, regioner, regionene
+- å registrere (verb) – registrieren, anmelden · å registrere, registrerer, registrerte, har registrert
+- regnbyge (subst, m) – Regenschauer · en regnbyge, regnbyger
+- regnskapsbyrå (subst, n) – Buchhaltungsbüro · et regnskapsbyrå
+- regntøy (subst, n) – Regenkleidung · et regntøy, regntøyet
+- reiseliv (subst, n) – Tourismus · et reiseliv, reiselivet
+- reisende (subst, m) – Reisende(r) · en reisende, reisende
+- relativt (adv) – relativ
+- renhold (subst, n) – Reinigung · et renhold
+- reparasjon (subst, m) – Reparatur · en reparasjon, reparasjonen
+- å reparere (verb) – reparieren · å reparere, reparerer, reparerte, har reparert
+- å representere (verb) – vertreten · å representere, representerer, representerte, har representert
+- resepsjon (subst, m) – Rezeption · en resepsjon, resepsjonen
+- å reservere (verb) – reservieren · å reservere, reserverer, reserverte, har reservert
+- reserveløsning (subst, m) – Ausweichlösung · en reserveløsning
+- responstid (subst, m) – Reaktionszeit · en responstid, responstiden
+- restaurant (subst, m) – Restaurant · en restaurant, restauranten, restauranter, restaurantene
+- restavfall (subst, n) – Restmüll · et restavfall, restavfallet
+- rest (subst, m) – Rest · en rest, resten
+- resultat (subst, n) – Ergebnis · et resultat, resultatet, resultater, resultatene
+- retning (subst, m) – Richtung · en retning, retningen, retninger, retningene
+- å rette (verb) – richten, korrigieren · å rette, retter, rettet, har rettet
+- rettighet (subst, m) – Recht (Anspruch) · en rettighet, rettigheten, rettigheter, rettighetene
+- riksvei (subst, m) – Fernstraße · en riksvei, riksveien
+- riktig (adj) – richtig · riktig, riktige
+- å ringe (verb) – anrufen; klingeln · å ringe, ringer, ringte, har ringt, ring
+- ringnett (subst, n) – Ringnetz · et ringnett
+- å risikere (verb) – riskieren · å risikere, risikerer, risikerte, har risikert
+- ro (subst, m) – Ruhe · en ro, roen
+- rolig (adj) – ruhig · rolig, rolige
+- romani (subst) – Romani (Minderheitensprache)
+- å rulle (verb) – rollen · å rulle, ruller, rullet, har rullet
+- russ (subst, m) – Abschlussschüler (bei der Abschlussfeier) · en russ, russen
+- rutine (subst, m) – Routine, Ablauf · en rutine, rutinen, rutiner, rutinene
+- rømme (subst, m) – saure Sahne · en rømme, rømmen
+- røyking (subst, m) – Rauchen · en røyking, røykingen
+- råd (subst, n) – Rat (ha dårlig råd = knapp bei Kasse sein) · et råd, rådet, råd, rådene
+- rådgiver (subst, m) – Berater(in) · en rådgiver, rådgiveren, rådgivere, rådgiverne
+- rådhus (subst, n) – Rathaus · et rådhus, rådhuset
+- å si (verb) – sagen · å si, sier, sa, har sagt
+- å samle (verb) – sammeln · å samle, samler, samlet, har samlet
+- same (subst, m) – Same, Samin · en same, samen, samer, samene
+- samferdselsminister (subst, m) – Verkehrsminister(in) · en samferdselsminister, samferdselsministeren
+- samisk (subst) – Samisch
+- samme (det) – gleiche, derselbe
+- samt (konj) – sowie
+- samvariasjon (subst, m) – Korrelation · en samvariasjon
+- sankthansaften (subst, m) – Mittsommerabend · en sankthansaften
+- sannhet (subst, m) – Wahrheit · en sannhet, sannheten
+- å satse (verb) – setzen auf, investieren · å satse, satser, satset, har satset
+- å sette (verb) – setzen, stellen (sette seg = sich setzen) · å sette, setter, satte, har satt
+- å se (verb) – sehen · å se, ser, så, har sett
+- å seile (verb) – segeln · å seile, seiler, seilte, har seilt
+- sektor (subst, m) – Sektor · en sektor, sektoren, sektorer, sektorene
+- selger (subst, m) – Verkäufer(in) · en selger, selgeren, selgere, selgerne
+- selv (pron) – selbst
+- selve (det) – selbst (der/die/das … selbst)
+- å sende (verb) – schicken · å sende, sender, sendte, har sendt, send
+- sent (adv) – spät
+- server (subst, m) – Server · en server, serveren, servere, serverne
+- service (subst, m) – Service · en service, servicen
+- serviceinnstilt (adj) – serviceorientiert
+- servicetekniker (subst, m) – Servicetechniker(in) · en servicetekniker, serviceteknikeren
+- servicetorg (subst, n) – Bürgerbüro · et servicetorg, servicetorget
+- servitør (subst, m) – Kellner(in) · en servitør, servitøren, servitører, servitørene
+- å ses (verb) – sich sehen (vi ses = bis bald) · å ses, ses, sås, har sest
+- setning (subst, m) – Satz · en setning, setningen, setninger, setningene
+- side (subst, m) – Seite · en side, siden, sider, sidene
+- sidemålsundervisning (subst, m) – Unterricht in der zweiten Schriftsprache · en sidemålsundervisning, sidemålsundervisningen
+- signal (subst, n) – Signal · et signal, signalet, signaler, signalene
+- sikker (adj) – sicher · sikker, sikkert, sikre
+- å sikre (verb) – sichern · å sikre, sikrer, sikret, har sikret
+- sin (det) – sein, ihr (der/die eigene – zeigt zurück aufs Subjekt) · sin, si, sitt, sine
+- sinne (subst, n) – Wut · et sinne, sinnet
+- sint (adj) – wütend · sint, sinte
+- siste (adj) – letzte(r)
+- å sitte (verb) – sitzen · å sitte, sitter, satt, har sittet
+- situasjon (subst, m) – Situation · en situasjon, situasjonen, situasjoner, situasjonene
+- sivilsamfunn (subst, n) – Zivilgesellschaft · et sivilsamfunn
+- å sjekke (verb) – prüfen, nachsehen · å sjekke, sjekker, sjekket, har sjekket
+- sjelden (adv) – selten · sjelden, sjeldnere
+- skade (subst, m) – Schaden; Verletzung · en skade, skaden, skader, skadene
+- å skape (verb) – schaffen, erschaffen · å skape, skaper, skapte, har skapt
+- skap (subst, n) – Schrank · et skap, skapet, skap, skapene
+- å skarre (verb) – das R im Rachen sprechen
+- skiftende (adj) – wechselhaft
+- skille (subst, n) – Trennlinie, Unterschied · et skille, skillet
+- å skje (verb) – geschehen, passieren · å skje, skjer, skjedde, har skjedd
+- å skjønne (verb) – verstehen · å skjønne, skjønner, skjønte, har skjønt
+- skjøting (subst, m) – Spleißen (Kabel) · en skjøting, skjøtingen
+- skoletid (subst, m) – Schulzeit, Unterrichtszeit · en skoletid, skoletiden
+- skolevalg (subst, n) – Wahl der Schule · et skolevalg
+- skranke (subst, m) – Schalter · en skranke, skranken
+- skrik (subst, n) – Schrei · et skrik, skriket
+- å skryte (verb) – angeben, prahlen · å skryte, skryter, skrøt, har skrytt
+- skuespill (subst, n) – Theaterstück · et skuespill, skuespillet
+- å skyldes (verb) – zurückzuführen sein auf · å skyldes, skyldes, skyldtes, har skyldtes
+- å skynde seg (verb) – sich beeilen · å skynde seg, skynder, skyndte, har skyndt, skynd
+- slik (adv) – so, auf diese Weise · slik, slike
+- å slippe (verb) – nicht müssen; loslassen · å slippe, slipper, slapp, har sluppet
+- å slå (verb) – schlagen · å slå, slår, slo, har slått
+- sludd (subst, n) – Schneeregen · et sludd, sluddet
+- å smile (verb) – lächeln · å smile, smiler, smilte, har smilt
+- snart (adv) – bald
+- snill (adj) – nett, lieb · snill, snilt, snille
+- sommerferie (subst, m) – Sommerferien · en sommerferie, sommerferien
+- å sortere (verb) – sortieren · å sortere, sorterer, sorterte, har sortert
+- sosial (adj) – sozial · sosial, sosialt, sosiale
+- spansk (subst) – Spanisch
+- speil (subst, n) – Spiegel · et speil, speilet
+- spennende (adj) – spannend
+- spill (subst, n) – Spiel · et spill, spillet, spill, spillene
+- spor (subst, n) – Gleis; Spur · et spor, sporet, spor, sporene
+- sporarbeid (subst, n) – Gleisarbeiten · et sporarbeid
+- språkkafé (subst, m) – Sprachcafé · en språkkafé
+- språkopplæring (subst, m) – Sprachunterricht · en språkopplæring
+- stadig (adv) – ständig, immer mehr
+- å stanse (verb) – anhalten · å stanse, stanser, stanset, har stanset
+- start (subst, m) – Start, Beginn · en start, starten
+- å starte (verb) – starten, beginnen · å starte, starter, startet, har startet
+- stat (subst, m) – Staat · en stat, staten, stater, statene
+- statsborger (subst, m) – Staatsbürger(in) · en statsborger, statsborgeren, statsborgere, statsborgerne
+- status (subst, m) – Status · en status
+- sted (subst, n) – Ort (til stede = anwesend) · et sted, stedet, steder, stedene, stede
+- sterk (adj) – stark · sterk, sterkt, sterke
+- stil (subst, m) – Stil · en stil, stilen
+- stille (adj) – still, ruhig
+- å stoppe (verb) – anhalten · å stoppe, stopper, stoppet, har stoppet
+- å straffe (verb) – bestrafen · å straffe, straffer, straffet, har straffet
+- strekning (subst, m) – Strecke · en strekning, strekningen
+- stressende (adj) – stressig
+- stridstema (subst, n) – Streitthema · et stridstema
+- størrelse (subst, m) – Größe · en størrelse, størrelsen
+- støtte (subst, m) – Unterstützung · en støtte, støtten
+- å stå (verb) – stehen · å stå, står, stod, sto, har stått, stående
+- å synge (verb) – singen · å synge, synger, sang, har sunget
+- super (adj) – super, toll · super, supert, supre
+- svar (subst, n) – Antwort · et svar, svaret, svar, svarene
+- svartedauden (subst, m) – der Schwarze Tod (Pest) · svartedauden
+- svett (adj) – verschwitzt
+- svært (adv) – sehr
+- sykdom (subst, m) – Krankheit · en sykdom, sykdommen, sykdommer, sykdommene
+- sykehjem (subst, n) – Pflegeheim · et sykehjem, sykehjemmet
+- å sykle (verb) – Rad fahren · å sykle, sykler, syklet, har syklet
+- syltetøy (subst, n) – Marmelade · et syltetøy, syltetøyet
+- syn (subst, n) – Sicht; Sehvermögen · et syn, synet
+- synd (adj) – schade (så synd = wie schade)
+- å synes (verb) – finden, meinen · å synes, synes, syntes, har synes
+- system (subst, n) – System · et system, systemet, systemer, systemene
+- syttende (num) – siebzehnte(r) (syttende mai = 17. Mai)
+- søkeutstyr (subst, n) – Ortungsgerät · et søkeutstyr
+- søppel (subst, n) – Müll · et søppel, søppelet
+- sånn (adv) – so, solch · sånn, sånt, sånne
+- taco (subst, m) – Taco · en taco, tacoen
+- tall (subst, n) – Zahl · et tall, tallet, tall, tallene
+- tariff (subst, m) – Tarif · en tariff, tariffen
+- te (subst, m) – Tee · en te, teen
+- team (subst, n) – Team · et team, teamet, team, teamene
+- tegning (subst, m) – Zeichnung · en tegning, tegningen, tegninger, tegningene
+- tekniker (subst, m) – Techniker(in) · en tekniker, teknikeren, teknikere, teknikerne
+- teknikk (subst, m) – Technik · en teknikk, teknikken
+- teknisk (adj) – technisch · teknisk, tekniske
+- telefon (subst, m) – Telefon · en telefon, telefonen
+- telefonsamtale (subst, m) – Telefongespräch · en telefonsamtale, telefonsamtalen
+- telekombransje (subst, m) – Telekommunikationsbranche · telekombransjen
+- å telle (verb) – zählen · å telle, teller, talte, har talt
+- å telte (verb) – zelten · å telte, telter, teltet, har teltet
+- tendens (subst, m) – Tendenz · en tendens, tendensen
+- å tenke (verb) – denken · å tenke, tenker, tenkte, har tenkt
+- å teste (verb) – testen · å teste, tester, testet, har testet
+- testperiode (subst, m) – Testphase · en testperiode, testperioden
+- testversjon (subst, m) – Testversion · en testversjon, testversjonen
+- tidspunkt (subst, n) – Zeitpunkt · et tidspunkt, tidspunktet
+- tilbake (adv) – zurück
+- å tilbringe (verb) – verbringen · å tilbringe, tilbringer, tilbrakte, har tilbrakt
+- tilgjengelig (adj) – verfügbar · tilgjengelig, tilgjengelige
+- å tilhøre (verb) – gehören · å tilhøre, tilhører, tilhørte, har tilhørt
+- tillatt (adj) – erlaubt
+- i tillegg (phrase) – außerdem, zusätzlich
+- tilpasset (adj) – angepasst
+- tilsendt (adj) – zugeschickt
+- tilsynelatende (adv) – scheinbar
+- ting (subst, m) – Ding, Sache · en ting, tingen, ting, tingene
+- tiår (subst, n) – Jahrzehnt · et tiår, tiåret
+- å tjene (verb) – verdienen · å tjene, tjener, tjente, har tjent
+- tjeneste (subst, m) – Dienst(leistung) · en tjeneste, tjenesten, tjenester, tjenestene
+- tjueto (num) – zweiundzwanzig
+- toalett (subst, n) – Toilette · et toalett, toalettet, toaletter, toalettene
+- tone (subst, m) – Ton (Tonfall) · en tone, tonen
+- topp (subst, m) – Gipfel, Spitze · en topp, toppen
+- trappeoppgang (subst, m) – Treppenhaus · en trappeoppgang, trappeoppgangen
+- travel (adj) – beschäftigt, hektisch · travel, travelt, travle
+- tredje (num) – dritte(r)
+- å trekke (verb) – ziehen · å trekke, trekker, trakk, har trukket
+- trettito (num) – zweiunddreißig
+- å tro (verb) – glauben · å tro, tror, trodde, har trodd
+- trygg (adj) – sicher, geborgen · trygg, trygt, trygge, tryggere
+- tunnel (subst, m) – Tunnel · en tunnel, tunnelen
+- tur (subst, m) – Ausflug, Tour · en tur, turen, turer, turene
+- turistavgift (subst, m) – Touristenabgabe · en turistavgift
+- turist (subst, m) – Tourist(in) · en turist, turisten, turister, turistene
+- tydelig (adj) – deutlich · tydelig, tydelige
+- å tyde (verb) – hindeuten (tyde på = auf etwas hindeuten) · å tyde, tyder, tydet, har tydet
+- tynn (adj) – dünn · tynn, tynt, tynne
+- typisk (adj) – typisch · typisk, typiske
+- tømrer (subst, m) – Zimmermann, Zimmerin · en tømrer, tømreren, tømrere, tømrerne
+- å tømme (verb) – leeren · å tømme, tømmer, tømte, har tømt
+- uavhengig (adj) – unabhängig
+- uenig (adj) – nicht einverstanden · uenig, uenige
+- ufullstendig (adj) – unvollständig · ufullstendig, ufullstendige
+- uklar (adj) – unklar · uklar, uklart, uklare
+- ulik (adj) – verschieden · ulik, ulikt, ulike
+- ulønnet (adj) – unbezahlt
+- umiddelbart (adv) – sofort
+- under (prep) – unter; während
+- å understreke (verb) – betonen · å understreke, understreker, understreket, har understreket
+- underveis (adv) – unterwegs
+- ungdom (subst, m) – Jugend; Jugendliche(r) · en ungdom, ungdommen, ungdommer, ungdommene
+- universitet (subst, n) – Universität · et universitet, universitetet, universiteter, universitetene
+- å unngå (verb) – vermeiden · å unngå, unngår, unngikk, har unngått
+- urettferdig (adj) – ungerecht
+- usikker (adj) – unsicher · usikker, usikkert, usikre
+- uskadd (adj) – unverletzt
+- å utbetale (verb) – auszahlen · å utbetale, utbetaler, utbetalte, har utbetalt
+- utbetaling (subst, m) – Auszahlung · en utbetaling, utbetalingen
+- ute (adv) – draußen
+- uten (prep) – ohne
+- utenlandsk (adj) – ausländisch · utenlandsk, utenlandske
+- utfyllende (adj) – ausführlich
+- å utføre (verb) – ausführen · å utføre, utfører, utførte, har utført
+- utgang (subst, m) – Ausgang · en utgang, utgangen
+- utgift (subst, m) – Ausgabe (Kosten) · en utgift, utgiften, utgifter, utgiftene
+- å utgjøre (verb) – ausmachen, bilden · å utgjøre, utgjør, utgjorde, har utgjort
+- uthvilt (adj) – ausgeruht · uthvilt, uthvilte
+- utlån (subst, n) – Ausleihe · et utlån, utlånet
+- utlånsskranke (subst, m) – Ausleihtheke · en utlånsskranke
+- utlånstall (subst, n) – Ausleihzahlen · utlånstallene
+- utover (prep) – über … hinaus
+- utrygg (adj) – unsicher · utrygg, utrygt, utrygge
+- utstyr (subst, n) – Ausrüstung · et utstyr, utstyret
+- uttrykk (subst, n) – Ausdruck · et uttrykk, uttrykket, uttrykk, uttrykkene
+- utvalgt (adj) – ausgewählt · utvalgt, utvalgte
+- vaffel (subst, m) – Waffel · en vaffel, vaffelen, vafler, vaflene
+- vaktmester (subst, m) – Hausmeister(in) · en vaktmester, vaktmesteren
+- valgbod (subst, m) – Wahlstand · en valgbod, valgboder
+- valgdag (subst, m) – Wahltag · valgdagen
+- valgdistrikt (subst, n) – Wahlbezirk · et valgdistrikt, valgdistrikter
+- valgår (subst, n) – Wahljahr · et valgår, valgåret
+- vanligvis (adv) – normalerweise
+- vannrør (subst, n) – Wasserleitung · et vannrør
+- vanskelig (adj) – schwierig · vanskelig, vanskelige, vanskeligere, vanskeligst, vanskeligste
+- å variere (verb) – variieren · å variere, varierer, varierte, har variert
+- vedlagt (adj) – beigefügt
+- Statens vegvesen (phrase) – norwegische Straßenverkehrsbehörde
+- å vekke (verb) – wecken · å vekke, vekker, vekket, har vekket
+- vekst (subst, m) – Wachstum · en vekst, veksten
+- velbekomme (interj) – Gern geschehen! (Antwort auf „Takk for maten“)
+- veldig (adv) – sehr
+- å velge (verb) – wählen · å velge, velger, valgte, har valgt
+- velkommen (interj) – willkommen
+- vending (subst, m) – Wendung · en vending, vendingen
+- vennlig (adj) – freundlich · vennlig, vennlige
+- å vente (verb) – warten · å vente, venter, ventet, har ventet
+- venterom (subst, n) – Wartezimmer · et venterom, venterommet
+- ventetid (subst, m) – Wartezeit · en ventetid, ventetiden
+- verdi (subst, m) – Wert · en verdi, verdien, verdier, verdiene
+- vest (subst, m) – Westen
+- via (prep) – über (via)
+- videre (adv) – weiter
+- vikingskip (subst, n) – Wikingerschiff · et vikingskip, vikingskipet
+- å ville (verb) – wollen · å ville, vil, ville, har villet
+- å vinne (verb) – gewinnen · å vinne, vinner, vant, har vunnet
+- å virke (verb) – wirken; funktionieren · å virke, virker, virket, har virket
+- å vise (verb) – zeigen · å vise, viser, viste, har vist
+- vits (subst, m) – Witz · en vits, vitsen, vitser, vitsene
+- voksen (adj) – erwachsen · voksen, voksent, voksne
+- vurdering (subst, m) – Bewertung, Einschätzung · en vurdering, vurderingen
+- værforhold (subst, pl) – Wetterverhältnisse · værforhold
+- ærlig (adj) – ehrlich · ærlig, ærlige
+- å ødelegge (verb) – zerstören · å ødelegge, ødelegger, ødela, har ødelagt
+- øl (subst, m) – Bier · en øl / et øl, ølet
+- å ønske (verb) – wünschen · å ønske, ønsker, ønsket, har ønsket
+- å øve (verb) – üben · å øve, øver, øvde, har øvd
+- øvelse (subst, m) – Übung · en øvelse, øvelsen
+- øverst (adv) – ganz oben
+- øyeblikk (subst, n) – Augenblick · et øyeblikk, øyeblikket
+- øyeblikksbilde (subst, n) – Momentaufnahme · et øyeblikksbilde
+- øyelege (subst, m) – Augenarzt, Augenärztin · en øyelege
+- åpenbar (adj) – offensichtlich
+- åpenhet (subst, m) – Offenheit · en åpenhet
+- åttende (num) – achte(r)
+- å skrive (verb) – schreiben · å skrive, skriver, skrev, har skrevet
+- sko (subst, m) – Schuh · en sko, skoen, sko, skoene
+- skole (subst, m) – Schule · en skole, skolen, skoler, skolene
+- sykkel (subst, m) – Fahrrad · en sykkel, sykkelen, sykler, syklene
+- vei (subst, m) – Weg, Straße · en vei, veien, veier, veiene
+- venn (subst, m) – Freund(in) · en venn, vennen, venner, vennene
+- viktig (adj) – wichtig · viktig, viktige, viktigere, viktigst
+- åpen (adj) – offen, geöffnet · åpen, åpent, åpne
+- ord (subst, n) – Wort · et ord, ordet, ord, ordene
+- pris (subst, m) – Preis · en pris, prisen, priser, prisene
+- natt (subst, f) – Nacht · ei natt / en natt, natta / natten, netter, nettene
+- ung (adj) – jung · ung, ungt, unge, yngre, yngst
+- vanlig (adj) – gewöhnlich, normal · vanlig, vanlige
+- slutt (subst, m) – Ende · en slutt, slutten
+- tekst (subst, m) – Text · en tekst, teksten, tekster, tekstene
+- område (subst, n) – Gebiet · et område, området, områder, områdene
+- å søke (verb) – suchen; sich bewerben (søke på = sich bewerben um) · å søke, søker, søkte, har søkt
+- å spille (verb) – spielen · å spille, spiller, spilte, har spilt
+- å møte (verb) – treffen · å møte, møter, møtte, har møtt
+- å oppleve (verb) – erleben · å oppleve, opplever, opplevde, har opplevd
+- navn (subst, n) – Name · et navn, navnet, navn, navnene
+- eksempel (subst, n) – Beispiel · et eksempel, eksempelet, eksempler, eksemplene
+- bibliotek (subst, n) – Bibliothek · et bibliotek, biblioteket, biblioteker, bibliotekene
+- sakte (adv) – langsam · sakte, saktere
+- kontor (subst, n) – Büro · et kontor, kontoret, kontorer, kontorene
+- å huske (verb) – sich erinnern; an etwas denken (husk! = denk dran!) · å huske, husker, husket, har husket, husk
+- helleristning (subst, m) – Felszeichnung · en helleristning, helleristningen, helleristninger, helleristningene
+- kort (adj) – kurz · kort, kort, korte, kortere, kortest
+- årsakssammenheng (subst, m) – ursächlicher Zusammenhang · en årsakssammenheng
+- innvandrerbokmål (subst, n) – Bokmål, wie es Zugewanderte sprechen · et innvandrerbokmål
+- samefolk (subst, n) – das samische Volk (samefolkets dag = Tag des samischen Volkes) · samefolket
+- kl. (phrase) – Uhr (Abkürzung von klokka)
+- åtti (num) – achtzig
 
 ## Kultur & Geschichte
 

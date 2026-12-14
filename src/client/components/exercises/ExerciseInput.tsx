@@ -37,6 +37,8 @@ interface Props {
   graded?: GradedAnswer | undefined;
   /** Label of the submit button (default „Prüfen“ (check); in the placement test „Weiter“ (next)). */
   submitLabel?: string;
+  /** 0.27.0: flashcard exercise – turns the card over (loads the back side only on request, rule 6) */
+  onFlip?: () => Promise<string>;
 }
 
 const SubmitLabel = createContext('Prüfen');
@@ -334,16 +336,83 @@ function MatchPairs({ ex, disabled, onSubmit }: Props) {
   );
 }
 
-function Flashcard({ ex, disabled, onSubmit }: Props) {
+/**
+ * Flashcard (0.27.0, owner's request): think of the answer, turn the card over, then say honestly whether you knew it.
+ * Without `onFlip` (e.g. outside a session) the old way stays: rate first, the solution follows in the feedback.
+ */
+function Flashcard({ ex, disabled, onSubmit, onFlip }: Props) {
   const v = ex.view as { front: string };
-  return (
-    <div className="space-y-5">
-      <div className="grid min-h-32 place-items-center rounded-2xl bg-sage-soft p-6 text-center text-xl font-medium dark:bg-night-line">{v.front}</div>
-      <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Überlege dir die Antwort. Danach siehst du die Lösung und kannst deine Einschätzung noch korrigieren.")}</p>
-      <div className="flex flex-wrap gap-2">
-        <Button disabled={disabled} onClick={() => onSubmit({ knew: true })}>{tr("Gewusst")}</Button>
-        <Button variant="secondary" disabled={disabled} onClick={() => onSubmit({ knew: false })}>{tr("Nicht gewusst")}</Button>
+  const [back, setBack] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const knewRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (back !== null) knewRef.current?.focus();
+  }, [back]);
+  if (!onFlip) {
+    return (
+      <div className="space-y-5">
+        <div className="grid min-h-32 place-items-center rounded-2xl bg-sage-soft p-6 text-center text-xl font-medium dark:bg-night-line">{v.front}</div>
+        <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Überlege dir die Antwort. Danach siehst du die Lösung und kannst deine Einschätzung noch korrigieren.")}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={disabled} onClick={() => onSubmit({ knew: true })}>{tr("Gewusst")}</Button>
+          <Button variant="secondary" disabled={disabled} onClick={() => onSubmit({ knew: false })}>{tr("Nicht gewusst")}</Button>
+        </div>
       </div>
+    );
+  }
+  const flip = async (): Promise<void> => {
+    setBusy(true);
+    setErr('');
+    try {
+      setBack(await onFlip());
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const flipped = back !== null;
+  return (
+    <div className="space-y-5" data-testid="flashcard">
+      <div className={cx('flip-card', flipped && 'is-flipped')}>
+        <div className="flip-inner">
+          <button
+            type="button"
+            className="flip-face grid min-h-40 place-items-center rounded-2xl bg-sage-soft p-6 text-center focus-visible:outline-3 dark:bg-night-line"
+            onClick={() => void flip()}
+            disabled={disabled || busy || flipped}
+            inert={flipped}
+            aria-label={tr('Karte umdrehen')}
+          >
+            <span>
+              <span className="block text-xl font-medium">{v.front}</span>
+              <span className="mt-3 block text-xs font-medium text-fjord-strong dark:text-sage">{tr('Tippen zum Umdrehen')} ↻</span>
+            </span>
+          </button>
+          <div className="flip-face flip-back grid min-h-40 place-items-center rounded-2xl border-2 border-fjord bg-paper p-6 text-center dark:bg-night-card" inert={!flipped} aria-live="polite">
+            <span>
+              <span className="block text-xs uppercase tracking-wide text-forest-soft dark:text-night-muted">{tr('Rückseite')}</span>
+              <span className="mt-1 block text-xl font-semibold">{back ?? ''}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      {flipped ? (
+        <div className="space-y-2">
+          <p className="text-sm text-forest-soft dark:text-night-muted">{tr('Hast du es gewusst? Sei ehrlich – so kommt die Karte zur richtigen Zeit wieder.')}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button ref={knewRef} disabled={disabled} onClick={() => onSubmit({ knew: true })} data-testid="flash-knew">{tr('Habe ich gewusst')}</Button>
+            <Button variant="secondary" disabled={disabled} onClick={() => onSubmit({ knew: false })} data-testid="flash-not">{tr('Nicht gewusst')}</Button>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <p className="text-sm text-forest-soft dark:text-night-muted">{tr('Überlege dir die Antwort – dann dreh die Karte um.')}</p>
+          <Button loading={busy} disabled={disabled} onClick={() => void flip()} data-testid="flash-flip">{tr('Karte umdrehen')}</Button>
+        </div>
+      )}
+      {err ? <p className="text-sm text-danger">{err}</p> : null}
     </div>
   );
 }
@@ -521,7 +590,7 @@ export const HOW_TO: Record<string, string> = {
   cloze: 'Fülle jede Lücke aus – entweder durch Tippen oder, falls vorhanden, durch Antippen eines Wortes aus der Wortliste.',
   word_order: 'Tippe die Wörter nacheinander in der richtigen Reihenfolge an. Ein Wort im Satz antippen nimmt es wieder heraus.',
   match_pairs: 'Tippe links ein norwegisches Wort an und dann rechts die passende Bedeutung – so lange, bis alle Paare stehen.',
-  flashcard: 'Überlege dir die Antwort, decke die Karte auf und sag ehrlich, ob du es gewusst hast.',
+  flashcard: 'Überlege dir die Antwort, dreh die Karte um und sag ehrlich, ob du es gewusst hast.',
   error_detection: 'Genau ein Wort im Satz ist falsch. Tippe es an und dann auf „Prüfen“ – die Korrektur siehst du danach.',
   conjugation: 'Trage in jedes Feld die passende Verbform ein (z. B. Präsens, Präteritum, Perfekt).',
   noun_inflection: 'Trage die vier Formen ein: unbestimmt und bestimmt, jeweils Einzahl und Mehrzahl.',
