@@ -306,4 +306,12 @@ export const EN_FIXES: Record<string, string> = {
   "„har ikke lov til“ = darf nicht; „den som varsler“ = wer meldet.": "„har ikke lov til“ = is not allowed to; „den som varsler“ = the person who reports (the whistleblower).",
   "„klokka halv tolv“ = 11:30 Uhr (halb zwölf).": "„klokka halv tolv“ = 11:30 (half past eleven). Careful: Norwegian „halv tolv“ counts towards twelve.",
   "„om vinteren“ = im Winter (jedes Jahr).": "„om vinteren“ = in (the) winter (every year).",
+  "vor en-Wort (en …)": "before an en-word (en …)",
+  "vor et-Wort (et …)": "before an et-word (et …)",
+  "Plural / bestimmt (-e)": "plural / definite (-e)",
+  "Grundform": "basic form",
+  "Komparativ": "comparative",
+  "Superlativ": "superlative",
+  "Ergänze die Steigerungsformen des Adjektivs.": "Complete the comparison forms of the adjective.",
+  "Adjektive auf -ig bekommen vor et-Wörtern kein -t: „et billig hus“.": "Adjectives ending in -ig do not get a -t before et-words: „et billig hus“.",
 };

@@ -5,7 +5,8 @@
  *
  * - Nouns: the four forms (en bil – bilen – biler – bilene), feminine with both variants („ei/en“, „-a/-en“).
  * - Verbs: infinitive, present, past, perfect (å kjøre – kjører – kjørte – har kjørt).
- * - Adjectives: en-word, et-word, plural/definite (stor – stort – store).
+ * - Adjectives: before an en-word, before an et-word, plural/definite (stor – stort – store); words stored with their
+ *   comparison (god – bedre – best) ask for that instead (0.29.1).
  * Practice set per lesson: `forms.<lessonId>`; the form training (`FORMS_PRACTICE`) takes the sets of all completed
  * lessons (since 0.27.1 not the current one) and only the form types the path has taught (`FORM_UNLOCK`). IDs are stable (`form.<vocabulary id in ASCII>`), so progress stays valid.
  */
@@ -44,7 +45,11 @@ export const formsPracticeId = (lessonId: string): string => `${FORMS_PRACTICE}.
 
 const NOUN_LABELS = ['unbestimmt Singular', 'bestimmt Singular', 'unbestimmt Plural', 'bestimmt Plural'];
 const VERB_LABELS = ['Infinitiv', 'Präsens', 'Präteritum', 'Perfekt'];
-const ADJ_LABELS = ['en-Wort', 'et-Wort', 'Plural / bestimmt'];
+// 0.29.1 (owner's feedback): „en-Wort“ read as if the adjective itself had a gender
+const ADJ_LABELS = ['vor en-Wort (en …)', 'vor et-Wort (et …)', 'Plural / bestimmt (-e)'];
+const COMPARISON_LABELS = ['Grundform', 'Komparativ', 'Superlativ'];
+/** Own line in the explanation: the first two forms are the same, which looks like a mistake without the rule. */
+export const IG_RULE = 'Adjektive auf -ig bekommen vor et-Wörtern kein -t: „et billig hus“.';
 
 /** „ei skje / en skje“ → ['ei skje', 'en skje']; empty or annotated forms → null (not usable). */
 function variants(form: string): string[] | null {
@@ -105,15 +110,19 @@ export function buildFormDrills(vocabulary: VocabItem[]): Exercise[] {
         errorCategory: 'verb_past',
       } as Exercise);
     } else if (v.pos === 'adj' && forms.length === 3) {
+      // Plural/definite always ends in -e; otherwise the stored forms are the comparison (best, størst, minst)
+      const comparison = !forms[2]!.some((f) => f.endsWith('e'));
+      const labels = comparison ? COMPARISON_LABELS : ADJ_LABELS;
+      const list = forms.map((f) => f.join(' / ')).join(' – ');
       out.push({
         ...base(v, v.lessonId),
         type: 'conjugation',
         skillId: 'g.adjectives',
         area: 'grammar',
-        instruction: 'Ergänze die Formen des Adjektivs.',
-        payload: { verb: forms[0]![0]!, meaning: v.meaningDe, labels: ADJ_LABELS },
-        solution: { cells: forms.map((accepted, i) => ({ label: ADJ_LABELS[i]!, accepted })) },
-        explanation: forms.map((f) => f.join(' / ')).join(' – '),
+        instruction: comparison ? 'Ergänze die Steigerungsformen des Adjektivs.' : 'Ergänze die Formen des Adjektivs.',
+        payload: { verb: forms[0]![0]!, meaning: v.meaningDe, labels },
+        solution: { cells: forms.map((accepted, i) => ({ label: labels[i]!, accepted })) },
+        explanation: !comparison && forms[0]![0]!.endsWith('ig') ? `${list}\n${IG_RULE}` : list,
         errorCategory: 'adjective',
       } as Exercise);
     }

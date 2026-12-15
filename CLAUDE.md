@@ -251,6 +251,8 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   use fixed names („Silje“), „Maxim“ only in exercises – personalised sentences cannot be recorded. Phone backup → PC
   account: `services/phone-import.ts`, `POST /api/import/phone` (adds, ids derived from account + original id; **new fields
   in `LocalData` must be added to `phoneBackupSchema`**). E2E: `tests/e2e/flow.ts` (`toOverview`, `throughIntro`).
+- 0.29.1: adjective labels in the form training (`ADJ_LABELS`, `COMPARISON_LABELS` for words stored with their comparison, `IG_RULE` in
+  `content/form-drills.ts`); English in `en-korrekturen.ts`. CONTENT_VERSION 16.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

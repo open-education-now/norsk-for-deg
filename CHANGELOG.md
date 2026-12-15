@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.1 – 2026-12-15
+
+- **Form training, adjectives:** the fields were called „en-Wort“/„et-Wort“, which read as if the adjective itself had a gender. They are now „vor en-Wort (en …)“, „vor et-Wort (et …)“ and „Plural / bestimmt (-e)“ (English too).
+- Adjectives ending in -ig: the explanation now says why the first two forms are the same („Adjektive auf -ig bekommen vor et-Wörtern kein -t: et billig hus“).
+- Fixed: „god – bedre – best“, „stor – større – størst“ and „liten – mindre – minst“ were asked as en/et/plural forms; they are now labelled „Grundform – Komparativ – Superlativ“. CONTENT_VERSION 16.
+- Tested: typecheck, lint, 327 unit/integration tests (1 new; 326 passed in the full run), build, 32 e2e, „billig“ and „bedre“ looked at in phone size. Known: „Progress from the phone arrives“ (phone-import.test.ts) fails now and then – also without this change (4 of 6 runs on 0.29.0). Not tested: real phone.
+
 ## 0.29.0 – 2026-12-15
 
 Improvements from the learner's point of view (walk through the phone app as a new user):

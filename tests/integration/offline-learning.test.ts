@@ -6,11 +6,14 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client, correctAnswer, reqId, startTestApp } from '../helpers.ts';
 import { loadContent } from '../../src/content/index.ts';
-import { FORMS_PRACTICE } from '../../src/content/form-drills.ts';
+import { FORMS_PRACTICE, IG_RULE } from '../../src/content/form-drills.ts';
 import { WRITING_MODELS, writingModelFor } from '../../src/content/writing.ts';
 import { GUIDED_DIALOGUES, dialogueFor } from '../../src/content/dialogues.ts';
 import { emptyData, LocalBackend } from '../../src/client/local/backend.ts';
 import { grade } from '../../src/domain/grading.ts';
+import '../../src/client/i18n/en-pack.ts';
+import { localizeContent } from '../../src/client/i18n/content.ts';
+import { setLangValue } from '../../src/client/i18n/index.ts';
 
 const c = loadContent();
 const exById = new Map(c.exercises.map((e) => [e.id, e]));
@@ -39,6 +42,26 @@ test('Form training: generated from the vocabulary, all forms accepted, only wor
   assert.equal(grade(verb, { cells }).result, 'correct');
   const wrong = grade(skje, { cells: ['en skje', 'skjen', 'skjeer', 'skjeene'] });
   assert.notEqual(wrong.result, 'correct');
+});
+
+test('Form training: adjective labels say what the form stands before, -ig rule explained, comparison labelled as such (0.29.1)', () => {
+  type Cells = { cells: { label: string; accepted: string[] }[] };
+  const labels = (id: string): string[] => (exById.get(id)!.solution as Cells).cells.map((x) => x.label);
+  const billig = exById.get('form.v.billig.adj')!;
+  assert.deepEqual(labels('form.v.billig.adj'), ['vor en-Wort (en …)', 'vor et-Wort (et …)', 'Plural / bestimmt (-e)']);
+  assert.equal(billig.explanation, `billig – billig – billige\n${IG_RULE}`);
+  assert.equal(grade(billig, { cells: ['billig', 'billig', 'billige'] }).result, 'correct');
+  assert.equal(exById.get('form.v.hvit.adj')!.explanation, 'hvit – hvitt – hvite', 'rule only for -ig');
+  for (const id of ['form.v.bedre.adj', 'form.v.stoerre.adj', 'form.v.mindre.adj']) assert.deepEqual(labels(id), ['Grundform', 'Komparativ', 'Superlativ'], id);
+  for (const e of c.exercises.filter((x) => x.id.startsWith('form.') && x.skillId === 'g.adjectives')) {
+    const { cells } = e.solution as Cells;
+    if (cells[0]!.label !== 'Grundform') assert.ok(cells[2]!.accepted.every((f) => f.endsWith('e')), e.id);
+  }
+  setLangValue('en');
+  const en = localizeContent({ labels: labels('form.v.billig.adj'), explanation: billig.explanation });
+  setLangValue('de');
+  assert.deepEqual(en.labels, ['before an en-word (en …)', 'before an et-word (et …)', 'plural / definite (-e)']);
+  assert.equal(en.explanation, 'billig – billig – billige\nAdjectives ending in -ig do not get a -t before et-words: „et billig hus“.');
 });
 
 test('Writing: every task (also from „Norwegen“) has a model text, checklist and phrases', () => {

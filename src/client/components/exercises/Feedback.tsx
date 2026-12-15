@@ -138,7 +138,7 @@ export function Feedback({ attempt, exerciseType, aiConfigured, onChanged }: { a
           </ul>
         </div>
       ) : null}
-      <p className="text-sm leading-relaxed">
+      <p className="whitespace-pre-line text-sm leading-relaxed">
         <RichText text={fb.explanation} />
       </p>
       {fb.ai ? (

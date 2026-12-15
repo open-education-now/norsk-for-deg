@@ -2,7 +2,7 @@
 
 *English note: this generated document lists all Norwegian content with the German translations used in the app. It is meant for a native-speaker review by someone who reads German, so it is intentionally written in German.*
 
-Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 15). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
+Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 16). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
 
 Umfang: 38 Lektionen, 1849 Wörter, 28 Grammatikthemen, 1542 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
 
