@@ -4,11 +4,11 @@
  * phone app) the learner writes and then compares with the model text and checks the own text with the checklist.
  */
 import { RichText } from '../components/RichText.tsx';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { LuBookOpenCheck, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
-import { takeHandoff } from '../lib/handoff.ts';
+import { clearHandoff, peekHandoff } from '../lib/handoff.ts';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { ERROR_LABELS } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, Field, Input, insertAtCursor, No, PageHeader, Paragraphs, Select, SpeakButton, SpecialChars, Textarea } from '../components/ui.tsx';
@@ -38,7 +38,10 @@ export function WritingPage() {
   useDocumentTitle('Schreiben');
   const { me } = useApp();
   // Take over a task from „Norwegen“, otherwise the first default task
-  const [task, setTask] = useState(() => takeHandoff('writing') ?? (TASKS[0] as string));
+  const [task, setTask] = useState(() => peekHandoff('writing') ?? (TASKS[0] as string));
+  useEffect(() => {
+    clearHandoff('writing');
+  }, []);
   const model = writingModelFor(task);
   const [compared, setCompared] = useState(false);
   const [text, setText] = useState('');

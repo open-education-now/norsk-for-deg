@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0 – 2026-12-15
+
+- **Privacy notice** („Datenschutz“): new page that explains in plain language where the data is stored, what GitHub receives when the phone app is loaded, speech recognition/dictation, radio, AI tutor, deletion and rights. Adapts to phone app, HTML version and PC version; reachable before choosing a language and signing in, linked in the menu and the settings. Contact: the GitHub project page. Not legal advice – the owner has to check whether name and address (Impressum) are required.
+- **Faster start:** English texts and rarely used pages are separate files that load when needed. Phone app: 1.0 MB instead of 2.3 MB at the start (compressed 322 KB instead of 726 KB), PC version 341 KB instead of 1.6 MB. The phone app still stores everything for offline use; the HTML version stays a single file. If a file is missing after an update, the app loads the new version once by itself.
+- **One set of planning rules:** what a session contains and how exercises are swapped was written twice (server and phone app) and is now shared. Differences removed: the competence check in the phone app skips exercises already used, and replacements come in the same order.
+- Tested: typecheck, lint, 316 unit/integration tests (new: same plan on server and device for three learning states and ten kinds of session), build, 31 e2e (new: privacy notice before the language choice, English on demand, all files stored offline, missing page file after an update). Not tested: real phone. Other parts of the phone app's backend (grading records, lesson completion, cards) are still separate code.
+
 ## 0.27.1 – 2026-12-14
 
 - **Form training follows the learning path:** „Formen üben“ in the dictionary could be started right away and asked for definite plural, past and perfect forms that the path only teaches later. Now:

@@ -5,9 +5,11 @@
  * Persistence: IndexedDB (see storage.ts). AI functions are deliberately
  * disabled here because an API key would not be protected in the browser (TECH-03).
  */
-import { needsListening, noAudioReplacement, type NoAudioCandidate } from '../../domain/no-audio.ts';
+import { chooseSwap } from '../../domain/swap-core.ts';
+import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
+import type { NoAudioCandidate } from '../../domain/no-audio.ts';
 import { publicCulture } from '../../content/kultur.ts';
-import { FORMS_LOCKED_MESSAGE, FORMS_PRACTICE, formDrillOpen, formsPracticeId, formsReady } from '../../content/form-drills.ts';
+import { FORMS_PRACTICE, formsReady } from '../../content/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
@@ -17,10 +19,10 @@ import { fsrsScheduler, RATING_LABELS, type FsrsCard, type Rating } from '../../
 import { grade, isCorrect, matchAgainst, needsLessonReading, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
 import { lookupWord } from '../../domain/lookup.ts';
 import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type MasteryState } from '../../domain/mastery.ts';
-import { estimateStepSeconds, exercisePriority, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
+import { estimateStepSeconds, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
 import { ApiError } from '../lib/api.ts';
 import { dailyProgress } from '../../domain/streak.ts';
-import { mistakeExercises, type MistakeAttempt } from '../../domain/mistakes.ts';
+import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../../domain/exam.ts';
 import { answerPlacement, buildPlacementSources, lessonsToPlace, placementView, startPlacement, type PlacementState } from '../../domain/placement.ts';
 import { LEARNER_NAME, personalize, sentenceName } from '../../domain/personalize.ts';
@@ -532,93 +534,94 @@ export class LocalBackend {
     });
     return { id: l.id, title: l.title, pendingExerciseIds: pending.map((e) => e.id), pendingExerciseTypes: pending.map((e) => e.type), hasAttempts: latest.size > 0 && !repeatAll };
   }
-  private plannerInput(req: { minutes: number; mode: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; exclude?: Set<string>; excludeCards?: Set<string>; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean }): PlannerInput {
-    const now = new Date();
-    if (req.mode === 'practice' || req.practiceId) {
-      // Listening/speaking practice set: only these exercises
-      const exclude = req.exclude ?? new Set<string>();
-      // Form training (0.18.0; 0.27.1: only completed lessons and taught form types – as on the server)
-      if (req.practiceId === FORMS_PRACTICE) {
-        const done = this.completed();
-        const sets = new Set([...done].map(formsPracticeId));
-        const pool = this.candidates((e) => !!e.practiceId && sets.has(e.practiceId) && !exclude.has(e.id) && formDrillOpen(e.skillId, done));
-        if (!pool.length) fail(404, FORMS_LOCKED_MESSAGE, 'not_found');
-        return { minutes: req.minutes, now, mode: 'grammar', dueCardIds: [], newCardIds: [], maxNewCards: 0, nextLesson: null, grammarPool: pool, applicationPool: [], errorWeights: this.errorWeights(now), masteryBySkill: this.masteryBySkill() };
-      }
-      const pool = this.candidates((e) => e.practiceId === req.practiceId && !exclude.has(e.id));
-      if (!req.practiceId || !content.exercises.some((e) => e.practiceId === req.practiceId)) fail(404, 'Dieses Übungsset gibt es nicht.', 'not_found');
-      return { minutes: req.minutes, now, mode: 'grammar', dueCardIds: [], newCardIds: [], maxNewCards: 0, nextLesson: null, grammarPool: pool, applicationPool: [], errorWeights: this.errorWeights(now), masteryBySkill: this.masteryBySkill() };
-    }
-    const completed = this.completed();
-    let next: LessonCandidate | null = null;
-    if (req.mode === 'lesson' && req.lessonId) {
-      const l = lessonById.get(req.lessonId) ?? fail(404, 'Lektion nicht gefunden.', 'not_found');
-      if (!this.unlocked(l, completed)) fail(403, 'Diese Lektion ist noch nicht freigeschaltet – schließe zuerst die vorherigen Lektionen ab.', 'locked');
-      next = this.lessonCandidate(l, req.lessonScope === 'all' ? true : req.lessonScope === 'open' ? false : completed.has(l.id));
-      if (req.skipIntro) next = { ...next, hasAttempts: true };
-    } else if (!req.focusCategories?.length && (req.mode === 'mixed' || req.mode === 'lesson')) {
-      // „Fehler gezielt üben“ (practise mistakes) deliberately plans no new lesson
-      const l = this.nextLesson();
-      if (l) next = this.lessonCandidate(l, false);
-    }
-    let grammarIds = grammarList.filter((g) => completed.has(g.unlockLessonId) || g.unlockLessonId === next?.id).map((g) => g.id);
-    if (req.mode === 'grammar' && req.grammarTopicId) {
-      if (!grammarIds.includes(req.grammarTopicId)) fail(403, 'Dieses Grammatikthema wird mit der zugehörigen Lektion freigeschaltet.', 'locked');
-      grammarIds = [req.grammarTopicId];
-    }
-    const exclude = req.exclude ?? new Set<string>();
-    const excludeCards = req.excludeCards ?? new Set<string>();
-    const remainingNew = Math.max(0, this.data.settings.maxNewCards - this.newIntroducedToday(now));
-    if (next) {
-      const keep = next.pendingExerciseIds.map((id, i) => ({ id, t: next!.pendingExerciseTypes[i] as ExerciseType })).filter((x) => !exclude.has(x.id));
-      next = keep.length ? { ...next, pendingExerciseIds: keep.map((x) => x.id), pendingExerciseTypes: keep.map((x) => x.t), hasAttempts: next.hasAttempts || exclude.size > 0 } : null;
-    }
+  /** The device side of the shared planning rules (domain/plan-input-core.ts, 0.28.0) – same rules as the server. */
+  private planPort(): PlanPort {
     return {
-      minutes: req.minutes,
-      now,
-      mode: req.mode as PlannerInput['mode'],
-      dueCardIds: this.dueCardIds(now).filter((id) => !excludeCards.has(id)),
-      // 0.27.0: as plan-input.ts – „Wiederholen“ with nothing due practises the next cards
-      ...(req.mode === 'reviews'
-        ? { upcomingCardIds: this.data.cards.filter((c) => c.state !== 'new' && c.due > nowIso(now) && !excludeCards.has(c.id)).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 60).map((c) => c.id) }
-        : {}),
-      newCardIds: this.newCardIds(remainingNew + excludeCards.size).filter((id) => !excludeCards.has(id)).slice(0, remainingNew),
-      maxNewCards: remainingNew,
-      nextLesson: next,
-      grammarPool: this.candidates((e) => !!e.grammarTopicId && grammarIds.includes(e.grammarTopicId) && !exclude.has(e.id)),
-      applicationPool: this.candidates((e) => !!e.lessonId && completed.has(e.lessonId) && e.type !== 'flashcard' && !exclude.has(e.id)),
-      mistakePool: this.mistakePool(req.mode, now, exclude, !!req.practiceId),
-      errorWeights: this.errorWeights(now),
-      masteryBySkill: this.masteryBySkill(),
-      ...(req.focusCategories ? { focusCategories: req.focusCategories } : {}),
-      check: req.mode === 'mixed' && !req.practiceId && exclude.size === 0 ? this.dueCheck(now) : null,
-      // exercises with the same content not twice per session (0.15.4)
-      dupKeys: Object.fromEntries(content.exercises.filter((e) => next?.pendingExerciseIds.includes(e.id)).map((e) => [e.id, exerciseDupKey(e)])),
+      completedLessonIds: () => this.completed(),
+      lessonUnlocked: (id, completed) => {
+        const l = lessonById.get(id);
+        return l ? this.unlocked(l, completed) : null;
+      },
+      nextLessonId: (completed) => pickNextLesson(lessons, completed)?.id ?? null,
+      lessonCandidate: (id, repeatAll) => this.lessonCandidate(lessonById.get(id)!, repeatAll),
+      grammarTopics: () => grammarList.map((g) => ({ id: g.id, unlockLessonId: g.unlockLessonId })),
+      candidates: (f) => {
+        const ids = f.ids ? new Set(f.ids) : null;
+        const lessonIds = f.lessonIds ? new Set(f.lessonIds) : null;
+        const orNone = f.lessonIdsOrNone ? new Set(f.lessonIdsOrNone) : null;
+        const topics = f.grammarTopicIds ? new Set(f.grammarTopicIds) : null;
+        const practice = f.practiceIds ? new Set(f.practiceIds) : null;
+        return this.candidates(
+          (e) =>
+            (!ids || ids.has(e.id)) &&
+            (!lessonIds || (!!e.lessonId && lessonIds.has(e.lessonId))) &&
+            (!orNone || !e.lessonId || orNone.has(e.lessonId)) &&
+            (!topics || (!!e.grammarTopicId && topics.has(e.grammarTopicId))) &&
+            (!practice || (!!e.practiceId && practice.has(e.practiceId))) &&
+            (!f.excludeFlashcards || e.type !== 'flashcard'),
+        );
+      },
+      practiceExists: (id) => content.exercises.some((e) => e.practiceId === id),
+      mistakeAttempts: () => {
+        const wrong = new Set(this.data.attempts.filter((a) => a.result === 'incorrect' || a.result === 'almost').map((a) => a.exerciseId));
+        const byExercise = new Map<string, MistakeAttempt[]>();
+        for (const a of [...this.data.attempts].sort((x, y) => x.createdAt.localeCompare(y.createdAt))) {
+          if (wrong.has(a.exerciseId)) byExercise.set(a.exerciseId, [...(byExercise.get(a.exerciseId) ?? []), { result: a.result, at: a.createdAt }]);
+        }
+        return byExercise;
+      },
+      dueCardIds: (now) => this.dueCardIds(now),
+      newCardIds: (limit) => this.newCardIds(limit),
+      upcomingCardIds: (now, limit) =>
+        this.data.cards
+          .filter((c) => c.state !== 'new' && c.due > nowIso(now))
+          .sort((a, b) => a.due.localeCompare(b.due))
+          .slice(0, limit)
+          .map((c) => c.id),
+      newCardsIntroducedToday: (now) => this.newIntroducedToday(now),
+      errorWeights: (now) => this.errorWeights(now),
+      masteryBySkill: () => this.masteryBySkill(),
+      dueCheck: (now, exclude) => this.dueCheck(now, exclude),
+      dupKeys: (ids) => {
+        const set = new Set(ids);
+        return Object.fromEntries(content.exercises.filter((e) => set.has(e.id)).map((e) => [e.id, exerciseDupKey(e)]));
+      },
     };
   }
 
-  /** Own mistakes (0.25.0, as on the server): due ones in mixed sessions, all not yet learned with „Fehler üben“. */
-  private mistakePool(mode: string, now: Date, exclude: Set<string>, practice: boolean): CandidateExercise[] {
-    if (practice || !(mode === 'mixed' || mode === 'mistakes')) return [];
-    const wrong = new Set(this.data.attempts.filter((a) => a.result === 'incorrect' || a.result === 'almost').map((a) => a.exerciseId));
-    const byExercise = new Map<string, MistakeAttempt[]>();
-    for (const a of this.data.attempts) if (wrong.has(a.exerciseId)) byExercise.set(a.exerciseId, [...(byExercise.get(a.exerciseId) ?? []), { result: a.result, at: a.createdAt }]);
-    const ids = mistakeExercises(byExercise, now, { all: mode === 'mistakes' });
-    // 0.27.0: „Heute lernen“ only repeats mistakes from completed lessons (or grammar/practice) – open lessons repeat
-    // their own exercises; „Fehler üben“ (mode 'mistakes') takes all
-    const done = this.completed();
-    const byId = new Map(this.candidates((e) => ids.includes(e.id) && e.type !== 'flashcard' && !exclude.has(e.id) && (mode === 'mistakes' || !e.lessonId || done.has(e.lessonId))).map((c) => [c.id, c]));
-    return ids.map((id) => byId.get(id)).filter((c): c is CandidateExercise => !!c);
+  private plannerInput(req: { minutes: number; mode: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; exclude?: Set<string>; excludeCards?: Set<string>; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean }): PlannerInput {
+    try {
+      return assemblePlannerInput(
+        this.planPort(),
+        {
+          minutes: req.minutes,
+          mode: req.mode,
+          lessonId: req.lessonId,
+          grammarTopicId: req.grammarTopicId,
+          practiceId: req.practiceId,
+          maxNewCards: this.data.settings.maxNewCards,
+          excludeExerciseIds: req.exclude,
+          excludeCardIds: req.excludeCards,
+          focusCategories: req.focusCategories,
+          lessonScope: req.lessonScope,
+          skipIntro: req.skipIntro,
+        },
+        new Date(),
+      );
+    } catch (e) {
+      if (e instanceof PlanError) fail(e.status, e.message, e.code);
+      throw e;
+    }
   }
 
   /** Oldest due competence check including exercises (as on the server). */
-  private dueCheck(now: Date): PlannerInput['check'] {
+  private dueCheck(now: Date, exclude: Set<string> = new Set()): PlannerInput['check'] {
     const due = Object.entries(this.data.lessonProgress)
       .filter(([, p]) => p.status === 'completed' && !p.checkPassedAt && p.checkDueAt && p.checkDueAt <= now.toISOString())
       .sort((a, b) => (a[1].checkDueAt ?? '').localeCompare(b[1].checkDueAt ?? ''))[0];
     const lesson = due ? lessonById.get(due[0]) : undefined;
     if (!lesson) return null;
-    const ids = pickCheckExercises(lesson.exercises.map((e) => ({ id: e.id, type: e.type })), `${lesson.id}:${now.toISOString().slice(0, 10)}`);
+    const ids = pickCheckExercises(lesson.exercises.filter((e) => !exclude.has(e.id)).map((e) => ({ id: e.id, type: e.type })), `${lesson.id}:${now.toISOString().slice(0, 10)}`);
     if (!ids.length) return null;
     return { lessonId: lesson.id, title: lesson.title, exerciseIds: ids, types: ids.map((id) => exerciseById.get(id)?.type ?? 'cloze') };
   }
@@ -1227,34 +1230,17 @@ export class LocalBackend {
         if (index !== s.cursor) fail(409, 'Dieser Schritt ist nicht der aktuelle.', 'wrong_step');
         const step = s.steps[index];
         if (!step || step.kind === 'intro' || step.kind === 'lesson_complete') fail(400, 'Dieser Schritt kann nicht getauscht werden.');
-        // 0.27.0: „Kann ich gerade nicht anhören“ – same as services/sessions.ts swapStep
-        const cur = step && step.kind === 'exercise' ? exerciseById.get(step.exerciseId) : undefined;
-        if (b.noAudio === true && step && step.kind === 'exercise' && cur && needsListening(cur)) {
-          const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
-          const cand = (e: (typeof content.exercises)[number]): NoAudioCandidate => ({ id: e.id, type: e.type, payload: e.payload, lessonId: e.lessonId ?? null });
-          const sameLesson = cur.lessonId ? content.exercises.filter((e) => e.lessonId === cur.lessonId).map(cand) : [];
-          const input = this.plannerInput({ minutes: 5, mode: 'mixed', exclude: used });
-          const pools = [...[...input.applicationPool, ...input.grammarPool].sort((x, y) => exercisePriority(y, input) - exercisePriority(x, input)).map((c) => c.id), ...(input.nextLesson?.pendingExerciseIds ?? [])]
-            .map((id) => exerciseById.get(id))
-            .filter((e): e is (typeof content.exercises)[number] => !!e)
-            .map(cand);
-          const other = noAudioReplacement(cand(cur), sameLesson, pools, used);
-          if (other) {
-            s.steps[index] = { ...step, exerciseId: other };
-            this.touch(s);
-            return R(this.view(s), true);
-          }
-        }
-        if (step && step.kind === 'exercise' && (step.block === 'grammar' || step.block === 'application')) {
-          const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
-          const input = this.plannerInput({ minutes: 5, mode: 'mixed', exclude: used });
-          const pool = step.block === 'grammar' ? input.grammarPool : input.applicationPool;
-          const best = [...pool].sort((x, y) => exercisePriority(y, input) - exercisePriority(x, input))[0];
-          if (best) {
-            s.steps[index] = { kind: 'exercise', exerciseId: best.id, block: step.block };
-            this.touch(s);
-            return R(this.view(s), true);
-          }
+        // 0.28.0: shared rules (domain/swap-core.ts) – same as services/sessions.ts swapStep
+        const cand = (e: (typeof content.exercises)[number]): NoAudioCandidate => ({ id: e.id, type: e.type, payload: e.payload, lessonId: e.lessonId ?? null });
+        const other = chooseSwap(s.steps, index, { noAudio: b.noAudio === true }, {
+          plannerInput: () => this.plannerInput({ minutes: 5, mode: 'mixed', exclude: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }),
+          exerciseInfo: (ids) => ids.map((id) => exerciseById.get(id)).filter((e): e is (typeof content.exercises)[number] => !!e).map(cand),
+          lessonExercises: (lessonId) => content.exercises.filter((e) => e.lessonId === lessonId).map(cand),
+        });
+        if (other && step && step.kind === 'exercise') {
+          s.steps[index] = { ...step, exerciseId: other };
+          this.touch(s);
+          return R(this.view(s), true);
         }
         s.results[String(index)] = { status: 'skipped' };
         this.settleCheck(s, index);

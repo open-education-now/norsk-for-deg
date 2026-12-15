@@ -7,7 +7,7 @@ import { FORMS_PRACTICE } from '../../content/form-drills.ts';
 import type { ErrorCategory, ExerciseType } from '../../domain/exercise-schema.ts';
 import { needsLessonReading, publicView, solutionDisplay } from '../../domain/grading.ts';
 import type { Rating } from '../../domain/fsrs.ts';
-import { estimateStepSeconds, exercisePriority, planSession, type PlanStep, queueCardRepeat, SECONDS_BY_TYPE } from '../../domain/planner.ts';
+import { estimateStepSeconds, planSession, type PlanStep, queueCardRepeat, SECONDS_BY_TYPE } from '../../domain/planner.ts';
 import { type Db, json } from '../db/database.ts';
 import { HttpError } from '../http.ts';
 import { newId, nowIso } from '../util.ts';
@@ -16,7 +16,8 @@ import { exerciseTypeMap, getExercise, getLesson, learnerName, personalize } fro
 import { buildPlannerInput, type PlanRequest } from './plan-input.ts';
 import { evaluateLesson, recordAttempt, revealSolution, rowToAttempt, type AttemptRecord, type LessonEvaluation } from './progress.ts';
 import { checkDueAfterFail, checkOutcome } from '../../domain/check.ts';
-import { needsListening, noAudioReplacement, type NoAudioCandidate } from '../../domain/no-audio.ts';
+import type { NoAudioCandidate } from '../../domain/no-audio.ts';
+import { chooseSwap } from '../../domain/swap-core.ts';
 
 export type SessionMode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
 
@@ -394,35 +395,16 @@ export function swapStep(db: Db, userId: string, id: string, index: number, maxN
     if (index !== s.row.cursor) throw new HttpError(409, 'Dieser Schritt ist nicht der aktuelle.', 'wrong_step');
     const step = s.steps[index];
     if (!step || step.kind === 'intro' || step.kind === 'lesson_complete') throw new HttpError(400, 'Dieser Schritt kann nicht getauscht werden.');
-    if (opts.noAudio && step.kind === 'exercise') {
-      const cur = noAudioCandidates(db, userId, 'id = ?', step.exerciseId)[0];
-      if (cur && needsListening(cur)) {
-        const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
-        const sameLesson = cur.lessonId ? noAudioCandidates(db, userId, 'lesson_id = ? ORDER BY id', cur.lessonId) : [];
-        const input = buildPlannerInput(db, userId, { minutes: 5, mode: 'mixed', maxNewCards, excludeExerciseIds: used }, new Date());
-        const ranked = [...input.applicationPool, ...input.grammarPool].sort((a, b) => exercisePriority(b, input) - exercisePriority(a, input));
-        // beginners without a completed lesson: exercises of the current lesson
-        const ids = [...ranked.map((c) => c.id), ...(input.nextLesson?.pendingExerciseIds ?? [])];
-        const byId = new Map(ids.length ? noAudioCandidates(db, userId, `id IN (${ids.map(() => '?').join(',')})`, ...ids).map((c) => [c.id, c]) : []);
-        const pools = ids.map((x) => byId.get(x)).filter((c): c is NoAudioCandidate => !!c);
-        const other = noAudioReplacement(cur, sameLesson, pools, used);
-        if (other) {
-          s.steps[index] = { ...step, exerciseId: other };
-          save(db, s);
-          return getSessionView(db, userId, id);
-        }
-      }
-    }
-    if (step.kind === 'exercise' && (step.block === 'grammar' || step.block === 'application')) {
-      const used = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
-      const input = buildPlannerInput(db, userId, { minutes: 5, mode: 'mixed', maxNewCards, excludeExerciseIds: used }, new Date());
-      const pool = step.block === 'grammar' ? input.grammarPool : input.applicationPool;
-      const best = [...pool].sort((a, b) => exercisePriority(b, input) - exercisePriority(a, input))[0];
-      if (best) {
-        s.steps[index] = { kind: 'exercise', exerciseId: best.id, block: step.block };
-        save(db, s);
-        return getSessionView(db, userId, id);
-      }
+    // 0.28.0: shared rules (domain/swap-core.ts) – same as the HTML version
+    const other = chooseSwap(s.steps, index, opts, {
+      plannerInput: () => buildPlannerInput(db, userId, { minutes: 5, mode: 'mixed', maxNewCards, excludeExerciseIds: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }, new Date()),
+      exerciseInfo: (ids) => (ids.length ? noAudioCandidates(db, userId, `id IN (${ids.map(() => '?').join(',')})`, ...ids) : []),
+      lessonExercises: (lessonId) => noAudioCandidates(db, userId, 'lesson_id = ?', lessonId).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })), // content order: .2 before .10
+    });
+    if (other && step.kind === 'exercise') {
+      s.steps[index] = { ...step, exerciseId: other };
+      save(db, s);
+      return getSessionView(db, userId, id);
     }
     // Lesson exercises and cards are skipped (stay open for later)
     s.results[String(index)] = { status: 'skipped' };

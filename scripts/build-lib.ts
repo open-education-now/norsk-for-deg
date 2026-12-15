@@ -64,7 +64,11 @@ export const clientOptions: BuildOptions = {
   format: 'esm',
   platform: 'browser',
   target: ['es2022'],
-  outfile: path.join(publicOut, 'app.js'),
+  // 0.28.0: English texts and rarely used pages as separate files (loaded on demand)
+  outdir: publicOut,
+  entryNames: 'app',
+  chunkNames: 'chunks/[name]-[hash]',
+  splitting: true,
   jsx: 'automatic',
   sourcemap: true,
   minify: true,
@@ -102,6 +106,11 @@ export async function buildStandalone(): Promise<string> {
     ...clientOptions,
     entryPoints: [path.join(root, 'src/client/main-local.tsx')],
     format: 'iife',
+    // a single file (opened via file://): everything inside, no extra files
+    splitting: false,
+    outdir: undefined,
+    entryNames: undefined,
+    chunkNames: undefined,
     outfile: undefined,
     write: false,
     sourcemap: false,
@@ -143,17 +152,25 @@ export async function buildMobileApp(): Promise<string> {
   const result = await build({
     ...clientOptions,
     entryPoints: [path.join(root, 'src/client/main-local.tsx')],
-    format: 'iife',
-    outfile: path.join(appDir, 'app.js'),
+    // 0.28.0: ES modules with separate files (English, rarely used pages); the service worker stores all of them
+    format: 'esm',
+    splitting: true,
+    outdir: appDir,
+    entryNames: 'app',
+    chunkNames: 'chunks/[name]-[hash]',
     sourcemap: false,
   });
   void result;
+  const chunkDir = path.join(appDir, 'chunks');
+  const chunks = fs.existsSync(chunkDir) ? fs.readdirSync(chunkDir).filter((f) => f.endsWith('.js')).sort() : [];
   fs.writeFileSync(path.join(appDir, 'app.css'), await compileCss());
   const iconDir = path.join(root, 'public/app-icons');
   const icons = fs.existsSync(iconDir) ? fs.readdirSync(iconDir) : [];
   for (const f of icons) fs.copyFileSync(path.join(iconDir, f), path.join(appDir, f));
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string };
-  const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(appDir, 'app.js'))).update(fs.readFileSync(path.join(appDir, 'app.css'))).digest('hex').slice(0, 10);
+  const hasher = crypto.createHash('sha256').update(fs.readFileSync(path.join(appDir, 'app.js'))).update(fs.readFileSync(path.join(appDir, 'app.css')));
+  for (const c of chunks) hasher.update(c);
+  const hash = hasher.digest('hex').slice(0, 10);
   const manifest = {
     name: 'Norsk for Deg',
     short_name: 'Norsk',
@@ -175,7 +192,7 @@ export async function buildMobileApp(): Promise<string> {
   // 0.23.0: recordings (scripts/vertonen.ts) – not part of the install, stored when first played or via the settings
   const audioSrc = path.join(root, 'public/app-audio');
   if (fs.existsSync(audioSrc)) fs.cpSync(audioSrc, path.join(appDir, 'audio'), { recursive: true, filter: (f) => path.basename(f) !== '.release' });
-  const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`)];
+  const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`), ...chunks.map((c) => `./chunks/${c}`)];
   // Service worker: store app files on install, afterwards always serve from the cache first (offline).
   // New version = new cache name → updated on the next start with a connection to the PC.
   // 0.19.2: install loads the files past the browser's HTTP cache (cache: 'reload' + version query). GitHub Pages sends
@@ -271,7 +288,7 @@ self.addEventListener('fetch', (e) => {
 <body>
 <noscript>Diese App benötigt JavaScript.</noscript>
 <div id="root"></div>
-<script src="./app.js" defer></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
 `;

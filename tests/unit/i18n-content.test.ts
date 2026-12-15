@@ -1,4 +1,5 @@
 /** Learning content in English (0.15.0): central replacement in API responses. */
+import '../../src/client/i18n/en-pack.ts'; // 0.28.0: English is loaded on demand in the app
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { localizeContent, setContentName } from '../../src/client/i18n/content.ts';

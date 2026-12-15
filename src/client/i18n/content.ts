@@ -7,8 +7,7 @@
  * works regardless of spelling, the inserted name is detected in the sentence itself (0.15.3).
  * Safe, because requests to the server only contain indices or text typed by the user.
  */
-import { EN_LEARNING } from './en-learning.ts';
-import { EN_FIXES } from './en-korrekturen.ts';
+import { english, englishVersion } from './registry.ts';
 import { LEXICON_EN } from '../../content/lexicon.ts';
 import { GRAMMAR_EN } from '../../content/grammar-more.ts';
 import '../../content/grammar-new.ts';
@@ -17,20 +16,27 @@ import { getLang, t as tUi } from './index.ts';
 import { sentenceName } from '../../domain/personalize.ts';
 
 const PLACEHOLDER = 'Maxim';
-// 0.27.0: the basic dictionary brings its own English meanings; existing translations take precedence
-const ALL: Record<string, string> = { ...LEXICON_EN, ...EN_LEARNING, ...GRAMMAR_EN, ...EN_FIXES };
-
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// 0.27.0: the basic dictionary brings its own English meanings; existing translations take precedence.
+// 0.28.0: the machine translations and corrections are loaded on demand (registry.ts) – rebuilt when they arrive.
+let built = -1;
+let ALL: Record<string, string> = {};
 /** Texts with placeholder names as patterns: „Hallo! Ich heiße (Name).“ */
-const NAMED = Object.entries(ALL)
-  .filter(([de]) => de.includes(PLACEHOLDER))
-  .map(([de, en]) => ({
-    // Name = 1–3 capitalised words („Laura“, „Anna-Lena Berg“)
-    re: new RegExp(`^${escape(de).split(PLACEHOLDER).join('(\\p{Lu}[\\p{L}-]*(?: \\p{Lu}[\\p{L}-]*){0,2})')}$`, 'u'),
-    en,
-    first: de.split(PLACEHOLDER)[0] ?? '',
-  }));
+let NAMED: { re: RegExp; en: string; first: string }[] = [];
+function maps(): void {
+  if (built === englishVersion()) return;
+  built = englishVersion();
+  ALL = { ...LEXICON_EN, ...english().learning, ...GRAMMAR_EN, ...english().fixes };
+  NAMED = Object.entries(ALL)
+    .filter(([de]) => de.includes(PLACEHOLDER))
+    .map(([de, en]) => ({
+      // Name = 1–3 capitalised words („Laura“, „Anna-Lena Berg“)
+      re: new RegExp(`^${escape(de).split(PLACEHOLDER).join('(\\p{Lu}[\\p{L}-]*(?: \\p{Lu}[\\p{L}-]*){0,2})')}$`, 'u'),
+      en,
+      first: de.split(PLACEHOLDER)[0] ?? '',
+    }));
+}
 
 let learnerName = '';
 
@@ -56,6 +62,7 @@ function translateLine(line: string): string {
 }
 
 function translateOne(s: string): string {
+  maps();
   const key = s.trim();
   const direct = ALL[key];
   if (direct !== undefined) return direct;

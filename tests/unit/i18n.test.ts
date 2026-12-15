@@ -2,6 +2,7 @@
  * Interface language: every fixed text in t()/tr()/useDocumentTitle() has an English translation,
  * placeholders and server messages are translated, learning content stays unchanged.
  */
+import '../../src/client/i18n/en-pack.ts'; // 0.28.0: English is loaded on demand in the app
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

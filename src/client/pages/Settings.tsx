@@ -1,4 +1,5 @@
 /** Settings: profile, learning, AI mode & budget, appearance, export, deletion (TECH-06, DATA-03, UX-05). */
+import { PrivacyLink } from './Privacy.tsx';
 import { useState, type FormEvent } from 'react';
 import { LuCompass, LuDownload, LuSave, LuTrash2, LuUpload } from 'react-icons/lu';
 import { useApp, type Settings } from '../app-context.ts';
@@ -271,7 +272,10 @@ export function SettingsPage() {
         </Card>
 
         <Card id="s-daten" className="scroll-mt-28">
-          <h2 className="mb-4 font-semibold">{t("Deine Daten")}</h2>
+          <h2 className="mb-1 font-semibold">{t("Deine Daten")}</h2>
+          <p className="mb-4 text-sm">
+            <PrivacyLink className="text-sm text-fjord-strong underline underline-offset-2 dark:text-sage" /> {t('– was mit deinen Daten passiert')}
+          </p>
           <div className="space-y-5">
             {local ? (
               <Alert tone="warning" title={t("Deine Daten liegen nur in diesem Browser")}>{t("Wenn du Browserdaten (Verlauf, Websitedaten) löschst oder einen anderen Browser nutzt, ist dein Fortschritt dort nicht vorhanden. Exportiere regelmäßig ein Backup – z. B. einmal pro Woche – und speichere es z. B. in OneDrive.")}</Alert>

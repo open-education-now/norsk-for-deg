@@ -2,7 +2,7 @@
  * Builds the inputs for the pure planner from the database (LP-02):
  * mastery values, error rate relative to attempts, last activity, unlocks.
  */
-import { FORMS_LOCKED_MESSAGE, FORMS_PRACTICE, formDrillOpen, formsPracticeId } from '../../content/form-drills.ts';
+import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
 import type { ErrorCategory, ExerciseType } from '../../domain/exercise-schema.ts';
 import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { masteryScore } from '../../domain/mastery.ts';
@@ -14,7 +14,7 @@ import { dueCardIds, newCardIds, newCardsIntroducedToday, upcomingCardIds } from
 import { allGrammar, allLessons, completedLessonIds, isLessonUnlocked, type LessonDto } from './content.ts';
 import { latestAttempts } from './progress.ts';
 import { pickCheckExercises } from '../../domain/check.ts';
-import { mistakeExercises, type MistakeAttempt } from '../../domain/mistakes.ts';
+import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import type { GradeResult } from '../../domain/exercise-schema.ts';
 
 /** Attempts of all exercises that were ever answered wrongly (mistake repetition, 0.25.0). */
@@ -163,86 +163,59 @@ export interface PlanRequest {
   skipIntro?: boolean;
 }
 
-export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now: Date = new Date()): PlannerInput {
-  const completed = completedLessonIds(db, userId);
+/** The server side of the shared planning rules (domain/plan-input-core.ts): answers from SQLite. */
+export function serverPlanPort(db: Db, userId: string): PlanPort {
   const lessons = allLessons(db);
-  let nextLesson: LessonCandidate | null = null;
-  if (req.mode === 'lesson' && req.lessonId) {
-    const lesson = lessons.find((l) => l.id === req.lessonId);
-    if (!lesson) throw new HttpError(404, 'Lektion nicht gefunden.', 'not_found');
-    if (!isLessonUnlocked(lesson, completed)) throw new HttpError(403, 'Diese Lektion ist noch nicht freigeschaltet – schließe zuerst die vorherigen Lektionen ab.', 'locked');
-    nextLesson = lessonCandidate(db, userId, lesson, req.lessonScope === 'all' ? true : req.lessonScope === 'open' ? false : completed.has(lesson.id));
-    if (req.skipIntro && nextLesson) nextLesson = { ...nextLesson, hasAttempts: true };
-  } else if (!req.practiceId && !req.focusCategories?.length && (req.mode === 'mixed' || req.mode === 'lesson')) {
-    // „Practise mistakes“ (focusCategories) deliberately plans no new lesson
-    const next = pickNextLesson(lessons, completed);
-    if (next) nextLesson = lessonCandidate(db, userId, next, false);
-  }
-
-  // Grammar: topics whose linked lesson is completed or currently active
-  const activeLessonId = nextLesson?.id;
-  let grammarIds = allGrammar(db)
-    .filter((g) => completed.has(g.unlockLessonId) || g.unlockLessonId === activeLessonId)
-    .map((g) => g.id);
-  if (req.mode === 'grammar' && req.grammarTopicId) {
-    if (!grammarIds.includes(req.grammarTopicId)) throw new HttpError(403, 'Dieses Grammatikthema wird mit der zugehörigen Lektion freigeschaltet.', 'locked');
-    grammarIds = [req.grammarTopicId];
-  }
-  // Form training (0.18.0): words of all completed lessons plus the current one
-  // 0.27.1: only completed lessons and only the form types the path has taught
-  const formSets = req.practiceId === FORMS_PRACTICE ? [...completed].map(formsPracticeId) : [];
-  if (req.practiceId === FORMS_PRACTICE && formSets.length === 0) throw new HttpError(404, FORMS_LOCKED_MESSAGE, 'not_found');
-  const grammarPool = req.practiceId
-    ? req.practiceId === FORMS_PRACTICE
-      ? candidates(db, userId, `practice_id IN (${formSets.map(() => '?').join(',')})`, formSets).filter((c) => formDrillOpen(c.skillId, completed))
-      : candidates(db, userId, 'practice_id = ?', [req.practiceId])
-    : grammarIds.length
-      ? candidates(db, userId, `grammar_topic_id IN (${grammarIds.map(() => '?').join(',')})`, grammarIds)
-      : [];
-  if (req.practiceId === FORMS_PRACTICE && grammarPool.length === 0) throw new HttpError(404, FORMS_LOCKED_MESSAGE, 'not_found');
-  if (req.practiceId && grammarPool.length === 0) throw new HttpError(404, 'Dieses Übungsset gibt es nicht.', 'not_found');
-  const completedIds = [...completed];
-  const applicationPool = completedIds.length
-    ? candidates(db, userId, `lesson_id IN (${completedIds.map(() => '?').join(',')}) AND type != 'flashcard'`, completedIds)
-    : [];
-
-  const exclude = req.excludeExerciseIds ?? new Set<string>();
-  const excludeCards = req.excludeCardIds ?? new Set<string>();
-  // 0.25.0: own mistakes – due ones in mixed sessions, all not yet learned ones with „Fehler üben“
-  const mistakeIds = req.practiceId || !(req.mode === 'mixed' || req.mode === 'mistakes') ? [] : mistakeExercises(mistakeAttempts(db, userId), now, { all: req.mode === 'mistakes' });
-  const mistakeById = new Map(
-    // 0.27.0: „Heute lernen“ only repeats mistakes from completed lessons (or grammar/practice) – open lessons repeat
-    // their own exercises; „Fehler üben“ (mode 'mistakes') takes all
-    (mistakeIds.length
-      ? candidates(db, userId, `type != 'flashcard' AND id IN (${mistakeIds.map(() => '?').join(',')}) ${req.mode === 'mistakes' ? '' : ` AND (lesson_id IS NULL${completedIds.length ? ` OR lesson_id IN (${completedIds.map(() => '?').join(',')})` : ''})`}`, req.mode === 'mistakes' ? mistakeIds : [...mistakeIds, ...completedIds])
-      : []
-    ).map((c) => [c.id, c]),
-  );
-  const mistakePool = mistakeIds.map((id) => mistakeById.get(id)).filter((c): c is CandidateExercise => !!c && !exclude.has(c.id));
-  const remainingNew = Math.max(0, req.maxNewCards - newCardsIntroducedToday(db, userId, now));
-  if (nextLesson) {
-    const keep = nextLesson.pendingExerciseIds.map((id, i) => ({ id, t: nextLesson!.pendingExerciseTypes[i] })).filter((x) => !exclude.has(x.id));
-    nextLesson = { ...nextLesson, pendingExerciseIds: keep.map((x) => x.id), pendingExerciseTypes: keep.map((x) => x.t ?? 'cloze'), hasAttempts: nextLesson.hasAttempts || exclude.size > 0 };
-    if (nextLesson.pendingExerciseIds.length === 0) nextLesson = null;
-  }
-  // Only when planning a new session (not when extending/swapping) – otherwise duplicate checks
-  const check = req.mode === 'mixed' && !req.practiceId && exclude.size === 0 ? dueCheck(db, userId, now, exclude) : null;
+  const byId = new Map(lessons.map((l) => [l.id, l]));
   return {
-    check,
-    dupKeys: dupKeysFor(db, [...(nextLesson?.pendingExerciseIds ?? []), ...(check?.exerciseIds ?? [])]),
-    minutes: req.minutes,
-    now,
-    mode: req.mode,
-    dueCardIds: req.practiceId ? [] : dueCardIds(db, userId, now).filter((id) => !excludeCards.has(id)),
-    ...(req.mode === 'reviews' ? { upcomingCardIds: upcomingCardIds(db, userId, now).filter((id) => !excludeCards.has(id)) } : {}),
-    newCardIds: req.practiceId ? [] : newCardIds(db, userId, remainingNew + excludeCards.size).filter((id) => !excludeCards.has(id)).slice(0, remainingNew),
-    maxNewCards: req.practiceId ? 0 : remainingNew,
-    nextLesson,
-    grammarPool: grammarPool.filter((e) => !exclude.has(e.id)),
-    applicationPool: req.practiceId ? [] : applicationPool.filter((e) => !exclude.has(e.id)),
-    mistakePool,
-    errorWeights: errorWeights(db, userId, now),
-    masteryBySkill: masteryBySkill(db, userId),
-    ...(req.focusCategories ? { focusCategories: req.focusCategories } : {}),
+    completedLessonIds: () => completedLessonIds(db, userId),
+    lessonUnlocked: (id, completed) => {
+      const l = byId.get(id);
+      return l ? isLessonUnlocked(l, completed) : null;
+    },
+    nextLessonId: (completed) => pickNextLesson(lessons, completed)?.id ?? null,
+    lessonCandidate: (id, repeatAll) => lessonCandidate(db, userId, byId.get(id)!, repeatAll),
+    grammarTopics: () => allGrammar(db).map((g) => ({ id: g.id, unlockLessonId: g.unlockLessonId })),
+    candidates: (f) => {
+      const where: string[] = [];
+      const params: string[] = [];
+      const inList = (col: string, values: string[]): void => {
+        if (!values.length) where.push('0');
+        else {
+          where.push(`${col} IN (${values.map(() => '?').join(',')})`);
+          params.push(...values);
+        }
+      };
+      if (f.ids) inList('id', f.ids);
+      if (f.lessonIds) inList('lesson_id', f.lessonIds);
+      if (f.grammarTopicIds) inList('grammar_topic_id', f.grammarTopicIds);
+      if (f.practiceIds) inList('practice_id', f.practiceIds);
+      if (f.lessonIdsOrNone) {
+        where.push(f.lessonIdsOrNone.length ? `(lesson_id IS NULL OR lesson_id IN (${f.lessonIdsOrNone.map(() => '?').join(',')}))` : 'lesson_id IS NULL');
+        params.push(...f.lessonIdsOrNone);
+      }
+      if (f.excludeFlashcards) where.push("type != 'flashcard'");
+      return candidates(db, userId, where.length ? where.join(' AND ') : '1', params);
+    },
+    practiceExists: (id) => !!db.get('SELECT 1 FROM exercises WHERE practice_id = ? AND active = 1', id),
+    mistakeAttempts: () => mistakeAttempts(db, userId),
+    dueCardIds: (now) => dueCardIds(db, userId, now),
+    newCardIds: (limit) => newCardIds(db, userId, limit),
+    upcomingCardIds: (now, limit) => upcomingCardIds(db, userId, now, limit),
+    newCardsIntroducedToday: (now) => newCardsIntroducedToday(db, userId, now),
+    errorWeights: (now) => errorWeights(db, userId, now),
+    masteryBySkill: () => masteryBySkill(db, userId),
+    dueCheck: (now, exclude) => dueCheck(db, userId, now, exclude),
+    dupKeys: (ids) => dupKeysFor(db, ids),
   };
+}
+
+/** Planner input from the database – the rules themselves are shared with the HTML version (plan-input-core.ts). */
+export function buildPlannerInput(db: Db, userId: string, req: PlanRequest, now: Date = new Date()): PlannerInput {
+  try {
+    return assemblePlannerInput(serverPlanPort(db, userId), req, now);
+  } catch (e) {
+    if (e instanceof PlanError) throw new HttpError(e.status, e.message, e.code);
+    throw e;
+  }
 }

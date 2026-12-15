@@ -144,6 +144,7 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   await p.goto(`${url}#/lesen`);
   await p.getByTestId('stories').getByRole('link', { name: /Den første vinteren/ }).click();
   const qs = p.getByTestId('story-questions');
+  await qs.getByRole('radiogroup').first().waitFor();
   for (const g of await qs.getByRole('radiogroup').all()) await g.getByRole('radio').nth(1).click();
   await qs.getByRole('button', { name: 'Antworten prüfen' }).click();
   await qs.getByText('3 von 3 richtig').waitFor();
@@ -182,6 +183,7 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   // quiz: answer everything with the first option
   await p.getByTestId('chapter-quiz').getByRole('button', { name: /Weißt du es noch/ }).click();
   const quiz = p.getByTestId('kultur-quiz');
+  await quiz.getByRole('radiogroup').first().waitFor();
   for (const g of await quiz.getByRole('radiogroup').all()) await g.getByRole('radio').first().click();
   await quiz.getByRole('button', { name: 'Antworten prüfen' }).click();
   await quiz.getByText(/\d von 8 richtig/).waitFor();

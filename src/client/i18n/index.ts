@@ -8,8 +8,7 @@
  *   `t()`; dictionary entries with `{…}` also match texts with inserted numbers/names.
  * - Language switch: the app re-renders (see App.tsx), `t()` reads the current language.
  */
-import { EN } from './en.ts';
-import { EN_FIXES } from './en-korrekturen.ts';
+import { english, englishVersion } from './registry.ts';
 
 export type Lang = 'de' | 'en';
 export const LANGS: Lang[] = ['de', 'en'];
@@ -73,10 +72,12 @@ interface Pattern {
 }
 const NUMERIC = /^(?:[ABC]\d|\d)[\d\s.,:%~+/–-]*$/;
 let patterns: Pattern[] | null = null;
+let patternsFor = -1;
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function getPatterns(): Pattern[] {
-  if (patterns) return patterns;
-  patterns = Object.entries(EN)
+  if (patterns && patternsFor === englishVersion()) return patterns;
+  patternsFor = englishVersion();
+  patterns = Object.entries(english().ui)
     .filter(([de]) => /\{\w+\}/.test(de))
     .map(([de, en]) => {
       const names: string[] = [];
@@ -122,7 +123,7 @@ function tRaw(de: string, params?: Record<string, string | number>): string {
   const trail = /\s*$/.exec(de)?.[0] ?? '';
   const key = de.trim();
   // translations corrected by hand (review list) take precedence
-  const exact = EN_FIXES[key] ?? EN[key];
+  const exact = english().fixes[key] ?? english().ui[key];
   if (exact !== undefined) return lead + interpolate(exact, params) + trail;
   if (!params) {
     for (const p of getPatterns()) {
@@ -146,7 +147,7 @@ function tRaw(de: string, params?: Record<string, string | number>): string {
 export function tText(de: string): string {
   if (current === 'de' || !de) return de;
   // whole text only on an exact match – a pattern would otherwise match across sentence boundaries
-  if (EN[de.trim()] !== undefined) return t(de);
+  if (english().ui[de.trim()] !== undefined) return t(de);
   return de
     .split(/(?<=[.!?)])\s+(?=[A-ZÄÖÜ„(0-9])/)
     .map((part) => t(part))

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { PrivacyLink } from './Privacy.tsx';
 import { LuLogIn, LuUserPlus } from 'react-icons/lu';
 import { errorMessage, get, post } from '../lib/api.ts';
 import { Alert, Button, Card, Field, Input } from '../components/ui.tsx';
@@ -88,6 +89,9 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
               {mode === 'login' ? t('Anmelden') : t("Konto anlegen und starten")}
             </Button>
           </form>
+          <p className="mt-4 text-center">
+            <PrivacyLink />
+          </p>
           {status?.registrationOpen || mode === 'register' ? (
             <p className="mt-6 text-center text-sm">
               {mode === 'login' ? (

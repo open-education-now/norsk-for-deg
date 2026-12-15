@@ -1,7 +1,5 @@
-import { CulturePage } from './pages/Culture.tsx';
-import { NorskproveExamPage, NorskproveOverviewPage } from './pages/Norskprove.tsx';
-import { StoryPage } from './pages/Story.tsx';
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
+import { PrivacyPage, PrivacyRoutePage } from './pages/Privacy.tsx';
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement, lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { configureServerTts } from './lib/tts.ts';
 import { ApiError, get, onUnauthorized, post, put } from './lib/api.ts';
 import { matchPath, navigate, usePath } from './lib/router.tsx';
@@ -9,6 +7,7 @@ import { AppContext, type Me } from './app-context.ts';
 import { Layout } from './components/Layout.tsx';
 import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
 import { LangContext } from './components/LanguageSwitch.tsx';
+import { englishLoaded, loadEnglish } from './i18n/registry.ts';
 import { DEFAULT_LANG_KEY, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
 import { setContentName } from './i18n/content.ts';
 import { Spinner, ErrorBlock } from './components/ui.tsx';
@@ -20,19 +19,8 @@ import { DashboardPage } from './pages/Dashboard.tsx';
 import { PathPage } from './pages/Path.tsx';
 import { LessonPage } from './pages/Lesson.tsx';
 import { SessionPage } from './pages/Session.tsx';
-import { TutorPage } from './pages/Tutor.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
-import { GrammarListPage, GrammarTopicPage } from './pages/Grammar.tsx';
-import { ListeningItemPage, ListeningPage } from './pages/Listening.tsx';
-import { SpeakingPage } from './pages/Speaking.tsx';
-import { NorwayPage } from './pages/Norway.tsx';
-import { OwnTextPage, ReadingPage } from './pages/Reading.tsx';
-import { WritingPage } from './pages/Writing.tsx';
-import { ProgressPage } from './pages/Progress.tsx';
-import { SettingsPage } from './pages/Settings.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
-import { OnboardingPage } from './pages/Onboarding.tsx';
-import { PlacementPage } from './pages/Placement.tsx';
 
 function applySettings(me: Me | null): void {
   const s = me?.settings;
@@ -52,6 +40,53 @@ function applySettings(me: Me | null): void {
 /** Time in the background after which returning to the app counts as a new start (0.22.1). */
 const RESUME_AS_START_MS = 10_000;
 
+// 0.28.0: pages used less often load only when opened (own files; the phone app stores them for offline use)
+type PageProps = Record<string, string | undefined>;
+function lazyPage(load: () => Promise<Record<string, unknown>>, name: string): LazyExoticComponent<ComponentType<PageProps>> {
+  return lazy(() =>
+    load()
+      .then((m) => ({ default: m[name] as ComponentType<PageProps> }))
+      .catch((): Promise<{ default: ComponentType<PageProps> }> | { default: ComponentType<PageProps> } => {
+        // After an update the running (old) app asks for files that no longer exist → load the new version once.
+        if (reloadForNewVersion()) return new Promise(() => undefined);
+        return { default: PageLoadError };
+      }),
+  );
+}
+const CHUNK_RELOAD_KEY = 'norsk.chunkReload';
+/** At most one automatic reload per minute – otherwise a missing connection would reload forever. */
+function reloadForNewVersion(): boolean {
+  try {
+    if (Date.now() - Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0) < 60_000) return false;
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+function PageLoadError() {
+  return <ErrorBlock error={new ApiError(0, 'Die Seite konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.', 'network')} onRetry={() => window.location.reload()} />;
+}
+const CulturePage = lazyPage(() => import('./pages/Culture.tsx'), 'CulturePage');
+const NorskproveExamPage = lazyPage(() => import('./pages/Norskprove.tsx'), 'NorskproveExamPage');
+const NorskproveOverviewPage = lazyPage(() => import('./pages/Norskprove.tsx'), 'NorskproveOverviewPage');
+const StoryPage = lazyPage(() => import('./pages/Story.tsx'), 'StoryPage');
+const TutorPage = lazyPage(() => import('./pages/Tutor.tsx'), 'TutorPage');
+const GrammarListPage = lazyPage(() => import('./pages/Grammar.tsx'), 'GrammarListPage');
+const GrammarTopicPage = lazyPage(() => import('./pages/Grammar.tsx'), 'GrammarTopicPage');
+const ListeningItemPage = lazyPage(() => import('./pages/Listening.tsx'), 'ListeningItemPage');
+const ListeningPage = lazyPage(() => import('./pages/Listening.tsx'), 'ListeningPage');
+const SpeakingPage = lazyPage(() => import('./pages/Speaking.tsx'), 'SpeakingPage');
+const NorwayPage = lazyPage(() => import('./pages/Norway.tsx'), 'NorwayPage');
+const OwnTextPage = lazyPage(() => import('./pages/Reading.tsx'), 'OwnTextPage');
+const ReadingPage = lazyPage(() => import('./pages/Reading.tsx'), 'ReadingPage');
+const WritingPage = lazyPage(() => import('./pages/Writing.tsx'), 'WritingPage');
+const ProgressPage = lazyPage(() => import('./pages/Progress.tsx'), 'ProgressPage');
+const SettingsPage = lazyPage(() => import('./pages/Settings.tsx'), 'SettingsPage');
+const OnboardingPage = lazyPage(() => import('./pages/Onboarding.tsx'), 'OnboardingPage');
+const PlacementPage = lazyPage(() => import('./pages/Placement.tsx'), 'PlacementPage');
+
 const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/', () => <DashboardPage />],
   ['/pfad', () => <PathPage />],
@@ -62,6 +97,7 @@ const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/wortschatz', () => <VocabularyPage />],
   ['/norskprove', () => <NorskproveOverviewPage />],
   ['/kultur', () => <CulturePage />],
+  ['/datenschutz', () => <PrivacyRoutePage />],
   ['/norskprove/:level', (p) => <NorskproveExamPage level={p.level as string} />],
   ['/lesen/geschichte/:id', (p) => <StoryPage id={p.id as string} />],
   ['/grammatik', () => <GrammarListPage />],
@@ -86,7 +122,12 @@ export function App() {
   const [state, setState] = useState<'loading' | 'anon' | 'ready' | 'error'>('loading');
   const [error, setError] = useState<ApiError | null>(null);
   // Interface language: switcher (session) before the account default; t() reads the current value
-  const [lang, setLangState] = useState<Lang>(() => initialLang());
+  const [lang, setLangRaw] = useState<Lang>(() => initialLang());
+  // 0.28.0: English texts are loaded on demand – switch only once they are there
+  const setLangState = useCallback((next: Lang) => {
+    if (next === 'en' && !englishLoaded()) void loadEnglish().then(() => setLangRaw(next)).catch(() => undefined); // not loadable: the language stays
+    else setLangRaw(next);
+  }, []);
   setLangValue(lang);
   const setLang = useCallback((next: Lang) => {
     try {
@@ -189,7 +230,7 @@ export function App() {
   // First start: welcome flow (the placement test stays reachable from there)
   const needsOnboarding = me?.profile?.onboarded === false;
   useEffect(() => {
-    if (needsOnboarding && !path.startsWith('/willkommen') && !path.startsWith('/einstufung')) navigate('/willkommen', { replace: true });
+    if (needsOnboarding && !path.startsWith('/willkommen') && !path.startsWith('/einstufung') && path !== '/datenschutz') navigate('/willkommen', { replace: true });
   }, [needsOnboarding, path]);
 
   const showTour = Boolean(me?.profile?.onboarded) && me?.profile?.tourDone === false && path === '/' && !tourClosed;
@@ -208,6 +249,9 @@ export function App() {
   function renderContent(): ReactElement {
     if (state === 'loading') return <div className="mx-auto max-w-md p-10"><Spinner label={t('{name} wird geladen …', { name: PRODUCT_NAME })} /></div>;
     if (state === 'error') return <div className="mx-auto max-w-md p-10"><ErrorBlock error={error ?? new ApiError(0, t('Server nicht erreichbar.'), 'network')} onRetry={() => void refreshMe()} /></div>;
+    // 0.28.0: the privacy notice can be read before choosing a language / signing in
+    const gated = state === 'anon' || !ctx || (!chosen && me?.mode === 'local' && needsOnboarding) || (me?.profile?.welcomeDone === false && !askedThisStart);
+    if (path === '/datenschutz' && gated) return <PrivacyPage mode={me?.mode} standalone />;
     if (state === 'anon' && !chosen) return <LanguageChoicePage onChoose={chooseLang} />;
     if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
     // HTML version/phone app: no sign-in – the language page comes before the welcome flow
@@ -225,7 +269,7 @@ export function App() {
     return (
       <AppContext.Provider value={ctx}>
         {/* Switching language reloads the page so that learning content arrives in the new language (i18n/content.ts) */}
-        <Layout path={path}><Fragment key={lang}>{page}</Fragment></Layout>
+        <Layout path={path}><Fragment key={lang}><Suspense fallback={<Spinner />}>{page}</Suspense></Fragment></Layout>
         {showTour ? (
           <Tour
             key={lang}

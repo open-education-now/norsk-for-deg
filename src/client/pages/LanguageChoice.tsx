@@ -4,6 +4,7 @@
  * created account; it can be changed at any time with the flag at the top right or in the settings.
  * Both labels are shown in their own language – the page has to be understandable before a language is chosen.
  */
+import { PrivacyLink } from './Privacy.tsx';
 import { useEffect } from 'react';
 import { LuArrowRight } from 'react-icons/lu';
 import { FlagIcon } from '../components/LanguageSwitch.tsx';
@@ -61,6 +62,9 @@ export function LanguageChoicePage({ onChoose }: { onChoose: (lang: Lang) => voi
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-center">
+          <PrivacyLink />
+        </p>
       </div>
     </div>
   );

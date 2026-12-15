@@ -2,6 +2,7 @@
  * App frame with a permanent desktop sidebar (UX-02), collapsible on small screens.
  * In a study session, the placement test and the welcome flow: focus mode without sidebar.
  */
+import { PrivacyLink } from '../pages/Privacy.tsx';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 import { LuScrollText, LuGraduationCap,
@@ -298,6 +299,9 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
     <div className="space-y-3 border-t border-line pt-4 dark:border-night-line">
       <NavLink item={SETTINGS_ITEM} path={path} counts={counts} large={large} onNavigate={() => setOpen(false)} />
       <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("Angemeldet als ")}<span className="font-medium text-forest dark:text-night-text">{me.profile?.displayName ?? me.user.username}</span>
+      </p>
+      <p className="px-3">
+        <PrivacyLink />
       </p>
       {me.mode === 'local' ? (
         <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}

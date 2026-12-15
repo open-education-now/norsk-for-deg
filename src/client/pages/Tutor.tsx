@@ -5,7 +5,7 @@ import { useApp } from '../app-context.ts';
 import { RichText } from '../components/RichText.tsx';
 import { plainText } from '../../domain/rich-text.ts';
 import { del, errorMessage, post, postStream, put } from '../lib/api.ts';
-import { takeHandoff } from '../lib/handoff.ts';
+import { clearHandoff, peekHandoff } from '../lib/handoff.ts';
 import { dictationDevice, micLanguage, type MicLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { getRate, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
 import { setVoiceMode, voiceMode } from '../lib/voice-mode.ts';
@@ -242,7 +242,10 @@ function ScenarioCard({ scenario }: { scenario: ScenarioInfo }) {
 function Conversation({ id }: { id: string }) {
   const { data, error, loading, reload, setData } = useApi<{ conversation: { id: string; title: string; scenario: ScenarioInfo | null }; messages: Message[] }>(`/api/tutor/conversations/${id}`);
   // Take over a suggestion from „Norwegen“ (role play) – not sent automatically
-  const [text, setText] = useState(() => takeHandoff('tutor') ?? '');
+  const [text, setText] = useState(() => peekHandoff('tutor') ?? '');
+  useEffect(() => {
+    clearHandoff('tutor');
+  }, []);
   const [busy, setBusy] = useState<'' | 'send' | 'review' | 'start'>('');
   const [err, setErr] = useState('');
   const [voiceOn, setVoiceOn] = useState(voiceMode);

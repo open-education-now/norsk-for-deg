@@ -5,6 +5,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { initialLang } from './i18n/index.ts';
+import { loadEnglish } from './i18n/registry.ts';
 import { ApiError, setLocalHandler } from './lib/api.ts';
 import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
 import { loadState, requestPersistence, saveState } from './local/storage.ts';
@@ -49,6 +51,8 @@ async function boot(): Promise<void> {
     return p;
   });
 
+  // 0.28.0: English texts are a separate file – load them first if the app starts in English
+  if (initialLang() === 'en') await loadEnglish().catch(() => undefined);
   createRoot(el).render(
     <StrictMode>
       <App />

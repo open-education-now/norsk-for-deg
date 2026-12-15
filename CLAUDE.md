@@ -83,7 +83,9 @@ Windows helper scripts (`scripts/*.ps1`, ASCII only + BOM, CRLF): `setup-ki.bat`
     key statements with `**…**`, labels like „Achtung:“/„Merke:“. No HTML.
 18. **React:** never `useEffect` with an expression body (Promise return → blank page); `lint.ts` checks this.
 19. **Version:** increase the `package.json` version with every update and extend `CHANGELOG.md`.
-20. **Mirror new learning logic** in `src/client/local/backend.ts` (HTML version/phone app).
+20. **Learning logic once:** what a session contains and swapping live in `src/domain/plan-input-core.ts` (`PlanPort`) and
+    `src/domain/swap-core.ts`; server and `src/client/local/backend.ts` only supply the data (0.28.0,
+    `tests/integration/plan-parity.test.ts`). Everything else still has to be mirrored in `local/backend.ts`.
 
 ## Design
 
@@ -234,6 +236,11 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   by level and unlock lesson in `loadContent`. CONTENT_VERSION 14. 0.27.1: form training only from completed lessons and
   only taught form types (`FORM_UNLOCK`/`formDrillOpen`/`formsReady` in content/form-drills.ts; `formsReady` in
   `GET /api/vocabulary` greys out „Formen üben“).
+- 0.28.0: privacy notice (`pages/Privacy.tsx`, `/datenschutz`, reachable before language/sign-in; **update it when data
+  goes to a new place**). Code splitting: English only via `loadEnglish()` (`i18n/registry.ts`, `en-pack.ts`; tests import
+  `en-pack.ts`), rarely used pages via `lazyPage` in App.tsx (missing file after an update → one reload, then
+  `PageLoadError`), chunks in `sw.js`; the HTML version stays one file. Pages read handed-over texts with `peekHandoff`
+  + `clearHandoff` in an effect (lazy pages may render twice).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).
