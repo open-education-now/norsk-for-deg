@@ -7,9 +7,10 @@ import { LuDownload, LuShieldAlert, LuSmartphone } from 'react-icons/lu';
 import { downloadFile, errorMessage } from '../lib/api.ts';
 import { backupDue, daysSince, isAppleDevice, isMobileDevice, isStandalone, lastBackup, markBackup, safetySnoozed, snoozeSafety } from '../lib/data-safety.ts';
 import { t } from '../i18n/index.ts';
+import { cx } from '../lib/format.ts';
 import { Alert, Button, Card } from './ui.tsx';
 
-export function DataSafetyNotice({ hasProgress, phoneApp }: { hasProgress: boolean; phoneApp: boolean }) {
+export function DataSafetyNotice({ hasProgress, phoneApp, className = 'mb-6' }: { hasProgress: boolean; phoneApp: boolean; className?: string }) {
   const [hidden, setHidden] = useState(safetySnoozed);
   const [last, setLast] = useState(lastBackup);
   const [busy, setBusy] = useState(false);
@@ -32,7 +33,7 @@ export function DataSafetyNotice({ hasProgress, phoneApp }: { hasProgress: boole
     }
   };
   return (
-    <Card className="mb-6 border-sand-strong/50 bg-sand-soft dark:border-sand/40 dark:bg-sand/10" data-testid="data-safety">
+    <Card className={cx(className, 'border-sand-strong/50 bg-sand-soft dark:border-sand/40 dark:bg-sand/10')} data-testid="data-safety">
       <div className="flex gap-3">
         <LuShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-sand-strong dark:text-sand" aria-hidden />
         <div className="min-w-0 flex-1 space-y-3">

@@ -2,7 +2,7 @@
 
 *English note: this generated document lists all Norwegian content with the German translations used in the app. It is meant for a native-speaker review by someone who reads German, so it is intentionally written in German.*
 
-Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 14). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
+Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 15). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
 
 Umfang: 38 Lektionen, 1849 Wörter, 28 Grammatikthemen, 1542 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
 
@@ -30,7 +30,7 @@ Legende Übungen: ✓ = als richtig hinterlegte Option, „||“ trennt gleichwe
 
 | Norwegisch | Deutsch |
 |---|---|
-| Hei! Jeg heter Maxim. | Hallo! Ich heiße Maxim. |
+| Hei! Jeg heter Silje. | Hallo! Ich heiße Silje. |
 | Hva heter du? | Wie heißt du? |
 | God morgen! | Guten Morgen! |
 | Tusen takk! – Vær så god. | Vielen Dank! – Bitte sehr. |
@@ -64,7 +64,7 @@ Silje: Tschüss, Knut! Bis bald!
 
 | Wort | Formen | Bedeutung | Beispiel |
 |---|---|---|---|
-| hei |  | hallo, hi | Hei! Jeg heter Maxim. – Hallo! Ich heiße Maxim. |
+| hei |  | hallo, hi | Hei! Jeg heter Silje. – Hallo! Ich heiße Silje. |
 | hallo |  | hallo |  |
 | god morgen |  | guten Morgen |  |
 | god kveld |  | guten Abend |  |
@@ -356,7 +356,7 @@ Per: Danke! Mach’s gut!
 
 | Norwegisch | Deutsch |
 |---|---|
-| Jeg heter Maxim og er tretti år. | Ich heiße Maxim und bin dreißig. |
+| Jeg heter Silje og er tretti år. | Ich heiße Silje und bin dreißig. |
 | Jeg jobber som elektriker. | Ich arbeite als Elektriker. |
 | Hun er ingeniør. | Sie ist Ingenieurin. |
 | Jeg lærer norsk, men jeg forstår ikke alt. | Ich lerne Norwegisch, aber ich verstehe nicht alles. |

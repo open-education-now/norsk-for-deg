@@ -44,6 +44,7 @@ import {
   sessionTutorContext,
 } from './services/sessions.ts';
 import { dashboard, deleteData, exportData, statistics } from './services/stats.ts';
+import { importPhoneBackup, PHONE_BACKUP_MAX_BYTES, phoneBackupSchema } from './services/phone-import.ts';
 import { deleteUser, listUsers, MIN_PASSWORD, resetPassword, setAdmin } from './services/users.ts';
 import { createUserText, deleteUserText, getUserText, listeningOverview, lookupVocabulary, readingOverview, speakingOverview } from './services/practice.ts';
 import { masteryLabel } from '../domain/mastery.ts';
@@ -750,6 +751,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     res.end(JSON.stringify(data, null, 2));
     return undefined;
   });
+  // 0.29.0: take over the progress of the phone app (adds, never replaces)
+  r.post('/api/import/phone', async ({ user, body }) => importPhoneBackup(db, user.id, await body(phoneBackupSchema, PHONE_BACKUP_MAX_BYTES)));
   r.post('/api/account/delete', async (ctx) => {
     const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: z.literal('LÖSCHEN', { errorMap: () => ({ message: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }) }));
     if (b.scope === 'account' && ctx.user.isAdmin) {

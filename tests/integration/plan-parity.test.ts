@@ -74,3 +74,14 @@ for (const [name, done] of Object.entries(STATES)) {
     }
   });
 }
+
+test('0.29.0: the introduction (with the words for the quick questions) is the same on server and device', async () => {
+  const c = new Client(app.base);
+  await c.post('/api/auth/register', { username: 'gleich-intro', password: 'passwort99', displayName: 'Kari' });
+  const data = emptyData();
+  data.profile.displayName = 'Kari';
+  const server = (await c.post('/api/sessions', { minutes: 15, mode: 'lesson', lessonId: 'a0-01' })).data.current;
+  const device = (new LocalBackend(data).handle('POST', '/api/sessions', { minutes: 15, mode: 'lesson', lessonId: 'a0-01' }).data as { current: unknown }).current;
+  assert.equal(server.lesson.vocabulary.length, 15);
+  assert.deepEqual(server, JSON.parse(JSON.stringify(device)));
+});

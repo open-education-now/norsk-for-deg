@@ -1,7 +1,7 @@
 /** Vocabulary & personal dictionary (V-02, V-03): search, topics, notes, own words, CSV export. */
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useState, type FormEvent } from 'react';
-import { LuBriefcase, LuDownload, LuLanguages, LuLayers, LuPlus, LuSearch, LuTrash2, LuUpload } from 'react-icons/lu';
+import { LuBriefcase, LuDownload, LuEllipsis, LuLanguages, LuLayers, LuPlus, LuSearch, LuSlidersHorizontal, LuTrash2, LuUpload } from 'react-icons/lu';
 import { FORMS_PRACTICE } from '../../content/form-drills.ts';
 import { useApp } from '../app-context.ts';
 import { del, downloadFile, errorMessage, post, put } from '../lib/api.ts';
@@ -202,6 +202,8 @@ export function VocabularyPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [showImport, setShowImport] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
   const [showProfession, setShowProfession] = useState(false);
   const { me } = useApp();
   useEffect(() => {
@@ -213,6 +215,9 @@ export function VocabularyPage() {
   const starter = useStarter();
   const items = data ? sortItems(data.items.filter((i) => !level || i.level === level), sort) : [];
   const levels = data ? LEVEL_ORDER.filter((lv) => data.items.some((i) => i.level === lv)) : [];
+  // dictionary still empty: no review button and no filters, only the search and „Alle Wörter“
+  const empty = scope === 'mine' && !debounced && !topic && data?.items.length === 0;
+  const filters = Number(Boolean(topic)) + Number(Boolean(level)) + Number(sort !== 'default');
   const due = data?.items.reduce((a, i) => a + i.cards.filter((c) => c.state !== 'new' && new Date(c.dueAt) <= new Date()).length, 0) ?? 0;
 
   return (
@@ -220,31 +225,38 @@ export function VocabularyPage() {
       <PageHeader
         eyebrow={tr("Wortschatz")}
         title={tr("Dein Wörterbuch")}
-        subtitle={tr("Alle Wörter aus abgeschlossenen Lektionen, vom Tutor und deine eigenen – mit Karteikarten in beiden Richtungen (FSRS).")}
+        subtitle={tr("Alle Wörter aus deinen Lektionen und deine eigenen – mit Karteikarten zum Wiederholen.")}
         actions={
           <>
+            {empty ? null : <Button loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{tr("Wiederholen")}</Button>}
             <Button variant="secondary" icon={LuPlus} onClick={() => setShowAdd(!showAdd)} aria-expanded={showAdd}>{tr("Wort hinzufügen")}</Button>
-            {me.ai.configured ? (
-              <Button variant="secondary" icon={LuBriefcase} onClick={() => setShowProfession(!showProfession)} aria-expanded={showProfession}>{tr("Fachwortschatz")}</Button>
-            ) : null}
-            <Button variant="secondary" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
-            <Button variant="secondary" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', 'norsk-wortschatz.csv', 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
-            {/* 0.18.0: form training from the stored forms – also without AI */}
-            {/* 0.27.1: only after the learning path has taught the forms (lesson „Substantiv“, A1) */}
-            <Button
-              variant="secondary"
-              icon={LuLayers}
-              loading={starter.busy}
-              disabled={data?.formsReady === false}
-              onClick={() => void starter.start(10, { mode: 'practice', practiceId: FORMS_PRACTICE })}
-              title={data?.formsReady === false ? tr('Ab der Lektion „Substantiv“ (A1) – dort lernst du die Formen.') : tr("Substantive, Verben und Adjektive aus deinen Lektionen in allen Formen üben")}
-            >
-              {data?.formsReady === false ? tr('Formen üben (ab A1 „Substantiv“)') : tr("Formen üben")}
-            </Button>
-            <Button loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{tr("Wiederholen")}</Button>
+            <Button variant="secondary" icon={LuEllipsis} onClick={() => setShowMore(!showMore)} aria-expanded={showMore} aria-controls="vocab-more" data-testid="vocab-more-button">{tr("Mehr")}</Button>
           </>
         }
       />
+      {/* 0.29.0: rarely needed functions behind „Mehr“ – the search stands further up */}
+      {showMore ? (
+        <div id="vocab-more" className="-mt-4 mb-6 flex flex-wrap gap-2">
+          {/* 0.18.0: form training from the stored forms – also without AI */}
+          {/* 0.27.1: only after the learning path has taught the forms (lesson „Substantiv“, A1) */}
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={LuLayers}
+            loading={starter.busy}
+            disabled={data?.formsReady === false}
+            onClick={() => void starter.start(10, { mode: 'practice', practiceId: FORMS_PRACTICE })}
+            title={data?.formsReady === false ? tr('Ab der Lektion „Substantiv“ (A1) – dort lernst du die Formen.') : tr("Substantive, Verben und Adjektive aus deinen Lektionen in allen Formen üben")}
+          >
+            {data?.formsReady === false ? tr('Formen üben (ab A1 „Substantiv“)') : tr("Formen üben")}
+          </Button>
+          {me.ai.configured ? (
+            <Button variant="secondary" size="sm" icon={LuBriefcase} onClick={() => setShowProfession(!showProfession)} aria-expanded={showProfession}>{tr("Fachwortschatz")}</Button>
+          ) : null}
+          <Button variant="secondary" size="sm" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
+          <Button variant="secondary" size="sm" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', 'norsk-wortschatz.csv', 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
+        </div>
+      ) : null}
       {starter.error ? <Alert tone="danger" className="mb-4">{starter.error}</Alert> : null}
       {starter.conflictUi ? <div className="mb-4">{starter.conflictUi}</div> : null}
       {showAdd ? (
@@ -271,21 +283,6 @@ export function VocabularyPage() {
             <LuSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-forest-soft" aria-hidden />
             <Input value={q} onChange={(e: { target: { value: string } }) => setQ(e.target.value)} placeholder={tr("Suchen (Norwegisch oder Deutsch) …")} className="pl-9" aria-label={tr("Wortschatz durchsuchen")} />
           </div>
-          <Select value={topic} onChange={(e: { target: { value: string } }) => setTopic(e.target.value)} aria-label={tr("Thema")} className="w-auto">
-            <option value="">{tr("Alle Themen")}</option>
-            {data?.topics.map((t) => (
-              <option key={t} value={t}>
-                {tr(t)}
-              </option>
-            ))}
-          </Select>
-          <Select value={level} onChange={(e: { target: { value: string } }) => setLevel(e.target.value)} aria-label={tr("Niveau")} className="w-auto">
-            <option value="">{tr("Alle Niveaus")}</option>
-            {levels.map((lv) => <option key={lv} value={lv}>{lv}</option>)}
-          </Select>
-          <Select value={sort} onChange={(e: { target: { value: string } }) => setSort(e.target.value as VocabSort)} aria-label={tr("Sortierung")} className="w-auto">
-            {VOCAB_SORTS.map(([v, label]) => <option key={v} value={v}>{tr(label)}</option>)}
-          </Select>
           <div className="flex rounded-xl border border-line p-1 dark:border-night-line" role="radiogroup" aria-label={tr("Umfang")}>
             {(['mine', 'all'] as const).map((s) => (
               <button key={s} type="button" role="radio" aria-checked={scope === s} onClick={() => setScope(s)} className={cx('rounded-lg px-3 py-1.5 text-sm', scope === s ? 'bg-sage font-medium dark:bg-fjord/30' : '')}>
@@ -293,8 +290,30 @@ export function VocabularyPage() {
               </button>
             ))}
           </div>
+          {empty ? null : (
+            <Button variant="ghost" size="sm" icon={LuSlidersHorizontal} className="sm:hidden" onClick={() => setShowFilter(!showFilter)} aria-expanded={showFilter} aria-controls="vocab-filter">
+              {filters ? tr('Filter ({0})', { 0: filters }) : tr('Filter')}
+            </Button>
+          )}
+          <div id="vocab-filter" className={cx('flex-wrap gap-3 sm:flex', showFilter ? 'flex' : 'hidden', empty && 'sm:hidden')}>
+            <Select value={topic} onChange={(e: { target: { value: string } }) => setTopic(e.target.value)} aria-label={tr("Thema")} className="w-auto">
+              <option value="">{tr("Alle Themen")}</option>
+              {data?.topics.map((t) => (
+                <option key={t} value={t}>
+                  {tr(t)}
+                </option>
+              ))}
+            </Select>
+            <Select value={level} onChange={(e: { target: { value: string } }) => setLevel(e.target.value)} aria-label={tr("Niveau")} className="w-auto">
+              <option value="">{tr("Alle Niveaus")}</option>
+              {levels.map((lv) => <option key={lv} value={lv}>{lv}</option>)}
+            </Select>
+            <Select value={sort} onChange={(e: { target: { value: string } }) => setSort(e.target.value as VocabSort)} aria-label={tr("Sortierung")} className="w-auto">
+              {VOCAB_SORTS.map(([v, label]) => <option key={v} value={v}>{tr(label)}</option>)}
+            </Select>
+          </div>
         </div>
-        {data ? (
+        {data && !empty ? (
           <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">
             {items.length}{tr(" Einträge")}{scope === 'mine' && due ? tr(` · ${due} Karten fällig`) : ''}
           </p>

@@ -50,7 +50,7 @@ export const lessonA1_01 = {
     { heading: 'Verbinden mit „men“', body: '„Jeg kommer fra Tyskland, men jeg bor i Norge.“ – Ich komme aus Deutschland, aber ich wohne in Norwegen. „men“ = aber, „og“ = und.' },
   ],
   examples: [
-    { no: 'Jeg heter Maxim og er tretti år.', de: 'Ich heiße Maxim und bin dreißig.' },
+    { no: 'Jeg heter Silje og er tretti år.', de: 'Ich heiße Silje und bin dreißig.' },
     { no: 'Jeg jobber som elektriker.', de: 'Ich arbeite als Elektriker.' },
     { no: 'Hun er ingeniør.', de: 'Sie ist Ingenieurin.' },
     { no: 'Jeg lærer norsk, men jeg forstår ikke alt.', de: 'Ich lerne Norwegisch, aber ich verstehe nicht alles.' },

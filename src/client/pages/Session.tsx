@@ -4,7 +4,7 @@
  */
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { LuArrowLeft, LuArrowRight, LuClock, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuClock, LuEllipsis, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
 import { SessionTutor } from '../components/SessionTutor.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { useApp } from '../app-context.ts';
@@ -13,6 +13,7 @@ import { useDocumentTitle, useStepTimer } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
 import { BLOCK_LABELS, cx, daysLabel, ERROR_LABELS, GENDER_LABELS, pct, POS_LABELS, TYPE_LABELS } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, Input, insertAtCursor, Kbd, No, ProgressBar, SpecialChars, SpeakButton, Spinner } from '../components/ui.tsx';
+import { IntroStep, type IntroLesson } from '../components/IntroStep.tsx';
 import { ExerciseInput, type PublicExercise } from '../components/exercises/ExerciseInput.tsx';
 import { Feedback, type Attempt } from '../components/exercises/Feedback.tsx';
 import { ReadingText } from '../components/ReadingText.tsx';
@@ -38,7 +39,7 @@ interface Evaluation {
   nextGrammar?: { id: string; title: string }[];
 }
 type Current =
-  | { kind: 'intro'; index: number; block: string; lesson: { id: string; level: string; title: string; subtitle: string; objectives: string[]; intro: { heading: string; body: string }[]; examples: { no: string; de: string; note?: string }[]; reading: { title: string; text: string; translation: string } | null } }
+  | { kind: 'intro'; index: number; block: string; lesson: IntroLesson }
   | { kind: 'exercise'; index: number; block: string; exercise: PublicExercise; attempt: Attempt | null; result: { status: string } | null; /** Reading comprehension: reading text of the lesson (0.15.0) */ reading?: { title: string; text: string; translation: string } | null }
   | { kind: 'review'; index: number; block: string; card: { cardId: string; direction: string; isNew: boolean; prompt: string; promptLang: string; pos: string; hint: string | null }; back: CardBack | null; result: { status: string; rating?: number; scheduledDays?: number } | null }
   | { kind: 'lesson_complete'; index: number; block: string; lessonId: string; evaluation: Evaluation | null };
@@ -71,6 +72,7 @@ export function SessionPage({ id }: { id: string }) {
   const [actionError, setActionError] = useState('');
   const [busy, setBusy] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   // Once opened, the conversation is kept when closing (only hidden)
   const [tutorUsed, setTutorUsed] = useState(false);
   const { me } = useApp();
@@ -105,6 +107,14 @@ export function SessionPage({ id }: { id: string }) {
   useEffect(() => {
     void load();
   }, [id]);
+
+  // 0.29.0: every new step starts at the top
+  const cursor = s?.cursor;
+  const shownCursor = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (shownCursor.current !== undefined && cursor !== shownCursor.current) window.scrollTo({ top: 0 });
+    shownCursor.current = cursor;
+  }, [cursor]);
 
   const act = async (path: string, body: unknown = {}): Promise<void> => {
     setBusy(true);
@@ -145,8 +155,17 @@ export function SessionPage({ id }: { id: string }) {
                 setTutorOpen(!tutorOpen);
               }} aria-expanded={tutorOpen}>{t('Tutor fragen')}</Button>
             ) : null}
-            <SessionControls view={s} busy={busy} act={act} />
+            <Button variant="ghost" size="sm" icon={LuEllipsis} className="sm:hidden" aria-expanded={menuOpen} aria-controls="session-controls" onClick={() => setMenuOpen(!menuOpen)} data-testid="session-menu">
+              {t('Mehr')}
+            </Button>
           </div>
+        </div>
+        {/* 0.29.0: on the phone folded behind „Mehr“, so that the exercise starts further up */}
+        <div id="session-controls" className={cx('flex-wrap items-center gap-1 sm:flex', menuOpen ? 'flex' : 'hidden')}>
+          {s.cursor > 0 && !past && s.status !== 'paused' ? (
+            <Button variant="ghost" size="sm" icon={LuArrowLeft} loading={pastBusy} onClick={() => { setMenuOpen(false); void showPast(s.cursor - 1); }} data-testid="previous-step">{t('Vorherige Aufgabe')}</Button>
+          ) : null}
+          <SessionControls view={s} busy={busy} act={act} />
         </div>
         <ProgressBar value={done / Math.max(1, s.steps.length)} label={t("Fortschritt der Sitzung")} />
         {s.cursor === 0 && s.reasons.length > 0 && !answered ? (
@@ -174,12 +193,7 @@ export function SessionPage({ id }: { id: string }) {
         </div>
       ) : cur ? (
         <div key={`${s.cursor}-${cur.kind}`} className="animate-fade-in">
-          {s.cursor > 0 ? (
-            <div className="mb-3">
-              <Button variant="ghost" size="sm" icon={LuArrowLeft} loading={pastBusy} onClick={() => void showPast(s.cursor - 1)} data-testid="previous-step">{t('Vorherige Aufgabe')}</Button>
-            </div>
-          ) : null}
-          {cur.kind === 'intro' ? <IntroStep cur={cur} onNext={next} busy={busy} /> : null}
+          {cur.kind === 'intro' ? <IntroStep lesson={cur.lesson} sessionId={id} onNext={next} busy={busy} /> : null}
           {cur.kind === 'exercise' ? <ExerciseStep sessionId={id} cur={cur} busy={busy} act={act} onNext={next} elapsed={elapsed} reload={load} /> : null}
           {cur.kind === 'review' ? <ReviewStep sessionId={id} cur={cur} busy={busy} act={act} elapsed={elapsed} /> : null}
           {cur.kind === 'lesson_complete' ? <LessonCompleteStep cur={cur} onNext={next} busy={busy} /> : null}
@@ -236,64 +250,11 @@ function SessionControls({ view, busy, act }: { view: SessionView; busy: boolean
   );
 }
 
-function IntroStep({ cur, onNext, busy }: { cur: Extract<Current, { kind: 'intro' }>; onNext: () => void; busy: boolean }) {
-  const l = cur.lesson;
-  return (
-    <div className="space-y-5">
-      <Card className="p-7">
-        <p className="mb-1 text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">{t("Neue Lektion · ")}{l.level}</p>
-        <h1 lang="nb" className="text-3xl font-semibold">
-          {l.title}
-        </h1>
-        <p className="mt-1 text-forest-soft dark:text-night-muted">{t(l.subtitle)}</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {l.objectives.map((o) => (
-            <li key={o}>
-              <Badge tone="neutral">{t(o)}</Badge>
-            </li>
-          ))}
-        </ul>
-      </Card>
-      {l.intro.map((s) => (
-        <Card key={s.heading}>
-          <h2 className="mb-2 font-semibold">{s.heading}</h2>
-          <p className="leading-relaxed">
-            <RichText text={s.body} />
-          </p>
-        </Card>
-      ))}
-      <Card>
-        <h2 className="mb-3 font-semibold">{t("Beispiele")}</h2>
-        <ul className="divide-y divide-line dark:divide-night-line">
-          {l.examples.map((e) => (
-            <li key={e.no} className="flex items-start gap-3 py-3">
-              <SpeakButton text={e.no} />
-              <div>
-                <No className="font-medium">{e.no}</No>
-                <p className="text-sm text-forest-soft dark:text-night-muted">{e.de}</p>
-                {e.note ? (
-                  <p className="text-xs text-sand-strong dark:text-sand">
-                    <RichText text={e.note} />
-                  </p>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Card>
-      {l.reading ? <ReadingText reading={l.reading} /> : null}
-      <div className="flex justify-end">
-        <Button size="lg" icon={LuArrowRight} onClick={onNext} loading={busy} autoFocus>{t("Zu den Übungen")}</Button>
-      </div>
-    </div>
-  );
-}
-
 /** Earlier step in review mode (0.16.1): same display, but without actions. */
 function PastStep({ sessionId, step, onNext }: { sessionId: string; step: Current; onNext: () => void }) {
   const noop = async (): Promise<void> => undefined;
   if (step.kind === 'exercise') return <ExerciseStep sessionId={sessionId} cur={step} busy={false} act={noop} onNext={onNext} elapsed={() => 0} reload={noop} readOnly />;
-  if (step.kind === 'intro') return <IntroStep cur={step} onNext={onNext} busy={false} />;
+  if (step.kind === 'intro') return <IntroStep lesson={step.lesson} sessionId={sessionId} onNext={onNext} busy={false} whole />;
   if (step.kind === 'review') {
     return (
       <Card className="p-6">

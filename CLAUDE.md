@@ -241,6 +241,16 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `en-pack.ts`), rarely used pages via `lazyPage` in App.tsx (missing file after an update → one reload, then
   `PageLoadError`), chunks in `sw.js`; the HTML version stays one file. Pages read handed-over texts with `peekHandoff`
   + `clearHandoff` in an effect (lazy pages may render twice).
+- 0.29.0: beginners go from the welcome flow straight into lesson 1 (`firstLesson` in Onboarding.tsx), tour afterwards on the
+  overview; short overview without data (`emptyCards`/`hasOwnLayout` in lib/dashboard-layout.ts – not once arranged by the
+  person). Introduction in parts (`domain/intro-parts.ts`, `components/IntroStep.tsx`): examples and a quick question per
+  section, generated from the lesson's words – **put Norwegian words in „…“ in intro texts**, otherwise no example/question is
+  assigned. Multiple choice: a tap answers directly (`lib/exercise-prefs.ts`, `norsk.sofortPruefen`; keyboard and
+  placement test keep two steps), „So geht's“ folded after the first answer per type (`norsk.sogehts`). Session functions
+  and rare dictionary functions behind „Mehr“. Without AI no AI offers on the speaking page/in the welcome flow. Example sentences
+  use fixed names („Silje“), „Maxim“ only in exercises – personalised sentences cannot be recorded. Phone backup → PC
+  account: `services/phone-import.ts`, `POST /api/import/phone` (adds, ids derived from account + original id; **new fields
+  in `LocalData` must be added to `phoneBackupSchema`**). E2E: `tests/e2e/flow.ts` (`toOverview`, `throughIntro`).
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

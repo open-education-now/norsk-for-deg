@@ -5,7 +5,7 @@
 import { useState, type FormEvent } from 'react';
 import { LuArrowLeft, LuArrowRight, LuGauge, LuSprout } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
-import { errorMessage, post } from '../lib/api.ts';
+import { errorMessage, get, post } from '../lib/api.ts';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { cx } from '../lib/format.ts';
 import { navigate } from '../lib/router.tsx';
@@ -41,19 +41,39 @@ export function OnboardingPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const finish = async (body: unknown, to: string): Promise<void> => {
+  // Without AI (phone app, HTML version) the interests would have no effect – then only the daily goal is asked
+  const withAi = Boolean(me.ai?.configured);
+  const stepName = step === 2 && !withAi ? 'Tagesziel' : STEPS[step]!;
+
+  /**
+   * 0.29.0: beginners go straight into their first lesson; the overview and the tour come afterwards.
+   * Whoever already has progress (welcome flow repeated) gets the overview.
+   */
+  const firstLesson = async (): Promise<string> => {
+    try {
+      const d = await get<{ isFirstUse: boolean; activeSession: unknown; nextLesson: { id: string; estimatedMinutes: number } | null }>('/api/dashboard');
+      if (!d.isFirstUse || d.activeSession || !d.nextLesson) return '/';
+      const s = await post<{ id: string }>('/api/sessions', { minutes: Math.max(15, d.nextLesson.estimatedMinutes), mode: 'lesson', lessonId: d.nextLesson.id });
+      return `/sitzung/${s.id}`;
+    } catch {
+      return '/'; // the overview has the same start button
+    }
+  };
+
+  const finish = async (body: unknown, to: string | (() => Promise<string>)): Promise<void> => {
     setBusy(true);
     setError('');
     try {
       await post('/api/onboarding', body);
+      const target = typeof to === 'string' ? to : await to();
       await refreshMe();
-      navigate(to, { replace: true });
+      navigate(target, { replace: true });
     } catch (e) {
       setError(errorMessage(e));
       setBusy(false);
     }
   };
-  const save = (to: string): Promise<void> => finish({ displayName: name.trim() || me.user.username, targetLevel: level, goal, profession: profession.trim(), interests, dailyGoalMinutes: daily }, to);
+  const save = (to: string | (() => Promise<string>)): Promise<void> => finish({ displayName: name.trim() || me.user.username, targetLevel: level, goal, profession: profession.trim(), interests, dailyGoalMinutes: daily }, to);
   const next = (e?: FormEvent<HTMLFormElement>): void => {
     e?.preventDefault();
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
@@ -64,7 +84,7 @@ export function OnboardingPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6 space-y-3">
         <div className="flex items-center justify-between text-sm text-forest-soft dark:text-night-muted">
-          <span>{t("Schritt ")}{step + 1}{t(" von ")}{STEPS.length} · {t(STEPS[step]!)}
+          <span>{t("Schritt ")}{step + 1}{t(" von ")}{STEPS.length} · {t(stepName)}
           </span>
           <button type="button" className="underline hover:text-forest dark:hover:text-night-text" onClick={() => void finish({ skip: true }, '/')} disabled={busy}>{t("Überspringen")}</button>
         </div>
@@ -78,7 +98,7 @@ export function OnboardingPage() {
               Velkommen!
             </p>
             <h1 className="mb-2 text-3xl font-semibold">{t("Schön, dass du da bist")}</h1>
-            <p className="mb-5 text-sm leading-relaxed text-forest-soft dark:text-night-muted">{t("Drei kurze Fragen, dann geht es los. Der Lernplan und der KI-Tutor richten sich nach deinen Angaben – du kannst alles später in den Einstellungen ändern.")}</p>
+            <p className="mb-5 text-sm leading-relaxed text-forest-soft dark:text-night-muted">{withAi ? t("Drei kurze Fragen, dann geht es los. Der Lernplan und der KI-Tutor richten sich nach deinen Angaben – du kannst alles später in den Einstellungen ändern.") : t("Ein paar kurze Fragen, dann beginnt deine erste Lektion. Du kannst alles später in den Einstellungen ändern.")}</p>
             <Field label={t("Wie sollen wir dich nennen?")} htmlFor="ob-name">
               <Input id="ob-name" value={name} onChange={(e: { target: { value: string } }) => setName(e.target.value)} maxLength={60} required autoFocus />
             </Field>
@@ -115,7 +135,7 @@ export function OnboardingPage() {
 
         {step === 2 ? (
           <Card className="space-y-6 p-7">
-            <fieldset>
+            {withAi ? <fieldset>
               <legend className="mb-1 text-lg font-semibold">{t("Was interessiert dich?")}</legend>
               <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Der KI-Tutor wählt danach Themen und Beispiele. Mehrfachauswahl möglich.")}</p>
               <div className="flex flex-wrap gap-2">
@@ -125,7 +145,7 @@ export function OnboardingPage() {
                   </button>
                 ))}
               </div>
-            </fieldset>
+            </fieldset> : null}
             <fieldset>
               <legend className="mb-1 text-lg font-semibold">{t("Wie viel Zeit hast du am Tag?")}</legend>
               <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Dein Tagesziel. Regelmäßig ein wenig bringt mehr als selten viel.")}</p>
@@ -143,10 +163,10 @@ export function OnboardingPage() {
           <div className="space-y-4">
             <h1 className="text-2xl font-semibold">{t("Kannst du schon etwas Norwegisch?")}</h1>
             <div className="grid gap-4 sm:grid-cols-2">
-              <button type="button" disabled={busy} onClick={() => void save('/')} className="rounded-2xl border border-line bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line">
+              <button type="button" disabled={busy} onClick={() => void save(firstLesson)} className="rounded-2xl border border-line bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line">
                 <LuSprout className="mb-3 h-7 w-7 text-fjord-strong dark:text-sage" aria-hidden />
                 <span className="block font-semibold">{t("Ich fange ganz neu an")}</span>
-                <span className="mt-1 block text-sm text-forest-soft dark:text-night-muted">{t("Start mit A0: Alphabet, Laute, erste Sätze. Keine Vorkenntnisse nötig.")}</span>
+                <span className="mt-1 block text-sm text-forest-soft dark:text-night-muted">{t("Deine erste Lektion beginnt sofort: begrüßen, danken, dich vorstellen.")}</span>
               </button>
               <button type="button" disabled={busy} onClick={() => void save('/einstufung')} className="rounded-2xl border border-line bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line">
                 <LuGauge className="mb-3 h-7 w-7 text-fjord-strong dark:text-sage" aria-hidden />

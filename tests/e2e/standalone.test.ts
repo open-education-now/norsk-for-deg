@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { throughIntro, toOverview } from './flow.ts';
 
 const file = path.resolve('dist/norsk-sprakcoach.html');
 const url = pathToFileURL(file).href;
@@ -52,6 +53,7 @@ test('0.21.0: welcome skipped → language page and welcome flow again on the ne
   await p.getByRole('heading', { name: 'Great to have you here' }).waitFor();
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Next' }).click();
   await p.getByRole('button', { name: /I’m a complete beginner/ }).click();
+  await toOverview(p, 'keep');
   await p.getByText('Learn today').first().waitFor();
   await p.reload();
   await p.getByText('Learn today').first().waitFor();
@@ -66,7 +68,7 @@ test('0.23.3: flashcard – rating only after a correct answer; „Wiederholen�
   await p.getByTestId('choose-lang-de').click();
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(p);
   // own word → two new flashcards
   await p.goto(`${url}#/wortschatz`);
   await p.getByRole('button', { name: 'Wort hinzufügen' }).click();
@@ -76,6 +78,7 @@ test('0.23.3: flashcard – rating only after a correct answer; „Wiederholen�
   await p.waitForTimeout(500);
   await p.goto(`${url}#/`);
   await p.getByRole('button', { name: /Nur wiederholen/ }).click();
+  await p.getByRole('button', { name: 'Neue Sitzung starten' }).click(); // the first lesson is still open
   const counter = p.getByText(/Schritt \d+ \/ \d+/).first();
   await counter.waitFor();
   const step = await counter.innerText();
@@ -112,7 +115,7 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   await p.getByTestId('choose-lang-de').click();
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(p);
   await p.getByRole('link', { name: 'Norskprøve' }).first().click();
   await p.getByTestId('exam-level-A2').getByRole('button', { name: 'Übungsprüfung starten' }).click();
   // reading: answer every question with the first option, hand in → solutions shown
@@ -161,7 +164,7 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   await p.getByTestId('choose-lang-de').click();
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(p);
   await p.getByRole('link', { name: 'Kultur & Geschichte' }).first().click();
   // 0.26.1: seven drop-down chapters, all closed at first
   await p.getByTestId('chapter-zeit').waitFor();
@@ -211,7 +214,7 @@ test('0.27.0: grammar „Personalpronomen“ with the pronoun table; dictionary 
   await p.getByTestId('choose-lang-de').click();
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await p.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(p);
   await p.goto(`${url}#/grammatik/g-pronomen`);
   const table = p.getByTestId('grammar-table').first();
   await table.waitFor();
@@ -235,21 +238,19 @@ test('HTML version starts without server and without sign-in', async () => {
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await page.getByText('Heute lernen').waitFor();
-  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
-  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
-  assert.match(await page.locator('main').innerText(), /0 \/ 38/);
+  await toOverview(page);
+  await page.getByTestId('more-later').waitFor();
   assert.match(await page.locator('aside').innerText(), /HTML-Version/);
   assert.deepEqual(errors, []);
 });
 
 test('HTML version: study, reload, continue at the same place (AC-02)', async () => {
   await page.getByRole('button', { name: /Sitzung starten · 15 Min\./ }).click();
+  await page.getByRole('button', { name: 'Neue Sitzung starten' }).click();
   await page.getByRole('heading', { name: 'Hei!' }).waitFor();
   assert.match(page.url(), /#\/sitzung\//);
-  await page.getByRole('button', { name: 'Zu den Übungen' }).click();
+  await throughIntro(page);
   await page.getByRole('radio', { name: /God morgen/ }).click();
-  await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('Richtig', { exact: true }).waitFor();
   await page.reload();
   await page.getByText('Richtig', { exact: true }).waitFor();

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.29.0 – 2026-12-15
+
+Improvements from the learner's point of view (walk through the phone app as a new user):
+
+- **Straight into learning:** „Ich fange ganz neu an“ opens the first lesson right away; the tour is offered afterwards on the overview. Without AI the welcome flow no longer asks questions that only the AI tutor uses.
+- **Short overview at the beginning:** „Heute lernen“ first, cards without data (daily goal, reviews, progress …) appear once there is something to show. Whoever arranges the overview sees every chosen card. Backup notice and placement test stand below for beginners.
+- **Lessons in small parts:** the introduction comes section by section with the matching sentences to listen to and a quick question („Kurz probiert“, not counted); „Alles auf einmal“ shows the whole text as before.
+- **Sound for the first sentence:** example sentences use a fixed name („Hei! Jeg heter Silje.“) and are recorded (2 new recordings). The learner's own name still appears in the translation exercise.
+- **Less tapping and scrolling:** multiple choice is checked with one tap (can be switched off in the settings; keyboard and placement test unchanged), „So geht's“ is folded after the first time, no keyboard hints on phones, session functions behind „Mehr“, every new step starts at the top.
+- **Dictionary tidied up:** search further up, filters folded on the phone, CSV import/export, form training and specialist vocabulary behind „Mehr“.
+- **Speaking:** without AI only what works is shown.
+- **Progress from the phone to the PC:** Settings → „Lernstand vom Handy übernehmen“ reads a backup of the phone app. It adds to the account and never replaces: the further lesson state and the card reviewed last win, importing again is safe. The other direction and automatic synchronisation do not exist yet.
+- Tested: typecheck, lint, 326 unit/integration tests (new: intro parts of all 38 lessons, import incl. repetition, two accounts, damaged and large files), build, 32 e2e (new: phone journey from the first start to the import on the PC). New screens looked at in phone size. Not tested: real phone; the new recordings were only checked for length, not by ear.
+
 ## 0.28.0 – 2026-12-15
 
 - **Privacy notice** („Datenschutz“): new page that explains in plain language where the data is stored, what GitHub receives when the phone app is loaded, speech recognition/dictation, radio, AI tutor, deletion and rights. Adapts to phone app, HTML version and PC version; reachable before choosing a language and signing in, linked in the menu and the settings. Contact: the GitHub project page. Not legal advice – the owner has to check whether name and address (Impressum) are required.

@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
+import { throughIntro, toOverview } from './flow.ts';
 import { startTestApp } from '../helpers.ts';
 
 const dist = path.resolve('dist/public');
@@ -55,8 +56,12 @@ test('First start: registration and empty dashboard without invented data', asyn
   await page.getByRole('button', { name: '15 Min.' }).click();
   await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
+  // 0.29.0: straight into the first lesson, no tour in between
+  await page.getByRole('heading', { name: 'Hei!' }).waitFor();
+  assert.match(page.url(), /\/sitzung\//);
+  assert.equal(await page.getByTestId('app-tour').count(), 0);
+  await toOverview(page, 'keep');
   await page.getByRole('heading', { name: /Maxim/ }).waitFor();
-  await page.getByText('Heute lernen').waitFor();
   // 0.17.0: app tour after the welcome flow – step by step, the menu item is highlighted
   const tour = page.getByTestId('app-tour');
   await tour.getByRole('heading', { name: 'Willkommen bei Norsk for Deg!' }).waitFor();
@@ -80,19 +85,18 @@ test('First start: registration and empty dashboard without invented data', asyn
   await page.reload();
   await page.getByText('Heute lernen').waitFor();
   assert.equal(await page.getByTestId('app-tour').count(), 0, 'the tour only appears once');
+  // 0.29.0: short overview for beginners – cards without data wait
   const text = await page.locator('main').innerText();
-  assert.match(text, /0 \/ 38/);
-  assert.match(text, /0 Min\./);
-  assert.match(text, /0 \/ 15 Min\. heute/);
-  assert.match(text, /Noch keine Lernserie/);
-  // 0.20.0: skill bars are hidden by default and can be shown via „Übersicht anpassen“
-  assert.doesNotMatch(text, /Teilkompetenzen/);
-  assert.match(text, /1 Bereich ist ausgeblendet/);
+  assert.match(text, /Deine erste Lektion: „Hei!“/);
+  assert.doesNotMatch(text, /0 \/ 38|Noch keine Lernserie|Teilkompetenzen|So entsteht dein Plan/);
+  await page.getByTestId('more-later').waitFor();
   await shot('02-dashboard-empty');
   await page.getByTestId('arrange-open').click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: '„Teilkompetenzen“ einblenden' }).click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
-  assert.match(await page.locator('main').innerText(), /unbekannt/);
+  // arranged by the person → every chosen card is shown, with real (empty) values
+  const arranged = await page.locator('main').innerText();
+  for (const re of [/unbekannt/, /0 \/ 38/, /0 Min\./, /0 \/ 15 Min\. heute/, /Noch keine Lernserie/]) assert.match(arranged, re);
   await page.getByTestId('arrange-open').click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Standard wiederherstellen' }).click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
@@ -101,13 +105,23 @@ test('First start: registration and empty dashboard without invented data', asyn
 test('AC-02: choose 15 minutes, introduction, answer exercises, resume at the same place after reload', async () => {
   await page.getByRole('radio', { name: '15 Min.' }).click();
   await page.getByRole('button', { name: /Sitzung starten · 15 Min\./ }).click();
+  // the first lesson is still open from the welcome flow
+  await page.getByRole('button', { name: 'Neue Sitzung starten' }).click();
   await page.getByRole('heading', { name: 'Hei!' }).waitFor();
+  // 0.29.0: introduction in parts, with a quick question; the part survives a reload
+  await page.getByTestId('intro-next').click();
+  await page.getByRole('heading', { name: 'Begrüßen', exact: true }).waitFor();
+  const quick = page.getByTestId('quick-check');
+  await quick.getByRole('button', { name: 'guten Morgen' }).click();
+  await quick.getByText('Nicht ganz').waitFor();
   await shot('03-intro');
-  await page.getByRole('button', { name: 'Zu den Übungen' }).click();
+  await page.reload();
+  await page.getByRole('heading', { name: 'Begrüßen', exact: true }).waitFor();
+  assert.equal(await throughIntro(page), 5, 'six parts: five sections and the reading text');
   // Exercise 1: multiple choice
   await page.getByText('Was sagst du morgens zur Begrüßung?').waitFor();
+  // 0.29.0: a click answers directly
   await page.getByRole('radio', { name: /God morgen/ }).click();
-  await page.getByRole('button', { name: 'Prüfen' }).click();
   await page.getByText('Richtig', { exact: true }).waitFor();
   await shot('04-feedback-correct');
   // Reload: same position, stored answer visible
@@ -135,8 +149,14 @@ test('AC-02: choose 15 minutes, introduction, answer exercises, resume at the sa
   await page.getByRole('button', { name: 'Weiter' }).click();
   // Exercise 3: answer wrongly → hint + explanation + solution
   await page.getByText('Was bedeutet „Vær så god“?').waitFor();
-  await page.getByRole('radio', { name: /Guten Tag/ }).click();
-  await page.getByRole('button', { name: 'Prüfen' }).click();
+  assert.equal(await page.getByTestId('how-to').count(), 0, 'second multiple choice: „So geht’s“ is folded');
+  // keyboard: choosing and checking stay two steps
+  await page.locator('main').click({ position: { x: 5, y: 5 } });
+  const wrong = await page.getByRole('radio').allInnerTexts();
+  await page.keyboard.press(String(wrong.findIndex((x) => /Guten Tag/.test(x)) + 1));
+  await page.waitForTimeout(200);
+  assert.equal(await page.getByText('Noch nicht richtig').count(), 0);
+  await page.keyboard.press('Enter');
   await page.getByText('Noch nicht richtig').waitFor();
   await page.getByText('Bitte sehr (beim Geben)', { exact: false }).first().waitFor();
   await shot('05-feedback-wrong');

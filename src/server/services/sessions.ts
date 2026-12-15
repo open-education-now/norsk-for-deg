@@ -12,7 +12,7 @@ import { type Db, json } from '../db/database.ts';
 import { HttpError } from '../http.ts';
 import { newId, nowIso } from '../util.ts';
 import { cardBack, cardFront, reviewCard } from './cards.ts';
-import { exerciseTypeMap, getExercise, getLesson, learnerName, personalize } from './content.ts';
+import { exerciseTypeMap, getExercise, getLesson, introWords, learnerName, personalize } from './content.ts';
 import { buildPlannerInput, type PlanRequest } from './plan-input.ts';
 import { evaluateLesson, recordAttempt, revealSolution, rowToAttempt, type AttemptRecord, type LessonEvaluation } from './progress.ts';
 import { checkDueAfterFail, checkOutcome } from '../../domain/check.ts';
@@ -141,7 +141,7 @@ function stepDetail(db: Db, userId: string, s: Session, index: number) {
   switch (step.kind) {
     case 'intro': {
       const l = personalize(getLesson(db, step.lessonId), learnerName(db, userId));
-      return { kind: 'intro' as const, index, block: step.block, lesson: { id: l.id, level: l.level, title: l.title, subtitle: l.subtitle, objectives: l.objectives, intro: l.intro, examples: l.examples, reading: l.reading }, result: res ?? null };
+      return { kind: 'intro' as const, index, block: step.block, lesson: { id: l.id, level: l.level, title: l.title, subtitle: l.subtitle, objectives: l.objectives, intro: l.intro, examples: l.examples, reading: l.reading, vocabulary: introWords(db, l.vocabularyIds) }, result: res ?? null };
     }
     case 'exercise': {
       const ex = getExercise(db, userId, step.exerciseId);

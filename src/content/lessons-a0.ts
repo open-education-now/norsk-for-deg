@@ -8,7 +8,7 @@ import type { VocabItem } from './schema.ts';
 // ───────────────────────── a0-01 Hei! ─────────────────────────
 const v1 = vocab('a0-01', 'A0', 'Begrüßung & Höflichkeit');
 export const vocabA0_01: VocabItem[] = [
-  v1('hei', 'interj', null, 'hallo, hi', { ex: [['Hei! Jeg heter Maxim.', 'Hallo! Ich heiße Maxim.']] }),
+  v1('hei', 'interj', null, 'hallo, hi', { ex: [['Hei! Jeg heter Silje.', 'Hallo! Ich heiße Silje.']] }),
   v1('hallo', 'interj', null, 'hallo', { note: 'Auch am Telefon üblich.' }),
   v1('god morgen', 'phrase', null, 'guten Morgen'),
   v1('god kveld', 'phrase', null, 'guten Abend'),
@@ -61,7 +61,7 @@ export const lessonA0_01 = {
     },
   ],
   examples: [
-    { no: 'Hei! Jeg heter Maxim.', de: 'Hallo! Ich heiße Maxim.' },
+    { no: 'Hei! Jeg heter Silje.', de: 'Hallo! Ich heiße Silje.' },
     { no: 'Hva heter du?', de: 'Wie heißt du?' },
     { no: 'God morgen!', de: 'Guten Morgen!' },
     { no: 'Tusen takk! – Vær så god.', de: 'Vielen Dank! – Bitte sehr.' },

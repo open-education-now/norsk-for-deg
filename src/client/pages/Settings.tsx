@@ -15,6 +15,7 @@ import { useLang } from '../components/LanguageSwitch.tsx';
 import { TOUR_RESTART_EVENT } from '../components/Tour.tsx';
 import { APP_VERSION } from '../lib/app-update.ts';
 import { setWinterDesign, winterDesignEnabled } from '../lib/season.ts';
+import { instantCheck, setInstantCheck } from '../lib/exercise-prefs.ts';
 import { markBackup } from '../lib/data-safety.ts';
 import { navigate } from '../lib/router.tsx';
 
@@ -52,8 +53,10 @@ export function SettingsPage() {
   const [del, setDel] = useState({ scope: 'learning', confirm: '' });
   const [msgDel, setMsgDel] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
   const [msgImport, setMsgImport] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
+  const [importing, setImporting] = useState(false);
   const local = me.mode === 'local';
   const [winter, setWinter] = useState(winterDesignEnabled);
+  const [instant, setInstant] = useState(instantCheck);
 
   const saveSettings = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -233,6 +236,22 @@ export function SettingsPage() {
                 <span className="block text-xs text-forest-soft dark:text-night-muted">{t("1. Dezember bis Ende Februar: Schneefall, Winterszene beim Radio, Adventskalender und Wintergrüße. Gilt sofort, nur auf diesem Gerät.")}</span>
               </span>
             </label>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={instant}
+                onChange={(e: { target: { checked: boolean } }) => {
+                  setInstant(e.target.checked);
+                  setInstantCheck(e.target.checked);
+                }}
+                className="mt-0.5 h-4 w-4 accent-[var(--color-fjord-strong)]"
+                data-testid="instant-check"
+              />
+              <span>
+                {t("Auswahlaufgaben sofort prüfen")}
+                <span className="block text-xs text-forest-soft dark:text-night-muted">{t("Antippen genügt, ohne „Prüfen“. Schalte es aus, wenn du dich öfter vertippst. Gilt sofort, nur auf diesem Gerät.")}</span>
+              </span>
+            </label>
             <Saved msg={msgS} />
             <Button type="submit" icon={LuSave}>{t("Einstellungen speichern")}</Button>
           </form>
@@ -312,7 +331,40 @@ export function SettingsPage() {
                 </label>
                 <Saved msg={msgImport} />
               </div>
-            ) : null}
+            ) : (
+              // 0.29.0: progress from the phone app – added to this account, nothing is replaced
+              <div className="space-y-2 border-t border-line pt-4 dark:border-night-line" data-testid="phone-import">
+                <p className="text-sm font-medium">{t("Lernstand vom Handy übernehmen")}</p>
+                <p className="text-xs text-forest-soft dark:text-night-muted">{t("Lade in der Handy-App unter „Einstellungen“ das Backup herunter und bring die Datei auf diesen PC. Sie ergänzt dein Konto: Was du hier schon gelernt hast, bleibt erhalten. Du kannst das jederzeit mit einem neueren Backup wiederholen. In der Gegenrichtung (PC → Handy) geht es noch nicht.")}</p>
+                <label className={`inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-medium dark:border-night-line dark:bg-night-card ${importing ? 'opacity-60' : 'cursor-pointer hover:bg-sage-soft'}`}>
+                  <LuUpload className="h-4 w-4" aria-hidden />{importing ? t("Wird übernommen …") : t("Backup-Datei wählen")}<input
+                    type="file"
+                    accept="application/json,.json"
+                    className="sr-only"
+                    disabled={importing}
+                    onChange={async (e: { target: { files: FileList | null; value: string } }) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (!file) return;
+                      setImporting(true);
+                      setMsgImport(null);
+                      try {
+                        const data: unknown = JSON.parse(await file.text());
+                        if ((data as { format?: unknown } | null)?.format !== 'norsk-local-backup') throw new Error(t('Das ist keine Sicherung der Handy-App.'));
+                        const r = await post<{ lessons: number; answers: number; words: number; cards: number }>('/api/import/phone', data, { timeoutMs: 180_000 });
+                        await refreshMe();
+                        setMsgImport({ tone: 'success', text: r.lessons + r.answers + r.words + r.cards === 0 ? t('Alles war schon übernommen – nichts Neues in dieser Datei.') : t('Übernommen: {0} abgeschlossene Lektionen, {1} Antworten, {2} Wörter.', { 0: r.lessons, 1: r.answers, 2: r.words }) });
+                      } catch (err) {
+                        setMsgImport({ tone: 'danger', text: err instanceof SyntaxError ? t('Die Datei ist kein gültiges JSON.') : errorMessage(err) });
+                      } finally {
+                        setImporting(false);
+                      }
+                    }}
+                  />
+                </label>
+                <Saved msg={msgImport} />
+              </div>
+            )}
             {local ? null : (
             <form
               className="space-y-3 border-t border-line pt-4 dark:border-night-line"

@@ -11,6 +11,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
+import { toOverview } from './flow.ts';
 import { startTestApp } from '../helpers.ts';
 
 const reply = {
@@ -72,9 +73,7 @@ test('AI tutor: answer with correction is shown, no blank page', async () => {
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await page.getByText('Heute lernen').waitFor();
-  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
-  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(page);
 
   await page.goto(`${app.base}/tutor`);
   await page.getByRole('button', { name: 'Neues Gespräch' }).first().click();
@@ -166,6 +165,7 @@ test('Listening, speaking, reading: no placeholders, practice set starts, words 
   await page.getByRole('button', { name: 'Transkript anzeigen' }).click();
   await page.getByText('Jeg vil gjerne ha en kaffe og en vaffel.').waitFor();
   await page.getByRole('button', { name: 'Aufgaben starten' }).click();
+  await page.getByRole('button', { name: 'Neue Sitzung starten' }).click(); // the first lesson is still open
   await page.waitForURL(/\/sitzung\//);
   await page.getByText('Was bestellt der Kunde?').waitFor();
 

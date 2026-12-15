@@ -244,3 +244,13 @@ export function displayLemma(v: { lemma: string; pos: string; gender: string | n
   if (v.pos === 'subst' && v.forms[0]) return v.forms[0];
   return v.lemma;
 }
+
+/** Words of a lesson for the quick questions of the introduction (0.29.0) – in the order of the content. */
+export function introWords(db: Db, ids: string[]): { no: string; lemma: string; de: string }[] {
+  if (!ids.length) return [];
+  const rows = new Map(db.all<VocabRow>(`SELECT * FROM vocabulary WHERE id IN (${ids.map(() => '?').join(',')})`, ...ids).map((r) => [r.id, rowToVocab(r)]));
+  return ids.flatMap((id) => {
+    const v = rows.get(id);
+    return v ? [{ no: displayLemma(v), lemma: v.lemma, de: v.meaningDe }] : [];
+  });
+}

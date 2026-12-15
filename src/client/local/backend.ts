@@ -662,7 +662,7 @@ export class LocalBackend {
     switch (step.kind) {
       case 'intro': {
         const l = lessonById.get(step.lessonId) ?? fail(404, 'Lektion nicht gefunden.');
-        return { kind: 'intro', index, block: step.block, lesson: personalize({ id: l.id, level: l.level, title: l.title, subtitle: l.subtitle, objectives: l.objectives, intro: l.intro, examples: l.examples, reading: l.reading }, this.learnerName()), result: res };
+        return { kind: 'intro', index, block: step.block, lesson: personalize({ id: l.id, level: l.level, title: l.title, subtitle: l.subtitle, objectives: l.objectives, intro: l.intro, examples: l.examples, reading: l.reading, vocabulary: l.vocabularyIds.map((v) => seedVocab.get(v)).filter((v): v is VocabItem => !!v).map((v) => ({ no: displayLemma(v), lemma: v.lemma, de: v.meaningDe })) }, this.learnerName()), result: res };
       }
       case 'exercise': {
         const ex = this.getExercise(step.exerciseId);

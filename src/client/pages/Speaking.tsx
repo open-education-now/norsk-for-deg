@@ -106,12 +106,14 @@ export function SpeakingPage() {
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBlock error={error} onRetry={reload} />;
   if (!data) return null;
-  const levels = [...new Set([...data.sets, ...data.scenarios].map((x) => x.level))].sort();
+  const levels = [...new Set([...data.sets, ...data.scenarios.filter((s) => aiReady || dialogueFor(s.id))].map((x) => x.level))].sort();
   const sets = data.sets.filter((s) => !levelFilter || s.level === levelFilter);
-  const scenarios = data.scenarios.filter((s) => !levelFilter || s.level === levelFilter);
+  // 0.29.0: without AI only what works – scenarios with a guided dialogue
+  const usable = data.scenarios.filter((s) => aiReady || dialogueFor(s.id));
+  const scenarios = usable.filter((s) => !levelFilter || s.level === levelFilter);
   return (
     <>
-      <PageHeader eyebrow={t("Sprechtraining")} title={t("Sprechen")} subtitle={t("Sätze nachsprechen, Dialoge mit dem KI-Tutor führen und eine mündliche Prüfung simulieren. Die Spracherkennung zeigt, was verstanden wurde – sie bewertet nicht die Aussprache.")} />
+      <PageHeader eyebrow={t("Sprechtraining")} title={t("Sprechen")} subtitle={!aiReady ? t("Sätze nachsprechen und kurze Dialoge führen. Die App zeigt, welche Wörter erkannt wurden – sie bewertet nicht die Aussprache.") : t("Sätze nachsprechen, Dialoge mit dem KI-Tutor führen und eine mündliche Prüfung simulieren. Die Spracherkennung zeigt, was verstanden wurde – sie bewertet nicht die Aussprache.")} />
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <label htmlFor="speak-level" className="text-sm font-medium">{t("Niveau:")}</label>
         <Select id="speak-level" value={levelFilter} onChange={(e: { target: { value: string } }) => setLevelFilter(e.target.value)} className="w-auto">
@@ -151,15 +153,15 @@ export function SpeakingPage() {
 
           <Card>
             <h2 className="mb-1 font-semibold">{t("Sprechszenarien")}</h2>
-            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
-            {!aiReady ? <Alert tone="info" className="mb-3">{me.mode === 'local' ? t("In der HTML-Version gibt es keine KI. Die geführten Dialoge funktionieren trotzdem – mit festen Antwortvorschlägen.") : t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
+            <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{!aiReady ? t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: Du bekommst zu jeder Antwort Vorschläge und kannst sie anhören oder selbst sprechen.") : t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
+            {!aiReady && me.mode !== 'local' ? <Alert tone="info" className="mb-3">{t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
             {err ? <Alert tone="danger" className="mb-3">{err}</Alert> : null}
             <ul className="grid gap-2 sm:grid-cols-2">
               {scenarios.map((s) => (
                 <li key={s.id} className="flex flex-col rounded-xl border border-line p-3 dark:border-night-line">
                   <div className="mb-1 flex items-center gap-2">
                     <Badge tone="outline">{s.level}</Badge>
-                    <span className="text-xs text-forest-soft dark:text-night-muted">{KIND_LABEL[s.kind]}</span>
+                    {aiReady ? <span className="text-xs text-forest-soft dark:text-night-muted">{KIND_LABEL[s.kind]}</span> : null}
                   </div>
                   <p className="font-medium">{t(s.title)}</p>
                   <p className="mb-3 flex-1 text-sm text-forest-soft dark:text-night-muted">{t(s.description)}</p>
@@ -176,7 +178,6 @@ export function SpeakingPage() {
                         }}
                       >{t("Geführter Dialog")}</Button>
                     ) : null}
-                    {!aiReady && !dialogueFor(s.id) ? <span className="text-xs text-forest-soft dark:text-night-muted">{t("Nur mit KI")}</span> : null}
                   </div>
                 </li>
               ))}

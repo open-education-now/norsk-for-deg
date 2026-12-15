@@ -6,6 +6,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
+import { toOverview } from './flow.ts';
 import { startTestApp } from '../helpers.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>;
@@ -29,9 +30,7 @@ before(async () => {
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await page.getByText('Heute lernen').waitFor();
-  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
-  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(page);
 });
 after(async () => {
   await browser?.close();
@@ -40,6 +39,7 @@ after(async () => {
 
 test('CSV import in the dictionary; the linked word shows its antonym', async () => {
   await page.goto(`${app.base}/wortschatz`);
+  await page.getByTestId('vocab-more-button').click();
   await page.getByRole('button', { name: 'CSV-Import' }).click();
   await page.locator('input[type=file]').setInputFiles({ name: 'liste.csv', mimeType: 'text/csv', buffer: Buffer.from('Norwegisch;Deutsch\nen kajakk;Kajak\nstor;groß\n;leer\n', 'utf8') });
   await page.getByText('1 neue Wörter angelegt, 1 schon vorhandene übernommen.').waitFor();

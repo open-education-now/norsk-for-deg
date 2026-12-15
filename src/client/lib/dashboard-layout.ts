@@ -89,6 +89,24 @@ export function loadLayout(userId: string): DashboardLayout {
   }
 }
 
+/** Has the person arranged the overview themselves? Then every chosen card is shown, even without data (0.29.0). */
+export function hasOwnLayout(userId: string): boolean {
+  try {
+    return window.localStorage.getItem(key(userId)) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 0.29.0: cards that have nothing to show yet. Before the first answer only „Heute lernen“ and the extras (calendar,
+ * radio) are left; the review card waits for the first flashcards.
+ */
+export function emptyCards(d: { lessonsCompleted: number; attempts: number; cards: number }): DashboardCardId[] {
+  if (d.lessonsCompleted === 0 && d.attempts === 0) return d.cards ? ['nextLesson', 'daily', 'recommendation', 'progress', 'areas'] : ['nextLesson', 'reviews', 'daily', 'recommendation', 'progress', 'areas'];
+  return d.lessonsCompleted === 0 && d.cards === 0 ? ['reviews'] : [];
+}
+
 export function saveLayout(userId: string, layout: DashboardLayout | null): void {
   try {
     if (layout) window.localStorage.setItem(key(userId), JSON.stringify(layout));

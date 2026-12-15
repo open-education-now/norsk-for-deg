@@ -7,6 +7,7 @@ import { LuCheck, LuInfo, LuRotateCcw, LuX } from 'react-icons/lu';
 import { cx } from '../../lib/format.ts';
 import { Button, Input, insertAtCursor, No, SpecialChars, SpeakButton, Textarea } from '../ui.tsx';
 import { DictationHint, ListenControl, MicButton, useDictation } from '../Speech.tsx';
+import { howToSeen, instantCheck, markHowToSeen, touchOnly } from '../../lib/exercise-prefs.ts';
 import { keyboardDictation, sttAvailability } from '../../lib/stt.ts';
 import { getLang, t as tr } from '../../i18n/index.ts';
 
@@ -42,6 +43,8 @@ interface Props {
 }
 
 const SubmitLabel = createContext('Prüfen');
+/** Placement test: choosing and confirming stay separate (no correction shown, no second try). */
+const TwoSteps = createContext(false);
 
 /** Key press in an input field? Then do not trigger global shortcuts. */
 function isTypingTarget(t: EventTarget | null): boolean {
@@ -71,6 +74,9 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
   const v = ex.view as { question: string; options: string[]; listen?: string };
   const [sel, setSel] = useState<number | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  // 0.29.0: a tap/click answers directly (switch in the settings); not in the placement test. The keyboard keeps two
+  // steps (choose, Enter) – a click triggered by a key has detail 0.
+  const instant = !useContext(TwoSteps) && instantCheck();
   // Keyboard: digits 1–n choose an answer, Enter checks (UX-04)
   useEffect(() => {
     if (disabled) return;
@@ -124,7 +130,10 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
               aria-checked={chosen === i}
               aria-keyshortcuts={String(i + 1)}
               disabled={disabled}
-              onClick={() => setSel(i)}
+              onClick={(e) => {
+                setSel(i);
+                if (instant && e.detail > 0) onSubmit({ index: i });
+              }}
               className={cx(
                 chip,
                 'flex items-center gap-3 text-left disabled:cursor-default',
@@ -140,7 +149,7 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
           );
         })}
       </div>
-      {!graded ? <SubmitRow disabled={disabled} canSubmit={sel !== null} /> : null}
+      {!graded && (!instant || sel !== null) ? <SubmitRow disabled={disabled} canSubmit={sel !== null} /> : null}
     </form>
   );
 }
@@ -585,7 +594,7 @@ function Speak({ ex, disabled, onSubmit }: Props) {
  * Shown above every exercise as long as it has not been answered.
  */
 export const HOW_TO: Record<string, string> = {
-  multiple_choice: 'Tippe auf die richtige Antwort und dann auf „Prüfen“ (Tastatur: Ziffern 1–4, dann Enter).',
+  multiple_choice: 'Tippe auf die richtige Antwort und dann auf „Prüfen“.',
   translation: 'Schreibe die Übersetzung ins Feld. Kleine Tippfehler werden erkannt, æ/ø/å findest du unter dem Feld.',
   cloze: 'Fülle jede Lücke aus – entweder durch Tippen oder, falls vorhanden, durch Antippen eines Wortes aus der Wortliste.',
   word_order: 'Tippe die Wörter nacheinander in der richtigen Reihenfolge an. Ein Wort im Satz antippen nimmt es wieder heraus.',
@@ -603,23 +612,48 @@ const HOW_TO_DICTATION: Record<string, string> = {
   speak: 'Hör dir den Satz an, tippe ins Feld und sprich ihn mit dem Mikrofon deiner Tastatur nach (norwegische Tastatur wählen). Du kannst ihn auch eintippen.',
 };
 
+/** Multiple choice with „a tap answers directly“ (0.29.0). */
+const HOW_TO_INSTANT = 'Tippe auf die richtige Antwort – sie wird sofort geprüft.';
+const HOW_TO_KEYS = 'Tastatur: Ziffern 1–4, dann Enter.';
+
 export function ExerciseInput(props: Props) {
-  const how = (keyboardDictation() ? HOW_TO_DICTATION[props.ex.type] : undefined) ?? HOW_TO[props.ex.type];
-  const inner = <ExerciseInputInner {...props} />;
+  const type = props.ex.type;
+  const twoSteps = Boolean(props.submitLabel);
+  const how = (keyboardDictation() ? HOW_TO_DICTATION[type] : undefined) ?? (type === 'multiple_choice' && !twoSteps && instantCheck() ? HOW_TO_INSTANT : HOW_TO[type]);
+  // 0.29.0: in full only until an exercise of this type has been answered once – then folded
+  const [open, setOpen] = useState(() => !howToSeen(type));
+  const submit = (answer: unknown): void => {
+    markHowToSeen(type);
+    props.onSubmit(answer);
+  };
   const input = (
     <div className="space-y-4">
       {how && !props.graded ? (
-        <p className="flex gap-2 rounded-lg bg-sage-soft/70 px-3 py-2 text-sm text-forest-soft dark:bg-night-line/60 dark:text-night-muted">
-          <LuInfo className="mt-0.5 h-4 w-4 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
-          <span>
-            <span className="font-medium text-forest dark:text-night-text">{tr("So geht's:")}</span> {tr(how)}
-          </span>
-        </p>
+        open ? (
+          <p className="flex gap-2 rounded-lg bg-sage-soft/70 px-3 py-2 text-sm text-forest-soft dark:bg-night-line/60 dark:text-night-muted" data-testid="how-to">
+            <LuInfo className="mt-0.5 h-4 w-4 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
+            <span>
+              <span className="font-medium text-forest dark:text-night-text">{tr("So geht's:")}</span> {tr(how)}
+              {type === 'multiple_choice' && !touchOnly() ? ` ${tr(HOW_TO_KEYS)}` : ''}
+            </span>
+          </p>
+        ) : (
+          <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 text-xs font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" data-testid="how-to-show">
+            <LuInfo className="h-3.5 w-3.5" aria-hidden />
+            {tr("So geht's")}
+          </button>
+        )
       ) : null}
-      {inner}
+      <ExerciseInputInner {...props} onSubmit={submit} />
     </div>
   );
-  return props.submitLabel ? <SubmitLabel.Provider value={props.submitLabel}>{input}</SubmitLabel.Provider> : input;
+  return props.submitLabel ? (
+    <TwoSteps.Provider value>
+      <SubmitLabel.Provider value={props.submitLabel}>{input}</SubmitLabel.Provider>
+    </TwoSteps.Provider>
+  ) : (
+    input
+  );
 }
 
 function ExerciseInputInner(props: Props) {

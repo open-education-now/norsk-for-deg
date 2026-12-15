@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium, type Browser } from 'playwright';
+import { toOverview } from './flow.ts';
 import { startTestApp } from '../helpers.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>;
@@ -54,9 +55,7 @@ test('Server voices: dialogue is played with two voices, speed applies, no voice
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-  await page.getByText('Heute lernen').waitFor();
-  // 0.17.0: the app tour appears once after the welcome flow – skipped here (tested in session.test.ts)
-  await page.getByTestId('app-tour').getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await toOverview(page);
 
   await page.goto(`${app.base}/hoeren/h-a1-01`);
   await page.getByRole('button', { name: 'Dialog abspielen' }).waitFor();

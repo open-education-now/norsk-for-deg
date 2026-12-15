@@ -15,7 +15,7 @@ import { DailyGoalCard, type DailyProgress } from '../components/DailyGoal.tsx';
 import { RadioCard } from '../components/RadioCard.tsx';
 import { Snowfall } from '../components/Snowfall.tsx';
 import { AdventCalendar, calendarFolded } from '../components/AdventCalendar.tsx';
-import { ALWAYS_VISIBLE, loadLayout, moveCard, normalizeLayout, saveLayout, setHidden, splitColumns, type DashboardCardId, type DashboardLayout } from '../lib/dashboard-layout.ts';
+import { ALWAYS_VISIBLE, emptyCards, hasOwnLayout, loadLayout, moveCard, normalizeLayout, saveLayout, setHidden, splitColumns, type DashboardCardId, type DashboardLayout } from '../lib/dashboard-layout.ts';
 import { useSeason } from '../lib/season.ts';
 import { useNightTime } from '../lib/daytime.ts';
 import { ReviewNotice } from '../components/ReviewNotice.tsx';
@@ -278,9 +278,9 @@ export function DashboardPage() {
     today: () => (
       <Card className="p-6" data-tour="today">
         <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
-        <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
+        <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{beginner && data.nextLesson ? t('Deine erste Lektion: „{0}“ – {1}.', { 0: data.nextLesson.title, 1: t(data.nextLesson.subtitle) }) : t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
         <StartSession defaultMinutes={data.defaultMinutes} />
-        <PlanExplainer data={data} />
+        {beginner ? null : <PlanExplainer data={data} />}
       </Card>
     ),
     radio: () => <RadioCard />,
@@ -397,10 +397,16 @@ export function DashboardPage() {
 
   // cards that exist right now (the calendar only in December/early January)
   const available = layout.order.filter((id) => id !== 'calendar' || season.calendarDay !== null);
-  const shown = available.filter((id) => !layout.hidden.includes(id));
-  const hiddenCount = available.length - shown.length;
+  // 0.29.0: beginners see a short page – cards without data follow later (unless arranged by the person)
+  const noData = hasOwnLayout(me.user.id) ? [] : emptyCards({ lessonsCompleted: data.lessonsCompleted, attempts: data.attempts30d, cards: data.dueCards + data.newCardsAvailable });
+  const waiting = noData.includes('progress');
+  const beginner = data.lessonsCompleted === 0 && data.attempts30d === 0;
+  const shown = available.filter((id) => !layout.hidden.includes(id) && !noData.includes(id));
+  const hiddenCount = available.filter((id) => layout.hidden.includes(id)).length;
   // Wide screens: two balanced columns; phone/tablet: one column in exactly the chosen order
   const [left, right] = splitColumns(shown, cardWeight);
+  // 0.25.0: HTML version / phone app – progress only in the browser: home screen and backup (beginners: below the cards)
+  const notice = (className: string): ReactNode => (me.mode === 'local' ? <DataSafetyNotice className={className} hasProgress={data.totalActiveMinutes > 0 || data.lessonsCompleted > 0 || data.attempts30d > 0} phoneApp={document.documentElement.dataset.app === 'mobile'} /> : null);
   const item = (id: DashboardCardId) => (
     <div key={id} data-card={id}>
       {cards[id]()}
@@ -411,10 +417,10 @@ export function DashboardPage() {
     <>
       <PageHeader
         eyebrow={new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
-        title={`${season.greeting ?? greeting()}, ${name}`}
+        title={name === 'Du' ? `${season.greeting ?? greeting()}!` : `${season.greeting ?? greeting()}, ${name}`}
         subtitle={motivation(data)}
         actions={
-          arranging ? null : (
+          arranging || waiting ? null : (
             <Button variant="ghost" size="sm" icon={LuSlidersHorizontal} onClick={() => setArranging(true)} data-testid="arrange-open">
               {t('Übersicht anpassen')}
             </Button>
@@ -424,8 +430,7 @@ export function DashboardPage() {
 
       {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
       {season.winter && !night ? <Snowfall /> : null}
-      {/* 0.25.0: HTML version / phone app – progress only in the browser: home screen and backup */}
-      {me.mode === 'local' ? <DataSafetyNotice hasProgress={data.totalActiveMinutes > 0 || data.lessonsCompleted > 0 || data.attempts30d > 0} phoneApp={document.documentElement.dataset.app === 'mobile'} /> : null}
+      {beginner ? null : notice('mb-6')}
       <ReviewNotice userId={me.user.id} due={data.dueCards} starter={starter} />
 
       {data.activeSession ? (
@@ -438,21 +443,6 @@ export function DashboardPage() {
             <Button icon={LuPlay} onClick={() => navigate(`/sitzung/${data.activeSession!.id}`)}>{t("Fortsetzen")}</Button>
           </div>
           <ProgressBar className="mt-4" value={data.activeSession.cursor / Math.max(1, data.activeSession.total)} label={t("Fortschritt der offenen Sitzung")} />
-        </Card>
-      ) : null}
-
-      {data.isFirstUse && data.lessonsPlaced === 0 ? (
-        <Card className="mb-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex gap-3">
-              <LuGauge className="mt-0.5 h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
-              <div>
-                <p className="font-semibold">{t("Kannst du schon etwas Norwegisch?")}</p>
-                <p className="text-sm text-forest-soft dark:text-night-muted">{t("Der Einstufungstest (5–15 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.")}</p>
-              </div>
-            </div>
-            <Button variant="secondary" onClick={() => navigate('/einstufung')}>{t("Einstufungstest")}</Button>
-          </div>
         </Card>
       ) : null}
 
@@ -477,7 +467,31 @@ export function DashboardPage() {
         </div>
       )}
 
-      {hiddenCount > 0 && !arranging ? (
+      {beginner ? (
+        <Card className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex gap-3">
+              <LuGauge className="mt-0.5 h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
+              <div>
+                <p className="font-semibold">{t("Kannst du schon etwas Norwegisch?")}</p>
+                <p className="text-sm text-forest-soft dark:text-night-muted">{t("Der Einstufungstest (5–15 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.")}</p>
+              </div>
+            </div>
+            <Button variant="secondary" onClick={() => navigate('/einstufung')}>{t("Einstufungstest")}</Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {beginner ? notice('mt-6') : null}
+      {waiting && !arranging ? (
+        <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted" data-testid="more-later">
+          {t('Tagesziel, Wiederholungen und Fortschritt erscheinen hier, sobald du geübt hast.')}{' '}
+          <button type="button" className="font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" onClick={() => setArranging(true)} data-testid="arrange-open">
+            {t('Übersicht anpassen')}
+          </button>
+        </p>
+      ) : null}
+      {hiddenCount > 0 && !arranging && !waiting ? (
         <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted">
           {hiddenCount === 1 ? t('1 Bereich ist ausgeblendet.') : t('{0} Bereiche sind ausgeblendet.', { 0: hiddenCount })}{' '}
           <button type="button" className="font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" onClick={() => setArranging(true)}>

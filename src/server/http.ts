@@ -28,7 +28,8 @@ export interface Ctx {
   params: Record<string, string>;
   query: URLSearchParams;
   user: AuthUser | null;
-  body: <S extends ZodTypeAny>(schema: S) => Promise<output<S>>;
+  /** `maxBytes`: only for routes that need more than the general limit (backup of the phone app) */
+  body: <S extends ZodTypeAny>(schema: S, maxBytes?: number) => Promise<output<S>>;
   setCookie: (cookie: string) => void;
 }
 
@@ -44,12 +45,12 @@ interface RouteDef {
 
 export const MAX_BODY_BYTES = 256 * 1024;
 
-async function readBody(req: IncomingMessage): Promise<unknown> {
+async function readBody(req: IncomingMessage, maxBytes = MAX_BODY_BYTES): Promise<unknown> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     size += (chunk as Buffer).length;
-    if (size > MAX_BODY_BYTES) throw new HttpError(413, 'Anfrage ist zu groß.');
+    if (size > maxBytes) throw new HttpError(413, 'Anfrage ist zu groß.');
     chunks.push(chunk as Buffer);
   }
   if (size === 0) return {};
@@ -145,8 +146,8 @@ export class Router {
         params: found.params,
         query: url.searchParams,
         user,
-        body: async <S extends ZodTypeAny>(schema: S): Promise<output<S>> => {
-          if (bodyCache === undefined) bodyCache = await readBody(req);
+        body: async <S extends ZodTypeAny>(schema: S, maxBytes?: number): Promise<output<S>> => {
+          if (bodyCache === undefined) bodyCache = await readBody(req, maxBytes);
           return schema.parse(bodyCache) as output<S>;
         },
         setCookie: (c) => cookies.push(c),

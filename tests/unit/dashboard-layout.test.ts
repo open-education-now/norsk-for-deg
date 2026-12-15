@@ -1,7 +1,7 @@
 /** Arrangeable overview (0.20.0): order, hiding, repair of stored layouts, balanced columns. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DASHBOARD_CARDS, DEFAULT_LAYOUT, moveCard, normalizeLayout, setHidden, splitColumns } from '../../src/client/lib/dashboard-layout.ts';
+import { emptyCards, DASHBOARD_CARDS, DEFAULT_LAYOUT, moveCard, normalizeLayout, setHidden, splitColumns } from '../../src/client/lib/dashboard-layout.ts';
 
 test('Default: actionable cards first, skill bars hidden', () => {
   const l = normalizeLayout(null);
@@ -46,4 +46,11 @@ test('Columns keep the order and stay balanced', () => {
   const [left, right] = splitColumns(['a', 'b', 'c', 'd', 'e'], (x) => w[x]!);
   assert.deepEqual(left, ['a', 'd']);
   assert.deepEqual(right, ['b', 'c', 'e']);
+});
+
+test('0.29.0: beginners see a short overview – cards without data wait', () => {
+  assert.deepEqual(emptyCards({ lessonsCompleted: 0, attempts: 0, cards: 0 }), ['nextLesson', 'reviews', 'daily', 'recommendation', 'progress', 'areas']);
+  assert.ok(!emptyCards({ lessonsCompleted: 0, attempts: 0, cards: 2 }).includes('reviews'), 'own words can be reviewed');
+  assert.deepEqual(emptyCards({ lessonsCompleted: 0, attempts: 3, cards: 0 }), ['reviews']);
+  assert.deepEqual(emptyCards({ lessonsCompleted: 4, attempts: 0, cards: 0 }), [], 'lessons via placement');
 });

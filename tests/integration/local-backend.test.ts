@@ -156,18 +156,28 @@ test('HTML version: welcome, daily goal and placement test as on the server', ()
   assert.equal(c('GET', '/api/path').lessons[1].status, 'locked');
 });
 
-test('HTML version: display name instead of placeholder in lesson and vocabulary (0.13.0)', () => {
+test('HTML version: display name instead of placeholder in exercises; examples have a fixed name so that they can be recorded (0.13.0, 0.29.0)', () => {
   const fresh = new LocalBackend(emptyData());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const c = (m: string, p: string, b?: unknown): any => fresh.handle(m, p, b).data;
+  const source = (): string => {
+    const v = c('POST', '/api/sessions', { minutes: 30, mode: 'lesson', lessonId: 'a0-01', lessonScope: 'all', skipIntro: true, replace: true });
+    for (let i = 0; i < v.steps.length; i++) {
+      const s = c('GET', `/api/sessions/${v.id}`).current;
+      if (String(s.exercise?.view?.source ?? '').startsWith('Ich heiße')) return s.exercise.view.source;
+      c('POST', `/api/sessions/${v.id}/steps/${s.index}/reveal`, { requestId: rid() });
+      c('POST', `/api/sessions/${v.id}/advance`, { from: s.index });
+    }
+    return '';
+  };
   // the default name „Du“ does not count as a name
-  assert.ok(JSON.stringify(c('GET', '/api/lessons/a0-01').examples).includes('Maxim'));
+  assert.equal(source(), 'Ich heiße Maxim.');
   c('POST', '/api/onboarding', { displayName: 'Ingrid', targetLevel: 'B1', goal: 'Reisen', profession: '', interests: [], dailyGoalMinutes: 10 });
   const lesson = JSON.stringify(c('GET', '/api/lessons/a0-01').examples);
-  assert.ok(lesson.includes('Jeg heter Ingrid'));
-  assert.ok(!lesson.includes('Maxim'));
+  assert.ok(lesson.includes('Jeg heter Silje'));
+  assert.equal(source(), 'Ich heiße Ingrid.');
   const hei = c('GET', '/api/vocabulary?scope=all&q=hei').items.find((i: { id: string }) => i.id === 'v.hei.interj');
-  assert.equal(hei.examples[0].no, 'Hei! Jeg heter Ingrid.');
+  assert.equal(hei.examples[0].no, 'Hei! Jeg heter Silje.');
 });
 
 test('HTML version: competence check after a few days, passed → „gefestigt“ (DID-05)', () => {

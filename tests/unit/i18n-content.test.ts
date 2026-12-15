@@ -58,8 +58,8 @@ test('Norwegian or German in „…“ is recognised', () => {
 test('Display name spelled differently than in the profile (the server turns „laura“ into „Laura“) – the sentence is translated anyway', () => {
   setContentName('laura');
   setLangValue('en');
-  assert.equal(localizeContent('Hallo! Ich heiße Laura.'), 'Hello! My name is Laura.');
-  assert.equal(localizeContent('Hallo! Ich heiße Anna-Lena Berg.'), 'Hello! My name is Anna-Lena Berg.');
+  assert.equal(localizeContent('Ich heiße Laura.'), 'My name is Laura.');
+  assert.equal(localizeContent('Ich heiße Anna-Lena Berg.'), 'My name is Anna-Lena Berg.');
   // nothing else is changed
   assert.equal(localizeContent('Hallo! Ich heiße Laura und mag Kaffee.'), 'Hallo! Ich heiße Laura und mag Kaffee.');
   setLangValue('de');
