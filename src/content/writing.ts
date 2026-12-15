@@ -85,7 +85,7 @@ export const WRITING_MODELS: WritingModel[] = [
     level: 'B1',
     tasks: ['Schreibe deinem Vermieter: Das Warmwasser funktioniert nicht. Bitte um einen Reparaturtermin.'],
     model: 'Hei Ola, jeg skriver fordi det ikke er varmt vann i leiligheten min (Storgata 12, 2. etasje). Problemet begynte i går kveld, og det har ikke kommet varmt vann siden. Kan du sende en rørlegger så snart som mulig? Jeg er hjemme etter klokka fire alle hverdager. Takk på forhånd! Vennlig hilsen Anna Schmidt',
-    modelDe: 'Hallo Ola, ich schreibe, weil es in meiner Wohnung (Storgata 12, 2. Stock) kein warmes Wasser gibt. Das Problem hat gestern Abend angefangen, und seitdem kommt kein warmes Wasser mehr. Kannst du so bald wie möglich einen Installateur schicken? Ich bin an allen Werktagen ab vier Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt',
+    modelDe: 'Hallo Ola, ich schreibe, weil es in meiner Wohnung (Storgata 12, 1. Stock) kein warmes Wasser gibt. Das Problem hat gestern Abend angefangen, und seitdem kommt kein warmes Wasser mehr. Kannst du so bald wie möglich einen Installateur schicken? Ich bin an allen Werktagen ab vier Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt',
     checklist: ['Was kaputt ist und seit wann', 'Adresse bzw. Wohnung nennen', 'Bitte um Reparatur mit Zeitvorschlag', 'Nebensatz mit „fordi“: „ikke“ vor dem Verb („fordi det ikke er …“)', 'Höflicher Dank und Gruß'],
     phrases: [['Jeg skriver fordi …', 'Ich schreibe, weil …'], ['… fungerer ikke.', '… funktioniert nicht.'], ['så snart som mulig', 'so bald wie möglich'], ['Takk på forhånd!', 'Danke im Voraus!']],
   },
@@ -104,7 +104,7 @@ export const WRITING_MODELS: WritingModel[] = [
     tasks: ['Beschreibe Vor- und Nachteile von Homeoffice und begründe deine Meinung.'],
     model: 'Mange jobber hjemmefra i dag, og det har både fordeler og ulemper. En stor fordel er at man sparer tid fordi man ikke trenger å reise til kontoret. Dessuten kan man ofte jobbe mer konsentrert. På den andre siden kan det bli ensomt å sitte alene hele dagen, og det er vanskeligere å skille mellom jobb og fritid. Etter min mening er en blanding best: to eller tre dager hjemme og resten på kontoret. Da får man både ro og kontakt med kollegaene.',
     modelDe: 'Viele arbeiten heute von zu Hause aus, und das hat sowohl Vor- als auch Nachteile. Ein großer Vorteil ist, dass man Zeit spart, weil man nicht ins Büro fahren muss. Außerdem kann man oft konzentrierter arbeiten. Andererseits kann es einsam werden, den ganzen Tag allein zu sitzen, und es ist schwieriger, Arbeit und Freizeit zu trennen. Meiner Meinung nach ist eine Mischung am besten: zwei oder drei Tage zu Hause und den Rest im Büro. Dann hat man sowohl Ruhe als auch Kontakt zu den Kollegen.',
-    checklist: ['Einleitung zum Thema', 'Mindestens zwei Vorteile und zwei Nachteile', 'Verbindungswörter: dessuten, på den andre siden, derfor', 'Eigene Meinung mit Begründung („Etter min mening …, fordi …“)', 'Schlusssatz'],
+    checklist: ['Einleitung zum Thema', 'Mindestens zwei Vorteile und zwei Nachteile', 'Verbindungswörter: dessuten, på den andre siden, derfor', 'Eigene Meinung mit Begründung („Etter min mening … fordi …“)', 'Schlusssatz'],
     phrases: [['En fordel er at …', 'Ein Vorteil ist, dass …'], ['En ulempe er at …', 'Ein Nachteil ist, dass …'], ['På den andre siden …', 'Andererseits …'], ['Etter min mening …', 'Meiner Meinung nach …']],
   },
   {

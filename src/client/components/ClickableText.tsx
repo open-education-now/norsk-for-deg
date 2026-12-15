@@ -2,7 +2,7 @@
  * Clickable words (L-01): clicking a word shows base form, meaning and forms from the
  * dictionary, optionally an AI explanation in context, and adds the word to the vocabulary.
  */
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { LuBookPlus, LuCheck, LuSparkles, LuX } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, get, post } from '../lib/api.ts';
@@ -166,10 +166,19 @@ export function ClickableText({ text, className }: { text: string; className?: s
     offset += t.text.length;
     return { ...t, offset: o };
   });
+  // 0.30.1: punctuation stays with its word – a comma no longer slips to the start of the next line
+  const pieces = tokens.flatMap((t) => (t.word ? [t] : (t.text.match(/\s+|\S+/g) ?? []).map((text) => ({ ...t, text }))));
+  const groups: (typeof pieces)[] = [];
+  for (const p of pieces) {
+    const last = groups.at(-1);
+    if (last && !/^\s/.test(p.text) && !/^\s/.test(last[0]!.text)) last.push(p);
+    else groups.push([p]);
+  }
   return (
     <div>
       <p lang="nb" className={cx('leading-loose', className)}>
-        {tokens.map((t, i) =>
+        {groups.map((g, gi) => {
+          const inner = g.map((t, i) =>
           t.word ? (
             <button
               key={i}
@@ -185,7 +194,9 @@ export function ClickableText({ text, className }: { text: string; className?: s
               {t.text}
             </span>
           ),
-        )}
+          );
+          return g.length > 1 ? <span key={gi} className="whitespace-nowrap">{inner}</span> : <Fragment key={gi}>{inner}</Fragment>;
+        })}
       </p>
       {sel ? <WordPanel word={sel.word} sentence={sentenceAt(text, sel.offset)} onClose={() => setSel(null)} /> : null}
     </div>

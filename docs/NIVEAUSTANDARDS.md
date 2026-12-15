@@ -47,7 +47,7 @@ complexity. The ranges follow typical exam and textbook texts of each level and 
 
 ## What this honestly means
 
-- **Vocabulary:** with around 840 words across all 38 lessons the app covers a core vocabulary. According to Milton
+- **Vocabulary:** with around 1,030 words across all 46 lessons the app covers a core vocabulary. According to Milton
   that is enough for A1; higher levels need a multiple of it – which requires own reading, listening, own words in the
   dictionary and **more lessons per level** (open point in the backlog).
 - **Study time:** together with reviews, the lessons make up only part of the study hours Cambridge gives per level.

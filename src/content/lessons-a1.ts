@@ -58,8 +58,8 @@ export const lessonA1_01 = {
   ],
   reading: {
     title: 'Hei, jeg heter Magnus',
-    text: 'Hei! Jeg heter Magnus, og jeg er trettito år. Jeg kommer fra Tyskland, men nå bor jeg i Bergen. Jeg jobber som ingeniør. Jeg snakker tysk og engelsk, og jeg lærer norsk. Norsk er ikke så vanskelig! Kona mi heter Mira. Hun er sykepleier og jobber på et sykehus. Hun kommer fra Polen og snakker polsk, tysk og litt norsk. Vi har ingen barn. På mandag og onsdag går vi på norskkurs. Læreren vår heter Kari.',
-    translation: 'Hallo! Ich heiße Magnus und bin zweiunddreißig Jahre alt. Ich komme aus Deutschland, aber jetzt wohne ich in Bergen. Ich arbeite als Ingenieur. Ich spreche Deutsch und Englisch, und ich lerne Norwegisch. Norwegisch ist nicht so schwer! Meine Frau heißt Mira. Sie ist Krankenpflegerin und arbeitet in einem Krankenhaus. Sie kommt aus Polen und spricht Polnisch, Deutsch und ein bisschen Norwegisch. Wir haben keine Kinder. Am Montag und Mittwoch gehen wir zum Norwegischkurs. Unsere Lehrerin heißt Kari.',
+    text: 'Hei! Jeg heter Magnus, og jeg er trettito år. Jeg kommer fra Tyskland, men nå bor jeg i Bergen. Jeg jobber som ingeniør. Jeg snakker tysk og engelsk, og jeg lærer norsk. Norsk er ikke så vanskelig! Kona mi heter Mira. Hun er sykepleier og jobber på et sykehus. Hun kommer fra Polen og snakker polsk, tysk og litt norsk. Vi har ingen barn. På mandager og onsdager går vi på norskkurs. Læreren vår heter Kari.',
+    translation: 'Hallo! Ich heiße Magnus und bin zweiunddreißig Jahre alt. Ich komme aus Deutschland, aber jetzt wohne ich in Bergen. Ich arbeite als Ingenieur. Ich spreche Deutsch und Englisch, und ich lerne Norwegisch. Norwegisch ist nicht so schwer! Meine Frau heißt Mira. Sie ist Krankenpflegerin und arbeitet in einem Krankenhaus. Sie kommt aus Polen und spricht Polnisch, Deutsch und ein bisschen Norwegisch. Wir haben keine Kinder. Montags und mittwochs gehen wir zum Norwegischkurs. Unsere Lehrerin heißt Kari.',
   },
   vocabularyIds: vocabA1_01.map((v) => v.id),
   grammarTopicIds: ['g-preposisjoner'],
@@ -244,7 +244,7 @@ export const lessonA1_03 = {
   ],
   reading: {
     title: 'Leiligheten min',
-    text: 'Jeg bor i en liten leilighet i byen. Leiligheten har to rom og et lite kjøkken. I stua står en sofa, et bord og to stoler. Soverommet er lite, men senga er stor og ny. Vinduet er stort, og jeg ser gata og mange biler. Døra er gammel. Jeg har mange bøker. Bøkene står på gulvet, fordi jeg ikke har en bokhylle. Kanskje kjøper jeg en på lørdag.',
+    text: 'Jeg bor i en liten leilighet i byen. Leiligheten har to rom og et lite kjøkken. I stua står det en sofa, et bord og to stoler. Soverommet er lite, men senga er stor og ny. Vinduet er stort, og jeg ser gata og mange biler. Døra er gammel. Jeg har mange bøker. Bøkene står på gulvet fordi jeg ikke har bokhylle. Kanskje kjøper jeg en på lørdag.',
     translation: 'Ich wohne in einer kleinen Wohnung in der Stadt. Die Wohnung hat zwei Zimmer und eine kleine Küche. Im Wohnzimmer stehen ein Sofa, ein Tisch und zwei Stühle. Das Schlafzimmer ist klein, aber das Bett ist groß und neu. Das Fenster ist groß, und ich sehe die Straße und viele Autos. Die Tür ist alt. Ich habe viele Bücher. Die Bücher stehen auf dem Boden, weil ich kein Bücherregal habe. Vielleicht kaufe ich am Samstag eins.',
   },
   vocabularyIds: vocabA1_03.map((v) => v.id),
@@ -328,8 +328,8 @@ export const lessonA1_04 = {
   ],
   reading: {
     title: 'Uka til Mehmet',
-    text: 'Mehmet jobber på et hotell i Oslo. På mandag, tirsdag og onsdag jobber han fra klokka sju til tre. På torsdag begynner han klokka to og jobber til halv elleve om kvelden. Fredag er fridagen hans. Da trener han og handler mat. I helgen jobber han igjen, men bare fire timer. På søndag kveld ringer han til familien i Tyrkia. Han snakker lenge med mora si.',
-    translation: 'Mehmet arbeitet in einem Hotel in Oslo. Am Montag, Dienstag und Mittwoch arbeitet er von sieben bis drei Uhr. Am Donnerstag fängt er um zwei an und arbeitet bis halb elf am Abend. Freitag ist sein freier Tag. Dann trainiert er und kauft Lebensmittel ein. Am Wochenende arbeitet er wieder, aber nur vier Stunden. Am Sonntagabend ruft er seine Familie in der Türkei an. Er spricht lange mit seiner Mutter.',
+    text: 'Mehmet jobber på et hotell i Oslo. På mandager, tirsdager og onsdager jobber han fra klokka sju til tre. På torsdager begynner han klokka to og jobber til halv elleve om kvelden. Fredag er fridagen hans. Da trener han og handler mat. I helgene jobber han også, men bare fire timer. Søndag kveld ringer han til familien i Tyrkia. Han snakker lenge med mora si.',
+    translation: 'Mehmet arbeitet in einem Hotel in Oslo. Montags, dienstags und mittwochs arbeitet er von sieben bis drei Uhr. Donnerstags fängt er um zwei an und arbeitet bis halb elf am Abend. Freitag ist sein freier Tag. Dann trainiert er und kauft Lebensmittel ein. An den Wochenenden arbeitet er auch, aber nur vier Stunden. Am Sonntagabend ruft er seine Familie in der Türkei an. Er spricht lange mit seiner Mutter.',
   },
   vocabularyIds: vocabA1_04.map((v) => v.id),
   grammarTopicIds: [],
@@ -421,8 +421,8 @@ export const lessonA1_05 = {
   ],
   reading: {
     title: 'I butikken',
-    text: 'Lise handler etter jobb. Hun trenger brød, melk, ost og egg. Melka koster tjueto kroner, og brødet koster førtini. Osten er dyr i dag, så hun kjøper en liten ost. Hun vil også ha epler, men eplene er ikke gode. Ved kassa spør kassereren: «Trenger du pose?» «Nei takk, jeg har en.» Lise betaler med kort. Til sammen koster det to hundre og tolv kroner.',
-    translation: 'Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Milch kostet zweiundzwanzig Kronen, und das Brot kostet neunundvierzig. Der Käse ist heute teuer, also kauft sie einen kleinen Käse. Sie möchte auch Äpfel, aber die Äpfel sind nicht gut. An der Kasse fragt die Kassiererin: „Brauchst du eine Tüte?“ „Nein danke, ich habe eine.“ Lise zahlt mit Karte. Insgesamt kostet es zweihundertzwölf Kronen.',
+    text: 'Lise handler etter jobb. Hun trenger brød, melk, ost og egg. Melka koster tjueto kroner, og brødet koster førtini. Osten er dyr i dag, så hun kjøper en liten ost. Hun vil også ha epler, men eplene er ikke gode. Ved kassa spør kassereren: «Trenger du pose?» «Nei takk, jeg har en.» Lise betaler med kort. Til sammen blir det to hundre og tolv kroner.',
+    translation: 'Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Milch kostet zweiundzwanzig Kronen, und das Brot kostet neunundvierzig. Der Käse ist heute teuer, also kauft sie einen kleinen Käse. Sie möchte auch Äpfel, aber die Äpfel sind nicht gut. An der Kasse fragt die Kassiererin: „Brauchst du eine Tüte?“ „Nein danke, ich habe eine.“ Lise zahlt mit Karte. Insgesamt macht das zweihundertzwölf Kronen.',
   },
   vocabularyIds: vocabA1_05.map((v) => v.id),
   grammarTopicIds: ['g-modalverb'],
@@ -445,7 +445,7 @@ export const lessonA1_05 = {
     e5.noun('eple', 'Apfel', [['et eple'], ['eplet'], ['epler'], ['eplene']], { why: 'Auf -e endende Wörter: eple → eplet, epler, eplene.', cat: 'definite_form', skill: 'g.definite' }),
     e5.findError('Jeg vil å kjøpe melk', 2, 'streichen (Jeg vil kjøpe melk)', { why: 'Nach Modalverben (vil, kan, må, skal) **steht der Infinitiv ohne „å“**.', cat: 'modal_verb', skill: 'g.modal' }),
     e5.mc('Lies „I butikken“. Warum kauft Lise einen kleinen Käse?', ['Sie mag keinen Käse.', 'Der Käse ist heute teuer.', 'Der Laden hat nur kleine.', 'Sie hat keine Karte.'], 1, { why: '„Osten er dyr i dag, så hun kjøper en liten ost.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
-    e5.mc('Lies „I butikken“. Wie bezahlt Lise?', ['bar', 'mit Karte', 'mit einer App', 'gar nicht'], 1, { why: '„Lise betaler med kort.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e5.mc('Lies „I butikken“. Wie bezahlt Lise?', ['mit Bargeld', 'mit Karte', 'mit einer App', 'gar nicht'], 1, { why: '„Lise betaler med kort.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.toNo('Ich brauche Butter.', ['Jeg trenger smør.'], { why: 'brauchen = å trenge → trenger; Butter = smør.' }),
     e5.cloze('Hvor mye ___ osten?', [['koster']], { why: '„Hvor mye koster …?“ – Wie viel kostet …?', cat: 'verb_present' }, ['koster', 'betaler', 'kjøper']),
   ],
@@ -505,8 +505,8 @@ export const lessonA1_06 = {
   ],
   reading: {
     title: 'En vanlig dag',
-    text: 'Jeg står opp klokka halv sju. Først drikker jeg kaffe, og så spiser jeg frokost. Klokka åtte går jeg på jobb. Etter jobb trener jeg, og om kvelden leser jeg en bok. Jeg legger meg klokka elleve. I helgen er dagen annerledes. På lørdag sover jeg lenge, til klokka ni. Så dusjer jeg og lager en stor frokost med egg og brød. Om ettermiddagen går jeg en tur med en venn. Om kvelden lager vi middag sammen og ser en film.',
-    translation: 'Ich stehe um halb sieben auf. Zuerst trinke ich Kaffee, und dann frühstücke ich. Um acht gehe ich zur Arbeit. Nach der Arbeit trainiere ich, und abends lese ich ein Buch. Um elf gehe ich ins Bett. Am Wochenende ist der Tag anders. Am Samstag schlafe ich lange, bis neun Uhr. Dann dusche ich und mache ein großes Frühstück mit Eiern und Brot. Am Nachmittag gehe ich mit einem Freund spazieren. Am Abend kochen wir zusammen und sehen einen Film.',
+    text: 'Jeg står opp klokka halv sju. Først drikker jeg kaffe, og så spiser jeg frokost. Klokka åtte går jeg på jobb. Etter jobb trener jeg, og om kvelden leser jeg en bok. Jeg legger meg klokka elleve. I helgene er dagen annerledes. På lørdager sover jeg lenge, til klokka ni. Så dusjer jeg og lager en stor frokost med egg og brød. Om ettermiddagen går jeg en tur med en venn. Om kvelden lager vi middag sammen og ser en film.',
+    translation: 'Ich stehe um halb sieben auf. Zuerst trinke ich Kaffee, und dann frühstücke ich. Um acht gehe ich zur Arbeit. Nach der Arbeit trainiere ich, und abends lese ich ein Buch. Um elf gehe ich ins Bett. An den Wochenenden ist der Tag anders. Samstags schlafe ich lange, bis neun Uhr. Dann dusche ich und mache ein großes Frühstück mit Eiern und Brot. Am Nachmittag gehe ich mit einem Freund spazieren. Am Abend kochen wir zusammen und sehen einen Film.',
   },
   vocabularyIds: vocabA1_06.map((v) => v.id),
   grammarTopicIds: ['g-v2', 'g-verb-presens', 'g-perfektum'],
@@ -519,7 +519,7 @@ export const lessonA1_06 = {
     e6.toNo('Nach dem Frühstück lese ich.', ['Etter frokost leser jeg.', 'Etter frokosten leser jeg.'], { why: '„Etter frokost“ steht vorne → Verb „leser“ an Position 2.', cat: 'word_order_v2', skill: 'g.v2', diff: 3 }),
     e6.mc('Welcher Satz ist richtig?', ['I kveld jeg trener.', 'I kveld trener jeg.', 'Trener i kveld jeg.', 'Jeg i kveld trener.'], 1, { why: 'V2: „I kveld“ (Pos. 1) – „trener“ (Pos. 2) – „jeg“.', area: 'grammar', cat: 'word_order_v2', skill: 'g.v2' }),
     e6.mc('Lies „En vanlig dag“. Was macht die Person nach der Arbeit?', ['Sie liest.', 'Sie trainiert.', 'Sie schläft.', 'Sie frühstückt.'], 1, { why: '„Etter jobb trener jeg“ – nach der Arbeit trainiere ich.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
-    e6.mc('Lies „En vanlig dag“. Was macht die Person am Samstagmorgen?', ['Sie trainiert.', 'Sie schläft lange.', 'Sie geht zur Arbeit.', 'Sie liest ein Buch.'], 1, { why: '„På lørdag sover jeg lenge, til klokka ni.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e6.mc('Lies „En vanlig dag“. Was macht die Person am Samstagmorgen?', ['Sie trainiert.', 'Sie schläft lange.', 'Sie geht zur Arbeit.', 'Sie liest ein Buch.'], 1, { why: '„På lørdager sover jeg lenge, til klokka ni.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e6.pairs(
       [
         ['å dusje', 'duschen'],

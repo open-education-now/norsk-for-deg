@@ -200,8 +200,8 @@ export const GRAMMAR_MORE: Record<string, GrammarMore> = {
         'The adjective agrees with the noun: **-t** with et words, **-e** in the plural and in the definite form. This also applies after „er“: „Huset er stort.“ – „Husene er store.“',
       ),
       tr(
-        'Ausnahmen: Adjektive auf -ig und -sk bekommen kein -t („et viktig møte“, „et norsk ord“). Einige ändern sich nie („moderne“, „bra“). „liten“ ist unregelmäßig: en liten bil, ei lita jente, et lite hus, små biler.',
-        'Exceptions: adjectives ending in -ig and -sk get no -t („et viktig møte“, „et norsk ord“). Some never change („moderne“, „bra“). „liten“ is irregular: en liten bil, ei lita jente, et lite hus, små biler.',
+        'Ausnahmen: Adjektive auf -ig und die meisten auf -sk bekommen kein -t („et viktig møte“, „et norsk ord“). Einige ändern sich nie („moderne“, „bra“). „liten“ ist unregelmäßig: en liten bil, ei lita jente, et lite hus, små biler.',
+        'Exceptions: adjectives ending in -ig and most in -sk get no -t („et viktig møte“, „et norsk ord“). Some never change („moderne“, „bra“). „liten“ is irregular: en liten bil, ei lita jente, et lite hus, små biler.',
       ),
     ],
     examples: [

@@ -86,15 +86,15 @@ export const NORSKPROVE: ExamSet[] = [
         questions: [
           q('np-a2-l2-1', 'Hva vil Lise?', ['Låne penger av Karin.', 'Gå på kino med Karin.', 'Lage pizza hjemme.', 'Selge en billett.'], 1),
           q('np-a2-l2-2', 'Når foreslår Lise at de spiser?', ['Klokka 18.', 'Klokka 19.30.', 'På torsdag.', 'Etter filmen.'], 0),
-          q('np-a2-l2-3', 'Hva må Karin gjøre før torsdag?', ['Kjøpe billett selv.', 'Ringe kinoen.', 'Svare Lise.', 'Bestille bord.'], 2),
+          q('np-a2-l2-3', 'Hva må Karin gjøre innen torsdag?', ['Kjøpe billett selv.', 'Ringe kinoen.', 'Svare Lise.', 'Bestille bord.'], 2),
         ],
       },
       {
         id: 'np-a2-l3',
         title: 'Åpningstider på biblioteket',
-        text: 'Biblioteket i Storgata er åpent mandag til fredag fra klokka 10 til 19, og på lørdag fra 10 til 15. På søndag er det stengt. I sommerferien, fra 1. juli til 10. august, stenger vi klokka 16 alle hverdager.\nDu kan låne bøker, filmer og spill gratis med lånekort. Lånekort får du i skranken. Husk å ta med legitimasjon.',
+        text: 'Biblioteket i Storgata er åpent mandag til fredag fra klokka 10 til 19, og på lørdager fra 10 til 15. På søndager er det stengt. I sommerferien, fra 1. juli til 10. august, stenger vi klokka 16 alle hverdager.\nDu kan låne bøker, filmer og spill gratis med lånekort. Lånekort får du i skranken. Husk å ta med legitimasjon.',
         questions: [
-          q('np-a2-l3-1', 'Når er biblioteket stengt?', ['På lørdag.', 'På søndag.', 'På mandag.', 'Hver kveld etter 15.'], 1),
+          q('np-a2-l3-1', 'Når er biblioteket stengt?', ['På lørdager.', 'På søndager.', 'På mandager.', 'Hver kveld etter klokka 15.'], 1),
           q('np-a2-l3-2', 'Hva skjer i sommerferien?', ['Biblioteket er stengt hele tiden.', 'Biblioteket åpner klokka 16.', 'Biblioteket stenger tidligere.', 'Det koster penger å låne.'], 2),
           q('np-a2-l3-3', 'Hva trenger du for å få lånekort?', ['Legitimasjon.', 'Penger.', 'En bok.', 'Et brev fra jobben.'], 0),
         ],
@@ -160,7 +160,7 @@ export const NORSKPROVE: ExamSet[] = [
       },
       {
         id: 'np-a2-s2',
-        task: 'Du har nettopp flyttet til en ny by. Skriv en e-post til en venn. Fortell om leiligheten din, om byen og hva du gjør i fritiden.',
+        task: 'Du har nettopp flyttet til en ny by. Skriv en e-post til en venn. Fortell om leiligheten din og byen, og om hva du gjør i fritiden.',
         hint: 'E-Mail an einen Freund: Wohnung, Stadt, Freizeit.',
         minWords: 60,
         maxWords: 100,
@@ -203,7 +203,7 @@ export const NORSKPROVE: ExamSet[] = [
       {
         id: 'np-b1-l2',
         title: 'Stillingsannonse',
-        text: 'Kafé Fjordlys søker servitør i 60 prosent stilling fra august.\nVi er en travel kafé midt i sentrum med mange turister om sommeren. Arbeidstiden er hovedsakelig ettermiddag og kveld, og annenhver helg.\nVi ønsker oss en person som er serviceinnstilt, liker å jobbe i team og snakker godt norsk og engelsk. Erfaring fra restaurant er en fordel, men ikke et krav – vi gir opplæring.\nSøknad med CV sendes innen 15. juni til daglig leder Marit Hansen.',
+        text: 'Kafé Fjordlys søker servitør i 60 prosents stilling fra august.\nVi er en travel kafé midt i sentrum med mange turister om sommeren. Arbeidstiden er hovedsakelig ettermiddag og kveld, og annenhver helg.\nVi ønsker oss en person som er serviceinnstilt, liker å jobbe i team og snakker godt norsk og engelsk. Erfaring fra restaurant er en fordel, men ikke et krav – vi gir opplæring.\nSøknad med CV sendes innen 15. juni til daglig leder Marit Hansen.',
         questions: [
           q('np-b1-l2-1', 'Hva slags stilling er det?', ['En fast heltidsstilling.', 'En deltidsstilling.', 'En sommerjobb i juni.', 'En lederstilling.'], 1),
           q('np-b1-l2-2', 'Hva er riktig om erfaring?', ['Man må ha jobbet i restaurant før.', 'Erfaring er ønsket, men ikke nødvendig.', 'Man må ha utdanning som kokk.', 'Erfaring er ikke viktig i det hele tatt.'], 1),
@@ -278,7 +278,7 @@ export const NORSKPROVE: ExamSet[] = [
         minWords: 100,
         maxWords: 150,
         checklist: ['Formelle Anrede und Gruß („Hei“ oder „Til …“, „Med vennlig hilsen“)', 'Bestellung genau beschreiben (Datum, Ware)', 'Beide Probleme nennen', 'Klarer Wunsch an das Geschäft', 'Nebensätze mit „fordi“, „selv om“ oder „da“', 'Verb an zweiter Stelle, auch nach Zeitangaben'],
-        model: 'Til kundeservice\nJeg bestilte en grå sofa (varenummer 4471) i nettbutikken deres 3. mai. Dere lovet levering innen ti dager, men sofaen kom først 31. mai. Jeg måtte ta fri fra jobben to ganger fordi leveringen ble utsatt.\nDa jeg pakket ut sofaen, så jeg at den har en stor flekk på det ene setet. Jeg er veldig skuffet, siden sofaen var en gave til meg selv etter flyttingen.\nJeg ønsker at dere bytter sofaen så snart som mulig, eller at jeg får et prisavslag på 30 prosent. Jeg legger ved bilder av flekken.\nMed vennlig hilsen\nNadia Rahimi',
+        model: 'Til kundeservice\nJeg bestilte en grå sofa (varenummer 4471) i nettbutikken deres 3. mai. Dere lovet levering innen ti dager, men sofaen kom først 31. mai. Jeg måtte ta fri fra jobben to ganger fordi leveringen ble utsatt.\nDa jeg pakket ut sofaen, så jeg at den har en stor flekk på det ene setet. Jeg er veldig skuffet siden sofaen var en gave til meg selv etter flyttingen.\nJeg ønsker at dere bytter sofaen så snart som mulig, eller at jeg får et prisavslag på 30 prosent. Jeg legger ved bilder av flekken.\nMed vennlig hilsen\nNadia Rahimi',
       },
       {
         id: 'np-b1-s2',
@@ -325,7 +325,7 @@ export const NORSKPROVE: ExamSet[] = [
       {
         id: 'np-b2-l2',
         title: 'Dugnad – en norsk tradisjon under press',
-        text: 'Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig del av norsk kultur. I borettslag rakes løv og males benker, og i idrettslag selger foreldre vafler og kjører barn til kamper. Likevel melder mange foreninger om at det blir stadig vanskeligere å få folk til å stille opp.\nEn forklaring kan være at hverdagen har blitt mer travel, med lange arbeidsdager og mange aktiviteter. En annen er at flere velger å betale seg ut av dugnaden, for eksempel ved å kjøpe seg fri fra loddsalg. Noen foreninger har derfor begynt å gjøre dugnaden kortere og mer sosial, med mat og musikk, i håp om at flere vil delta.',
+        text: 'Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig del av norsk kultur. I borettslag rakes det løv og males benker, og i idrettslag selger foreldre vafler og kjører barn til kamper. Likevel melder mange foreninger om at det blir stadig vanskeligere å få folk til å stille opp.\nEn forklaring kan være at hverdagen har blitt mer travel, med lange arbeidsdager og mange aktiviteter. En annen er at flere velger å betale seg ut av dugnaden, for eksempel ved å kjøpe seg fri fra loddsalg. Noen foreninger har derfor begynt å gjøre dugnaden kortere og mer sosial, med mat og musikk, i håp om at flere vil delta.',
         questions: [
           q('np-b2-l2-1', 'Hva er dugnad?', ['Betalt arbeid i helgene.', 'Frivillig arbeid uten lønn for fellesskapet.', 'En type idrett.', 'Et møte i borettslaget.'], 1),
           q('np-b2-l2-2', 'Hvilken forklaring gir teksten på at færre deltar?', ['Folk har fått mer fritid.', 'Hverdagen er blitt mer travel.', 'Dugnad er blitt forbudt.', 'Foreningene betaler for lite.'], 1),
@@ -335,7 +335,7 @@ export const NORSKPROVE: ExamSet[] = [
       {
         id: 'np-b2-l3',
         title: 'Brev til redaktøren: Bilfritt sentrum',
-        text: 'Byrådet foreslår å stenge hele sentrum for privatbiler fra neste år. Som butikkeier i Kirkegata er jeg bekymret. Mange av kundene mine er eldre og kommer fra bygdene rundt byen, der kollektivtilbudet er dårlig. Hvis de ikke kan parkere i nærheten, frykter jeg at de heller handler på kjøpesenteret utenfor byen.\nJeg er ikke imot et grønnere sentrum. Men før man stenger, må det komme flere bussavganger og gode parkeringsplasser ved bygrensen. Ellers risikerer vi et sentrum som er bilfritt, men også folketomt.\nTor Eriksen, Lillehammer',
+        text: 'Kommunen foreslår å stenge hele sentrum for privatbiler fra neste år. Som butikkeier i Kirkegata er jeg bekymret. Mange av kundene mine er eldre og kommer fra bygdene rundt byen, der kollektivtilbudet er dårlig. Hvis de ikke kan parkere i nærheten, frykter jeg at de heller handler på kjøpesenteret utenfor byen.\nJeg er ikke imot et grønnere sentrum. Men før man stenger, må det komme flere bussavganger og gode parkeringsplasser ved bygrensen. Ellers risikerer vi et sentrum som er bilfritt, men også folketomt.\nTor Eriksen, Lillehammer',
         questions: [
           q('np-b2-l3-1', 'Hva er Tors holdning til forslaget?', ['Han støtter det uten forbehold.', 'Han er helt imot et grønnere sentrum.', 'Han er bekymret og vil ha tiltak først.', 'Han bryr seg ikke.'], 2),
           q('np-b2-l3-2', 'Hva frykter Tor?', ['At kundene handler andre steder.', 'At det blir for mange syklister.', 'At butikken hans må flytte til bygda.', 'At bussene blir for dyre.'], 0),
@@ -352,7 +352,7 @@ export const NORSKPROVE: ExamSet[] = [
           { speaker: 'Hilde', no: 'Mange voksne innvandrere sier at det er vanskelig å lære norsk. Hvorfor er det slik?' },
           { speaker: 'Martin', no: 'Det handler ikke bare om språket. Mange har lite tid, de jobber mye, og de har få muligheter til å snakke norsk i hverdagen.' },
           { speaker: 'Hilde', no: 'Hva kan arbeidsgivere gjøre?' },
-          { speaker: 'Martin', no: 'De kan for eksempel la ansatte bruke en time i uka av arbeidstiden på språkopplæring. Våre undersøkelser viser at det lønner seg, fordi misforståelser og feil blir færre.' },
+          { speaker: 'Martin', no: 'De kan for eksempel la ansatte bruke en time i uka av arbeidstiden på språkopplæring. Våre undersøkelser viser at det lønner seg fordi misforståelser og feil blir færre.' },
           { speaker: 'Hilde', no: 'Og hva med nordmenn flest?' },
           { speaker: 'Martin', no: 'Vi bytter ofte til engelsk for raskt. Det er godt ment, men det tar fra folk muligheten til å øve.' },
         ],
@@ -398,7 +398,7 @@ export const NORSKPROVE: ExamSet[] = [
         minWords: 200,
         maxWords: 280,
         checklist: ['Überschrift', 'Klare Position in der Einleitung', 'Drei Argumente mit Beispielen', 'Ein Gegenargument aufgreifen und entkräften', 'Bindewörter wie „dessuten“, „likevel“, „derfor“', 'Appell oder Forderung zum Schluss'],
-        model: 'Behold skolen i bygda vår!\nKommunen foreslår å legge ned Nordby skole og flytte elevene til Sørvik. Jeg mener dette er en dårlig løsning, både for barna og for bygda.\nFor det første vil mange barn få over en time på bussen hver dag. Det er tid de heller burde bruke på lek, lekser og søvn. Dessuten blir det vanskeligere for barna å treffe venner etter skolen når de bor langt fra hverandre.\nFor det andre er skolen mer enn et sted for undervisning. Skolens gymsal brukes av idrettslaget, og foreldremøtene er ofte det eneste stedet der naboer møtes. Uten skolen mister bygda et viktig samlingspunkt.\nKommunen argumenterer med at en større skole gir et bedre faglig tilbud. Men undersøkelser viser at elevene på små skoler klarer seg minst like godt, fordi lærerne kjenner hver enkelt elev.\nDerfor ber jeg politikerne om å tenke langsiktig. Hvis skolen forsvinner, flytter småbarnsfamiliene også. Behold skolen – og behold livet i bygda!\nLinn Berg, Nordby',
+        model: 'Behold skolen i bygda vår!\nKommunen foreslår å legge ned Nordby skole og flytte elevene til Sørvik. Jeg mener dette er en dårlig løsning, både for barna og for bygda.\nFor det første vil mange barn få over en time på bussen hver dag. Det er tid de heller burde bruke på lek, lekser og søvn. Dessuten blir det vanskeligere for barna å treffe venner etter skolen når de bor langt fra hverandre.\nFor det andre er skolen mer enn et sted for undervisning. Skolens gymsal brukes av idrettslaget, og foreldremøtene er ofte det eneste stedet der naboer møtes. Uten skolen mister bygda et viktig samlingspunkt.\nKommunen argumenterer med at en større skole gir et bedre faglig tilbud. Men undersøkelser viser at elevene på små skoler klarer seg minst like godt fordi lærerne kjenner hver enkelt elev.\nDerfor ber jeg politikerne om å tenke langsiktig. Hvis skolen forsvinner, flytter småbarnsfamiliene også. Behold skolen – og behold livet i bygda!\nLinn Berg, Nordby',
       },
       {
         id: 'np-b2-s2',
@@ -415,7 +415,7 @@ export const NORSKPROVE: ExamSet[] = [
         id: 'np-b2-m1',
         task: 'Mange mener at hjemmekontor er framtiden. Diskuter fordeler og ulemper, og si hva du selv foretrekker.',
         hint: 'Abwägen: Vor- und Nachteile, eigene Haltung, Beispiele – etwa zwei Minuten.',
-        phrases: ['Det er flere sider ved denne saken.', 'På den ene siden … på den andre siden …', 'Det avhenger av …', 'Personlig foretrekker jeg …, fordi …'],
+        phrases: ['Det er flere sider ved denne saken.', 'På den ene siden … på den andre siden …', 'Det avhenger av …', 'Personlig foretrekker jeg … fordi …'],
         seconds: 120,
       },
       {

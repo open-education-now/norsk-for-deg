@@ -257,7 +257,7 @@ for (const st of STORIES) {
 
 // 0.27.0: basic dictionary (words without a lesson)
 md.push('## Grundwortschatz (Wörter ohne Lektion)', '', '- [ ] Bedeutungen und Formen geprüft', '');
-for (const v of c.vocabulary.filter((x) => x.id.startsWith('v.lex.'))) {
+for (const v of c.vocabulary.filter((x) => x.id.startsWith('v.lex.') && !x.lessonId)) {
   md.push(`- ${esc(v.lemma)} (${v.pos}${v.gender ? `, ${v.gender}` : ''}) – ${esc(v.meaningDe)}${v.forms.length ? ` · ${esc(v.forms.join(', '))}` : ''}`);
   csv.push(['Grundwortschatz', v.level, v.id, v.lemma, v.meaningDe, v.forms.join(' | ')]);
 }

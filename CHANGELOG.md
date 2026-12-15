@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.30.1 – 2026-12-15
+
+Language review of all content (goal of the owner: native-speaker level). Method, scope and limits: `docs/LANGUAGE-REVIEW.md`.
+
+- **Everything read once completely:** lessons, grammar, dictionary, listening, speaking, Norskprøve, writing models, dialogues, stories, Advent calendar, culture, translations of the solutions, and the machine-made English texts.
+- **Norwegian corrected** (about 85 places in the first round): missing „det“, „på mandager“, punctuation of direct speech, unidiomatic phrases; wrong grammar statements; `oppsto` added, `grøft` feminine. Reading texts and examples of B1–C1 and of the new lessons read a second time (7 more corrections). All changed texts recorded again.
+- **German corrected:** wrong translations of solution sentences („ei“, „sin“), commas, floors, opening hours.
+- **English corrected:** about 750 entries (some of them only superfluous quotation marks). Explanations no longer compare with German, no German words left, wrong meanings fixed.
+- **Fixed: English interface showed German texts.** Reading translations with several paragraphs, dialogues and grammar tables have an English version that was not found; some answer options had none. About 45 word meanings were still German („ost – Käse“, „egg – Ei“, „han – er“), also as accepted typed answers.
+- Answer options that are also Norwegian words („bar“, „Alle“, „Ja“, „Kunde“) reworded in German, so that the English version can translate them.
+- Reading texts: punctuation stays with its word (a comma could start a line).
+- CONTENT_VERSION 18. New tests: `tests/unit/language-review.test.ts`.
+- Tested: typecheck, lint, 349 unit/integration tests, build, 32 e2e; 2910 of 2910 recordings present and plausible in length; no learning text without English; 102 pages opened with the English interface (all lessons, grammar, listening, overview pages) – no German text left.
+- Not tested: no native speaker was involved; recordings not checked by ear; real phone, real microphone.
+
+## 0.30.0 – 2026-12-15
+
+Goal of the owner: a product for Norwegian that can stand next to Babbel. Comparison and open points: `docs/COMPARISON.md`.
+
+- **Listening and speaking in every lesson:** until now the lessons only had reading and writing. Every lesson now has a listening exercise, a sentence to repeat aloud and (almost always) a dictation, made from its recorded example sentences. They are optional: whoever cannot listen or speak right now skips them and still completes the lesson.
+- **Eight new everyday lessons** (A1: café, hobbies, birthdays & months, places in town; A2: cooking, hotel, phone & internet, buying clothes) with 191 words, reading texts and exercises, German and English. 46 lessons now, A1 12 instead of 8, A2 11 instead of 7.
+- Dictionary words that are now taught in a lesson keep their id, so cards learners made from them stay.
+- Exercise labels „Diktat“ and „Nachsprechen“ instead of „dictation“/„speak“.
+- Importing the phone progress: answers from the same millisecond keep their order (cause of the test that failed now and then).
+- 18 words added to the dictionary, so that every word of the new lessons can be tapped (names excluded).
+- CONTENT_VERSION 17. English of the new texts: local model (gemma3:12b), read through, about 250 entries corrected by hand.
+- Tested: typecheck, lint, 341 unit/integration tests (6 new: sound exercises in every lesson, completing a lesson without sound on the server and in the phone app, kept word ids), build, 32 e2e (new step: listening inside the lesson), new screens looked at in phone size, recordings complete and plausible in length. Not tested: real phone, real microphone; the recordings and the Norwegian of the new lessons were not checked by ear or by a native speaker.
+
 ## 0.29.1 – 2026-12-15
 
 - **Form training, adjectives:** the fields were called „en-Wort“/„et-Wort“, which read as if the adjective itself had a gender. They are now „vor en-Wort (en …)“, „vor et-Wort (et …)“ and „Plural / bestimmt (-e)“ (English too).

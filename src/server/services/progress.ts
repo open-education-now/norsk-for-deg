@@ -2,6 +2,7 @@
  * Learning progress: attempts, mastery, error journal and lesson completion.
  * All writes are transactional and idempotent via request_id (DATA-02).
  */
+import { isOptionalExercise } from '../../content/lesson-audio.ts';
 import { exerciseForLang } from '../../content/english-answers.ts';
 import type { Exercise, GradeResult } from '../../domain/exercise-schema.ts';
 import { grade, isCorrect, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
@@ -102,7 +103,7 @@ function saveMastery(db: Db, userId: string, skillId: string, area: string, m: M
 export function recomputeMastery(db: Db, userId: string, skillId: string, area: string): void {
   const rows = db.all<{ score: number; type: string; graded_by: string; result: string }>(
     `SELECT a.score, e.type, a.graded_by, a.result FROM attempts a JOIN exercises e ON e.id = a.exercise_id
-     WHERE a.user_id = ? AND e.skill_id = ? AND e.area = ? ORDER BY a.created_at, a.id`,
+     WHERE a.user_id = ? AND e.skill_id = ? AND e.area = ? ORDER BY a.created_at, a.rowid`,
     userId, skillId, area,
   );
   let m: MasteryState | null = null;
@@ -241,12 +242,13 @@ export function evaluateLesson(db: Db, userId: string, lessonId: string): Lesson
   const lesson = getLesson(db, lessonId);
   const prev = db.get<{ status: string }>('SELECT status FROM lesson_progress WHERE user_id = ? AND lesson_id = ?', userId, lessonId);
   const latest = latestAttempts(db, userId, lesson.exerciseIds);
-  const missing = lesson.exerciseIds.filter((id) => !latest.has(id));
+  // 0.30.0: sound exercises are optional – not answered, they neither block the completion nor lower the result
+  const missing = lesson.exerciseIds.filter((id) => !latest.has(id) && !isOptionalExercise(id));
   const weak = lesson.exerciseIds.filter((id) => {
     const l = latest.get(id);
     return l && !(l.result === 'correct' || l.result === 'correct_with_typo');
   });
-  const scores = lesson.exerciseIds.map((id) => latest.get(id)?.score ?? 0);
+  const scores = lesson.exerciseIds.filter((id) => latest.has(id) || !isOptionalExercise(id)).map((id) => latest.get(id)?.score ?? 0);
   const accuracy = latest.size === 0 ? null : scores.reduce((a, b) => a + b, 0) / scores.length;
   const passed = missing.length === 0 && accuracy !== null && accuracy >= LESSON_PASS_ACCURACY;
   const alreadyCompleted = prev?.status === 'completed';

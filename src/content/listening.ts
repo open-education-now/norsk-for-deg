@@ -110,7 +110,7 @@ const drafts: Draft[] = [
     questions: [
       ['Was bestellt der Kunde?', ['Tee und Kuchen', 'Kaffee und eine Waffel', 'Kaffee und ein Brötchen', 'nur Kaffee'], 1, '„en kaffe og en vaffel“.'],
       ['Wie viel kostet es?', ['18 Kronen', '80 Kronen', '88 Kronen', '8 Kronen'], 1, '„åtti kroner“ = 80 Kronen.'],
-      ['Wie bezahlt der Kunde?', ['bar', 'mit Karte', 'per App', 'gar nicht'], 1, '„Kan jeg betale med kort?“ – „Selvfølgelig!“'],
+      ['Wie bezahlt der Kunde?', ['mit Bargeld', 'mit Karte', 'per App', 'gar nicht'], 1, '„Kan jeg betale med kort?“ – „Selvfølgelig!“'],
     ],
     dictation: [
       ['Jeg vil gjerne ha en kaffe.', 'Ich hätte gern einen Kaffee.'],
@@ -289,7 +289,7 @@ const drafts: Draft[] = [
       ['Søker', 'Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar.', 'Ich arbeite seit vielen Jahren mit Netzwerken und möchte jetzt mehr Verantwortung.'],
       ['Søker', 'Dessuten har jeg lyst til å bo i Norge med familien min.', 'Außerdem möchte ich mit meiner Familie in Norwegen leben.'],
       ['Intervjuer', 'Hva ser du på som din største styrke?', 'Was siehst du als deine größte Stärke?'],
-      ['Søker', 'Jeg er flink til å forklare tekniske ting enkelt, fordi jeg har lært opp mange lærlinger.', 'Ich kann technische Dinge gut einfach erklären, weil ich viele Auszubildende ausgebildet habe.'],
+      ['Søker', 'Jeg er flink til å forklare tekniske ting enkelt fordi jeg har lært opp mange lærlinger.', 'Ich kann technische Dinge gut einfach erklären, weil ich viele Auszubildende ausgebildet habe.'],
       ['Intervjuer', 'Det høres relevant ut. Vi kommer tilbake til deg innen en uke.', 'Das klingt relevant. Wir melden uns innerhalb einer Woche bei dir.'],
     ],
     questions: [
@@ -326,10 +326,10 @@ const drafts: Draft[] = [
     situation: 'Zwei Freunde unterhalten sich über einen Neuanfang.',
     lines: [
       ['Per', 'Så du har sagt opp jobben og skal flytte nordover?', 'Du hast also gekündigt und ziehst in den Norden?'],
-      ['Maja', 'Ja, men det er ikke bare bare. Jeg har nesten kastet inn håndkleet flere ganger.', 'Ja, aber das ist nicht so einfach. Ich hätte fast mehrmals das Handtuch geworfen.'],
+      ['Maja', 'Ja, men det er ikke bare bare. Jeg holdt på å kaste inn håndkleet flere ganger.', 'Ja, aber das ist nicht so einfach. Ich hätte fast mehrmals das Handtuch geworfen.'],
       ['Per', 'Du har jo alltid hatt is i magen.', 'Du hast ja immer einen kühlen Kopf bewahrt.'],
       ['Maja', 'Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk.', 'Vielleicht. Und mit neuem Job und Nähe zu den Bergen schlage ich zwei Fliegen mit einer Klappe.'],
-      ['Per', 'Det går nok som hånd i hanske!', 'Das läuft bestimmt wie geschmiert!'],
+      ['Per', 'Det går nok på skinner!', 'Das läuft bestimmt wie geschmiert!'],
     ],
     questions: [
       ['Was bedeutet Majas „det er ikke bare bare“?', ['Es ist ganz einfach.', 'Es ist nicht so einfach.', 'Es ist egal.', 'Es ist schon erledigt.'], 1, '„ikke bare bare“ = nicht so einfach.'],

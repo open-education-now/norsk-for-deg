@@ -138,9 +138,12 @@ export function Feedback({ attempt, exerciseType, aiConfigured, onChanged }: { a
           </ul>
         </div>
       ) : null}
-      <p className="whitespace-pre-line text-sm leading-relaxed">
-        <RichText text={fb.explanation} />
-      </p>
+      {/* 0.30.0: listening exercises explain with the sentence itself – not twice if it is already shown above */}
+      {fb.solution && fb.explanation === `„${fb.solution.no}“` ? null : (
+        <p className="whitespace-pre-line text-sm leading-relaxed">
+          <RichText text={fb.explanation} />
+        </p>
+      )}
       {fb.ai ? (
         <div className="rounded-xl border border-sand bg-paper/70 p-3 text-sm dark:bg-night-card">
           <p className="mb-1 flex items-center gap-1.5 font-medium">

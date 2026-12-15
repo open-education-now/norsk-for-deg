@@ -81,6 +81,8 @@ export const TYPE_LABELS: Record<string, string> = translated({
   error_detection: 'Fehler finden',
   conjugation: 'Konjugation',
   noun_inflection: 'Substantivformen',
+  dictation: 'Diktat',
+  speak: 'Nachsprechen',
 });
 
 export const BLOCK_LABELS: Record<string, string> = translated({ review: 'Wiederholung', new: 'Neu', grammar: 'Grammatik', application: 'Anwendung', retry: 'Nochmal', check: 'Kompetenz-Check', mistake: 'Fehler wiederholen' });

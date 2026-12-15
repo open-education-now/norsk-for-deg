@@ -53,7 +53,8 @@ export function learningTexts(): LearningText[] {
     const e = ex as unknown as { id: string; instruction?: string; explanation?: string; objective?: string; hints?: string[]; payload: Record<string, unknown> };
     const name = `Übung ${e.id}${lessonOf.has(e.id) ? ` (${lessonOf.get(e.id)})` : ''}`;
     add(e.instruction, 'Übung', `${name} · Aufgabe`);
-    add(e.explanation, 'Übung', `${name} · Erklärung`);
+    // form training: the list of forms and the rule are separate lines (and translated line by line)
+    for (const part of e.id.startsWith('form.') ? (e.explanation ?? '').split('\n') : [e.explanation]) add(part, 'Übung', `${name} · Erklärung`);
     add(e.objective, 'Übung', `${name} · Lernziel`);
     e.hints?.forEach((h) => add(h, 'Übung', `${name} · Hinweis`));
     const p = e.payload;

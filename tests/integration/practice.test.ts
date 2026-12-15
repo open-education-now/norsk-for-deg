@@ -115,7 +115,7 @@ test('Reading: save own text, read it, AI analysis (mock) is saved, word explana
   assert.equal(t.title, 'Mitt nabolag');
   const ov = (await c.get('/api/reading')).data;
   assert.equal(ov.ownTexts.length, 1);
-  assert.equal(ov.lessonTexts.length, 38); // since 0.7.0 every lesson has a reading text (0.14.0: 38 lessons)
+  assert.equal(ov.lessonTexts.length, 46); // since 0.7.0 every lesson has a reading text (0.30.0: 46 lessons)
 
   mock.queue.push(
     JSON.stringify({

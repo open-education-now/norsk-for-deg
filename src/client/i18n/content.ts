@@ -47,6 +47,9 @@ export function setContentName(name: string | null | undefined): void {
 }
 
 function translateString(s: string): string {
+  // 0.30.1: the whole text first – reading texts and tables are translated as a whole, not line by line
+  const whole = lookup(s.trim());
+  if (whole !== undefined) return whole;
   // Multi-line texts (e.g. listening dialogue „Kari: Hallo! …“ as a whole solution sentence, 0.16.1): line by line, names stay
   if (s.includes('\n')) return s.split('\n').map((line) => translateLine(line)).join('\n');
   return translateOne(s);
@@ -61,9 +64,9 @@ function translateLine(line: string): string {
   return translateOne(line);
 }
 
-function translateOne(s: string): string {
+/** Exact text – also with the display name in place of the placeholder. */
+function lookup(key: string): string | undefined {
   maps();
-  const key = s.trim();
   const direct = ALL[key];
   if (direct !== undefined) return direct;
   // 1) known name of the signed-in person (also lower-case name parts like „Anna lena“)
@@ -77,6 +80,13 @@ function translateOne(s: string): string {
     const m = n.re.exec(key);
     if (m) return n.en.split(PLACEHOLDER).join(m[1]!);
   }
+  return undefined;
+}
+
+function translateOne(s: string): string {
+  const key = s.trim();
+  const found = lookup(key);
+  if (found !== undefined) return found;
   // 3) label + solution („Präsens: spiser“): translate the label, keep the Norwegian part (0.16.1)
   const colon = /^([^:]{2,30}):\s(.+)$/.exec(key);
   if (colon) {
@@ -99,12 +109,23 @@ export function localizeContent<T>(data: T): T {
   return walk(data) as T;
 }
 
+/** Fields that hold the meaning of a word – here „er“ or „alt“ is German, not Norwegian (0.30.1). */
+const MEANING_FIELDS = new Set(['meaningDe', 'meaning', 'de']);
+function isMeaning(o: Record<string, unknown>, key: string): boolean {
+  if (MEANING_FIELDS.has(key)) return true;
+  // flashcards: front (prompt) or back (answer), depending on the direction
+  return 'cardId' in o && ((key === 'prompt' && o.direction === 'de_no') || (key === 'answer' && (o.vocabulary as { meaningDe?: unknown } | undefined)?.meaningDe === o.answer));
+}
+
 function walk(v: unknown): unknown {
   if (typeof v === 'string') return v.length > 1 ? translateString(v) : v;
   if (Array.isArray(v)) return v.map(walk);
   if (v && typeof v === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [k, x] of Object.entries(v)) out[k] = walk(x);
+    for (const [k, x] of Object.entries(v)) {
+      const meaning = typeof x === 'string' && isMeaning(v as Record<string, unknown>, k) ? english().meanings[x.trim()] : undefined;
+      out[k] = meaning ?? walk(x);
+    }
     return out;
   }
   return v;

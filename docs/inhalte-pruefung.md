@@ -2,9 +2,9 @@
 
 *English note: this generated document lists all Norwegian content with the German translations used in the app. It is meant for a native-speaker review by someone who reads German, so it is intentionally written in German.*
 
-Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 16). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
+Automatisch erzeugt mit `npm run content:review` (Inhaltsstand 18). Nicht von Hand bearbeiten – Rückmeldungen bitte in der CSV-Datei (Spalte „Rückmeldung“) oder als Kommentar in einer Kopie.
 
-Umfang: 38 Lektionen, 1849 Wörter, 28 Grammatikthemen, 1542 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
+Umfang: 46 Lektionen, 1982 Wörter, 28 Grammatikthemen, 1911 Übungen, 13 Hörtexte, 9 Sprechsets, 5 Norwegen-Themen.
 
 ## Worauf bitte achten
 
@@ -83,14 +83,17 @@ Silje: Tschüss, Knut! Bis bald!
 **Übungen**
 
 - `a0-01.1` *multiple_choice* – Was sagst du morgens zur Begrüßung? \| God kveld / ✓ God morgen / Ha det / Takk → **God morgen**
-- `a0-01.2` *match_pairs* – hei = hallo; takk = danke; nei = nein; unnskyld = Entschuldigung; ha det = tschüss
+- `a0-01.2` *match_pairs* – hei = hallo, hi; takk = danke; nei = nein; unnskyld = Entschuldigung; ha det = tschüss
 - `a0-01.3` *multiple_choice* – Was bedeutet „Vær så god“? \| Sei vorsichtig / ✓ Bitte sehr (beim Geben) / Guten Tag / Wie geht’s? → **Bitte sehr (beim Geben)**
+- `a0-01.h1` *multiple_choice* – [Hörtext] Ha det bra! Vi ses! – Was bedeutet der Satz, den du hörst? \| Hallo! Ich heiße Silje. / Guten Morgen! / ✓ Mach's gut! Bis bald! → **Mach's gut! Bis bald!**
 - `a0-01.4` *translation* – DE→NO: Ich heiße Maxim. → **Jeg heter Maxim. \|\| Mitt navn er Maxim.**
 - `a0-01.5` *cloze* – Hva ___ du? [Wortliste: heter, hei, ha] → **heter**
 - `a0-01.6` *word_order* – Hva heter du („Wie heißt du?“) → **Hva heter du**
+- `a0-01.s1` *speak* – [Nachsprechen] God morgen! („Guten Morgen!“) → **God morgen!**
 - `a0-01.7` *translation* – NO→DE: Tusen takk! → **Vielen Dank! \|\| Tausend Dank! \|\| Danke vielmals! \|\| Vielen herzlichen Dank! \|\| Herzlichen Dank! \|\| Danke schön! \|\| Vielen lieben Dank!**
 - `a0-01.8` *flashcard* – Mach’s gut! (zum Abschied) → Ha det bra!
 - `a0-01.9` *multiple_choice* – Lies „God morgen!“. Was bekommt Silje? \| Tee / ✓ Kaffee / Wasser / Brot → **Kaffee**
+- `a0-01.d1` *dictation* – [Diktat] Hei! Jeg heter Silje. („Hallo! Ich heiße Silje.“) → **Hei! Jeg heter Silje.**
 - `a0-01.10` *multiple_choice* – Was sagst du abends zur Begrüßung? \| God morgen / ✓ God kveld / Ha det bra / Unnskyld → **God kveld**
 - `a0-01.11` *translation* – DE→NO: Danke! → **Takk!**
 - `a0-01.12` *cloze* – ___ det bra! [Wortliste: Ha, Har, Hei] → **Ha**
@@ -146,12 +149,15 @@ Hallo! Ich bin jetzt zu Hause. Die Küche ist klein, aber schön. Ich habe Beere
 - `a0-02.1` *multiple_choice* – Wie viele Buchstaben hat das norwegische Alphabet? \| 26 / 27 / ✓ 29 / 30 → **29**
 - `a0-02.2` *multiple_choice* – Welcher Buchstabe klingt ähnlich wie das deutsche „ö“? \| æ / ✓ ø / å / y → **ø**
 - `a0-02.3` *multiple_choice* – Wie wird „hv“ in „hva“ ausgesprochen? \| wie „hw“ / ✓ wie „v“ – das h ist stumm / wie „f“ / wie „ch“ → **wie „v“ – das h ist stumm**
+- `a0-02.h1` *multiple_choice* – [Hörtext] Jeg går hjem. – Was bedeutet der Satz, den du hörst? \| ✓ Ich gehe nach Hause. / Was ist das? / ein Jahr → **Ich gehe nach Hause.**
 - `a0-02.4` *match_pairs* – år = Jahr; bær = Beere; skje = Löffel; sjø = See, Meer; kjøkken = Küche
 - `a0-02.5` *cloze* – Jahr: et ___ · Beere: et ___ → **år \| bær**
 - `a0-02.6` *multiple_choice* – Welches Wort spricht man am Anfang mit „sch“ aus? \| ✓ ski / kake / hva / god → **ski**
+- `a0-02.s1` *speak* – [Nachsprechen] Et år („ein Jahr“) → **Et år**
 - `a0-02.7` *translation* – DE→NO: Was? → **Hva?**
 - `a0-02.8` *flashcard* – Wie spricht man „god“ (gut) aus? → Etwa „gu“ – das o klingt wie u, das d ist stumm.
 - `a0-02.9` *multiple_choice* – Lies die Nachricht von Ida. Was hat Ida zu Hause? \| Ski und einen Löffel / ✓ Beeren und Schokolade / Brot und Käse / Kaffee und Milch → **Beeren und Schokolade**
+- `a0-02.d1` *dictation* – [Diktat] Hva er det? („Was ist das?“) → **Hva er det?**
 - `a0-02.10` *match_pairs* – sjokolade = Schokolade; skjorte = Hemd; hjerte = Herz; hvit = weiß; å kjøre = fahren
 - `a0-02.11` *multiple_choice* – Wie klingt „kj“ in „kjøre“? \| wie „k“ / ✓ wie „ch“ in „ich“ / wie „ts“ / wie „j“ → **wie „ch“ in „ich“**
 - `a0-02.12` *multiple_choice* – In welchem Wort ist das h stumm? \| hei / ✓ hjerte / hallo / han → **hjerte**
@@ -171,7 +177,7 @@ Hallo! Ich bin jetzt zu Hause. Die Küche ist klein, aber schön. Ich habe Beere
 
 **Lesetext: Hotell Fjord**
 
-> Velkommen til Hotell Fjord! Du har rom nummer elleve. Frokost er fra sju til ti. Hotellet har tre etasjer og tjue rom. Ring ni for resepsjonen. Ha det bra!
+> Velkommen til Hotell Fjord! Du har rom nummer elleve. Frokosten er fra sju til ti. Hotellet har tre etasjer og tjue rom. Ring ni for resepsjonen. Ha det bra!
 
 <details><summary>Übersetzung</summary>
 
@@ -205,12 +211,15 @@ Willkommen im Hotel Fjord! Du hast Zimmer Nummer elf. Frühstück gibt es von si
 - `a0-03.1` *match_pairs* – tre = 3; fem = 5; åtte = 8; tolv = 12; tjue = 20
 - `a0-03.2` *multiple_choice* – Wie heißt „7“? \| ✓ sju / seks / ni / sjø → **sju**
 - `a0-03.3` *translation* – DE→NO: vier → **fire \|\| 4**
+- `a0-03.h1` *multiple_choice* – [Hörtext] Ett år har tolv måneder. – Was bedeutet der Satz, den du hörst? \| Zimmer Nummer elf. / ✓ Ein Jahr hat zwölf Monate. / Ich bin zwanzig. → **Ein Jahr hat zwölf Monate.**
 - `a0-03.4` *cloze* – en, to, ___, fire, ___, seks → **tre \| fem**
 - `a0-03.5` *translation* – NO→DE: elleve → **elf \|\| 11**
 - `a0-03.6` *multiple_choice* – Was bedeutet „fire“? \| Feuer / ✓ vier / fünf / frei → **vier**
+- `a0-03.s1` *speak* – [Nachsprechen] Jeg er tjue år. („Ich bin zwanzig.“) → **Jeg er tjue år.**
 - `a0-03.7` *cloze* – ti + to = ___ → **tolv / 12**
 - `a0-03.8` *word_order* – Jeg er tjue år („Ich bin zwanzig (Jahre alt).“) → **Jeg er tjue år**
 - `a0-03.9` *multiple_choice* – Lies „Hotell Fjord“. Welche Zimmernummer hast du? \| 7 / 10 / ✓ 11 / 12 → **11**
+- `a0-03.d1` *dictation* – [Diktat] Rom nummer elleve. („Zimmer Nummer elf.“) → **Rom nummer elleve.**
 - `a0-03.10` *multiple_choice* – Wie heißt „15“? \| femti / ✓ femten / fem / fjorten → **femten**
 - `a0-03.11` *translation* – DE→NO: zwanzig → **tjue \|\| 20**
 - `a0-03.12` *cloze* – seksten, sytten, ___, nitten, tjue → **atten / 18**
@@ -264,15 +273,18 @@ Hallo! Ich heiße Sara. Ich komme aus Deutschland, aber ich wohne jetzt in Norwe
 
 **Übungen**
 
-- `a0-04.1` *match_pairs* – jeg = ich; han = er; hun = sie (Singular); vi = wir; de = sie (Plural)
+- `a0-04.1` *match_pairs* – jeg = ich; han = er (Mann); hun = sie (Singular); vi = wir; de = sie (Plural)
 - `a0-04.2` *cloze* – Jeg ___ fra Tyskland. Hun ___ i Oslo. [Wortliste: kommer, bor, heter] → **kommer / er \| bor / er**
 - `a0-04.3` *multiple_choice* – „Vi ___ norsk.“ – Welche Form ist richtig? \| snakke / ✓ snakker / snakkes / snakket → **snakker**
+- `a0-04.h1` *multiple_choice* – [Hörtext] De er i Oslo. – Was bedeutet der Satz, den du hörst? \| Ich komme aus Deutschland. / Sie wohnt in Bergen. / ✓ Sie sind in Oslo. → **Sie sind in Oslo.**
 - `a0-04.4` *translation* – DE→NO: Ich wohne in Deutschland. → **Jeg bor i Tyskland.**
 - `a0-04.5` *translation* – DE→NO: Er spricht Norwegisch. → **Han snakker norsk.**
 - `a0-04.6` *word_order* – Hun kommer fra Norge („Sie kommt aus Norwegen.“) → **Hun kommer fra Norge**
+- `a0-04.s1` *speak* – [Nachsprechen] Jeg kommer fra Tyskland. („Ich komme aus Deutschland.“) → **Jeg kommer fra Tyskland.**
 - `a0-04.7` *error_detection* – Jeg snakker Tysk → **falsch: „Tysk“ → tysk**
 - `a0-04.8` *conjugation* – å være (sein) → **jeg: er; hun: er; vi: er; de: er**
 - `a0-04.9` *multiple_choice* – Lies den Text über Sara. Wo wohnt Sara jetzt? \| In Deutschland / In Oslo / ✓ In Tromsø / In Bergen → **In Tromsø**
+- `a0-04.d1` *dictation* – [Diktat] Vi snakker tysk. („Wir sprechen Deutsch.“) → **Vi snakker tysk.**
 - `a0-04.10` *cloze* – Vi ___ i Norge. De ___ fra Tyskland. [Wortliste: bor, kommer, snakker] → **bor / er \| kommer / er**
 - `a0-04.11` *translation* – DE→NO: Wir sprechen Deutsch und Englisch. → **Vi snakker tysk og engelsk. \|\| Vi snakker engelsk og tysk.**
 - `a0-04.12` *multiple_choice* – „Jeg snakker ___.“ – Wie schreibt man die Sprache „Norwegisch“? \| Norsk / ✓ norsk / Norge / norge → **norsk**
@@ -336,12 +348,15 @@ Per: Danke! Mach’s gut!
 - `a0-05.1` *multiple_choice* – Wie fragst du „Wie geht es dir?“ \| Hva heter du? / ✓ Hvordan har du det? / Hvor bor du? / Hva er klokka? → **Hvordan har du det?**
 - `a0-05.2` *match_pairs* – bra = gut; sliten = müde; glad = froh; syk = krank; også = auch
 - `a0-05.3` *cloze* – Jeg er ___ sliten. [Wortliste: ikke, nei, ingen] → **ikke**
+- `a0-05.h1` *multiple_choice* – [Hörtext] Jeg er litt sliten i dag. – Was bedeutet der Satz, den du hörst? \| ✓ Ich bin heute ein bisschen müde. / Hallo! Wie geht es dir? / Sie ist nicht krank. → **Ich bin heute ein bisschen müde.**
 - `a0-05.4` *translation* – DE→NO: Gut, danke! Und du? → **Bra, takk! Og du? \|\| Fint, takk! Og du?**
 - `a0-05.5` *word_order* – Jeg er ikke syk („Ich bin nicht krank.“) → **Jeg er ikke syk**
 - `a0-05.6` *translation* – NO→DE: Ikke så verst. → **Nicht so schlecht. \|\| Nicht schlecht. \|\| Gar nicht schlecht. \|\| Ganz gut.**
+- `a0-05.s1` *speak* – [Nachsprechen] Hei! Hvordan har du det? („Hallo! Wie geht es dir?“) → **Hei! Hvordan har du det?**
 - `a0-05.7` *flashcard* – Danke für das letzte Mal! (beim Wiedersehen) → Takk for sist!
 - `a0-05.8` *error_detection* – Hvordan er du det → **falsch: „er“ → har**
-- `a0-05.9` *multiple_choice* – Lies den Dialog „Takk for sist!“. Wer ist krank? \| Per / ✓ Astrid / Niemand / Alle → **Astrid**
+- `a0-05.9` *multiple_choice* – Lies den Dialog „Takk for sist!“. Wer ist krank? \| Per / ✓ Astrid / Niemand / Alle drei → **Astrid**
+- `a0-05.d1` *dictation* – [Diktat] Hun er ikke syk. („Sie ist nicht krank.“) → **Hun er ikke syk.**
 - `a0-05.10` *match_pairs* – trøtt = müde, schläfrig; sulten = hungrig; god bedring = gute Besserung; glad = froh; ikke = nicht
 - `a0-05.11` *translation* – DE→NO: Ich bin nicht hungrig. → **Jeg er ikke sulten.**
 - `a0-05.12` *multiple_choice* – Jemand ist krank. Was wünschst du? \| ✓ God bedring! / Takk for sist! / Vær så god! / God kveld! → **God bedring!**
@@ -364,11 +379,11 @@ Per: Danke! Mach’s gut!
 
 **Lesetext: Hei, jeg heter Magnus**
 
-> Hei! Jeg heter Magnus, og jeg er trettito år. Jeg kommer fra Tyskland, men nå bor jeg i Bergen. Jeg jobber som ingeniør. Jeg snakker tysk og engelsk, og jeg lærer norsk. Norsk er ikke så vanskelig! Kona mi heter Mira. Hun er sykepleier og jobber på et sykehus. Hun kommer fra Polen og snakker polsk, tysk og litt norsk. Vi har ingen barn. På mandag og onsdag går vi på norskkurs. Læreren vår heter Kari.
+> Hei! Jeg heter Magnus, og jeg er trettito år. Jeg kommer fra Tyskland, men nå bor jeg i Bergen. Jeg jobber som ingeniør. Jeg snakker tysk og engelsk, og jeg lærer norsk. Norsk er ikke så vanskelig! Kona mi heter Mira. Hun er sykepleier og jobber på et sykehus. Hun kommer fra Polen og snakker polsk, tysk og litt norsk. Vi har ingen barn. På mandager og onsdager går vi på norskkurs. Læreren vår heter Kari.
 
 <details><summary>Übersetzung</summary>
 
-Hallo! Ich heiße Magnus und bin zweiunddreißig Jahre alt. Ich komme aus Deutschland, aber jetzt wohne ich in Bergen. Ich arbeite als Ingenieur. Ich spreche Deutsch und Englisch, und ich lerne Norwegisch. Norwegisch ist nicht so schwer! Meine Frau heißt Mira. Sie ist Krankenpflegerin und arbeitet in einem Krankenhaus. Sie kommt aus Polen und spricht Polnisch, Deutsch und ein bisschen Norwegisch. Wir haben keine Kinder. Am Montag und Mittwoch gehen wir zum Norwegischkurs. Unsere Lehrerin heißt Kari.
+Hallo! Ich heiße Magnus und bin zweiunddreißig Jahre alt. Ich komme aus Deutschland, aber jetzt wohne ich in Bergen. Ich arbeite als Ingenieur. Ich spreche Deutsch und Englisch, und ich lerne Norwegisch. Norwegisch ist nicht so schwer! Meine Frau heißt Mira. Sie ist Krankenpflegerin und arbeitet in einem Krankenhaus. Sie kommt aus Polen und spricht Polnisch, Deutsch und ein bisschen Norwegisch. Wir haben keine Kinder. Montags und mittwochs gehen wir zum Norwegischkurs. Unsere Lehrerin heißt Kari.
 
 </details>
 
@@ -402,12 +417,15 @@ Hallo! Ich heiße Magnus und bin zweiunddreißig Jahre alt. Ich komme aus Deutsc
 - `a1-01.1` *multiple_choice* – Wie sagst du korrekt „Ich bin Lehrer“? \| ✓ Jeg er lærer. / Jeg har lærer. / Jeg lærer er. / Er jeg lærer. → **Jeg er lærer.**
 - `a1-01.2` *translation* – DE→NO: Ich arbeite als Lehrer. → **Jeg jobber som lærer. \|\| Jeg arbeider som lærer.**
 - `a1-01.3` *translation* – DE→NO: Ich lerne ein bisschen Norwegisch. → **Jeg lærer litt norsk.**
+- `a1-01.h1` *multiple_choice* – [Hörtext] Jeg heter Silje og er tretti år. – Was bedeutet der Satz, den du hörst? \| ✓ Ich heiße Silje und bin dreißig. / Ich arbeite als Elektriker. / Sie ist Ingenieurin. → **Ich heiße Silje und bin dreißig.**
 - `a1-01.4` *cloze* – Jeg kommer fra Tyskland, ___ jeg bor i Norge. [Wortliste: men, at, som] → **men**
 - `a1-01.5` *match_pairs* – tretti = 30; førti = 40; femti = 50; åtti = 80; hundre = 100
 - `a1-01.6` *word_order* – Jeg er tretti år gammel („Ich bin dreißig Jahre alt.“) → **Jeg er tretti år gammel**
+- `a1-01.s1` *speak* – [Nachsprechen] Jeg jobber som elektriker. („Ich arbeite als Elektriker.“) → **Jeg jobber som elektriker.**
 - `a1-01.7` *translation* – NO→DE: Jeg forstår ikke. → **Ich verstehe nicht. \|\| Ich verstehe das nicht. \|\| Das verstehe ich nicht. \|\| Ich verstehe es nicht.**
 - `a1-01.8` *multiple_choice* – Lies den Text „Hei, jeg heter Magnus“. Wo wohnt Magnus jetzt? \| In Deutschland / In Oslo / ✓ In Bergen / In Tromsø → **In Bergen**
 - `a1-01.9` *multiple_choice* – Lies den Text „Hei, jeg heter Magnus“. Was ist Mira von Beruf? \| Lehrerin / ✓ Krankenpflegerin / Ingenieurin / Studentin → **Krankenpflegerin**
+- `a1-01.d1` *dictation* – [Diktat] Hun er ingeniør. („Sie ist Ingenieurin.“) → **Hun er ingeniør.**
 - `a1-01.10` *match_pairs* – språk = Sprache; sykepleier = Krankenpfleger(in); kokk = Koch, Köchin; student = Student(in); arbeidsledig = arbeitslos
 - `a1-01.11` *translation* – DE→NO: Sie studiert in Oslo. → **Hun studerer i Oslo.**
 - `a1-01.12` *cloze* – Jeg er ___ år gammel. (40) → **førti / 40**
@@ -466,12 +484,15 @@ Ingrid wohnt in Trondheim mit ihrem Lebensgefährten Ola. Sie haben zwei Kinder:
 - `a1-02.1` *match_pairs* – mor = Mutter; far = Vater; bror = Bruder; søster = Schwester; barn = Kind
 - `a1-02.2` *cloze* – Jeg ___ en bror og ei søster. [Wortliste: har, er, heter] → **har**
 - `a1-02.3` *multiple_choice* – „et barn“ – Wie heißt „mein Kind“? \| min barn / ✓ mitt barn / mine barn / mi barn → **mitt barn**
+- `a1-02.h1` *multiple_choice* – [Hörtext] Jeg har en bror og ei søster. – Was bedeutet der Satz, den du hörst? \| Hast du Kinder? / ✓ Ich habe einen Bruder und eine Schwester. / Meine Eltern heißen Hilde und Petter. → **Ich habe einen Bruder und eine Schwester.**
 - `a1-02.4` *translation* – DE→NO: Mein Vater wohnt in Bayern. → **Faren min bor i Bayern. \|\| Min far bor i Bayern.**
 - `a1-02.5` *translation* – DE→NO: Ich habe zwei Kinder. → **Jeg har to barn.**
 - `a1-02.6` *word_order* – Søsteren min heter Astrid („Meine Schwester heißt Astrid.“) → **Søsteren min heter Astrid**
+- `a1-02.s1` *speak* – [Nachsprechen] Datteren min er fem år. („Meine Tochter ist fünf Jahre alt.“) → **Datteren min er fem år.**
 - `a1-02.7` *error_detection* – Broren mitt bor i Oslo → **falsch: „mitt“ → min**
 - `a1-02.8` *multiple_choice* – Lies „Familien til Ingrid“. Wie alt ist Emil? \| vier / fünf / ✓ sieben / acht → **sieben**
 - `a1-02.9` *multiple_choice* – Lies „Familien til Ingrid“. Wer ist Lars? \| Ingrids Vater / ✓ Ingrids Bruder / Olas Sohn / Ingrids Lebensgefährte → **Ingrids Bruder**
+- `a1-02.d1` *dictation* – [Diktat] Har du barn? („Hast du Kinder?“) → **Har du barn?**
 - `a1-02.10` *match_pairs* – bestemor = Großmutter; bestefar = Großvater; onkel = Onkel; tante = Tante; søsken = Geschwister
 - `a1-02.11` *translation* – DE→NO: Meine Großmutter wohnt in Ålesund. → **Bestemora mi bor i Ålesund. \|\| Bestemoren min bor i Ålesund. \|\| Min bestemor bor i Ålesund. \|\| Mi bestemor bor i Ålesund.**
 - `a1-02.12` *multiple_choice* – Wie fragst du „Bist du verheiratet?“ \| ✓ Er du gift? / Har du gift? / Gift du er? / Er du gifte? → **Er du gift?**
@@ -492,7 +513,7 @@ Ingrid wohnt in Trondheim mit ihrem Lebensgefährten Ola. Sie haben zwei Kinder:
 
 **Lesetext: Leiligheten min**
 
-> Jeg bor i en liten leilighet i byen. Leiligheten har to rom og et lite kjøkken. I stua står en sofa, et bord og to stoler. Soverommet er lite, men senga er stor og ny. Vinduet er stort, og jeg ser gata og mange biler. Døra er gammel. Jeg har mange bøker. Bøkene står på gulvet, fordi jeg ikke har en bokhylle. Kanskje kjøper jeg en på lørdag.
+> Jeg bor i en liten leilighet i byen. Leiligheten har to rom og et lite kjøkken. I stua står det en sofa, et bord og to stoler. Soverommet er lite, men senga er stor og ny. Vinduet er stort, og jeg ser gata og mange biler. Døra er gammel. Jeg har mange bøker. Bøkene står på gulvet fordi jeg ikke har bokhylle. Kanskje kjøper jeg en på lørdag.
 
 <details><summary>Übersetzung</summary>
 
@@ -530,9 +551,11 @@ Ich wohne in einer kleinen Wohnung in der Stadt. Die Wohnung hat zwei Zimmer und
 - `a1-03.1` *multiple_choice* – Welcher Artikel gehört zu „hus“? \| en / ei / ✓ et → **et**
 - `a1-03.2` *noun_inflection* – bil (Auto) → **unbestimmt Singular: en bil; bestimmt Singular: bilen; unbestimmt Plural: biler; bestimmt Plural: bilene**
 - `a1-03.3` *noun_inflection* – hus (Haus) → **unbestimmt Singular: et hus; bestimmt Singular: huset; unbestimmt Plural: hus; bestimmt Plural: husene**
+- `a1-03.h1` *multiple_choice* – [Hörtext] Jeg bor i et lite hus. – Was bedeutet der Satz, den du hörst? \| Das Auto ist neu. / Ich habe einen Bruder und eine Schwester. / ✓ Ich wohne in einem kleinen Haus. → **Ich wohne in einem kleinen Haus.**
 - `a1-03.4` *noun_inflection* – jente (Mädchen) → **unbestimmt Singular: ei jente / en jente; bestimmt Singular: jenta / jenten; unbestimmt Plural: jenter; bestimmt Plural: jentene**
 - `a1-03.5` *cloze* – Jeg har en bil. ___ er ny. → **Bilen**
 - `a1-03.6` *translation* – DE→NO: Das Haus ist groß. → **Huset er stort.**
+- `a1-03.s1` *speak* – [Nachsprechen] Bilen er ny. („Das Auto ist neu.“) → **Bilen er ny.**
 - `a1-03.7` *error_detection* – Jeg ser en hus → **falsch: „en“ → et**
 - `a1-03.8` *match_pairs* – bilen = das Auto; huset = das Haus; jenta = das Mädchen; gutten = der Junge; byen = die Stadt
 - `a1-03.9` *multiple_choice* – Lies „Leiligheten min“. Wo stehen die Bücher? \| Im Regal / Auf dem Tisch / ✓ Auf dem Boden / Auf dem Sofa → **Auf dem Boden**
@@ -556,11 +579,11 @@ Ich wohne in einer kleinen Wohnung in der Stadt. Die Wohnung hat zwei Zimmer und
 
 **Lesetext: Uka til Mehmet**
 
-> Mehmet jobber på et hotell i Oslo. På mandag, tirsdag og onsdag jobber han fra klokka sju til tre. På torsdag begynner han klokka to og jobber til halv elleve om kvelden. Fredag er fridagen hans. Da trener han og handler mat. I helgen jobber han igjen, men bare fire timer. På søndag kveld ringer han til familien i Tyrkia. Han snakker lenge med mora si.
+> Mehmet jobber på et hotell i Oslo. På mandager, tirsdager og onsdager jobber han fra klokka sju til tre. På torsdager begynner han klokka to og jobber til halv elleve om kvelden. Fredag er fridagen hans. Da trener han og handler mat. I helgene jobber han også, men bare fire timer. Søndag kveld ringer han til familien i Tyrkia. Han snakker lenge med mora si.
 
 <details><summary>Übersetzung</summary>
 
-Mehmet arbeitet in einem Hotel in Oslo. Am Montag, Dienstag und Mittwoch arbeitet er von sieben bis drei Uhr. Am Donnerstag fängt er um zwei an und arbeitet bis halb elf am Abend. Freitag ist sein freier Tag. Dann trainiert er und kauft Lebensmittel ein. Am Wochenende arbeitet er wieder, aber nur vier Stunden. Am Sonntagabend ruft er seine Familie in der Türkei an. Er spricht lange mit seiner Mutter.
+Mehmet arbeitet in einem Hotel in Oslo. Montags, dienstags und mittwochs arbeitet er von sieben bis drei Uhr. Donnerstags fängt er um zwei an und arbeitet bis halb elf am Abend. Freitag ist sein freier Tag. Dann trainiert er und kauft Lebensmittel ein. An den Wochenenden arbeitet er auch, aber nur vier Stunden. Am Sonntagabend ruft er seine Familie in der Türkei an. Er spricht lange mit seiner Mutter.
 
 </details>
 
@@ -594,12 +617,15 @@ Mehmet arbeitet in einem Hotel in Oslo. Am Montag, Dienstag und Mittwoch arbeite
 - `a1-04.1` *match_pairs* – mandag = Montag; onsdag = Mittwoch; fredag = Freitag; lørdag = Samstag; søndag = Sonntag
 - `a1-04.2` *multiple_choice* – „Klokka er halv fire.“ Wie spät ist es? \| 4:30 / ✓ 3:30 / 3:15 / 4:15 → **3:30**
 - `a1-04.3` *multiple_choice* – Wie sagst du 7:15? \| kvart på sju / ✓ kvart over sju / halv sju / sju og femten → **kvart over sju**
+- `a1-04.h1` *multiple_choice* – [Hörtext] I morgen jobber jeg ikke. – Was bedeutet der Satz, den du hörst? \| ✓ Morgen arbeite ich nicht. / Der Bus fährt um Viertel nach sieben. / Wir sehen uns am Freitag! → **Morgen arbeite ich nicht.**
 - `a1-04.4` *cloze* – 2:15 → Klokka er ___ over to. → **kvart**
 - `a1-04.5` *translation* – DE→NO: Heute ist Montag. → **I dag er det mandag. \|\| Det er mandag i dag.**
 - `a1-04.6` *translation* – DE→NO: Wie spät ist es? → **Hva er klokka? \|\| Hvor mye er klokka? \|\| Hva er klokken? \|\| Hvor mye er klokken?**
+- `a1-04.s1` *speak* – [Nachsprechen] Bussen går kvart over sju. („Der Bus fährt um Viertel nach sieben.“) → **Bussen går kvart over sju.**
 - `a1-04.7` *word_order* – I morgen jobber jeg („Morgen arbeite ich.“) → **I morgen jobber jeg**
 - `a1-04.8` *translation* – NO→DE: på fredag → **am Freitag \|\| diesen Freitag \|\| kommenden Freitag**
 - `a1-04.9` *multiple_choice* – Lies „Uka til Mehmet“. Welcher Tag ist Mehmets freier Tag? \| Montag / Donnerstag / ✓ Freitag / Sonntag → **Freitag**
+- `a1-04.d1` *dictation* – [Diktat] Vi ses på fredag! („Wir sehen uns am Freitag!“) → **Vi ses på fredag!**
 - `a1-04.10` *multiple_choice* – Lies „Uka til Mehmet“. Bis wann arbeitet Mehmet am Donnerstag? \| 15:00 / ✓ 22:30 / 21:30 / 14:00 → **22:30**
 - `a1-04.11` *match_pairs* – måned = Monat; helg = Wochenende; minutt = Minute; tidlig = früh; uke = Woche
 - `a1-04.12` *translation* – DE→NO: Am Wochenende arbeite ich nicht. → **I helgen jobber jeg ikke. \|\| Jeg jobber ikke i helgen.**
@@ -620,11 +646,11 @@ Mehmet arbeitet in einem Hotel in Oslo. Am Montag, Dienstag und Mittwoch arbeite
 
 **Lesetext: I butikken**
 
-> Lise handler etter jobb. Hun trenger brød, melk, ost og egg. Melka koster tjueto kroner, og brødet koster førtini. Osten er dyr i dag, så hun kjøper en liten ost. Hun vil også ha epler, men eplene er ikke gode. Ved kassa spør kassereren: «Trenger du pose?» «Nei takk, jeg har en.» Lise betaler med kort. Til sammen koster det to hundre og tolv kroner.
+> Lise handler etter jobb. Hun trenger brød, melk, ost og egg. Melka koster tjueto kroner, og brødet koster førtini. Osten er dyr i dag, så hun kjøper en liten ost. Hun vil også ha epler, men eplene er ikke gode. Ved kassa spør kassereren: «Trenger du pose?» «Nei takk, jeg har en.» Lise betaler med kort. Til sammen blir det to hundre og tolv kroner.
 
 <details><summary>Übersetzung</summary>
 
-Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Milch kostet zweiundzwanzig Kronen, und das Brot kostet neunundvierzig. Der Käse ist heute teuer, also kauft sie einen kleinen Käse. Sie möchte auch Äpfel, aber die Äpfel sind nicht gut. An der Kasse fragt die Kassiererin: „Brauchst du eine Tüte?“ „Nein danke, ich habe eine.“ Lise zahlt mit Karte. Insgesamt kostet es zweihundertzwölf Kronen.
+Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Milch kostet zweiundzwanzig Kronen, und das Brot kostet neunundvierzig. Der Käse ist heute teuer, also kauft sie einen kleinen Käse. Sie möchte auch Äpfel, aber die Äpfel sind nicht gut. An der Kasse fragt die Kassiererin: „Brauchst du eine Tüte?“ „Nein danke, ich habe eine.“ Lise zahlt mit Karte. Insgesamt macht das zweihundertzwölf Kronen.
 
 </details>
 
@@ -658,13 +684,16 @@ Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Mil
 - `a1-05.1` *match_pairs* – brød = Brot; melk = Milch; ost = Käse; eple = Apfel; vann = Wasser
 - `a1-05.2` *translation* – DE→NO: Was kostet das Brot? → **Hva koster brødet? \|\| Hvor mye koster brødet?**
 - `a1-05.3` *cloze* – Jeg vil ___ ha en kaffe, takk. [Wortliste: gjerne, veldig, mye] → **gjerne**
+- `a1-05.h1` *multiple_choice* – [Hörtext] Nei takk, jeg trenger ikke pose. – Was bedeutet der Satz, den du hörst? \| Wie viel kostet der Käse? / ✓ Nein danke, ich brauche keine Tüte. / Er kostet fünfzig Kronen. → **Nein danke, ich brauche keine Tüte.**
 - `a1-05.4` *multiple_choice* – Wie fragst du, ob du mit Karte zahlen kannst? \| ✓ Kan jeg betale med kort? / Jeg betaler kort. / Betale kort jeg? / Har du kort? → **Kan jeg betale med kort?**
 - `a1-05.5` *translation* – NO→DE: Det er for dyrt. → **Das ist zu teuer. \|\| Es ist zu teuer.**
 - `a1-05.6` *word_order* – Kan jeg få en pose („Kann ich eine Tüte bekommen?“) → **Kan jeg få en pose**
+- `a1-05.s1` *speak* – [Nachsprechen] Den koster femti kroner. („Er kostet fünfzig Kronen.“) → **Den koster femti kroner.**
 - `a1-05.7` *noun_inflection* – eple (Apfel) → **unbestimmt Singular: et eple; bestimmt Singular: eplet; unbestimmt Plural: epler; bestimmt Plural: eplene**
 - `a1-05.8` *error_detection* – Jeg vil å kjøpe melk → **falsch: „å“ → streichen (Jeg vil kjøpe melk)**
 - `a1-05.9` *multiple_choice* – Lies „I butikken“. Warum kauft Lise einen kleinen Käse? \| Sie mag keinen Käse. / ✓ Der Käse ist heute teuer. / Der Laden hat nur kleine. / Sie hat keine Karte. → **Der Käse ist heute teuer.**
-- `a1-05.10` *multiple_choice* – Lies „I butikken“. Wie bezahlt Lise? \| bar / ✓ mit Karte / mit einer App / gar nicht → **mit Karte**
+- `a1-05.d1` *dictation* – [Diktat] Hvor mye koster osten? („Wie viel kostet der Käse?“) → **Hvor mye koster osten?**
+- `a1-05.10` *multiple_choice* – Lies „I butikken“. Wie bezahlt Lise? \| mit Bargeld / ✓ mit Karte / mit einer App / gar nicht → **mit Karte**
 - `a1-05.11` *translation* – DE→NO: Ich brauche Butter. → **Jeg trenger smør.**
 - `a1-05.12` *cloze* – Hvor mye ___ osten? [Wortliste: koster, betaler, kjøper] → **koster**
 
@@ -684,11 +713,11 @@ Lise kauft nach der Arbeit ein. Sie braucht Brot, Milch, Käse und Eier. Die Mil
 
 **Lesetext: En vanlig dag**
 
-> Jeg står opp klokka halv sju. Først drikker jeg kaffe, og så spiser jeg frokost. Klokka åtte går jeg på jobb. Etter jobb trener jeg, og om kvelden leser jeg en bok. Jeg legger meg klokka elleve. I helgen er dagen annerledes. På lørdag sover jeg lenge, til klokka ni. Så dusjer jeg og lager en stor frokost med egg og brød. Om ettermiddagen går jeg en tur med en venn. Om kvelden lager vi middag sammen og ser en film.
+> Jeg står opp klokka halv sju. Først drikker jeg kaffe, og så spiser jeg frokost. Klokka åtte går jeg på jobb. Etter jobb trener jeg, og om kvelden leser jeg en bok. Jeg legger meg klokka elleve. I helgene er dagen annerledes. På lørdager sover jeg lenge, til klokka ni. Så dusjer jeg og lager en stor frokost med egg og brød. Om ettermiddagen går jeg en tur med en venn. Om kvelden lager vi middag sammen og ser en film.
 
 <details><summary>Übersetzung</summary>
 
-Ich stehe um halb sieben auf. Zuerst trinke ich Kaffee, und dann frühstücke ich. Um acht gehe ich zur Arbeit. Nach der Arbeit trainiere ich, und abends lese ich ein Buch. Um elf gehe ich ins Bett. Am Wochenende ist der Tag anders. Am Samstag schlafe ich lange, bis neun Uhr. Dann dusche ich und mache ein großes Frühstück mit Eiern und Brot. Am Nachmittag gehe ich mit einem Freund spazieren. Am Abend kochen wir zusammen und sehen einen Film.
+Ich stehe um halb sieben auf. Zuerst trinke ich Kaffee, und dann frühstücke ich. Um acht gehe ich zur Arbeit. Nach der Arbeit trainiere ich, und abends lese ich ein Buch. Um elf gehe ich ins Bett. An den Wochenenden ist der Tag anders. Samstags schlafe ich lange, bis neun Uhr. Dann dusche ich und mache ein großes Frühstück mit Eiern und Brot. Am Nachmittag gehe ich mit einem Freund spazieren. Am Abend kochen wir zusammen und sehen einen Film.
 
 </details>
 
@@ -722,12 +751,15 @@ Ich stehe um halb sieben auf. Zuerst trinke ich Kaffee, und dann frühstücke ic
 - `a1-06.1` *conjugation* – å spise (essen) → **Infinitiv: spise / å spise; Präsens: spiser; Imperativ: spis**
 - `a1-06.2` *conjugation* – å gjøre (machen, tun) → **Infinitiv: gjøre / å gjøre; Präsens: gjør; Imperativ: gjør**
 - `a1-06.3` *cloze* – Jeg ___ opp klokka sju. → **står**
+- `a1-06.h1` *multiple_choice* – [Hörtext] Etter frokost går jeg på jobb. – Was bedeutet der Satz, den du hörst? \| Abends trainiere ich. / Was machst du heute? / ✓ Nach dem Frühstück gehe ich zur Arbeit. → **Nach dem Frühstück gehe ich zur Arbeit.**
 - `a1-06.4` *word_order* – Klokka sju står jeg opp („Um sieben stehe ich auf.“) → **Klokka sju står jeg opp \|\| Jeg står opp klokka sju**
 - `a1-06.5` *error_detection* – I dag jeg jobber hjemme → **falsch: „jeg“ → jobber (I dag jobber jeg hjemme)**
 - `a1-06.6` *translation* – DE→NO: Nach dem Frühstück lese ich. → **Etter frokost leser jeg. \|\| Etter frokosten leser jeg.**
+- `a1-06.s1` *speak* – [Nachsprechen] Hva gjør du i dag? („Was machst du heute?“) → **Hva gjør du i dag?**
 - `a1-06.7` *multiple_choice* – Welcher Satz ist richtig? \| I kveld jeg trener. / ✓ I kveld trener jeg. / Trener i kveld jeg. / Jeg i kveld trener. → **I kveld trener jeg.**
 - `a1-06.8` *multiple_choice* – Lies „En vanlig dag“. Was macht die Person nach der Arbeit? \| Sie liest. / ✓ Sie trainiert. / Sie schläft. / Sie frühstückt. → **Sie trainiert.**
 - `a1-06.9` *multiple_choice* – Lies „En vanlig dag“. Was macht die Person am Samstagmorgen? \| Sie trainiert. / ✓ Sie schläft lange. / Sie geht zur Arbeit. / Sie liest ein Buch. → **Sie schläft lange.**
+- `a1-06.d1` *dictation* – [Diktat] Om kvelden trener jeg. („Abends trainiere ich.“) → **Om kvelden trener jeg.**
 - `a1-06.10` *match_pairs* – å dusje = duschen; å lage = zubereiten, machen; mat = Essen; å vaske = waschen, putzen; så = dann
 - `a1-06.11` *translation* – DE→NO: Dann dusche ich. → **Så dusjer jeg.**
 - `a1-06.12` *error_detection* – Om kvelden vi lager middag → **falsch: „vi“ → lager (Om kvelden lager vi middag)**
@@ -814,9 +846,11 @@ Lehrerin: Danke, Amir!
 - `a1-07.1` *match_pairs* – hvem = wer; når = wann; hvorfor = warum; hvor = wo; hva = was
 - `a1-07.2` *multiple_choice* – „Snakker du ikke tysk?“ – „___! Jeg er fra Tyskland.“ \| Ja / ✓ Jo / Nei / Du → **Jo**
 - `a1-07.3` *word_order* – Hvor bor du („Wo wohnst du?“) → **Hvor bor du**
+- `a1-07.h1` *multiple_choice* – [Hörtext] Fordi jeg vil jobbe i Norge. – Was bedeutet der Satz, den du hörst? \| ✓ Weil ich in Norwegen arbeiten will. / Wo wohnst du? / Ich stehe um sieben Uhr auf. → **Weil ich in Norwegen arbeiten will.**
 - `a1-07.4` *word_order* – Snakker du norsk („Sprichst du Norwegisch?“) → **Snakker du norsk**
 - `a1-07.5` *translation* – DE→NO: Wann kommst du? → **Når kommer du?**
 - `a1-07.6` *cloze* – ___ heter du? – Jeg heter Ola. [Wortliste: Hva, Hvem, Hvor] → **Hva**
+- `a1-07.s1` *speak* – [Nachsprechen] Hvor bor du? („Wo wohnst du?“) → **Hvor bor du?**
 - `a1-07.7` *translation* – DE→NO: Ich spreche kein Norwegisch. → **Jeg snakker ikke norsk.**
 - `a1-07.8` *error_detection* – Hvor du bor → **falsch: „du“ → bor (Hvor bor du?)**
 - `a1-07.9` *multiple_choice* – Lies das Interview auf dem Norwegischkurs. Warum lernt Amir Norwegisch? \| Er will studieren. / ✓ Er will als Elektriker arbeiten. / Seine Frau ist Norwegerin. / Er mag Sprachen. → **Er will als Elektriker arbeiten.**
@@ -880,16 +914,306 @@ Hallo, Ola! Wie ist das Wetter heute in Bergen? Hier in Tromsø ist es kalt. Es 
 - `a1-08.1` *match_pairs* – regn = Regen; vind = Wind; sky = Wolke; tåke = Nebel; grad = Grad
 - `a1-08.2` *multiple_choice* – Wie sagt man „Es regnet.“? \| ✓ Det regner. / Den regner. / Han regner. / Er regner. → **Det regner.**
 - `a1-08.3` *cloze* – ___ snør i Tromsø. [Wortliste: Det, Den, Han] → **Det**
+- `a1-08.h1` *multiple_choice* – [Hörtext] Om sommeren er det lyst hele natten. – Was bedeutet der Satz, den du hörst? \| Es regnet heute. / ✓ Im Sommer ist es die ganze Nacht hell. / Es ist kalt, minus acht Grad. → **Im Sommer ist es die ganze Nacht hell.**
 - `a1-08.4` *multiple_choice* – „Det er ___ i dag.“ – Welche Form passt? \| kald / ✓ kaldt / kalde → **kaldt**
 - `a1-08.5` *translation* – DE→NO: Es ist kalt heute. → **Det er kaldt i dag. \|\| I dag er det kaldt.**
 - `a1-08.6` *word_order* – I morgen blåser det mye („Morgen ist es sehr windig.“) → **I morgen blåser det mye**
+- `a1-08.s1` *speak* – [Nachsprechen] Det er kaldt, minus åtte grader. („Es ist kalt, minus acht Grad.“) → **Det er kaldt, minus åtte grader.**
 - `a1-08.7` *translation* – NO→DE: Om vinteren er det mørkt. → **Im Winter ist es dunkel.**
 - `a1-08.8` *cloze* – Det regner. Husk ___! [Wortliste: paraplyen, lua, støvelen] → **paraplyen**
 - `a1-08.9` *error_detection* – Det er minus ti grad i dag → **falsch: „grad“ → grader**
+- `a1-08.d1` *dictation* – [Diktat] Det regner i dag. („Es regnet heute.“) → **Det regner i dag.**
 - `a1-08.10` *multiple_choice* – Lies „En melding fra Kari“. Wie ist das Wetter heute in Tromsø? \| warm und sonnig / ✓ kalt, minus zehn Grad, es schneit / neblig und windig / es regnet → **kalt, minus zehn Grad, es schneit**
 - `a1-08.11` *multiple_choice* – Lies „En melding fra Kari“. Woran soll Ola denken? \| an Mütze und Schal / ✓ an Regenschirm und eine warme Jacke / an gute Stiefel / an den Wetterbericht → **an Regenschirm und eine warme Jacke**
 - `a1-08.12` *match_pairs* – vår = Frühling; sommer = Sommer; høst = Herbst; vinter = Winter; værmelding = Wetterbericht
 - `a1-08.13` *translation* – DE→NO: Ich friere. → **Jeg fryser.**
+
+### a1-09 · På kafé (Café)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Kunne jeg få en kopp kaffe? | Könnte ich eine Tasse Kaffee bekommen? |
+| Jeg vil gjerne ha en bolle. | Ich hätte gern ein süßes Hefebrötchen. |
+| Vaffelen smaker godt. | Die Waffel schmeckt gut. |
+| Vi sitter ved vinduet. | Wir sitzen am Fenster. |
+| Nei takk, det er alt. | Nein danke, das ist alles. |
+
+**Lesetext: På kafé i Trondheim**
+
+> Det er lørdag, og Ingrid og Ali sitter på en liten kafé i Trondheim. Det er kaldt ute, men her er det varmt og koselig. Servitøren kommer med menyen. «Hei! Hva vil dere ha?» spør hun. «Kunne jeg få en kopp kaffe og en bolle?» sier Ingrid. Ali drikker ikke kaffe. Han vil gjerne ha te med melk og en vaffel med syltetøy. «Ellers noe?» spør servitøren. «Nei takk, det er alt», svarer Ali. Vaffelen smaker veldig godt. Ingrid betaler med kort. «Neste gang betaler jeg», sier Ali.
+
+<details><summary>Übersetzung</summary>
+
+Es ist Samstag, und Ingrid und Ali sitzen in einem kleinen Café in Trondheim. Draußen ist es kalt, aber hier ist es warm und gemütlich. Die Kellnerin kommt mit der Speisekarte. „Hallo! Was möchtet ihr haben?“, fragt sie. „Könnte ich eine Tasse Kaffee und ein süßes Hefebrötchen bekommen?“, sagt Ingrid. Ali trinkt keinen Kaffee. Er möchte gern Tee mit Milch und eine Waffel mit Marmelade. „Sonst noch etwas?“, fragt die Kellnerin. „Nein danke, das ist alles“, antwortet Ali. Die Waffel schmeckt sehr gut. Ingrid bezahlt mit Karte. „Nächstes Mal bezahle ich“, sagt Ali.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| kafé (m) | en kafé, kafeen, kafeer, kafeene | Café |  |
+| meny (m) | en meny, menyen, menyer, menyene | Speisekarte |  |
+| servitør (m) | en servitør, servitøren, servitører, servitørene | Kellner(in) |  |
+| kopp (m) | en kopp, koppen, kopper, koppene | Tasse | Vil du ha en kopp kaffe? – Möchtest du eine Tasse Kaffee? |
+| glass (n) | et glass, glasset, glass, glassene | Glas |  |
+| te (m) | en te, teen | Tee |  |
+| juice (m) | en juice, juicen, juicer, juicene | Saft (Fruchtsaft) |  |
+| bolle (m) | en bolle, bollen, boller, bollene | Hefebrötchen (süß) |  |
+| rundstykke (n) | et rundstykke, rundstykket, rundstykker, rundstykkene | Brötchen |  |
+| kake (f) | ei kake / en kake, kaka / kaken, kaker, kakene | Kuchen |  |
+| vaffel (m) | en vaffel, vaffelen, vafler, vaflene | Waffel |  |
+| syltetøy (n) | et syltetøy, syltetøyet | Marmelade |  |
+| sukker (n) | et sukker, sukkeret | Zucker |  |
+| toalett (n) | et toalett, toalettet, toaletter, toalettene | Toilette |  |
+| god | god, godt, gode | gut; lecker |  |
+| koselig | koselig, koselig, koselige | gemütlich |  |
+| å sitte | å sitte, sitter, satt, har sittet | sitzen |  |
+| å vente | å vente, venter, ventet, har ventet | warten |  |
+| å smake | å smake, smaker, smakte, har smakt | schmecken; probieren | Kaka smaker godt. – Der Kuchen schmeckt gut. |
+| kunne jeg få |  | könnte ich … bekommen | Kunne jeg få menyen? – Könnte ich die Speisekarte bekommen? |
+| ellers noe |  | sonst noch etwas |  |
+| det er alt |  | das ist alles |  |
+
+**Übungen**
+
+- `a1-09.1` *match_pairs* – kopp = Tasse; glass = Glas; kake = Kuchen; meny = Speisekarte; sukker = Zucker
+- `a1-09.2` *multiple_choice* – Wie bestellst du am höflichsten einen Tee? \| ✓ Kunne jeg få en kopp te? / Gi meg te! / Jeg har te. / Hvor er te? → **Kunne jeg få en kopp te?**
+- `a1-09.3` *cloze* – Kunne jeg ___ menyen? [Wortliste: få, har, er] → **få**
+- `a1-09.h1` *multiple_choice* – [Hörtext] Jeg vil gjerne ha en bolle. – Was bedeutet der Satz, den du hörst? \| Die Waffel schmeckt gut. / Wir sitzen am Fenster. / ✓ Ich hätte gern ein süßes Hefebrötchen. → **Ich hätte gern ein süßes Hefebrötchen.**
+- `a1-09.4` *translation* – DE→NO: Ich hätte gern eine Tasse Kaffee. → **Jeg vil gjerne ha en kopp kaffe. \|\| Kunne jeg få en kopp kaffe? \|\| Jeg vil ha en kopp kaffe.**
+- `a1-09.5` *multiple_choice* – Die Kellnerin fragt „Ellers noe?“. Was möchte sie wissen? \| ✓ ob du noch etwas möchtest / ob du mit Karte bezahlst / wo du sitzt / ob es schmeckt → **ob du noch etwas möchtest**
+- `a1-09.6` *cloze* – Kaka smaker ___. [Wortliste: god, godt, gode] → **godt**
+- `a1-09.s1` *speak* – [Nachsprechen] Vi sitter ved vinduet. („Wir sitzen am Fenster.“) → **Vi sitter ved vinduet.**
+- `a1-09.7` *word_order* – I dag sitter vi på kafé („Heute sitzen wir im Café.“) → **I dag sitter vi på kafé \|\| Vi sitter på kafé i dag**
+- `a1-09.8` *error_detection* – Jeg vil gjerne ha to kopp te → **falsch: „kopp“ → kopper**
+- `a1-09.9` *translation* – NO→DE: Vi venter på servitøren. → **Wir warten auf den Kellner. \|\| Wir warten auf die Kellnerin. \|\| Wir warten auf die Bedienung.**
+- `a1-09.d1` *dictation* – [Diktat] Vaffelen smaker godt. („Die Waffel schmeckt gut.“) → **Vaffelen smaker godt.**
+- `a1-09.10` *multiple_choice* – Lies „På kafé i Trondheim“. Was möchte Ali haben? \| Kaffee und ein Hefebrötchen / ✓ Tee mit Milch und eine Waffel / nur ein Glas Wasser / Tee mit Zucker → **Tee mit Milch und eine Waffel**
+- `a1-09.11` *multiple_choice* – Lies „På kafé i Trondheim“. Wer bezahlt heute? \| Ali / ✓ Ingrid / beide zusammen / die Kellnerin → **Ingrid**
+- `a1-09.12` *noun_inflection* – kake (Kuchen) → **unbestimmt Singular: ei kake / en kake; bestimmt Singular: kaka / kaken; unbestimmt Plural: kaker; bestimmt Plural: kakene**
+- `a1-09.13` *translation* – DE→NO: Nein danke, das ist alles. → **Nei takk, det er alt. \|\| Nei, takk, det er alt. \|\| Nei takk, det var alt. \|\| Nei, takk, det var alt.**
+
+### a1-10 · Hobbyer (Hobbys)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Hva liker du å gjøre? | Was machst du gern? |
+| Jeg liker å lese bøker. | Ich lese gern Bücher. |
+| Hun spiller ofte gitar. | Sie spielt oft Gitarre. |
+| Vi hører på musikk sammen. | Wir hören zusammen Musik. |
+| Han ser aldri på fotball. | Er schaut nie Fußball. |
+
+**Lesetext: Vennene til Emil**
+
+> Emil bor i Stavanger og har tre gode venner. Sara liker å synge og spiller gitar. Om kvelden hører de ofte på musikk hjemme hos henne. Jonas spiller fotball på et lag. Han trener tirsdag og torsdag, og på lørdag har laget en kamp. Emil ser av og til på, men han synes fotball er litt kjedelig. Mina tegner fine bilder og strikker luer til alle. Og Emil? Han liker spill. På fredager spiller de fire vennene alltid et spill sammen. Det er morsomt, og Mina vinner nesten alltid!
+
+<details><summary>Übersetzung</summary>
+
+Emil wohnt in Stavanger und hat drei gute Freunde. Sara singt gern und spielt Gitarre. Abends hören sie oft bei ihr zu Hause Musik. Jonas spielt Fußball in einer Mannschaft. Er trainiert dienstags und donnerstags, und am Samstag hat die Mannschaft ein Spiel. Emil schaut ab und zu zu, aber er findet Fußball ein bisschen langweilig. Mina zeichnet schöne Bilder und strickt Mützen für alle. Und Emil? Er mag Spiele. Freitags spielen die vier Freunde immer zusammen ein Spiel. Das macht Spaß, und Mina gewinnt fast immer!
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| hobby (m) | en hobby, hobbyen, hobbyer, hobbyene | Hobby |  |
+| venn (m) | en venn, vennen, venner, vennene | Freund(in) |  |
+| musikk (m) | en musikk, musikken | Musik |  |
+| sang (m) | en sang, sangen, sanger, sangene | Lied |  |
+| gitar (m) | en gitar, gitaren, gitarer, gitarene | Gitarre |  |
+| fotball (m) | en fotball, fotballen, fotballer, fotballene | Fußball |  |
+| lag (n) | et lag, laget, lag, lagene | Mannschaft, Team |  |
+| kamp (m) | en kamp, kampen, kamper, kampene | Spiel (Sport), Kampf |  |
+| spill (n) | et spill, spillet, spill, spillene | Spiel (Gesellschafts- oder Computerspiel) |  |
+| bilde (n) | et bilde, bildet, bilder, bildene | Bild, Foto |  |
+| å like | å like, liker, likte, har likt | mögen | Jeg liker å lese. – Ich lese gern. |
+| å spille | å spille, spiller, spilte, har spilt | spielen |  |
+| å synge | å synge, synger, sang, har sunget | singen |  |
+| å danse | å danse, danser, danset, har danset | tanzen |  |
+| å tegne | å tegne, tegner, tegnet, har tegnet | zeichnen |  |
+| å strikke | å strikke, strikker, strikket, har strikket | stricken |  |
+| å høre på |  | hören, zuhören | Vi hører på musikk. – Wir hören Musik. |
+| å se på |  | ansehen, schauen | De ser på en kamp. – Sie schauen sich ein Spiel an. |
+| alltid |  | immer |  |
+| ofte |  | oft |  |
+| av og til |  | ab und zu |  |
+| aldri |  | nie |  |
+| morsom | morsom, morsomt, morsomme | lustig, unterhaltsam |  |
+| kjedelig | kjedelig, kjedelig, kjedelige | langweilig |  |
+
+**Übungen**
+
+- `a1-10.1` *match_pairs* – å synge = singen; å tegne = zeichnen; å danse = tanzen; å strikke = stricken; å spille = spielen
+- `a1-10.2` *cloze* – Jeg liker ___ danse. [Wortliste: å, og, på] → **å**
+- `a1-10.3` *multiple_choice* – Was heißt „av og til“? \| immer / ✓ ab und zu / nie / jeden Tag → **ab und zu**
+- `a1-10.h1` *multiple_choice* – [Hörtext] Hva liker du å gjøre? – Was bedeutet der Satz, den du hörst? \| ✓ Was machst du gern? / Ich lese gern Bücher. / Wir hören zusammen Musik. → **Was machst du gern?**
+- `a1-10.4` *translation* – DE→NO: Ich lese gern. → **Jeg liker å lese. \|\| Jeg leser gjerne.**
+- `a1-10.5` *word_order* – Hun spiller ofte gitar („Sie spielt oft Gitarre.“) → **Hun spiller ofte gitar**
+- `a1-10.6` *error_detection* – Vi liker å danser sammen → **falsch: „danser“ → danse**
+- `a1-10.s1` *speak* – [Nachsprechen] Vi hører på musikk sammen. („Wir hören zusammen Musik.“) → **Vi hører på musikk sammen.**
+- `a1-10.7` *multiple_choice* – Jonas spielt am Samstag mit seiner Mannschaft gegen eine andere. Was haben sie? \| ✓ en kamp / et spill / en sang / et bilde → **en kamp**
+- `a1-10.8` *cloze* – Vi ___ på musikk om kvelden. [Wortliste: hører, ser, spiller] → **hører**
+- `a1-10.9` *translation* – NO→DE: Han ser aldri på fotball. → **Er schaut nie Fußball. \|\| Er sieht nie Fußball. \|\| Er guckt nie Fußball. \|\| Er schaut sich nie Fußball an. \|\| Er sieht sich nie Fußball an.**
+- `a1-10.d1` *dictation* – [Diktat] Jeg liker å lese bøker. („Ich lese gern Bücher.“) → **Jeg liker å lese bøker.**
+- `a1-10.10` *multiple_choice* – Lies „Vennene til Emil“. Was findet Emil etwas langweilig? \| Musik / ✓ Fußball / Spiele / Zeichnen → **Fußball**
+- `a1-10.11` *multiple_choice* – Lies „Vennene til Emil“. Was machen die vier am Freitag? \| Sie hören ein Konzert. / ✓ Sie spielen zusammen ein Spiel. / Sie trainieren. / Sie stricken Mützen. → **Sie spielen zusammen ein Spiel.**
+- `a1-10.12` *conjugation* – å spille (spielen) → **Infinitiv: å spille / spille; Präsens: spiller**
+- `a1-10.13` *translation* – DE→NO: Was machst du gern? → **Hva liker du å gjøre? \|\| Hva gjør du gjerne?**
+
+### a1-11 · Gratulerer med dagen! (Geburtstag & Datum)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Når har du bursdag? | Wann hast du Geburtstag? |
+| Jeg har bursdag i august. | Ich habe im August Geburtstag. |
+| I dag er det den tredje mai. | Heute ist der dritte Mai. |
+| Gratulerer med dagen! | Herzlichen Glückwunsch zum Geburtstag! |
+| Vi feirer jul hos bestemor. | Wir feiern Weihnachten bei Oma. |
+
+**Lesetext: Bursdagen til Nora**
+
+> I dag er det den andre juni, og Nora har bursdag. Hun er sju år. Klokka sju kommer mamma og pappa inn på rommet hennes og synger. «Gratulerer med dagen!» sier de. På bordet ligger tre gaver: en bok, en fotball og en rød lue fra bestemor. Klokka fire kommer gjestene. De spiser kake og leker i hagen. Været er fint, og det henger små flagg i vinduet. Om kvelden er Nora trøtt og glad. «Når har jeg bursdag igjen?» spør hun. «I juni neste år», svarer pappa.
+
+<details><summary>Übersetzung</summary>
+
+Heute ist der zweite Juni, und Nora hat Geburtstag. Sie wird sieben Jahre alt. Um sieben Uhr kommen Mama und Papa in ihr Zimmer und singen. „Herzlichen Glückwunsch zum Geburtstag!“, sagen sie. Auf dem Tisch liegen drei Geschenke: ein Buch, ein Fußball und eine rote Mütze von Oma. Um vier Uhr kommen die Gäste. Sie essen Kuchen und spielen im Garten. Das Wetter ist schön, und im Fenster hängen kleine Flaggen. Am Abend ist Nora müde und froh. „Wann habe ich wieder Geburtstag?“, fragt sie. „Im Juni nächstes Jahr“, antwortet Papa.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| januar |  | Januar |  |
+| februar |  | Februar |  |
+| mars |  | März |  |
+| april |  | April |  |
+| mai |  | Mai |  |
+| juni |  | Juni |  |
+| juli |  | Juli |  |
+| august |  | August |  |
+| september |  | September |  |
+| oktober |  | Oktober |  |
+| november |  | November |  |
+| desember |  | Dezember |  |
+| bursdag (m) | en bursdag, bursdagen, bursdager, bursdagene | Geburtstag | Når har du bursdag? – Wann hast du Geburtstag? |
+| dato (m) | en dato, datoen, datoer, datoene | Datum |  |
+| gave (m) | en gave, gaven, gaver, gavene | Geschenk |  |
+| gjest (m) | en gjest, gjesten, gjester, gjestene | Gast |  |
+| flagg (n) | et flagg, flagget, flagg, flaggene | Flagge |  |
+| jul (f) | ei jul / en jul, jula / julen | Weihnachten |  |
+| påske (f) | ei påske / en påske, påska / påsken | Ostern |  |
+| nasjonaldag (m) | en nasjonaldag, nasjonaldagen | Nationalfeiertag |  |
+| å feire | å feire, feirer, feiret, har feiret | feiern |  |
+| første |  | erste(r/s) |  |
+| andre |  | zweite(r/s) |  |
+| tredje |  | dritte(r/s) |  |
+| gratulerer med dagen |  | herzlichen Glückwunsch zum Geburtstag |  |
+
+**Übungen**
+
+- `a1-11.1` *match_pairs* – januar = Januar; mars = März; mai = Mai; oktober = Oktober; desember = Dezember
+- `a1-11.2` *multiple_choice* – Wie schreibt man „März“ auf Norwegisch richtig? \| Mars / ✓ mars / Märs / march → **mars**
+- `a1-11.3` *cloze* – Jeg har bursdag ___ april. [Wortliste: i, på, til] → **i**
+- `a1-11.h1` *multiple_choice* – [Hörtext] I dag er det den tredje mai. – Was bedeutet der Satz, den du hörst? \| Ich habe im August Geburtstag. / ✓ Heute ist der dritte Mai. / Wir feiern Weihnachten bei Oma. → **Heute ist der dritte Mai.**
+- `a1-11.4` *translation* – DE→NO: Wann hast du Geburtstag? → **Når har du bursdag?**
+- `a1-11.5` *multiple_choice* – Welches Datum ist „den andre juli“? \| der erste Juli / ✓ der zweite Juli / der dritte Juli / ein anderer Tag im Juli → **der zweite Juli**
+- `a1-11.6` *cloze* – I dag er det den ___ mai. (3.) [Wortliste: tre, tredje, første] → **tredje**
+- `a1-11.s1` *speak* – [Nachsprechen] Vi feirer jul hos bestemor. („Wir feiern Weihnachten bei Oma.“) → **Vi feirer jul hos bestemor.**
+- `a1-11.7` *word_order* – I desember feirer vi jul („Im Dezember feiern wir Weihnachten.“) → **I desember feirer vi jul \|\| Vi feirer jul i desember**
+- `a1-11.8` *error_detection* – Nora har bursdag på juni → **falsch: „på“ → i**
+- `a1-11.9` *translation* – NO→DE: Gratulerer med dagen! → **Herzlichen Glückwunsch zum Geburtstag! \|\| Alles Gute zum Geburtstag! \|\| Ich gratuliere zum Geburtstag! \|\| Herzlichen Glückwunsch!**
+- `a1-11.d1` *dictation* – [Diktat] Jeg har bursdag i august. („Ich habe im August Geburtstag.“) → **Jeg har bursdag i august.**
+- `a1-11.10` *multiple_choice* – Was feiert Norwegen am 17. Mai? \| ✓ den Tag der Verfassung / den Geburtstag des Königs / den Sommeranfang / Ostern → **den Tag der Verfassung**
+- `a1-11.11` *multiple_choice* – Lies „Bursdagen til Nora“. Was bekommt Nora von der Oma? \| ein Buch / einen Fußball / ✓ eine rote Mütze / einen Kuchen → **eine rote Mütze**
+- `a1-11.12` *multiple_choice* – Lies „Bursdagen til Nora“. Wann kommen die Gäste? \| um sieben Uhr / ✓ um vier Uhr / am Abend / am nächsten Tag → **um vier Uhr**
+- `a1-11.13` *noun_inflection* – gave (Geschenk) → **unbestimmt Singular: en gave; bestimmt Singular: gaven; unbestimmt Plural: gaver; bestimmt Plural: gavene**
+
+### a1-12 · I byen (In der Stadt)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Unnskyld, hvor ligger museet? | Entschuldigung, wo liegt das Museum? |
+| Det ligger bak kirka. | Es liegt hinter der Kirche. |
+| Hotellet ligger ved siden av parken. | Das Hotel liegt neben dem Park. |
+| Er det en restaurant i nærheten? | Gibt es ein Restaurant in der Nähe? |
+| Vi møtes foran biblioteket. | Wir treffen uns vor der Bibliothek. |
+
+**Lesetext: En turist i Bergen**
+
+> Lukas er turist i Bergen. Han står på torget med et kart, men han finner ikke hotellet. «Unnskyld», sier han til en dame. «Hvor ligger Hotell Havblikk?» Damen ser på kartet. «Det ligger ved havna, mellom museet og en liten kirke. Ser du den høye bygningen der? Hotellet ligger bak den.» «Er det langt?» spør Lukas. «Nei, bare fem minutter», sier hun. «Er det en restaurant i nærheten?» «Ja, på hjørnet, ved siden av hotellet. Fisken er veldig god der.» «Tusen takk!» sier Lukas og går mot havna.
+
+<details><summary>Übersetzung</summary>
+
+Lukas ist Tourist in Bergen. Er steht mit einem Stadtplan auf dem Marktplatz, aber er findet das Hotel nicht. „Entschuldigung“, sagt er zu einer Frau. „Wo liegt das Hotel Havblikk?“ Die Frau schaut auf den Plan. „Es liegt am Hafen, zwischen dem Museum und einer kleinen Kirche. Siehst du das hohe Gebäude dort? Das Hotel liegt dahinter.“ „Ist es weit?“, fragt Lukas. „Nein, nur fünf Minuten“, sagt sie. „Gibt es ein Restaurant in der Nähe?“ „Ja, an der Ecke, neben dem Hotel. Der Fisch ist dort sehr gut.“ „Vielen Dank!“, sagt Lukas und geht Richtung Hafen.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| bibliotek (n) | et bibliotek, biblioteket, bibliotek / biblioteker, bibliotekene | Bibliothek |  |
+| park (m) | en park, parken, parker, parkene | Park |  |
+| skole (m) | en skole, skolen, skoler, skolene | Schule |  |
+| kirke (f) | ei kirke / en kirke, kirka / kirken, kirker, kirkene | Kirche |  |
+| museum (n) | et museum, museet, museer, museene | Museum |  |
+| torg (n) | et torg, torget, torg, torgene | Marktplatz |  |
+| restaurant (m) | en restaurant, restauranten, restauranter, restaurantene | Restaurant |  |
+| hotell (n) | et hotell, hotellet, hotell / hoteller, hotellene | Hotel |  |
+| havn (f) | ei havn / en havn, havna / havnen, havner, havnene | Hafen |  |
+| bro (f) | ei bro / en bro, broa / broen, broer, broene | Brücke |  |
+| hjørne (n) | et hjørne, hjørnet, hjørner, hjørnene | Ecke |  |
+| bygning (m) | en bygning, bygningen, bygninger, bygningene | Gebäude |  |
+| kart (n) | et kart, kartet, kart, kartene | Karte, Stadtplan |  |
+| turist (m) | en turist, turisten, turister, turistene | Tourist(in) |  |
+| å ligge | å ligge, ligger, lå, har ligget | liegen | Hotellet ligger ved havna. – Das Hotel liegt am Hafen. |
+| å finne | å finne, finner, fant, har funnet | finden |  |
+| ved siden av |  | neben |  |
+| foran |  | vor (örtlich) |  |
+| bak |  | hinter |  |
+| mellom |  | zwischen |  |
+| ved |  | an, bei |  |
+| i nærheten |  | in der Nähe |  |
+| her |  | hier |  |
+| der |  | dort |  |
+
+**Übungen**
+
+- `a1-12.1` *match_pairs* – kirke = Kirche; havn = Hafen; bro = Brücke; torg = Marktplatz; hjørne = Ecke
+- `a1-12.2` *multiple_choice* – Das Museum liegt hinter der Kirche. Was passt? \| ✓ Museet ligger bak kirka. / Museet ligger foran kirka. / Museet ligger mellom kirka. / Kirka ligger bak museet. → **Museet ligger bak kirka.**
+- `a1-12.3` *cloze* – Kafeen ligger ___ skolen og parken. [Wortliste: mellom, bak, foran] → **mellom**
+- `a1-12.h1` *multiple_choice* – [Hörtext] Hotellet ligger ved siden av parken. – Was bedeutet der Satz, den du hörst? \| Entschuldigung, wo liegt das Museum? / Es liegt hinter der Kirche. / ✓ Das Hotel liegt neben dem Park. → **Das Hotel liegt neben dem Park.**
+- `a1-12.4` *translation* – DE→NO: Wo liegt die Bibliothek? → **Hvor ligger biblioteket? \|\| Hvor er biblioteket?**
+- `a1-12.5` *multiple_choice* – „Er det en kafé i nærheten?“ – Was möchte die Person wissen? \| ob das Café geöffnet ist / ✓ ob es ein Café in der Nähe gibt / ob das Café gut ist / ob das Café neu ist → **ob es ein Café in der Nähe gibt**
+- `a1-12.6` *error_detection* – Hotellet ligger ved siden av park → **falsch: „park“ → parken**
+- `a1-12.s1` *speak* – [Nachsprechen] Det ligger bak kirka. („Es liegt hinter der Kirche.“) → **Det ligger bak kirka.**
+- `a1-12.7` *word_order* – Vi møtes foran kirka klokka seks („Wir treffen uns um sechs vor der Kirche.“) → **Vi møtes foran kirka klokka seks \|\| Klokka seks møtes vi foran kirka \|\| Foran kirka møtes vi klokka seks**
+- `a1-12.8` *cloze* – Unnskyld, hvor ___ hotellet? → **ligger / er**
+- `a1-12.9` *translation* – NO→DE: Museet ligger ved havna. → **Das Museum liegt am Hafen. \|\| Das Museum ist am Hafen. \|\| Das Museum liegt beim Hafen.**
+- `a1-12.d1` *dictation* – [Diktat] Unnskyld, hvor ligger museet? („Entschuldigung, wo liegt das Museum?“) → **Unnskyld, hvor ligger museet?**
+- `a1-12.10` *noun_inflection* – museum (Museum) → **unbestimmt Singular: et museum; bestimmt Singular: museet; unbestimmt Plural: museer; bestimmt Plural: museene**
+- `a1-12.11` *multiple_choice* – Lies „En turist i Bergen“. Wo liegt das Hotel? \| am Marktplatz / ✓ hinter einem hohen Gebäude am Hafen / im Park / neben dem Bahnhof → **hinter einem hohen Gebäude am Hafen**
+- `a1-12.12` *multiple_choice* – Lies „En turist i Bergen“. Wie weit ist es? \| ✓ nur fünf Minuten / eine halbe Stunde / sehr weit / fünf Kilometer → **nur fünf Minuten**
+- `a1-12.13` *translation* – DE→NO: Das Hotel liegt neben der Kirche. → **Hotellet ligger ved siden av kirka. \|\| Hotellet ligger ved siden av kirken. \|\| Hotellet er ved siden av kirka. \|\| Hotellet er ved siden av kirken.**
 
 ## Niveau A2
 
@@ -917,7 +1241,7 @@ Hallo, Ola! Wie ist das Wetter heute in Bergen? Hier in Tromsø ist es kalt. Es 
 
 Schöne, helle 3-Zimmer-Wohnung in Møhlenpris. Die Wohnung hat zwei Schlafzimmer, ein großes Wohnzimmer und eine neue Küche. Das Bad ist klein, aber modern. Miete: 14 500 Kronen pro Monat, inklusive Internet. Kaution: drei Monatsmieten. Frei ab 1. März. Besichtigung Donnerstag um 18 Uhr.
 
-Die Wohnung liegt im dritten Stock, und es gibt einen Aufzug im Gebäude. Vom Balkon siehst du den Hausberg Fløyen. Ins Zentrum sind es zehn Minuten zu Fuß, und der Bus hält direkt vor der Tür. Rauchen und Haustiere sind nicht erlaubt. Den Strom bezahlt der Mieter selbst. Wir wünschen uns einen ruhigen und verantwortungsvollen Mieter, gern jemanden, der arbeitet oder studiert. Der Mietvertrag gilt drei Jahre. Schick eine kurze Nachricht über dich an die Vermieterin Hilde Berg. Die Besichtigung ist offen, aber melde dich gern an.
+Die Wohnung liegt im zweiten Stock, und es gibt einen Aufzug im Gebäude. Vom Balkon siehst du den Hausberg Fløyen. Ins Zentrum sind es zehn Minuten zu Fuß, und der Bus hält direkt vor der Tür. Rauchen und Haustiere sind nicht erlaubt. Den Strom bezahlt der Mieter selbst. Wir wünschen uns einen ruhigen und verantwortungsvollen Mieter, gern jemanden, der arbeitet oder studiert. Der Mietvertrag gilt drei Jahre. Schick eine kurze Nachricht über dich an die Vermieterin Hilde Berg. Die Besichtigung ist offen, aber melde dich gern an.
 
 </details>
 
@@ -953,12 +1277,15 @@ Die Wohnung liegt im dritten Stock, und es gibt einen Aufzug im Gebäude. Vom Ba
 - `a2-01.1` *match_pairs* – soverom = Schlafzimmer; stue = Wohnzimmer; kjøkken = Küche; bad = Bad; husleie = Miete
 - `a2-01.2` *multiple_choice* – Was bedeutet „depositum“? \| ✓ Kaution / Nebenkosten / Mietvertrag / Besichtigung → **Kaution**
 - `a2-01.3` *cloze* – Kjøkkenet er ___. [Wortliste: stor, stort, store] → **stort**
+- `a2-01.h1` *multiple_choice* – [Hörtext] Leiligheten har to soverom og et stort bad. – Was bedeutet der Satz, den du hörst? \| Ich suche eine Wohnung im Zentrum. / ✓ Die Wohnung hat zwei Schlafzimmer und ein großes Bad. / Wie hoch ist die Miete? → **Die Wohnung hat zwei Schlafzimmer und ein großes Bad.**
 - `a2-01.4` *cloze* – Leiligheten har to ___ soverom. [Wortliste: stor, stort, store] → **store**
 - `a2-01.5` *translation* – DE→NO: Ich suche eine Wohnung. → **Jeg leter etter en leilighet. \|\| Jeg ser etter en leilighet. \|\| Jeg søker en leilighet. \|\| Jeg søker etter en leilighet.**
 - `a2-01.6` *translation* – DE→NO: Ist die Wohnung noch frei? → **Er leiligheten fortsatt ledig? \|\| Er leiligheten ledig ennå? \|\| Er leiligheten fremdeles ledig? \|\| Er leiligheten ennå ledig?**
+- `a2-01.s1` *speak* – [Nachsprechen] Jeg leter etter en leilighet i sentrum. („Ich suche eine Wohnung im Zentrum.“) → **Jeg leter etter en leilighet i sentrum.**
 - `a2-01.7` *word_order* – Når er det visning („Wann ist die Besichtigung?“) → **Når er det visning**
 - `a2-01.8` *multiple_choice* – Lies die Anzeige „3-roms i Bergen“. Was ist in der Miete enthalten? \| Strom / ✓ Internet / Möbel / Parkplatz → **Internet**
 - `a2-01.9` *multiple_choice* – Lies die Anzeige. Wie ist das Bad? \| groß und alt / ✓ klein, aber modern / neu und groß / Es gibt kein Bad. → **klein, aber modern**
+- `a2-01.d1` *dictation* – [Diktat] Er strøm inkludert? („Ist Strom inklusive?“) → **Er strøm inkludert?**
 - `a2-01.10` *multiple_choice* – Lies die Anzeige „3-roms i Bergen“. Was ist in der Wohnung nicht erlaubt? \| Besuch / ✓ Rauchen und Haustiere / Fahrräder / Musik → **Rauchen und Haustiere**
 - `a2-01.11` *match_pairs* – rekkehus = Reihenhaus; enebolig = Einfamilienhaus; etasje = Stockwerk; heis = Aufzug; balkong = Balkon
 - `a2-01.12` *translation* – DE→NO: Die Wohnung liegt im Zentrum. → **Leiligheten ligger i sentrum.**
@@ -987,7 +1314,7 @@ Die Wohnung liegt im dritten Stock, und es gibt einen Aufzug im Gebäude. Vom Ba
 
 Vor zwei Jahren ist Astrid von Hamburg nach Trondheim gezogen. Sie hat alles in zwanzig Kartons gepackt. Ihr Bruder hat den Umzugswagen gefahren, und sie sind früh am Morgen losgefahren. Die Fahrt hat zwei Tage gedauert. In Trondheim hat sie den Schlüssel vom Vermieter bekommen. Am ersten Abend war sie sehr müde, aber froh.
 
-Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne. Er half ihr, die schweren Möbel in den dritten Stock zu tragen. Danach tranken sie Kaffee in der Küche, und Arne erzählte von der Stadt. Leider hat Astrid einen Karton in Hamburg vergessen – den mit all ihren Büchern. Ihre Mutter schickte ihn mit der Post, und er kam endlich nach zwei Wochen an. Heute wohnt Astrid seit zwei Jahren in Trondheim. Sie hat eine feste Stelle, viele Freunde und spricht jeden Tag Norwegisch.
+Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne. Er half ihr, die schweren Möbel in den zweiten Stock zu tragen. Danach tranken sie Kaffee in der Küche, und Arne erzählte von der Stadt. Leider hat Astrid einen Karton in Hamburg vergessen – den mit all ihren Büchern. Ihre Mutter schickte ihn mit der Post, und er kam endlich nach zwei Wochen an. Heute wohnt Astrid seit zwei Jahren in Trondheim. Sie hat eine feste Stelle, viele Freunde und spricht jeden Tag Norwegisch.
 
 </details>
 
@@ -1023,12 +1350,15 @@ Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne. Er half ihr, die 
 - `a2-02.1` *conjugation* – å flytte (umziehen) → **Präsens: flytter; Präteritum: flyttet / flytta; Perfekt: har flyttet / har flytta**
 - `a2-02.2` *cloze* – I fjor ___ jeg i Hamburg. [Wortliste: bor, bodde, bodd] → **bodde**
 - `a2-02.3` *cloze* – Vi ___ nøkkelen i går. [Wortliste: får, fikk, fått] → **fikk**
+- `a2-02.h1` *multiple_choice* – [Hörtext] I fjor flyttet vi til Tromsø. – Was bedeutet der Satz, den du hörst? \| Wir haben alles in Kartons gepackt. / Der Nachbar hat uns mit dem Umzugswagen geholfen. / ✓ Letztes Jahr sind wir nach Tromsø gezogen. → **Letztes Jahr sind wir nach Tromsø gezogen.**
 - `a2-02.4` *match_pairs* – være = var; ha = hadde; gå = gikk; komme = kom; dra = dro
 - `a2-02.5` *word_order* – I fjor flyttet vi til Norge („Letztes Jahr sind wir nach Norwegen gezogen.“) → **I fjor flyttet vi til Norge \|\| Vi flyttet til Norge i fjor**
 - `a2-02.6` *translation* – DE→NO: Ich bin vor zwei Jahren umgezogen. → **Jeg flyttet for to år siden. \|\| For to år siden flyttet jeg. \|\| Jeg flytta for to år siden. \|\| For to år siden flytta jeg.**
+- `a2-02.s1` *speak* – [Nachsprechen] Naboen hjalp oss med flyttebilen. („Der Nachbar hat uns mit dem Umzugswagen geholfen.“) → **Naboen hjalp oss med flyttebilen.**
 - `a2-02.7` *error_detection* – I går jeg pakket alle eskene → **falsch: „jeg“ → pakket (I går pakket jeg …)**
 - `a2-02.8` *multiple_choice* – Lies „Flyttedagen“. Wer hat den Umzugswagen gefahren? \| Astrid / ✓ Astrids Bruder / Der Vermieter / Ein Nachbar → **Astrids Bruder**
 - `a2-02.9` *multiple_choice* – Lies „Flyttedagen“. Was hat Astrid in Hamburg vergessen? \| Ihren Schlüssel / ✓ Einen Karton mit ihren Büchern / Ihre Möbel / Ihr Telefon → **Einen Karton mit ihren Büchern**
+- `a2-02.d1` *dictation* – [Diktat] Vi pakket alt i esker. („Wir haben alles in Kartons gepackt.“) → **Vi pakket alt i esker.**
 - `a2-02.10` *cloze* – Naboen ___ oss med de tunge møblene. [Wortliste: hjelper, hjalp, hjulpet] → **hjalp**
 - `a2-02.11` *match_pairs* – å hjelpe = hjalp; å bære = bar; å bli = ble; å glemme = glemte; å prøve = prøvde
 - `a2-02.12` *translation* – DE→NO: Ich habe den Schlüssel vergessen. → **Jeg glemte nøkkelen. \|\| Jeg har glemt nøkkelen.**
@@ -1051,7 +1381,7 @@ Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne. Er half ihr, die 
 
 > Hver morgen tar Mehmet trikken fra Grünerløkka. Han går av på Jernbanetorget og bytter til toget. I dag var toget forsinket med tjue minutter. Mehmet sendte en melding til sjefen: «Beklager, jeg kommer litt senere i dag.»
 > 
-> Sjefen svarte raskt: «Ikke noe problem. Møtet begynner først klokka ni.» Mehmet kjøpte en kaffe på stasjonen og ventet. Da toget endelig kom, var det fullt av folk, og han måtte stå hele veien. På jobben fortalte en kollega at hun ofte sykler, fordi toget så ofte er forsinket. Mehmet tenker nå på å kjøpe en elsykkel. Om sommeren vil han sykle, men om vinteren tar han nok fortsatt trikk og tog. Månedskortet koster omtrent åtte hundre kroner, og det er billigere enn å kjøre bil og betale for parkering i sentrum.
+> Sjefen svarte raskt: «Ikke noe problem. Møtet begynner først klokka ni.» Mehmet kjøpte en kaffe på stasjonen og ventet. Da toget endelig kom, var det fullt av folk, og han måtte stå hele veien. På jobben fortalte en kollega at hun ofte sykler fordi toget så ofte er forsinket. Mehmet tenker nå på å kjøpe en elsykkel. Om sommeren vil han sykle, men om vinteren tar han nok fortsatt trikk og tog. Månedskortet koster omtrent åtte hundre kroner, og det er billigere enn å kjøre bil og betale for parkering i sentrum.
 
 <details><summary>Übersetzung</summary>
 
@@ -1093,12 +1423,15 @@ Die Chefin antwortete schnell: „Kein Problem. Das Meeting fängt erst um neun 
 - `a2-03.1` *match_pairs* – buss = Bus; trikk = Straßenbahn; tog = Zug; holdeplass = Haltestelle; billett = Fahrkarte
 - `a2-03.2` *translation* – DE→NO: Wie komme ich zum Bahnhof? → **Hvordan kommer jeg til stasjonen? \|\| Hvordan kommer jeg til jernbanestasjonen?**
 - `a2-03.3` *cloze* – Du må ___ til trikken på Jernbanetorget. [Wortliste: bytte, gå av, ta] → **bytte**
+- `a2-03.h1` *multiple_choice* – [Hörtext] Ta buss nummer 31 og gå av på Torget. – Was bedeutet der Satz, den du hörst? \| ✓ Nimm Bus Nummer 31 und steig am Markt aus. / Wie komme ich ins Zentrum? / Du musst am Bahnhof umsteigen. → **Nimm Bus Nummer 31 und steig am Markt aus.**
 - `a2-03.4` *cloze* – Jeg reiser ___ tog til Bergen. [Wortliste: med, på, i] → **med**
 - `a2-03.5` *multiple_choice* – Was bedeutet „Toget er innstilt“? \| Der Zug ist pünktlich. / ✓ Der Zug fällt aus. / Der Zug ist voll. / Der Zug fährt gleich ab. → **Der Zug fällt aus.**
 - `a2-03.6` *word_order* – Gå rett fram og ta til venstre („Geh geradeaus und dann links.“) → **Gå rett fram og ta til venstre**
+- `a2-03.s1` *speak* – [Nachsprechen] Du må bytte på stasjonen. („Du musst am Bahnhof umsteigen.“) → **Du må bytte på stasjonen.**
 - `a2-03.7` *translation* – NO→DE: Toget er forsinket. → **Der Zug hat Verspätung. \|\| Der Zug ist verspätet. \|\| Der Zug ist zu spät. \|\| Der Zug kommt zu spät.**
 - `a2-03.8` *multiple_choice* – Lies „På vei til jobben“. Was hat Mehmet heute gemacht? \| Er hat ein Taxi genommen. / ✓ Er hat seiner Chefin geschrieben. / Er ist zu Hause geblieben. / Er ist zu Fuß gegangen. → **Er hat seiner Chefin geschrieben.**
 - `a2-03.9` *multiple_choice* – Lies „På vei til jobben“. Was kostet das Monatsticket ungefähr? \| 80 Kronen / ✓ 800 Kronen / 1800 Kronen / 8000 Kronen → **800 Kronen**
+- `a2-03.d1` *dictation* – [Diktat] Hvordan kommer jeg til sentrum? („Wie komme ich ins Zentrum?“) → **Hvordan kommer jeg til sentrum?**
 - `a2-03.10` *match_pairs* – lyskryss = Ampelkreuzung; ferje = Fähre; avgang = Abfahrt; sjåfør = Fahrer(in); neste stopp = nächster Halt
 - `a2-03.11` *translation* – DE→NO: Wo muss ich aussteigen? → **Hvor må jeg gå av?**
 - `a2-03.12` *cloze* – Jeg ___ med fly til Tromsø. [Wortliste: reiser, går, kjører] → **reiser / flyr**
@@ -1126,7 +1459,7 @@ Die Chefin antwortete schnell: „Kein Problem. Das Meeting fängt erst um neun 
 > Kari: Da kan du komme klokka 14 i dag. Husk å ta med bankkort.
 > Håkon: Tusen takk!
 > 
-> Klokka 14 sitter Håkon på venterommet. Legen undersøker halsen og lytter på lungene. «Du har en halsbetennelse,» sier hun. «Jeg skriver ut en resept på antibiotika. Ta én tablett tre ganger om dagen i sju dager.» Håkon spør om han kan jobbe. «Nei, du må hvile deg. Jeg gir deg sykemelding for resten av uka.» Etterpå går han på apoteket og henter medisinen. Hjemme legger han seg på sofaen med en kopp te.
+> Klokka 14 sitter Håkon på venterommet. Legen undersøker halsen og lytter på lungene. «Du har en halsbetennelse», sier hun. «Jeg skriver ut en resept på antibiotika. Ta én tablett tre ganger om dagen i sju dager.» Håkon spør om han kan jobbe. «Nei, du må hvile deg. Jeg gir deg sykemelding for resten av uka.» Etterpå går han på apoteket og henter medisinen. Hjemme legger han seg på sofaen med en kopp te.
 
 <details><summary>Übersetzung</summary>
 
@@ -1173,12 +1506,15 @@ Um 14 Uhr sitzt Håkon im Wartezimmer. Die Ärztin untersucht den Hals und hört
 - `a2-04.1` *cloze* – Jeg føler ___ ikke bra. [Wortliste: meg, deg, seg] → **meg**
 - `a2-04.2` *cloze* – Hun legger ___ tidlig. [Wortliste: meg, henne, seg] → **seg**
 - `a2-04.3` *cloze* – Vi gleder ___ til helgen. [Wortliste: oss, seg, vi] → **oss**
+- `a2-04.h1` *multiple_choice* – [Hörtext] Du må hvile deg og drikke mye vann. – Was bedeutet der Satz, den du hörst? \| Ich fühle mich nicht gut. / ✓ Du musst dich ausruhen und viel Wasser trinken. / Ich habe Halsschmerzen und Fieber. → **Du musst dich ausruhen und viel Wasser trinken.**
 - `a2-04.4` *translation* – DE→NO: Ich habe Kopfschmerzen. → **Jeg har vondt i hodet.**
 - `a2-04.5` *translation* – DE→NO: Ich möchte gern einen Termin vereinbaren. → **Jeg vil gjerne bestille time. \|\| Jeg vil gjerne bestille en time. \|\| Jeg ønsker å bestille time.**
 - `a2-04.6` *multiple_choice* – Was ist eine „sykemelding“? \| Ein Rezept / ✓ Eine Krankschreibung / Eine Überweisung / Ein Krankenwagen → **Eine Krankschreibung**
+- `a2-04.s1` *speak* – [Nachsprechen] Jeg har vondt i halsen og har feber. („Ich habe Halsschmerzen und Fieber.“) → **Jeg har vondt i halsen og har feber.**
 - `a2-04.7` *error_detection* – Han føler meg ikke bra → **falsch: „meg“ → seg**
 - `a2-04.8` *multiple_choice* – Lies den Anruf. Wann kann Håkon kommen? \| Morgen um 14 Uhr / ✓ Heute um 14 Uhr / In drei Tagen / Sofort → **Heute um 14 Uhr**
 - `a2-04.9` *multiple_choice* – Lies den Text „En telefon til legekontoret“. Wie oft soll Håkon eine Tablette nehmen? \| einmal am Tag / zweimal am Tag / ✓ dreimal am Tag / nur bei Schmerzen → **dreimal am Tag**
+- `a2-04.d1` *dictation* – [Diktat] Jeg føler meg ikke bra. („Ich fühle mich nicht gut.“) → **Jeg føler meg ikke bra.**
 - `a2-04.10` *match_pairs* – hode = Kopf; mage = Bauch, Magen; rygg = Rücken; hals = Hals; medisin = Medikament
 - `a2-04.11` *translation* – DE→NO: Ich habe Bauchschmerzen. → **Jeg har vondt i magen.**
 - `a2-04.12` *multiple_choice* – Was sagst du am Telefon, wenn es dringend ist? \| ✓ Det haster. / Det passer. / Det går bra. / Det koster. → **Det haster.**
@@ -1194,12 +1530,12 @@ Um 14 Uhr sitzt Håkon im Wartezimmer. Die Ärztin untersucht den Hals und hört
 | I helgen gikk vi på tur i fjellet. | Am Wochenende sind wir in den Bergen gewandert. |
 | Været er bedre i dag enn i går. | Das Wetter ist heute besser als gestern. |
 | Galdhøpiggen er det høyeste fjellet i Norge. | Der Galdhøpiggen ist der höchste Berg Norwegens. |
-| Jeg liker å fiske mer enn å løpe. | Ich angle lieber, als dass ich laufe. |
+| Jeg liker bedre å fiske enn å løpe. | Ich angle lieber, als dass ich laufe. |
 | Hytta er mindre enn huset vårt. | Die Hütte ist kleiner als unser Haus. |
 
 **Lesetext: En helg på hytta**
 
-> På fredag dro Sara og vennene hennes på hytta. Lørdag var det sol, og de gikk på tur til en vakker innsjø. Søndag regnet det, så de ble inne, spilte kort og lagde vafler. «Det var den beste helgen i år,» sa Sara.
+> På fredag dro Sara og vennene hennes på hytta. Lørdag var det sol, og de gikk på tur til en vakker innsjø. Søndag regnet det, så de ble inne, spilte kort og lagde vafler. «Det var den beste helgen i år», sa Sara.
 > 
 > Sara er født i Tyskland, men hun har bodd i Norge i fem år. Før syntes hun at norsk vinter var lang og mørk. Nå liker hun den nesten bedre enn sommeren. Om vinteren går hun på ski hver helg, og om sommeren svømmer hun i sjøen, selv om vannet er kaldere enn i Middelhavet. Vennene hennes sier at hun er mer norsk enn dem. Neste helg vil de dra på fjellet igjen. Da skal de prøve å fiske i innsjøen.
 
@@ -1243,12 +1579,15 @@ Sara ist in Deutschland geboren, aber sie wohnt seit fünf Jahren in Norwegen. F
 - `a2-05.1` *cloze* – Oslo er ___ enn Bergen. [Wortliste: stor, større, størst] → **større**
 - `a2-05.2` *cloze* – Det er ___ i Tromsø enn i Oslo. [Wortliste: kald, kaldere, kaldest] → **kaldere**
 - `a2-05.3` *match_pairs* – god = bedre; liten = mindre; gammel = eldre; mye = mer; lang = lengre
+- `a2-05.h1` *multiple_choice* – [Hörtext] Jeg liker bedre å fiske enn å løpe. – Was bedeutet der Satz, den du hörst? \| Am Wochenende sind wir in den Bergen gewandert. / Der Galdhøpiggen ist der höchste Berg Norwegens. / ✓ Ich angle lieber, als dass ich laufe. → **Ich angle lieber, als dass ich laufe.**
 - `a2-05.4` *translation* – DE→NO: Das Wetter ist heute besser. → **Været er bedre i dag. \|\| I dag er været bedre.**
 - `a2-05.5` *translation* – DE→NO: Wir sind am Wochenende Ski gelaufen. → **Vi gikk på ski i helgen. \|\| I helgen gikk vi på ski. \|\| Vi har gått på ski i helgen.**
 - `a2-05.6` *multiple_choice* – Was bedeutet „Ut på tur, aldri sur“? \| ✓ Auf Tour ist man nie schlecht gelaunt. / Nie ohne Sauerteig wandern. / Bei Regen nicht wandern. / Immer pünktlich losgehen. → **Auf Tour ist man nie schlecht gelaunt.**
+- `a2-05.s1` *speak* – [Nachsprechen] I helgen gikk vi på tur i fjellet. („Am Wochenende sind wir in den Bergen gewandert.“) → **I helgen gikk vi på tur i fjellet.**
 - `a2-05.7` *error_detection* – Bergen er mer stor enn Stavanger → **falsch: „mer“ → større (… er større enn …)**
 - `a2-05.8` *multiple_choice* – Lies „En helg på hytta“. Was machten sie am Sonntag? \| Sie wanderten zum See. / Sie fuhren nach Hause. / ✓ Sie spielten Karten und machten Waffeln. / Sie gingen angeln. → **Sie spielten Karten und machten Waffeln.**
 - `a2-05.9` *multiple_choice* – Lies „En helg på hytta“. Was macht Sara im Winter jedes Wochenende? \| Sie schwimmt im Meer. / ✓ Sie läuft Ski. / Sie angelt. / Sie fährt nach Deutschland. → **Sie läuft Ski.**
+- `a2-05.d1` *dictation* – [Diktat] Hytta er mindre enn huset vårt. („Die Hütte ist kleiner als unser Haus.“) → **Hytta er mindre enn huset vårt.**
 - `a2-05.10` *match_pairs* – innsjø = See (Binnensee); snø = Schnee; varm = warm; vakker = schön; gøy = macht Spaß
 - `a2-05.11` *cloze* – Hytta er ___ enn huset vårt. [Wortliste: liten, mindre, minst] → **mindre**
 - `a2-05.12` *translation* – DE→NO: Im Winter ist es kälter. → **Om vinteren er det kaldere. \|\| Det er kaldere om vinteren.**
@@ -1278,7 +1617,7 @@ Sara ist in Deutschland geboren, aber sie wohnt seit fünf Jahren in Norwegen. F
 > Ingrid: Selvfølgelig! Jo flere, jo bedre.
 > 
 > Lørdag, klokka 18.40:
-> Magnus: Dessverre kommer jeg til å være litt forsinket. Bussen sto i kø. Kan dere kjøpe billett til meg? Jeg betaler etterpå.
+> Magnus: Dessverre blir jeg litt forsinket. Bussen sto i kø. Kan dere kjøpe billett til meg? Jeg betaler etterpå.
 > Ingrid: Ikke noe problem, vi venter ved inngangen.
 > Magnus: Takk! Kanskje vi kan ta en øl etter filmen?
 > Ingrid: God idé, men ikke for lenge. Jeg skal på jobb klokka åtte i morgen.
@@ -1333,12 +1672,15 @@ Ingrid: Gute Idee, aber nicht zu lange. Ich muss morgen um acht zur Arbeit.
 - `a2-06.1` *multiple_choice* – Welcher Satz drückt eine Vorhersage aus? \| Jeg skal jobbe i morgen. / ✓ Det kommer til å regne i morgen. / Skal vi gå på kino? / Jeg jobber i dag. → **Det kommer til å regne i morgen.**
 - `a2-06.2` *word_order* – Jeg kan ikke fordi jeg skal jobbe („Ich kann nicht, weil ich arbeiten muss.“) → **Jeg kan ikke fordi jeg skal jobbe**
 - `a2-06.3` *multiple_choice* – Welcher Nebensatz ist richtig? \| … fordi jeg har ikke tid. / ✓ … fordi jeg ikke har tid. / … fordi jeg tid ikke har. / … fordi ikke jeg har tid. → **… fordi jeg ikke har tid.**
+- `a2-06.h1` *multiple_choice* – [Hörtext] Dessverre kan jeg ikke, fordi jeg skal til legen. – Was bedeutet der Satz, den du hörst? \| ✓ Leider kann ich nicht, weil ich zum Arzt muss. / Wollen wir nach der Arbeit einen Kaffee trinken? / Ich freue mich auf die Ferien. → **Leider kann ich nicht, weil ich zum Arzt muss.**
 - `a2-06.4` *word_order* – Hvis det regner blir vi hjemme („Falls es regnet, bleiben wir zu Hause.“) → **Hvis det regner blir vi hjemme \|\| Vi blir hjemme hvis det regner**
 - `a2-06.5` *translation* – DE→NO: Passt es am Freitag? → **Passer det på fredag? \|\| Passer fredag?**
 - `a2-06.6` *translation* – DE→NO: Ich freue mich auf das Wochenende. → **Jeg gleder meg til helgen.**
+- `a2-06.s1` *speak* – [Nachsprechen] Skal vi ta en kaffe etter jobben? („Wollen wir nach der Arbeit einen Kaffee trinken?“) → **Skal vi ta en kaffe etter jobben?**
 - `a2-06.7` *cloze* – ___ du har tid, kan vi spise sammen. [Wortliste: Hvis, Som, At] → **Hvis / Når**
 - `a2-06.8` *multiple_choice* – Lies die Nachrichten. Warum kann Ingrid nicht vor sieben? \| Sie muss arbeiten. / ✓ Sie hilft ihrer Schwester beim Umzug. / Sie ist beim Arzt. / Sie isst Pizza. → **Sie hilft ihrer Schwester beim Umzug.**
 - `a2-06.9` *multiple_choice* – Lies die Nachrichten. Worum bittet Magnus am Samstag? \| Pizza zu bestellen / ✓ Ihm eine Kinokarte zu kaufen / Ohne ihn anzufangen / Ihn abzuholen → **Ihm eine Kinokarte zu kaufen**
+- `a2-06.d1` *dictation* – [Diktat] Jeg gleder meg til ferien. („Ich freue mich auf die Ferien.“) → **Jeg gleder meg til ferien.**
 - `a2-06.10` *match_pairs* – å avlyse = absagen; å utsette = verschieben; å treffe = treffen; etterpå = danach; helst = am liebsten
 - `a2-06.11` *translation* – DE→NO: Willst du mitkommen? → **Vil du bli med? \|\| Har du lyst til å bli med?**
 - `a2-06.12` *cloze* – Vi ___ på kino i morgen. (fester Plan) [Wortliste: skal, kommer, vil] → **skal**
@@ -1361,7 +1703,7 @@ Ingrid: Gute Idee, aber nicht zu lange. Ich muss morgen um acht zur Arbeit.
 
 > Da Ingrid flyttet til Norge, trengte hun en bankkonto. Hun bestilte time i banken og tok med seg pass og arbeidskontrakt. Rådgiveren var hyggelig. – Du får en brukskonto og en sparekonto, sa han. Lønnen kommer inn på brukskontoen, og regningene betaler du i nettbanken. Ingrid fikk også et bankkort og en kode. – Ikke gi koden til noen, sa rådgiveren. Banken spør aldri om passordet ditt på telefon eller e-post. Det kan være svindel.
 > 
-> Første måned betalte Ingrid husleia med en faktura. Hun skrev inn kontonummeret, beløpet og KID-nummeret og passet på forfallsdatoen. Nå bruker hun nesten aldri kontanter. Hun betaler med kort eller med mobilen. Men når hun besøker bestemoren sin i Kristiansund, tar hun ut litt penger i minibanken. Bestemoren liker nemlig best mynter og sedler. Hver måned overfører Ingrid tusen kroner til sparekontoen. Hun vil spare til en ny sykkel.
+> Første måned betalte Ingrid husleia med en faktura. Hun skrev inn kontonummeret, beløpet og KID-nummeret og passet på forfallsdatoen. Nå bruker hun nesten aldri kontanter. Hun betaler med kort eller med mobilen. Men når hun besøker bestemoren sin i Kristiansund, tar hun ut litt penger i minibanken. Bestemoren liker nemlig mynter og sedler best. Hver måned overfører Ingrid tusen kroner til sparekontoen. Hun vil spare til en ny sykkel.
 
 <details><summary>Übersetzung</summary>
 
@@ -1407,16 +1749,379 @@ Im ersten Monat bezahlte Ingrid die Miete mit einer Rechnung. Sie gab die Konton
 - `a2-07.1` *match_pairs* – konto = Konto; regning = Rechnung; lån = Kredit; rente = Zins; gebyr = Gebühr
 - `a2-07.2` *multiple_choice* – Was macht man an einem „minibank“? \| ✓ Geld abheben / Briefe abgeben / Medikamente kaufen / Fahrkarten kaufen → **Geld abheben**
 - `a2-07.3` *cloze* – Jeg trenger kontanter, så jeg ___ penger i minibanken. [Wortliste: tar ut, setter inn, låner] → **tar ut**
+- `a2-07.h1` *multiple_choice* – [Hörtext] Jeg betalte regningen i nettbanken i går. – Was bedeutet der Satz, den du hörst? \| Ich möchte gern ein Konto eröffnen. / ✓ Ich habe die Rechnung gestern im Onlinebanking bezahlt. / Wie ist der Stand auf meinem Konto? → **Ich habe die Rechnung gestern im Onlinebanking bezahlt.**
 - `a2-07.4` *translation* – DE→NO: Ich bezahle die Rechnung im Onlinebanking. → **Jeg betaler regningen i nettbanken. \|\| Jeg betaler fakturaen i nettbanken.**
 - `a2-07.5` *translation* – NO→DE: Banken spør aldri om passordet ditt. → **Die Bank fragt nie nach deinem Passwort. \|\| Die Bank fragt nie nach deinem Kennwort. \|\| Die Bank fragt niemals nach deinem Passwort.**
 - `a2-07.6` *word_order* – Hver måned overfører Ingrid penger til sparekontoen („Jeden Monat überweist Ingrid Geld auf das Sparkonto.“) → **Hver måned overfører Ingrid penger til sparekontoen**
+- `a2-07.s1` *speak* – [Nachsprechen] Jeg vil gjerne åpne en konto. („Ich möchte gern ein Konto eröffnen.“) → **Jeg vil gjerne åpne en konto.**
 - `a2-07.7` *multiple_choice* – „Da Ingrid flyttet til Norge, ___ hun en bankkonto.“ \| trenger / ✓ trengte / har trengt / trenge → **trengte**
 - `a2-07.8` *error_detection* – Jeg har to bankkonto → **falsch: „bankkonto“ → bankkontoer**
 - `a2-07.9` *multiple_choice* – Lies „Ingrids første bankkonto“. Was soll Ingrid niemandem geben? \| ihre Kontonummer / ✓ ihren Code / ihren Arbeitsvertrag / ihre Adresse → **ihren Code**
+- `a2-07.d1` *dictation* – [Diktat] Renten på lånet er høy. („Der Zins für den Kredit ist hoch.“) → **Renten på lånet er høy.**
 - `a2-07.10` *multiple_choice* – Lies „Ingrids første bankkonto“. Warum hebt Ingrid manchmal Bargeld ab? \| für die Miete / ✓ für Besuche bei ihrer Großmutter, die Münzen und Scheine mag / für den Bus / für den Urlaub → **für Besuche bei ihrer Großmutter, die Münzen und Scheine mag**
 - `a2-07.11` *multiple_choice* – Lies „Ingrids første bankkonto“. Wofür spart Ingrid? \| ✓ für ein neues Fahrrad / für ein Auto / für eine Reise / für eine Wohnung → **für ein neues Fahrrad**
 - `a2-07.12` *multiple_choice* – Eine SMS: „Banken din: Kontoen er sperret. Logg inn her og skriv passordet ditt.“ Was ist das wahrscheinlich? \| ein normaler Service der Bank / ✓ Betrug (svindel) / eine Rechnung / ein Kreditangebot → **Betrug (svindel)**
 - `a2-07.13` *cloze* – Husk å betale fakturaen før ___! [Wortliste: forfallsdatoen, saldoen, renten] → **forfallsdatoen**
+
+### a2-08 · Middag hjemme (Kochen)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Skjær løken i små biter. | Schneide die Zwiebel in kleine Stücke. |
+| Kok potetene i tjue minutter. | Koche die Kartoffeln zwanzig Minuten. |
+| Vi steker laksen i litt olje. | Wir braten den Lachs in etwas Öl. |
+| Er du allergisk mot noe? | Bist du gegen etwas allergisch? |
+| Kan du dekke bordet? | Kannst du den Tisch decken? |
+
+**Lesetext: Laks til fire**
+
+> På lørdag inviterte Maria tre venner på middag. Hun ville lage laks, for den er enkel og god. Først leste hun oppskriften nøye og kjøpte alle ingrediensene.
+> 
+> Klokka fem begynte hun å lage mat. Hun vasket potetene og kokte dem i tjue minutter. Så skar hun gulrøtter og løk i små biter og stekte dem i en stor gryte. Til slutt stekte hun laksen i olje med litt salt og pepper. Hun blandet også en salat.
+> 
+> Klokka seks kom vennene. Tom dekket bordet med tallerkener, kniver og gafler. Men så sa Aisha: «Beklager, Maria, jeg glemte å si at jeg er vegetarianer.» Maria lo. «Det går bra! Vi har mange poteter og grønnsaker, og jeg kan steke et egg til deg.»
+> 
+> Maten smakte kjempegodt, og etterpå vasket alle opp sammen. «Neste gang spør jeg før jeg lager mat», sa Maria.
+
+<details><summary>Übersetzung</summary>
+
+Am Samstag lud Maria drei Freunde zum Abendessen ein. Sie wollte Lachs machen, denn der ist einfach und lecker. Zuerst las sie das Rezept genau und kaufte alle Zutaten.
+
+Um fünf Uhr fing sie an zu kochen. Sie wusch die Kartoffeln und kochte sie zwanzig Minuten. Dann schnitt sie Karotten und Zwiebeln in kleine Stücke und briet sie in einem großen Topf. Zum Schluss briet sie den Lachs in Öl mit etwas Salz und Pfeffer. Sie mischte auch einen Salat.
+
+Um sechs Uhr kamen die Freunde. Tom deckte den Tisch mit Tellern, Messern und Gabeln. Aber dann sagte Aisha: „Tut mir leid, Maria, ich habe vergessen zu sagen, dass ich Vegetarierin bin.“ Maria lachte. „Das macht nichts! Wir haben viele Kartoffeln und Gemüse, und ich kann dir ein Ei braten.“
+
+Das Essen schmeckte großartig, und danach spülten alle zusammen ab. „Nächstes Mal frage ich, bevor ich koche“, sagte Maria.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| oppskrift (m) | en oppskrift, oppskriften, oppskrifter, oppskriftene | Rezept (zum Kochen) |  |
+| ingrediens (m) | en ingrediens, ingrediensen, ingredienser, ingrediensene | Zutat |  |
+| potet (m) | en potet, poteten, poteter, potetene | Kartoffel |  |
+| løk (m) | en løk, løken, løker, løkene | Zwiebel |  |
+| gulrot (f) | ei gulrot / en gulrot, gulrota / gulroten, gulrøtter, gulrøttene | Karotte |  |
+| kjøtt (n) | et kjøtt, kjøttet | Fleisch |  |
+| fisk (m) | en fisk, fisken, fisker, fiskene | Fisch |  |
+| laks (m) | en laks, laksen | Lachs |  |
+| ris (m) | en ris, risen | Reis |  |
+| salt (n) | et salt, saltet | Salz |  |
+| pepper (m) | en pepper, pepperen | Pfeffer |  |
+| olje (m) | en olje, oljen, oljer, oljene | Öl |  |
+| gryte (f) | ei gryte / en gryte, gryta / gryten, gryter, grytene | Topf |  |
+| stekepanne (f) | ei stekepanne / en stekepanne, stekepanna / stekepannen, stekepanner, stekepannene | Bratpfanne |  |
+| kniv (m) | en kniv, kniven, kniver, knivene | Messer |  |
+| gaffel (m) | en gaffel, gaffelen, gafler, gaflene | Gabel |  |
+| tallerken (m) | en tallerken, tallerkenen, tallerkener, tallerkenene | Teller |  |
+| vegetarianer (m) | en vegetarianer, vegetarianeren, vegetarianere, vegetarianerne | Vegetarier(in) |  |
+| å koke | å koke, koker, kokte, har kokt | kochen (in Wasser) |  |
+| å steke | å steke, steker, stekte, har stekt | braten |  |
+| å skjære | å skjære, skjærer, skar, har skåret | schneiden |  |
+| å blande | å blande, blander, blandet, har blandet | mischen |  |
+| allergisk | allergisk, allergisk, allergiske | allergisch | Jeg er allergisk mot nøtter. – Ich bin allergisch gegen Nüsse. |
+| å dekke bordet |  | den Tisch decken |  |
+
+**Übungen**
+
+- `a2-08.1` *match_pairs* – kniv = Messer; gaffel = Gabel; tallerken = Teller; gryte = Topf; stekepanne = Bratpfanne
+- `a2-08.2` *multiple_choice* – Wie forderst du jemanden auf, die Kartoffeln zu kochen? \| ✓ Kok potetene! / Koker potetene! / Å koke potetene! / Kokte potetene! → **Kok potetene!**
+- `a2-08.3` *cloze* – ___ løken i små biter! (å skjære) → **Skjær**
+- `a2-08.h1` *multiple_choice* – [Hörtext] Vi steker laksen i litt olje. – Was bedeutet der Satz, den du hörst? \| Koche die Kartoffeln zwanzig Minuten. / Bist du gegen etwas allergisch? / ✓ Wir braten den Lachs in etwas Öl. → **Wir braten den Lachs in etwas Öl.**
+- `a2-08.4` *multiple_choice* – Du willst einen Kuchen backen und suchst eine Anleitung. Was brauchst du? \| en resept / ✓ en oppskrift / en regning / en kvittering → **en oppskrift**
+- `a2-08.5` *translation* – DE→NO: Ich bin Vegetarier. → **Jeg er vegetarianer.**
+- `a2-08.6` *cloze* – Er du allergisk ___ nøtter? [Wortliste: mot, på, til] → **mot**
+- `a2-08.s1` *speak* – [Nachsprechen] Er du allergisk mot noe? („Bist du gegen etwas allergisch?“) → **Er du allergisk mot noe?**
+- `a2-08.7` *word_order* – Til slutt stekte hun laksen („Zum Schluss briet sie den Lachs.“) → **Til slutt stekte hun laksen \|\| Hun stekte laksen til slutt**
+- `a2-08.8` *error_detection* – Hun skjærte løken i går → **falsch: „skjærte“ → skar**
+- `a2-08.9` *translation* – NO→DE: Kan du dekke bordet? → **Kannst du den Tisch decken?**
+- `a2-08.d1` *dictation* – [Diktat] Kok potetene i tjue minutter. („Koche die Kartoffeln zwanzig Minuten.“) → **Kok potetene i tjue minutter.**
+- `a2-08.10` *conjugation* – å steke (braten) → **Infinitiv: å steke / steke; Präsens: steker; Präteritum: stekte; Perfekt: har stekt / stekt**
+- `a2-08.11` *multiple_choice* – Lies „Laks til fire“. Was hat Aisha vergessen? \| den Salat mitzubringen / ✓ zu sagen, dass sie Vegetarierin ist / die Uhrzeit / den Tisch zu decken → **zu sagen, dass sie Vegetarierin ist**
+- `a2-08.12` *multiple_choice* – Lies „Laks til fire“. Was bietet Maria ihr an? \| ein Stück Fleisch / ✓ ein gebratenes Ei / einen anderen Termin / Reis → **ein gebratenes Ei**
+- `a2-08.13` *translation* – DE→NO: Schneide die Karotten! → **Skjær gulrøttene! \|\| Skjær gulrøttene.**
+
+### a2-09 · På hotell (Reise & Hotel)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg har reservert et enkeltrom. | Ich habe ein Einzelzimmer reserviert. |
+| Når må vi sjekke ut? | Wann müssen wir auschecken? |
+| Har du vært i Lofoten? | Bist du schon einmal auf den Lofoten gewesen? |
+| Rommet har utsikt over fjorden. | Das Zimmer hat Aussicht auf den Fjord. |
+| Kan vi få et annet rom? | Können wir ein anderes Zimmer bekommen? |
+
+**Lesetext: To netter i Ålesund**
+
+> Hanna og Omar hadde alltid hatt lyst til å besøke Ålesund. I mai reiste de endelig dit. De tok fly fra Oslo, og ved ankomsten ventet det en ubehagelig overraskelse: Kofferten til Omar kom ikke.
+> 
+> På hotellet gikk de til resepsjonen. «Hei, vi har reservert et dobbeltrom for to netter», sa Hanna. Resepsjonisten fant reservasjonen med en gang. «Velkommen! Dere har rom 412 med utsikt over havna. Frokosten er fra klokka sju til ti.»
+> 
+> Rommet var fint, men det var mye støy fra en bar i nærheten. Omar ringte til resepsjonen. «Unnskyld, men vi får ikke sove. Kan vi få et annet rom?» Ti minutter senere fikk de et rolig rom på den andre siden.
+> 
+> Neste dag kom kofferten også. Hanna og Omar gikk på tur til fjellet Aksla og så hele byen. «Jeg har aldri sett en vakrere by», sa Omar. De var veldig fornøyde da de sjekket ut.
+
+<details><summary>Übersetzung</summary>
+
+Hanna und Omar hatten schon immer Lust, Ålesund zu besuchen. Im Mai reisten sie endlich dorthin. Sie nahmen ein Flugzeug von Oslo, und bei der Ankunft wartete eine unangenehme Überraschung: Omars Koffer kam nicht an.
+
+Im Hotel gingen sie zur Rezeption. „Hallo, wir haben ein Doppelzimmer für zwei Nächte reserviert“, sagte Hanna. Der Rezeptionist fand die Reservierung sofort. „Willkommen! Ihr habt Zimmer 412 mit Aussicht auf den Hafen. Frühstück gibt es von sieben bis zehn Uhr.“
+
+Das Zimmer war schön, aber es gab viel Lärm von einer Bar in der Nähe. Omar rief an der Rezeption an. „Entschuldigung, aber wir können nicht schlafen. Können wir ein anderes Zimmer bekommen?“ Zehn Minuten später bekamen sie ein ruhiges Zimmer auf der anderen Seite.
+
+Am nächsten Tag kam auch der Koffer. Hanna und Omar wanderten auf den Berg Aksla und sahen die ganze Stadt. „Ich habe noch nie eine schönere Stadt gesehen“, sagte Omar. Sie waren sehr zufrieden, als sie auscheckten.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| reservasjon (m) | en reservasjon, reservasjonen, reservasjoner, reservasjonene | Reservierung |  |
+| resepsjon (m) | en resepsjon, resepsjonen, resepsjoner, resepsjonene | Rezeption |  |
+| enkeltrom (n) | et enkeltrom, enkeltrommet, enkeltrom, enkeltrommene | Einzelzimmer |  |
+| dobbeltrom (n) | et dobbeltrom, dobbeltrommet, dobbeltrom, dobbeltrommene | Doppelzimmer |  |
+| natt (f) | ei natt / en natt, natta / natten, netter, nettene | Nacht |  |
+| koffert (m) | en koffert, kofferten, kofferter, koffertene | Koffer |  |
+| bagasje (m) | en bagasje, bagasjen | Gepäck |  |
+| pass (n) | et pass, passet, pass, passene | Reisepass |  |
+| flyplass (m) | en flyplass, flyplassen, flyplasser, flyplassene | Flughafen |  |
+| ankomst (m) | en ankomst, ankomsten, ankomster, ankomstene | Ankunft |  |
+| opphold (n) | et opphold, oppholdet, opphold, oppholdene | Aufenthalt |  |
+| utsikt (m) | en utsikt, utsikten, utsikter, utsiktene | Aussicht |  |
+| strand (f) | ei strand / en strand, stranda / stranden, strender, strendene | Strand |  |
+| håndkle (n) | et håndkle, håndkleet, håndklær, håndklærne | Handtuch |  |
+| støy (m) | en støy, støyen | Lärm |  |
+| å reservere | å reservere, reserverer, reserverte, har reservert | reservieren |  |
+| å overnatte | å overnatte, overnatter, overnattet, har overnattet | übernachten |  |
+| å besøke | å besøke, besøker, besøkte, har besøkt | besuchen |  |
+| å anbefale | å anbefale, anbefaler, anbefalte, har anbefalt | empfehlen |  |
+| å sjekke inn |  | einchecken |  |
+| å sjekke ut |  | auschecken |  |
+| fornøyd | fornøyd, fornøyd, fornøyde | zufrieden | Vi er veldig fornøyde med rommet. – Wir sind sehr zufrieden mit dem Zimmer. |
+| rolig | rolig, rolig, rolige | ruhig |  |
+
+**Übungen**
+
+- `a2-09.1` *match_pairs* – koffert = Koffer; håndkle = Handtuch; utsikt = Aussicht; ankomst = Ankunft; støy = Lärm
+- `a2-09.2` *cloze* – Jeg har ___ et dobbeltrom. (å reservere) → **reservert**
+- `a2-09.3` *multiple_choice* – Wie fragst du, ob jemand schon einmal in Bergen war? \| Er du vært i Bergen? / ✓ Har du vært i Bergen? / Var du være i Bergen? / Har du være i Bergen? → **Har du vært i Bergen?**
+- `a2-09.h1` *multiple_choice* – [Hörtext] Rommet har utsikt over fjorden. – Was bedeutet der Satz, den du hörst? \| ✓ Das Zimmer hat Aussicht auf den Fjord. / Ich habe ein Einzelzimmer reserviert. / Wann müssen wir auschecken? → **Das Zimmer hat Aussicht auf den Fjord.**
+- `a2-09.4` *translation* – DE→NO: Ich habe ein Einzelzimmer für zwei Nächte reserviert. → **Jeg har reservert et enkeltrom for to netter. \|\| Jeg har reservert enkeltrom for to netter. \|\| Jeg har bestilt et enkeltrom for to netter. \|\| Jeg har reservert et enkeltrom i to netter.**
+- `a2-09.5` *error_detection* – Vi er reist mye i Norge → **falsch: „er“ → har**
+- `a2-09.6` *multiple_choice* – Im Zimmer ist es nachts laut. Was sagst du an der Rezeption? \| ✓ Unnskyld, men det er mye støy på rommet. / Rommet er rolig. / Jeg er fornøyd med rommet. / Utsikten er fin. → **Unnskyld, men det er mye støy på rommet.**
+- `a2-09.s1` *speak* – [Nachsprechen] Når må vi sjekke ut? („Wann müssen wir auschecken?“) → **Når må vi sjekke ut?**
+- `a2-09.7` *word_order* – Når må vi sjekke ut i morgen („Wann müssen wir morgen auschecken?“) → **Når må vi sjekke ut i morgen**
+- `a2-09.8` *cloze* – Jeg ___ i Ålesund i fjor. (å være) → **var**
+- `a2-09.9` *translation* – NO→DE: Rommet har utsikt over havna. → **Das Zimmer hat Aussicht auf den Hafen. \|\| Das Zimmer hat einen Blick auf den Hafen. \|\| Das Zimmer hat Blick auf den Hafen. \|\| Das Zimmer hat eine Aussicht auf den Hafen. \|\| Das Zimmer hat Aussicht über den Hafen.**
+- `a2-09.d1` *dictation* – [Diktat] Jeg har reservert et enkeltrom. („Ich habe ein Einzelzimmer reserviert.“) → **Jeg har reservert et enkeltrom.**
+- `a2-09.10` *noun_inflection* – natt (Nacht) → **unbestimmt Singular: ei natt / en natt; bestimmt Singular: natta / natten; unbestimmt Plural: netter; bestimmt Plural: nettene**
+- `a2-09.11` *multiple_choice* – Lies „To netter i Ålesund“. Was ging bei der Ankunft schief? \| Das Hotel war voll. / ✓ Omars Koffer kam nicht an. / Der Flug hatte Verspätung. / Die Reservierung fehlte. → **Omars Koffer kam nicht an.**
+- `a2-09.12` *multiple_choice* – Lies „To netter i Ålesund“. Warum wollten sie ein anderes Zimmer? \| wegen der Aussicht / ✓ wegen des Lärms / weil es zu klein war / weil es zu teuer war → **wegen des Lärms**
+- `a2-09.13` *translation* – DE→NO: Können wir ein anderes Zimmer bekommen? → **Kan vi få et annet rom? \|\| Kunne vi få et annet rom?**
+
+### a2-10 · Nettet virker ikke! (Telefon & Internet)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Hei, det er Jonas fra kundeservice. | Hallo, hier ist Jonas vom Kundenservice. |
+| Kan jeg få snakke med Kari? | Kann ich mit Kari sprechen? |
+| Nettet virker ikke. | Das Internet funktioniert nicht. |
+| Skru den av og på igjen. | Schalte ihn aus und wieder ein. |
+| Jeg sender deg en melding. | Ich schicke dir eine Nachricht. |
+
+**Lesetext: En samtale med kundeservice**
+
+> «Hei, du snakker med Jonas på kundeservice. Hva kan jeg hjelpe deg med?»
+> 
+> «Hei, det er Lena Vik. Det trådløse nettet mitt virker ikke. I går var det bare litt tregt, men i dag får jeg ikke logget inn på noen nettsider.»
+> 
+> «Det var dumt. Har du prøvd å skru ruteren av og på igjen?»
+> 
+> «Ja, jeg har skrudd den av to ganger, men det hjalp ikke. Mobilen har dekning, så jeg kan ringe og sende meldinger, men jeg jobber hjemme og trenger datamaskinen.»
+> 
+> «Et øyeblikk, så sjekker jeg. Ja, nå ser jeg det: Det er en feil på nettet i hele gata di. Vi jobber med saken, og nettet kommer tilbake før klokka to.»
+> 
+> «Så bra! Da er det ikke ruteren min som er ødelagt.»
+> 
+> «Nei da. Vil du ha en melding når alt virker igjen?»
+> 
+> «Ja takk, gjerne. Du har nummeret mitt.»
+> 
+> «Fint. Da sender jeg deg en melding. Ha en fin dag!»
+> 
+> «Takk for hjelpen! Ha det bra.»
+
+<details><summary>Übersetzung</summary>
+
+„Hallo, du sprichst mit Jonas vom Kundenservice. Wobei kann ich dir helfen?“
+
+„Hallo, hier ist Lena Vik. Mein WLAN funktioniert nicht. Gestern war es nur etwas langsam, aber heute kann ich mich auf keiner Internetseite einloggen.“
+
+„Das ist ärgerlich. Hast du versucht, den Router aus- und wieder einzuschalten?“
+
+„Ja, ich habe ihn zweimal ausgeschaltet, aber das hat nicht geholfen. Das Handy hat Empfang, also kann ich anrufen und Nachrichten schicken, aber ich arbeite zu Hause und brauche den Computer.“
+
+„Einen Moment, ich sehe nach. Ja, jetzt sehe ich es: Es gibt eine Störung in deiner ganzen Straße. Wir arbeiten daran, und das Internet ist vor zwei Uhr wieder da.“
+
+„Wie gut! Dann ist nicht mein Router kaputt.“
+
+„Nein, nein. Möchtest du eine Nachricht, wenn alles wieder funktioniert?“
+
+„Ja, gern. Du hast meine Nummer.“
+
+„Gut. Dann schicke ich dir eine Nachricht. Schönen Tag noch!“
+
+„Danke für die Hilfe! Tschüss.“
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| mobil (m) | en mobil, mobilen, mobiler, mobilene | Handy |  |
+| datamaskin (m) | en datamaskin, datamaskinen, datamaskiner, datamaskinene | Computer |  |
+| skjerm (m) | en skjerm, skjermen, skjermer, skjermene | Bildschirm |  |
+| lader (m) | en lader, laderen, ladere, laderne | Ladegerät |  |
+| melding (f) | ei melding / en melding, meldinga / meldingen, meldinger, meldingene | Nachricht (z. B. SMS) |  |
+| e-post (m) | en e-post, e-posten, e-poster, e-postene | E-Mail |  |
+| nettside (f) | ei nettside / en nettside, nettsida / nettsiden, nettsider, nettsidene | Internetseite |  |
+| nummer (n) | et nummer, nummeret, numre / nummer, numrene | Nummer |  |
+| abonnement (n) | et abonnement, abonnementet, abonnement / abonnementer, abonnementene | Abo, Vertrag (Handy) |  |
+| dekning (m) | en dekning, dekningen | Empfang (Handynetz) |  |
+| kundeservice (m) | en kundeservice, kundeservicen | Kundenservice |  |
+| feil (m) | en feil, feilen, feil, feilene | Fehler |  |
+| trådløst nett |  | WLAN |  |
+| å ringe | å ringe, ringer, ringte, har ringt | anrufen; klingeln | Jeg ringer deg i kveld. – Ich rufe dich heute Abend an. |
+| å sende | å sende, sender, sendte, har sendt | senden, schicken |  |
+| å virke | å virke, virker, virket, har virket | funktionieren; wirken | Nettet virker ikke. – Das Internet funktioniert nicht. |
+| å skru på |  | einschalten |  |
+| å skru av |  | ausschalten |  |
+| å logge inn |  | sich einloggen |  |
+| å laste ned |  | herunterladen |  |
+| å legge igjen en beskjed |  | eine Nachricht hinterlassen |  |
+| et øyeblikk |  | einen Moment |  |
+| treg | treg, tregt, trege | langsam (z. B. Internet) |  |
+| ødelagt | ødelagt, ødelagt, ødelagte | kaputt |  |
+| opptatt | opptatt, opptatt, opptatte | besetzt, beschäftigt |  |
+
+**Übungen**
+
+- `a2-10.1` *match_pairs* – mobil = Handy; lader = Ladegerät; skjerm = Bildschirm; nettside = Internetseite; feil = Fehler
+- `a2-10.2` *multiple_choice* – Das Internet funktioniert nicht. Was sagst du? \| ✓ Nettet virker ikke. / Nettet jobber ikke. / Nettet går ikke hjem. / Nettet er ikke. → **Nettet virker ikke.**
+- `a2-10.3` *cloze* – Skru ___ mobilen om natta! (ausschalten) [Wortliste: av, på, inn] → **av**
+- `a2-10.h1` *multiple_choice* – [Hörtext] Skru den av og på igjen. – Was bedeutet der Satz, den du hörst? \| Hallo, hier ist Jonas vom Kundenservice. / ✓ Schalte ihn aus und wieder ein. / Kann ich mit Kari sprechen? → **Schalte ihn aus und wieder ein.**
+- `a2-10.4` *multiple_choice* – Der Router ist an. Wie sagst du „Schalte ihn aus!“? \| Skru av den! / ✓ Skru den av! / Den skru av! / Av den skru! → **Skru den av!**
+- `a2-10.5` *translation* – DE→NO: Ich schicke dir eine Nachricht. → **Jeg sender deg en melding. \|\| Jeg sender deg ei melding. \|\| Jeg sender en melding til deg. \|\| Jeg sender ei melding til deg.**
+- `a2-10.6` *cloze* – Kan jeg få ___ med Kari? → **snakke / prate**
+- `a2-10.s1` *speak* – [Nachsprechen] Hei, det er Jonas fra kundeservice. („Hallo, hier ist Jonas vom Kundenservice.“) → **Hei, det er Jonas fra kundeservice.**
+- `a2-10.7` *multiple_choice* – Jemand sagt am Telefon „Et øyeblikk!“. Was sollst du tun? \| auflegen / ✓ kurz warten / später anrufen / lauter sprechen → **kurz warten**
+- `a2-10.8` *error_detection* – Skjermen er ødelagte på mobilen min → **falsch: „ødelagte“ → ødelagt**
+- `a2-10.9` *word_order* – Kan jeg legge igjen en beskjed („Kann ich eine Nachricht hinterlassen?“) → **Kan jeg legge igjen en beskjed**
+- `a2-10.d1` *dictation* – [Diktat] Nettet virker ikke. („Das Internet funktioniert nicht.“) → **Nettet virker ikke.**
+- `a2-10.10` *translation* – NO→DE: Nettet er veldig tregt i dag. → **Das Internet ist heute sehr langsam. \|\| Das Netz ist heute sehr langsam. \|\| Heute ist das Internet sehr langsam. \|\| Das Internet ist sehr langsam heute. \|\| Heute ist das Netz sehr langsam.**
+- `a2-10.11` *multiple_choice* – Lies „En samtale med kundeservice“. Was ist die Ursache? \| Lenas Router ist kaputt. / ✓ Es gibt eine Störung in der ganzen Straße. / Lena hat ihre Rechnung nicht bezahlt. / Das Handy hat keinen Empfang. → **Es gibt eine Störung in der ganzen Straße.**
+- `a2-10.12` *multiple_choice* – Lies „En samtale med kundeservice“. Was macht Jonas am Ende? \| Er kommt vorbei. / Er schickt einen neuen Router. / ✓ Er schickt Lena eine Nachricht, wenn alles funktioniert. / Er ruft um zwei Uhr an. → **Er schickt Lena eine Nachricht, wenn alles funktioniert.**
+- `a2-10.13` *conjugation* – å sende (senden) → **Infinitiv: å sende / sende; Präsens: sender; Präteritum: sendte; Perfekt: har sendt / sendt**
+
+### a2-11 · Den røde genseren (Kleidung kaufen)
+
+- [ ] Lektion geprüft
+
+**Beispielsätze**
+
+| Norwegisch | Deutsch |
+|---|---|
+| Jeg liker den røde genseren. | Ich mag den roten Pullover. |
+| Har dere denne i svart? | Habt ihr den in Schwarz? |
+| Buksa er for trang. | Die Hose ist zu eng. |
+| Hun har på seg en blå kjole. | Sie trägt ein blaues Kleid. |
+| Kan jeg bytte denne? | Kann ich den umtauschen? |
+
+**Lesetext: Feil størrelse**
+
+> David trengte nye klær til jobben. I en butikk i sentrum så han en fin, grå genser. Den var på salg med tretti prosent rabatt. Han tok den med til prøverommet sammen med ei svart bukse.
+> 
+> «Hvordan passer det?» spurte damen i butikken. «Genseren er fin, men buksa er for trang. Har dere den i en større størrelse?» Damen kom tilbake med to bukser, ei svart og ei brun. David valgte den svarte.
+> 
+> Hjemme tok han på seg de nye klærne og viste dem til samboeren sin, Eva. «Buksa er pen», sa hun, «men hva har du gjort med genseren?» David så i speilet. Det ene ermet var mye lengre enn det andre!
+> 
+> Neste dag gikk han tilbake til butikken med kvitteringen. «Det var rart», sa damen og lo. «Du kan få pengene tilbake eller velge en annen genser.» David valgte den blå genseren. Denne gangen prøvde han begge ermene først.
+
+<details><summary>Übersetzung</summary>
+
+David brauchte neue Kleidung für die Arbeit. In einem Geschäft im Zentrum sah er einen schönen grauen Pullover. Er war mit dreißig Prozent Rabatt im Angebot. Er nahm ihn zusammen mit einer schwarzen Hose mit in die Umkleidekabine.
+
+„Wie passt es?“, fragte die Verkäuferin. „Der Pullover ist schön, aber die Hose ist zu eng. Habt ihr sie in einer größeren Größe?“ Die Verkäuferin kam mit zwei Hosen zurück, einer schwarzen und einer braunen. David nahm die schwarze.
+
+Zu Hause zog er die neuen Sachen an und zeigte sie seiner Partnerin Eva. „Die Hose ist hübsch“, sagte sie, „aber was hast du mit dem Pullover gemacht?“ David schaute in den Spiegel. Der eine Ärmel war viel länger als der andere!
+
+Am nächsten Tag ging er mit dem Kassenzettel zurück ins Geschäft. „Das ist ja seltsam“, sagte die Verkäuferin und lachte. „Du kannst das Geld zurückbekommen oder einen anderen Pullover aussuchen.“ David nahm den blauen Pullover. Diesmal probierte er zuerst beide Ärmel an.
+
+</details>
+
+**Wortschatz**
+
+| Wort | Formen | Bedeutung | Beispiel |
+|---|---|---|---|
+| farge (m) | en farge, fargen, farger, fargene | Farbe |  |
+| rød | rød, rødt, røde | rot |  |
+| blå | blå, blått, blå / blåe | blau |  |
+| grønn | grønn, grønt, grønne | grün |  |
+| gul | gul, gult, gule | gelb |  |
+| svart | svart, svart, svarte | schwarz |  |
+| grå | grå, grått, grå / gråe | grau |  |
+| brun | brun, brunt, brune | braun |  |
+| genser (m) | en genser, genseren, gensere, genserne | Pullover |  |
+| bukse (f) | ei bukse / en bukse, buksa / buksen, bukser, buksene | Hose |  |
+| kjole (m) | en kjole, kjolen, kjoler, kjolene | Kleid |  |
+| sko (m) | en sko, skoen, sko, skoene | Schuh |  |
+| sokk (m) | en sokk, sokken, sokker, sokkene | Socke |  |
+| størrelse (m) | en størrelse, størrelsen, størrelser, størrelsene | Größe |  |
+| prøverom (n) | et prøverom, prøverommet, prøverom, prøverommene | Umkleidekabine |  |
+| salg (n) | et salg, salget, salg, salgene | Verkauf, Schlussverkauf | Buksa er på salg. – Die Hose ist im Angebot. |
+| rabatt (m) | en rabatt, rabatten, rabatter, rabattene | Rabatt |  |
+| trang | trang, trangt, trange | eng |  |
+| lang | lang, langt, lange | lang |  |
+| pen | pen, pent, pene | hübsch |  |
+| å velge | å velge, velger, valgte, har valgt | wählen, aussuchen |  |
+| å ha på seg |  | anhaben, tragen | Hun har på seg en rød jakke. – Sie trägt eine rote Jacke. |
+| å ta på seg |  | sich anziehen |  |
+| å ta av seg |  | sich ausziehen |  |
+
+**Übungen**
+
+- `a2-11.1` *match_pairs* – rød = rot; grønn = grün; gul = gelb; svart = schwarz; grå = grau
+- `a2-11.2` *cloze* – Jeg har kjøpt et ___ skjerf. (blau) [Wortliste: blå, blått, blåe] → **blått**
+- `a2-11.3` *multiple_choice* – Wie heißt „der rote Pullover“? \| den rød genser / den røde genser / ✓ den røde genseren / rød genseren → **den røde genseren**
+- `a2-11.h1` *multiple_choice* – [Hörtext] Har dere denne i svart? – Was bedeutet der Satz, den du hörst? \| Ich mag den roten Pullover. / Kann ich den umtauschen? / ✓ Habt ihr den in Schwarz? → **Habt ihr den in Schwarz?**
+- `a2-11.4` *error_detection* – De svarte sko er på salg → **falsch: „sko“ → skoene**
+- `a2-11.5` *translation* – DE→NO: Die Hose ist zu eng. → **Buksa er for trang. \|\| Buksen er for trang.**
+- `a2-11.6` *multiple_choice* – Du möchtest etwas anprobieren. Wonach fragst du? \| ✓ Hvor er prøverommet? / Hvor er kassa? / Hvor er heisen? / Hvor er salget? → **Hvor er prøverommet?**
+- `a2-11.s1` *speak* – [Nachsprechen] Jeg liker den røde genseren. („Ich mag den roten Pullover.“) → **Jeg liker den røde genseren.**
+- `a2-11.7` *cloze* – Det er kaldt. Jeg tar på ___ jakka. [Wortliste: meg, seg, deg] → **meg**
+- `a2-11.8` *word_order* – Hun har på seg en blå kjole („Sie trägt ein blaues Kleid.“) → **Hun har på seg en blå kjole**
+- `a2-11.9` *translation* – NO→DE: Har dere denne i en større størrelse? → **Habt ihr den in einer größeren Größe? \|\| Haben Sie den in einer größeren Größe? \|\| Habt ihr diesen in einer größeren Größe? \|\| Haben Sie diesen in einer größeren Größe? \|\| Habt ihr die in einer größeren Größe? \|\| Haben Sie die in einer größeren Größe? \|\| Habt ihr diese in einer größeren Größe? \|\| Haben Sie diese in einer größeren Größe? \|\| Habt ihr das in einer größeren Größe? \|\| Haben Sie das in einer größeren Größe?**
+- `a2-11.d1` *dictation* – [Diktat] Kan jeg bytte denne? („Kann ich den umtauschen?“) → **Kan jeg bytte denne?**
+- `a2-11.10` *conjugation* – å velge (wählen) → **Infinitiv: å velge / velge; Präsens: velger; Präteritum: valgte; Perfekt: har valgt / valgt**
+- `a2-11.11` *multiple_choice* – Lies „Feil størrelse“. Was stimmte mit dem grauen Pullover nicht? \| Er war zu eng. / ✓ Ein Ärmel war viel länger als der andere. / Er hatte ein Loch. / Er war zu teuer. → **Ein Ärmel war viel länger als der andere.**
+- `a2-11.12` *multiple_choice* – Lies „Feil størrelse“. Was machte David am nächsten Tag? \| Er bekam sein Geld zurück. / ✓ Er nahm einen blauen Pullover. / Er nahm eine braune Hose. / Er behielt den grauen Pullover. → **Er nahm einen blauen Pullover.**
+- `a2-11.13` *translation* – DE→NO: Ich nehme die schwarzen Schuhe. → **Jeg tar de svarte skoene. \|\| Jeg velger de svarte skoene.**
 
 ## Niveau B1
 
@@ -1450,9 +2155,9 @@ Im ersten Monat bezahlte Ingrid die Miete mit einer Rechnung. Sie gab die Konton
 
 Wir haben deinen Antrag auf einen Kindergartenplatz erhalten. Um den Antrag zu bearbeiten, brauchen wir weitere Nachweise. Bitte lege eine Kopie deines Ausweises und eine Adressbestätigung bei. Die Unterlagen müssen bis zum 1. April eingereicht werden. Bei Fragen kannst du deinen Sachbearbeiter telefonisch kontaktieren.
 
-Das Aktenzeichen findest du oben in diesem Brief. Gib immer das Aktenzeichen an, wenn du uns kontaktierst, damit wir deinen Vorgang schnell finden. Die Unterlagen können digital auf der Website der Gemeinde hochgeladen werden, oder du kannst sie im Bürgerbüro im Rathaus abgeben. Das Bürgerbüro ist montags bis freitags von neun bis drei Uhr geöffnet.
+Das Aktenzeichen findest du oben in diesem Brief. Gib immer das Aktenzeichen an, wenn du uns kontaktierst, damit wir deinen Vorgang schnell finden. Die Unterlagen können digital auf der Website der Gemeinde hochgeladen werden, oder du kannst sie im Bürgerbüro im Rathaus abgeben. Das Bürgerbüro ist montags bis freitags von 9 bis 15 Uhr geöffnet.
 
-Wenn du vor Kurzem umgezogen bist, muss die neue Adresse registriert sein, bevor wir den Antrag bearbeiten können. Wenn du eine ermäßigte Elternbeteiligung beantragst, musst du einen eigenen Antrag mit Angaben zum Einkommen des Haushalts schicken. Wir weisen darauf hin, dass unvollständige Anträge nicht bearbeitet werden.
+Wenn du vor Kurzem umgezogen bist, muss die neue Adresse registriert sein, bevor wir den Antrag bearbeiten können. Wenn du einen ermäßigten Elternbeitrag beantragst, musst du einen eigenen Antrag mit Angaben zum Einkommen des Haushalts schicken. Wir weisen darauf hin, dass unvollständige Anträge nicht bearbeitet werden.
 
 Wenn wir die Unterlagen nicht fristgerecht erhalten, können wir deinen Antrag in diesem Jahr leider nicht bearbeiten. Du bekommst innerhalb von vier Wochen, nachdem der Antrag vollständig ist, einen schriftlichen Bescheid. Die Kindergartenplätze werden im Mai vergeben, und neue Kinder fangen normalerweise im August an. Wenn du mit dem Bescheid nicht einverstanden bist, kannst du Widerspruch einlegen. Der Widerspruch muss schriftlich sein und innerhalb von drei Wochen nach Erhalt des Bescheids geschickt werden.
 
@@ -1494,12 +2199,15 @@ Mit freundlichen Grüßen, Amt für Kinder und Jugend, Gemeinde Fjordvik
 - `b1-01.1` *match_pairs* – skjema = Formular; frist = Frist; vedtak = Bescheid; søknad = Antrag; legitimasjon = Ausweis
 - `b1-01.2` *translation* – DE→NO: Ich habe eine Frage zum Formular. → **Jeg har et spørsmål om skjemaet. \|\| Jeg har et spørsmål angående skjemaet.**
 - `b1-01.3` *translation* – DE→NO: Kannst du das bitte wiederholen? → **Kan du gjenta det? \|\| Kan du gjenta det, er du snill? \|\| Kan du være så snill å gjenta det? \|\| Kunne du gjenta det?**
+- `b1-01.h1` *multiple_choice* – [Hörtext] Kan du snakke litt saktere, er du snill? – Was bedeutet der Satz, den du hörst? \| Welche Nachweise muss ich beilegen? / ✓ Kannst du bitte etwas langsamer sprechen? / Die Frist ist der 15. Mai. → **Kannst du bitte etwas langsamer sprechen?**
 - `b1-01.4` *cloze* – Skjemaet må fylles ___ og sendes innen fredag. [Wortliste: ut, av, på] → **ut**
 - `b1-01.5` *multiple_choice* – Welche Bitte ist am höflichsten? \| Hjelp meg! / Du må hjelpe meg. / ✓ Kunne du hjelpe meg med skjemaet? / Jeg vil ha hjelp nå. → **Kunne du hjelpe meg med skjemaet?**
 - `b1-01.6` *translation* – NO→DE: Du får et vedtak i posten. → **Du bekommst einen Bescheid per Post. \|\| Du bekommst einen Bescheid mit der Post. \|\| Du erhältst einen Bescheid per Post. \|\| Du erhältst einen Bescheid mit der Post.**
+- `b1-01.s1` *speak* – [Nachsprechen] Hvilken dokumentasjon må jeg legge ved? („Welche Nachweise muss ich beilegen?“) → **Hvilken dokumentasjon må jeg legge ved?**
 - `b1-01.7` *multiple_choice* – Lies den Brief. Was soll man beilegen? \| Einen Arbeitsvertrag / ✓ Eine Ausweiskopie und eine Adressbestätigung / Ein Foto / Nichts, alles ist vollständig. → **Eine Ausweiskopie und eine Adressbestätigung**
 - `b1-01.8` *multiple_choice* – Lies den Brief. Bis wann muss man die Unterlagen schicken? \| ✓ Bis 1. April / Bis 15. Mai / Sofort / Es gibt keine Frist. → **Bis 1. April**
 - `b1-01.9` *multiple_choice* – Lies den Brief. Wann bekommt man einen schriftlichen Bescheid? \| Sofort / ✓ Innerhalb von vier Wochen, nachdem der Antrag vollständig ist / Im August / Drei Wochen nach dem Widerspruch → **Innerhalb von vier Wochen, nachdem der Antrag vollständig ist**
+- `b1-01.d1` *dictation* – [Diktat] Fristen er 15. mai. („Die Frist ist der 15. Mai.“) → **Fristen er 15. mai.**
 - `b1-01.10` *match_pairs* – underskrift = Unterschrift; klage = Widerspruch; bekreftelse = Bestätigung; kopi = Kopie; saksnummer = Aktenzeichen
 - `b1-01.11` *translation* – DE→NO: Ich möchte gegen den Bescheid Widerspruch einlegen. → **Jeg vil klage på vedtaket. \|\| Jeg vil gjerne klage på vedtaket. \|\| Jeg ønsker å klage på vedtaket.**
 - `b1-01.12` *cloze* – Dokumentasjonen må sendes inn ___ 1. april. [Wortliste: innen, siden, etter] → **innen**
@@ -1522,7 +2230,7 @@ Mit freundlichen Grüßen, Amt für Kinder und Jugend, Gemeinde Fjordvik
 
 > Sindre begynte i en ny jobb som tekniker i et energiselskap. Den første dagen fikk han en fadder, Kristin, som viste ham rundt. Alle sa «du» til hverandre, også direktøren. Klokka halv tolv spiste alle lunsj sammen i kantina. Sindre syntes det var uvant at mange gikk hjem allerede klokka fire.
 > 
-> Kristin forklarte at mange har barn i barnehagen og henter dem før fem. Til gjengjeld svarer de ofte på e-post senere på kvelden, hvis det er nødvendig. Sindre har fleksitid, så han kan selv velge når han begynner, så lenge han er på jobb mellom ni og tre.
+> Kristin forklarte at mange har barn i barnehagen og henter dem før fem. Til gjengjeld svarer de ofte på e-post senere på kvelden hvis det er nødvendig. Sindre har fleksitid, så han kan selv velge når han begynner, så lenge han er på jobb mellom ni og tre.
 > 
 > På onsdag hadde avdelingen et møte. Lederen, Siri, spurte hva Sindre tenkte om et nytt prosjekt. Han ble overrasket, for i den forrige jobben hans i Tyskland var det bare sjefen som bestemte. Her ville alle høre hans mening.
 > 
@@ -1574,12 +2282,15 @@ Am Freitag gab es in der Kantine Freitagskuchen, und mehrere Kolleginnen und Kol
 - `b1-02.1` *cloze* – Jeg har ansvar ___ opplæringen av nye ansatte. [Wortliste: for, med, om] → **for**
 - `b1-02.2` *cloze* – Er du ferdig ___ rapporten? [Wortliste: med, til, for] → **med**
 - `b1-02.3` *translation* – DE→NO: Ich arbeite in der IT-Abteilung. → **Jeg jobber i IT-avdelingen. \|\| Jeg arbeider i IT-avdelingen.**
+- `b1-02.h1` *multiple_choice* – [Hörtext] Vi har møte hver mandag klokka ni. – Was bedeutet der Satz, den du hörst? \| Ich bin für den Kundenservice zuständig. / Ich bin mit dem Bericht fertig. / ✓ Wir haben jeden Montag um neun eine Besprechung. → **Wir haben jeden Montag um neun eine Besprechung.**
 - `b1-02.4` *translation* – DE→NO: Kannst du mir bei dieser Aufgabe helfen? → **Kan du hjelpe meg med denne oppgaven? \|\| Kunne du hjelpe meg med denne oppgaven?**
 - `b1-02.5` *multiple_choice* – Wie sprichst du in Norwegen deine Chefin normalerweise an? \| Mit „De“ und Nachnamen / ✓ Mit „du“ und Vornamen / Mit „frue“ / Nur mit Titel → **Mit „du“ und Vornamen**
 - `b1-02.6` *word_order* – Vi har møte hver mandag („Wir haben jeden Montag eine Besprechung.“) → **Vi har møte hver mandag \|\| Hver mandag har vi møte**
+- `b1-02.s1` *speak* – [Nachsprechen] Jeg er ferdig med rapporten. („Ich bin mit dem Bericht fertig.“) → **Jeg er ferdig med rapporten.**
 - `b1-02.7` *multiple_choice* – Was ist eine „matpakke“? \| Ein Paket vom Chef / ✓ Mitgebrachtes belegtes Brot / Ein Kantinengericht / Eine Gehaltsabrechnung → **Mitgebrachtes belegtes Brot**
 - `b1-02.8` *multiple_choice* – Lies „Første uke på jobben“. Was fand Sindre ungewohnt? \| Dass alle sich duzen / ✓ Dass viele schon um vier nach Hause gehen / Dass es keine Kantine gibt / Dass er eine Patin hat → **Dass viele schon um vier nach Hause gehen**
 - `b1-02.9` *multiple_choice* – Lies „Første uke på jobben“. Was überraschte Sindre in der Besprechung? \| Dass sie so lang war / ✓ Dass die Leiterin nach seiner Meinung fragte / Dass sie auf Englisch war / Dass der Chef allein entschied → **Dass die Leiterin nach seiner Meinung fragte**
+- `b1-02.d1` *dictation* – [Diktat] Jeg har ansvar for kundeservice. („Ich bin für den Kundenservice zuständig.“) → **Jeg har ansvar for kundeservice.**
 - `b1-02.10` *multiple_choice* – Lies „Første uke på jobben“. Warum gehen viele Kollegen früh nach Hause? \| Sie arbeiten weniger als andere. / ✓ Sie holen ihre Kinder aus dem Kindergarten ab. / Die Kantine schließt um vier. / Sie haben keine Aufgaben. → **Sie holen ihre Kinder aus dem Kindergarten ab.**
 - `b1-02.11` *match_pairs* – arbeidstid = Arbeitszeit; overtid = Überstunden; kantine = Kantine; ansatt = Angestellte(r); opplæring = Einarbeitung
 - `b1-02.12` *translation* – DE→NO: Ich habe Gleitzeit. → **Jeg har fleksitid.**
@@ -1602,7 +2313,7 @@ Am Freitag gab es in der Kantine Freitagskuchen, und mehrere Kolleginnen und Kol
 
 > Riksvei 7 over Hardangervidda ble stengt i går kveld på grunn av sterk vind og snø. Ifølge Statens vegvesen kan veien bli åpnet igjen i morgen tidlig. Bilister blir bedt om å velge en annen vei. Ingen personer ble skadet.
 > 
-> Uværet har også skapt problemer andre steder i Sør-Norge. Over 3000 husstander var uten strøm i natt, ifølge nettselskapet. De fleste fikk strømmen tilbake i løpet av morgenen, men noen må vente til i kveld. Flere skoler i fjellbygdene holdes stengt i dag, og foreldrene ble varslet med en melding sent i går. Meteorologene venter at vinden vil avta i løpet av dagen. Likevel ble det sendt ut et nytt farevarsel for fjellet i natt, og Statens vegvesen ber folk om å holde seg oppdatert før de kjører.
+> Uværet har også skapt problemer andre steder i Sør-Norge. Over 3000 husstander var uten strøm i natt, ifølge nettselskapet. De fleste fikk strømmen tilbake i løpet av morgenen, men noen må vente til i kveld. Flere skoler i fjellbygdene holdes stengt i dag, og foreldrene fikk melding om det sent i går kveld. Meteorologene venter at vinden vil avta i løpet av dagen. Likevel ble det sendt ut et nytt farevarsel for fjellet i natt, og Statens vegvesen ber folk om å holde seg oppdatert før de kjører.
 > 
 > En lastebil som kjørte seg fast i snøen, ble hentet ut av redningsmannskaper tidlig i morges. Sjåføren var uskadd. Ifølge politiet hadde bilen ikke kjettinger.
 > 
@@ -1654,12 +2365,15 @@ Es ist nicht das erste Mal in diesem Jahr, dass die Straße gesperrt wird: Seit 
 - `b1-03.1` *cloze* – Veien ___ stengt i går kveld. [Wortliste: blir, ble, blitt] → **ble**
 - `b1-03.2` *cloze* – Søknaden må ___ digitalt. [Wortliste: sende, sendes, sendt] → **sendes**
 - `b1-03.3` *multiple_choice* – Was bedeutet „ifølge“? \| obwohl / ✓ laut, gemäß / folglich / trotzdem → **laut, gemäß**
+- `b1-03.h1` *multiple_choice* – [Hörtext] Ifølge en ny undersøkelse trener nordmenn mer enn før. – Was bedeutet der Satz, den du hörst? \| ✓ Laut einer neuen Umfrage trainieren Norweger mehr als früher. / Die Strompreise stiegen letztes Jahr um zehn Prozent. / Die Geschäfte bleiben sonntags geschlossen. → **Laut einer neuen Umfrage trainieren Norweger mehr als früher.**
 - `b1-03.4` *translation* – NO→DE: Prisene økte med fem prosent. → **Die Preise stiegen um fünf Prozent. \|\| Die Preise sind um fünf Prozent gestiegen. \|\| Die Preise erhöhten sich um fünf Prozent. \|\| Die Preise haben sich um fünf Prozent erhöht.**
 - `b1-03.5` *translation* – DE→NO: Niemand wurde verletzt. → **Ingen ble skadet. \|\| Ingen personer ble skadet. \|\| Ingen ble skada.**
 - `b1-03.6` *match_pairs* – å øke = steigen; å synke = sinken; regjering = Regierung; overskrift = Schlagzeile; undersøkelse = Umfrage
+- `b1-03.s1` *speak* – [Nachsprechen] Strømprisene økte med ti prosent i fjor. („Die Strompreise stiegen letztes Jahr um zehn Prozent.“) → **Strømprisene økte med ti prosent i fjor.**
 - `b1-03.7` *multiple_choice* – Lies die Meldung. Warum wurde die Straße gesperrt? \| Wegen eines Unfalls / ✓ Wegen starken Windes und Schnees / Wegen Bauarbeiten / Wegen einer Demonstration → **Wegen starken Windes und Schnees**
 - `b1-03.8` *multiple_choice* – Lies die Meldung. Was wird Autofahrern geraten? \| Zu warten / ✓ Eine andere Strecke zu wählen / Schneeketten zu nutzen / Den Zug zu nehmen → **Eine andere Strecke zu wählen**
 - `b1-03.9` *multiple_choice* – Lies die Meldung. Was fordern Lokalpolitiker? \| Eine neue Straße / ✓ Einen Tunnel / Mehr Schneepflüge / Eine Brücke → **Einen Tunnel**
+- `b1-03.d1` *dictation* – [Diktat] Arbeidsledigheten har sunket. („Die Arbeitslosigkeit ist gesunken.“) → **Arbeidsledigheten har sunket.**
 - `b1-03.10` *match_pairs* – bilist = Autofahrer(in); ulykke = Unfall; valg = Wahl; skatt = Steuer; varsel = Warnung
 - `b1-03.11` *cloze* – Tre personer ___ skadet i ulykken. [Wortliste: ble, blir, blitt] → **ble**
 - `b1-03.12` *translation* – DE→NO: Die Schule bleibt heute geschlossen. → **Skolen holdes stengt i dag. \|\| Skolen er stengt i dag. \|\| Skolen holder stengt i dag. \|\| I dag er skolen stengt.**
@@ -1734,12 +2448,15 @@ Im Mai lud sie einige von ihnen zum Abendessen ein. Alle brachten etwas mit, und
 - `b1-04.1` *cloze* – Kollegaen ___ jeg jobber med, kommer fra Polen. [Wortliste: som, hvem, hva] → **som**
 - `b1-04.2` *multiple_choice* – Was sagst du nach dem Essen bei Gastgebern? \| Takk for sist! / ✓ Takk for maten! / Takk for i dag! / Velkommen! → **Takk for maten!**
 - `b1-04.3` *multiple_choice* – Du triffst jemanden wieder, bei dem du letzte Woche zu Gast warst. Was sagst du? \| ✓ Takk for sist! / Takk for maten! / Ha det bra! / God bedring! → **Takk for sist!**
+- `b1-04.h1` *multiple_choice* – [Hörtext] Har du lyst til å bli med på tur? – Was bedeutet der Satz, den du hörst? \| Danke für die Einladung, ich komme gern! / ✓ Hast du Lust, mit auf eine Wanderung zu kommen? / Der Nachbar, der nebenan wohnt, heißt Per. → **Hast du Lust, mit auf eine Wanderung zu kommen?**
 - `b1-04.4` *translation* – DE→NO: Danke für die Einladung! → **Takk for invitasjonen!**
 - `b1-04.5` *word_order* – Naboen som bor over meg er hyggelig („Der Nachbar, der über mir wohnt, ist nett.“) → **Naboen som bor over meg er hyggelig**
 - `b1-04.6` *translation* – DE→NO: Hast du Lust, mitzukommen? → **Har du lyst til å bli med? \|\| Har du lyst å bli med? \|\| Vil du bli med?**
+- `b1-04.s1` *speak* – [Nachsprechen] Takk for sist! Det var veldig hyggelig. („Danke für das letzte Mal! Es war sehr schön.“) → **Takk for sist! Det var veldig hyggelig.**
 - `b1-04.7` *multiple_choice* – Was ist ein „dugnad“? \| Ein Feiertag / ✓ Ein gemeinsamer, freiwilliger Arbeitseinsatz / Ein Grillfest / Eine Mieterversammlung → **Ein gemeinsamer, freiwilliger Arbeitseinsatz**
 - `b1-04.8` *multiple_choice* – Lies den Text. Warum war der dugnad für Silje wichtig? \| Sie hat Geld verdient. / ✓ Sie hat die Nachbarn kennengelernt. / Sie musste den Garten allein aufräumen. / Sie hat ihre Wohnung gestrichen. → **Sie hat die Nachbarn kennengelernt.**
 - `b1-04.9` *multiple_choice* – Lies den Text „Dugnad i borettslaget“. Wie hat Silje Per kennengelernt? \| Bei der Arbeit / ✓ Beim Streichen einer Bank beim Arbeitseinsatz / Im Laden / Bei ihrem Abendessen → **Beim Streichen einer Bank beim Arbeitseinsatz**
+- `b1-04.d1` *dictation* – [Diktat] Takk for invitasjonen, jeg kommer gjerne! („Danke für die Einladung, ich komme gern!“) → **Takk for invitasjonen, jeg kommer gjerne!**
 - `b1-04.10` *multiple_choice* – Lies den Text „Dugnad i borettslaget“. Wann probt der Chor? \| montags / ✓ dienstags / freitags / am Wochenende → **dienstags**
 - `b1-04.11` *match_pairs* – borettslag = Wohnungsgenossenschaft; kor = Chor; hage = Garten; å rydde = aufräumen; pølse = Würstchen
 - `b1-04.12` *translation* – DE→NO: Die Frau, die neben mir wohnt, heißt Kari. → **Kvinnen som bor ved siden av meg, heter Kari. \|\| Kvinnen som bor ved siden av meg heter Kari. \|\| Damen som bor ved siden av meg, heter Kari. \|\| Damen som bor ved siden av meg heter Kari.**
@@ -1760,9 +2477,9 @@ Im Mai lud sie einige von ihnen zum Abendessen ein. Alle brachten etwas mit, und
 
 **Lesetext: Hjemmekontor – ja eller nei?**
 
-> Mange jobber hjemmefra noen dager i uka. På den ene siden sparer man tid, fordi man ikke må pendle. Dessuten kan man jobbe mer konsentrert. På den andre siden savner mange kollegene sine. En kollega sa til meg at hun følte seg ensom hjemme. Etter min mening er en blanding av kontor og hjemmekontor den beste løsningen.
+> Mange jobber hjemmefra noen dager i uka. På den ene siden sparer man tid fordi man slipper å pendle. Dessuten kan man jobbe mer konsentrert. På den andre siden savner mange kollegene sine. En kollega sa til meg at hun følte seg ensom hjemme. Etter min mening er en blanding av kontor og hjemmekontor den beste løsningen.
 > 
-> For å forklare hvorfor, vil jeg fortelle om min egen erfaring. Først jobbet jeg hjemme fem dager i uka. Det gikk fint i noen måneder, men etter hvert merket jeg at jeg nesten ikke snakket med noen. Små spørsmål som før tok ett minutt ved kaffemaskinen, ble til lange e-poster. Deretter begynte jeg å dra på kontoret to dager i uka. Da fikk jeg både ro til å jobbe hjemme og kontakt med kollegene på kontoret.
+> La meg fortelle om min egen erfaring for å forklare hvorfor. Først jobbet jeg hjemme fem dager i uka. Det gikk fint i noen måneder, men etter hvert merket jeg at jeg nesten ikke snakket med noen. Små spørsmål som før tok ett minutt ved kaffemaskinen, ble til lange e-poster. Deretter begynte jeg å dra på kontoret to dager i uka. Da fikk jeg både ro til å jobbe hjemme og kontakt med kollegene på kontoret.
 > 
 > Lederen min mener dessuten at nye medarbeidere lærer mest når de sitter sammen med erfarne kolleger. Likevel er det ikke alle som har mulighet til å velge. En sykepleier eller en butikkmedarbeider kan ikke jobbe hjemmefra. Derfor synes jeg det er viktig at vi ikke glemmer dem når vi diskuterer fleksibilitet.
 > 
@@ -1789,7 +2506,7 @@ Zum Schluss möchte ich sagen, dass es nicht die eine Lösung für alle gibt, da
 | til slutt |  | zum Schluss |  |
 | dessuten |  | außerdem | ähnlich: i tillegg, også |
 | derfor |  | deshalb | ähnlich: altså, følgelig |
-| likevel |  | trotzdem | ähnlich: allikevel, uansett |
+| likevel |  | trotzdem | ähnlich: allikevel |
 | etter min mening |  | meiner Meinung nach |  |
 | å mene | å mene, mener, mente, har ment | meinen, der Meinung sein | ähnlich: å synes, å tro |
 | fordel (m) | en fordel, fordelen, fordeler, fordelene | Vorteil |  |
@@ -1814,12 +2531,15 @@ Zum Schluss möchte ich sagen, dass es nicht die eine Lösung für alle gibt, da
 - `b1-05.1` *word_order* – Derfor lærer jeg norsk („Deshalb lerne ich Norwegisch.“) → **Derfor lærer jeg norsk**
 - `b1-05.2` *error_detection* – Likevel jeg vil bo i Oslo → **falsch: „jeg“ → vil (Likevel vil jeg …)**
 - `b1-05.3` *cloze* – Han spurte ___ jeg ville bli med. [Wortliste: om, hvis, at] → **om**
+- `b1-05.h1` *multiple_choice* – [Hörtext] Det er dyrt å bo i Oslo. Likevel vil mange bo der. – Was bedeutet der Satz, den du hörst? \| Zuerst haben wir gepackt, danach sind wir zum Flughafen gefahren. / Ich frage mich, ob wir den Zug schaffen. / ✓ Es ist teuer, in Oslo zu wohnen. Trotzdem wollen viele dort wohnen. → **Es ist teuer, in Oslo zu wohnen. Trotzdem wollen viele dort wohnen.**
 - `b1-05.4` *word_order* – Hun sa at hun ikke hadde tid („Sie sagte, sie habe keine Zeit.“) → **Hun sa at hun ikke hadde tid**
 - `b1-05.5` *match_pairs* – først = zuerst; deretter = danach; dessuten = außerdem; derfor = deshalb; likevel = trotzdem
 - `b1-05.6` *translation* – DE→NO: Meiner Meinung nach ist das eine gute Idee. → **Etter min mening er det en god idé. \|\| Etter min mening er det en god ide. \|\| Etter min mening er dette en god idé. \|\| Etter min mening er dette en god ide.**
+- `b1-05.s1` *speak* – [Nachsprechen] Først pakket vi, deretter kjørte vi til flyplassen. („Zuerst haben wir gepackt, danach sind wir zum Flughafen gefahren.“) → **Først pakket vi, deretter kjørte vi til flyplassen.**
 - `b1-05.7` *multiple_choice* – Lies den Text. Was ist laut Text ein Nachteil des Homeoffice? \| Man muss pendeln. / ✓ Man vermisst die Kollegen. / Man arbeitet weniger konzentriert. / Es ist teurer. → **Man vermisst die Kollegen.**
 - `b1-05.8` *multiple_choice* – Lies den Text. Welche Meinung hat der Autor? \| Nur Büro ist gut. / Nur Homeoffice ist gut. / ✓ Eine Mischung ist am besten. / Er hat keine Meinung. → **Eine Mischung ist am besten.**
 - `b1-05.9` *multiple_choice* – Lies den Text „Hjemmekontor – ja eller nei?“. Wie oft geht der Autor heute ins Büro? \| nie / ✓ zwei Tage pro Woche / fünf Tage pro Woche / einmal im Monat → **zwei Tage pro Woche**
+- `b1-05.d1` *dictation* – [Diktat] Jeg lurer på om vi rekker toget. („Ich frage mich, ob wir den Zug schaffen.“) → **Jeg lurer på om vi rekker toget.**
 - `b1-05.10` *match_pairs* – å pendle = pendeln; å spare = sparen; ensom = einsam; å savne = vermissen; løsning = Lösung
 - `b1-05.11` *error_detection* – Hun sa at hun hadde ikke tid → **falsch: „ikke“ → ikke vor „hadde“ (… at hun ikke hadde tid)**
 - `b1-05.12` *translation* – DE→NO: Trotzdem arbeite ich gern im Büro. → **Likevel jobber jeg gjerne på kontoret. \|\| Likevel arbeider jeg gjerne på kontoret. \|\| Likevel liker jeg å jobbe på kontoret.**
@@ -1840,7 +2560,7 @@ Zum Schluss möchte ich sagen, dass es nicht die eine Lösung für alle gibt, da
 
 **Lesetext: Slik fungerer helsevesenet**
 
-> Alle som bor fast i Norge, har rett til en fastlege. Fastlegen er det første stedet du går når du blir syk. Hvis du trenger hjelp fra en spesialist, for eksempel en hudlege eller en øyelege, skriver fastlegen en henvisning. Deretter får du en innkalling fra sykehuset. Noen ganger må man stå på venteliste i flere uker, men pasienter har fritt behandlingsvalg og kan velge et annet sykehus med kortere ventetid.
+> Alle som bor fast i Norge, har rett til en fastlege. Fastlegen er det første stedet du går når du blir syk. Hvis du trenger hjelp fra en spesialist, for eksempel en hudlege eller en øyelege, skriver fastlegen en henvisning. Deretter får du en innkalling fra sykehuset. Noen ganger må man stå på venteliste i flere uker, men pasienter har fritt sykehusvalg og kan velge et annet sykehus med kortere ventetid.
 > 
 > Når legekontoret er stengt, kan du ringe legevakten på 116 117. Legevakten hjelper deg når det haster, men ikke er livstruende. Ved akutt sykdom eller alvorlige skader skal du alltid ringe nødnummeret 113. Da kommer det en ambulanse.
 > 
@@ -1871,7 +2591,7 @@ Alle, die im Gesundheitswesen arbeiten, haben Schweigepflicht. Das bedeutet, das
 | spesialist (m) | en spesialist, spesialisten, spesialister, spesialistene | Facharzt, Fachärztin |  |
 | innkalling (m) | en innkalling, innkallingen, innkallinger, innkallingene | Einbestellung, Termin-Brief |  |
 | venteliste (m) | en venteliste, ventelisten, ventelister, ventelistene | Warteliste |  |
-| fritt behandlingsvalg |  | freie Krankenhauswahl |  |
+| fritt sykehusvalg |  | freie Krankenhauswahl |  |
 | egenandel (m) | en egenandel, egenandelen, egenandeler, egenandelene | Eigenanteil, Zuzahlung |  |
 | frikort (n) | et frikort, frikortet, frikort, frikortene | Befreiungskarte (keine Zuzahlungen mehr) |  |
 | helsestasjon (m) | en helsestasjon, helsestasjonen, helsestasjoner, helsestasjonene | Gesundheitsstation (für Kinder, Schwangere) |  |
@@ -1895,12 +2615,15 @@ Alle, die im Gesundheitswesen arbeiten, haben Schweigepflicht. Das bedeutet, das
 - `b1-06.1` *match_pairs* – legevakt = ärztlicher Notdienst; henvisning = Überweisung; egenandel = Eigenanteil; frikort = Befreiungskarte; taushetsplikt = Schweigepflicht
 - `b1-06.2` *multiple_choice* – Du hast nachts hohes Fieber, es ist aber nicht lebensgefährlich. Wen rufst du an? \| 113 / ✓ die „legevakt“ (116 117) / den Zahnarzt / die Apotheke → **die „legevakt“ (116 117)**
 - `b1-06.3` *multiple_choice* – Jemand ist bewusstlos. Welche Nummer wählst du? \| 116 117 / ✓ 113 / 112 / 110 → **113**
+- `b1-06.h1` *multiple_choice* – [Hörtext] Han har en kronisk sykdom og må fornye resepten hver måned. – Was bedeutet der Satz, den du hörst? \| ✓ Er hat eine chronische Krankheit und muss das Rezept jeden Monat erneuern. / Die Hausärztin hat mich an einen Facharzt überwiesen. / Ich habe einen Termin-Brief vom Krankenhaus bekommen. → **Er hat eine chronische Krankheit und muss das Rezept jeden Monat erneuern.**
 - `b1-06.4` *cloze* – Fastlegen skriver en ___ til spesialisten. [Wortliste: henvisning, resept, faktura] → **henvisning**
 - `b1-06.5` *translation* – DE→NO: Ich brauche einen Dolmetscher. → **Jeg trenger en tolk. \|\| Jeg trenger tolk.**
 - `b1-06.6` *translation* – NO→DE: Alle som jobber i helsevesenet, har taushetsplikt. → **Alle, die im Gesundheitswesen arbeiten, haben Schweigepflicht. \|\| Alle, die im Gesundheitswesen arbeiten, unterliegen der Schweigepflicht. \|\| Alle, die im Gesundheitswesen arbeiten, haben eine Schweigepflicht.**
+- `b1-06.s1` *speak* – [Nachsprechen] Jeg har fått en innkalling fra sykehuset. („Ich habe einen Termin-Brief vom Krankenhaus bekommen.“) → **Jeg har fått en innkalling fra sykehuset.**
 - `b1-06.7` *word_order* – Pasienten blir henvist til sykehuset („Der Patient wird ans Krankenhaus überwiesen.“) → **Pasienten blir henvist til sykehuset**
 - `b1-06.8` *error_detection* – Jeg ringte legevakten fordi fastlegen var ikke på kontoret → **falsch: „var“ → ikke var (fordi fastlegen ikke var på kontoret)**
 - `b1-06.9` *multiple_choice* – Lies „Slik fungerer helsevesenet“. Was passiert, wenn du im Jahr einen bestimmten Betrag an Eigenanteilen bezahlt hast? \| ✓ Du bekommst automatisch eine Befreiungskarte (frikort). / Du musst einen Antrag stellen. / Du bekommst das Geld zurück. / Nichts – du zahlst weiter. → **Du bekommst automatisch eine Befreiungskarte (frikort).**
+- `b1-06.d1` *dictation* – [Diktat] Fastlegen henviste meg til en spesialist. („Die Hausärztin hat mich an einen Facharzt überwiesen.“) → **Fastlegen henviste meg til en spesialist.**
 - `b1-06.10` *multiple_choice* – Lies „Slik fungerer helsevesenet“. Wer bestellt und bezahlt den Dolmetscher? \| du selbst / ✓ der Gesundheitsdienst / die Angehörigen / der Arbeitgeber → **der Gesundheitsdienst**
 - `b1-06.11` *multiple_choice* – Lies „Slik fungerer helsevesenet“. Was kannst du tun, wenn die Wartezeit lang ist? \| ✓ ein anderes Krankenhaus wählen / direkt zum Notdienst gehen / den Termin selbst verschieben / nichts – man muss warten → **ein anderes Krankenhaus wählen**
 - `b1-06.12` *multiple_choice* – Was bedeutet „en kronisk sykdom“? \| eine akute Krankheit / ✓ eine chronische Krankheit / eine leichte Erkältung / eine ansteckende Krankheit → **eine chronische Krankheit**
@@ -1930,7 +2653,7 @@ Alle, die im Gesundheitswesen arbeiten, haben Schweigepflicht. Das bedeutet, das
 > 
 > På det første foreldremøtet møtte Jonas kontaktlæreren og rektoren. Kontaktlæreren forklarte at elevene får en ukeplan med lekser hver mandag. Karakterer får de først på ungdomsskolen. To ganger i året har foreldrene en utviklingssamtale med kontaktlæreren, der de snakker om hvordan barnet har det faglig og sosialt. Hvis Nora er syk, må de melde fravær samme morgen.
 > 
-> Nora gleder seg mest til friminuttene og til å få en egen skolesekk. «Kanskje blir bestevenninna mi fra barnehagen klassekameraten min», sier hun.
+> Nora gleder seg mest til friminuttene og til å få en egen skolesekk. «Kanskje bestevenninna mi fra barnehagen blir klassekameraten min», sier hun.
 
 <details><summary>Übersetzung</summary>
 
@@ -1980,12 +2703,15 @@ Nora freut sich am meisten auf die Pausen und darauf, einen eigenen Schulranzen 
 - `b1-07.1` *match_pairs* – barnehage = Kindergarten; rektor = Schulleiter(in); lekse = Hausaufgabe; friminutt = Schulpause; fravær = Fehlzeit
 - `b1-07.2` *multiple_choice* – Wann kommen Kinder in Norwegen in die Schule? \| mit fünf Jahren / ✓ in dem Jahr, in dem sie sechs werden / mit sieben Jahren / wenn die Eltern es wünschen → **in dem Jahr, in dem sie sechs werden**
 - `b1-07.3` *cloze* – Jonas ___ Nora i barnehagen klokka fire. [Wortliste: henter, leverer, melder] → **henter**
+- `b1-07.h1` *multiple_choice* – [Hörtext] Sønnen min er syk og kommer ikke på skolen i dag. – Was bedeutet der Satz, den du hörst? \| Wer holt Nora heute ab? / ✓ Mein Sohn ist krank und kommt heute nicht in die Schule. / Wann ist der nächste Elternabend? → **Mein Sohn ist krank und kommt heute nicht in die Schule.**
 - `b1-07.4` *cloze* – Om morgenen ___ han henne i barnehagen. [Wortliste: leverer, henter, lærer] → **leverer**
 - `b1-07.5` *translation* – DE→NO: Mein Sohn ist heute krank. → **Sønnen min er syk i dag. \|\| Min sønn er syk i dag. \|\| I dag er sønnen min syk.**
 - `b1-07.6` *translation* – NO→DE: Elevene får en ukeplan med lekser hver mandag. → **Die Schüler bekommen jeden Montag einen Wochenplan mit Hausaufgaben. \|\| Die Schülerinnen und Schüler bekommen jeden Montag einen Wochenplan mit Hausaufgaben. \|\| Die Schüler erhalten jeden Montag einen Wochenplan mit Hausaufgaben.**
+- `b1-07.s1` *speak* – [Nachsprechen] Hvem henter Nora i dag? („Wer holt Nora heute ab?“) → **Hvem henter Nora i dag?**
 - `b1-07.7` *word_order* – Kontaktlæreren er den som har ansvar for klassen („Die Klassenlehrerin ist diejenige, die für die Klasse verantwortlich ist.“) → **Kontaktlæreren er den som har ansvar for klassen**
 - `b1-07.8` *error_detection* – Nora gleder seg til å få en egen skolesekken → **falsch: „skolesekken“ → skolesekk**
 - `b1-07.9` *multiple_choice* – Lies „Nora begynner på skolen“. Was machte Jonas während der Eingewöhnung? \| ✓ Er war jeden Tag einige Stunden mit Nora im Kindergarten. / Er brachte sie nur morgens hin. / Er nahm ein Jahr Elternzeit. / Er sprach mit dem Schulleiter. → **Er war jeden Tag einige Stunden mit Nora im Kindergarten.**
+- `b1-07.d1` *dictation* – [Diktat] Når er neste foreldremøte? („Wann ist der nächste Elternabend?“) → **Når er neste foreldremøte?**
 - `b1-07.10` *multiple_choice* – Lies „Nora begynner på skolen“. Ab wann gibt es Noten? \| ab der ersten Klasse / ✓ erst in der Mittelstufe (ungdomsskole) / gar nicht / erst in der videregående skole → **erst in der Mittelstufe (ungdomsskole)**
 - `b1-07.11` *multiple_choice* – Lies „Nora begynner på skolen“. Was ist eine „utviklingssamtale“? \| ✓ ein Gespräch der Eltern mit der Klassenlehrkraft über das Kind / eine Prüfung / ein Elternabend für alle / eine ärztliche Untersuchung → **ein Gespräch der Eltern mit der Klassenlehrkraft über das Kind**
 - `b1-07.12` *multiple_choice* – Was ist die „SFO“? \| ✓ Betreuung vor und nach dem Unterricht / ein Schulfach / die Elternvertretung / eine Sportart → **Betreuung vor und nach dem Unterricht**
@@ -2013,7 +2739,7 @@ Nora freut sich am meisten auf die Pausen und darauf, einen eigenen Schulranzen 
 > 
 > Om oss: Fjordnett AS er en regional leverandør av internett og TV med rundt 120 ansatte. Vi bygger ut fibernett i hele Rogaland og har kunder både i byene og på bygda. Vi har et uformelt og inkluderende arbeidsmiljø der kollegene hjelper hverandre.
 > 
-> Om stillingen: Som servicetekniker vil du jobbe både selvstendig og i team. En vanlig arbeidsdag starter på lageret klokka sju, hvor du henter utstyr og får dagens oppdrag. Deretter kjører du ut til kunder, installerer utstyr, finner feil og forklarer kundene hvordan alt fungerer. Noen ganger må du jobbe i høyden eller under krevende værforhold. Du vil også delta i en vaktordning, omtrent én uke hver åttende uke. Arbeidstiden er i hovedsak dagtid, mandag til fredag, men ved større feil kan det bli aktuelt med overtid, som kompenseres etter tariff. Stillingen krever at du kan løfte og bære utstyr, og at du har godt fargesyn, ettersom fiberkabler er fargekodet.
+> Om stillingen: Som servicetekniker vil du jobbe både selvstendig og i team. En vanlig arbeidsdag starter klokka sju på lageret, der du henter utstyr og får dagens oppdrag. Deretter kjører du ut til kunder, installerer utstyr, finner feil og forklarer kundene hvordan alt fungerer. Noen ganger må du jobbe i høyden eller under krevende værforhold. Du vil også delta i en vaktordning, omtrent én uke hver åttende uke. Arbeidstiden er i hovedsak dagtid, mandag til fredag, men ved større feil kan det bli aktuelt med overtid, som kompenseres etter tariff. Stillingen krever at du kan løfte og bære utstyr, og at du har godt fargesyn, ettersom fiberkabler er fargekodet.
 > 
 > Personlige egenskaper: Vi ser etter deg som er nøyaktig, serviceinnstilt og flink til å kommunisere. Du liker å løse problemer og tar ansvar for egne oppgaver. Det er viktig at du kan forklare teknikk på en enkel måte, ettersom mange kunder ikke er vant til teknisk språk.
 > 
@@ -2072,12 +2798,15 @@ Fragen zur Stelle richtest du an die Abteilungsleiterin Kjersti Nilsen. Bewerbun
 - `b2-01.1` *match_pairs* – stilling = Stelle; erfaring = Erfahrung; utdanning = Ausbildung; attest = Arbeitszeugnis; søknadsfrist = Bewerbungsfrist
 - `b2-01.2` *cloze* – Jeg ___ som tekniker i åtte år, og jeg jobber fortsatt der. [Wortliste: jobbet, har jobbet, jobber] → **har jobbet / har jobba**
 - `b2-01.3` *cloze* – I 2017 ___ jeg fagbrev. [Wortliste: tar, tok, har tatt] → **tok**
+- `b2-01.h1` *multiple_choice* – [Hörtext] Jeg er vant til å jobbe selvstendig og i team. – Was bedeutet der Satz, den du hörst? \| Ich beziehe mich auf die Stellenanzeige auf finn.no. / Ich habe zehn Jahre Erfahrung in der Telekommunikationsbranche. / ✓ Ich bin es gewohnt, selbstständig und im Team zu arbeiten. → **Ich bin es gewohnt, selbstständig und im Team zu arbeiten.**
 - `b2-01.4` *translation* – DE→NO: Ich bewerbe mich auf die Stelle als Servicetechniker. → **Jeg søker på stillingen som servicetekniker. \|\| Jeg søker stillingen som servicetekniker.**
 - `b2-01.5` *translation* – DE→NO: Ich freue mich darauf, von Ihnen zu hören. → **Jeg ser frem til å høre fra dere. \|\| Jeg ser fram til å høre fra dere. \|\| Jeg gleder meg til å høre fra dere.**
 - `b2-01.6` *multiple_choice* – Was bedeutet „Det er en fordel med erfaring fra fiberinstallasjon“? \| Glasfasererfahrung ist Pflicht. / ✓ Glasfasererfahrung ist von Vorteil. / Glasfasererfahrung ist unerwünscht. / Man bekommt eine Glasfaserschulung. → **Glasfasererfahrung ist von Vorteil.**
+- `b2-01.s1` *speak* – [Nachsprechen] Jeg har ti års erfaring fra telekombransjen. („Ich habe zehn Jahre Erfahrung in der Telekommunikationsbranche.“) → **Jeg har ti års erfaring fra telekombransjen.**
 - `b2-01.7` *multiple_choice* – Lies die Anzeige. Was ist eine zwingende Voraussetzung? \| Erfahrung mit Glasfaser / ✓ Gute Norwegischkenntnisse / Ein Studium / Wohnsitz in Stavanger → **Gute Norwegischkenntnisse**
 - `b2-01.8` *multiple_choice* – Lies die Anzeige. Was bietet der Arbeitgeber? \| Homeoffice / ✓ Eine Festanstellung und Entwicklungsmöglichkeiten / Ein Firmenauto / Einen Umzugszuschuss → **Eine Festanstellung und Entwicklungsmöglichkeiten**
 - `b2-01.9` *multiple_choice* – Lies die Anzeige „Servicetekniker“. Wie lange dauert das Einarbeitungsprogramm? \| zwei Wochen / ✓ sechs Wochen / ein halbes Jahr / ein Jahr → **sechs Wochen**
+- `b2-01.d1` *dictation* – [Diktat] Jeg viser til stillingsannonsen på finn.no. („Ich beziehe mich auf die Stellenanzeige auf finn.no.“) → **Jeg viser til stillingsannonsen på finn.no.**
 - `b2-01.10` *match_pairs* – arbeidsoppgave = Arbeitsaufgabe; førerkort = Führerschein; krav = Anforderung; arbeidsmiljø = Arbeitsumfeld; videreutdanning = Weiterbildung
 - `b2-01.11` *translation* – DE→NO: Gute Norwegischkenntnisse sind eine Voraussetzung. → **Gode norskkunnskaper er et krav.**
 - `b2-01.12` *multiple_choice* – Was bedeutet „fagbrev som elektriker eller tilsvarende“? \| ✓ … oder Vergleichbares / … oder besser / … oder später / … oder ohne Abschluss → **… oder Vergleichbares**
@@ -2103,7 +2832,7 @@ Fragen zur Stelle richtest du an die Abteilungsleiterin Kjersti Nilsen. Bewerbun
 > Hilde: Fortell om en utfordring du har løst.
 > Lars: I min forrige jobb hadde kundene ofte problemer med internettforbindelsen. Jeg analyserte feilene og så at mange skyldtes feil kobling i huset. Derfor laget jeg en enkel guide for kundene. Etter tre måneder fikk vi tretti prosent færre klager.
 > Hilde: Det høres bra ut. Hvordan samarbeider du med andre?
-> Lars: Jeg liker å dele kunnskap, og jeg har opplært mange nye kolleger.
+> Lars: Jeg liker å dele kunnskap, og jeg har lært opp mange nye kolleger.
 > Hilde: Hvorfor søker du akkurat denne stillingen?
 > Lars: Jeg har jobbet med feilsøking i mange år, og jeg trives best når jeg kan hjelpe kunder direkte. Hos dere får jeg i tillegg jobbe med fiber, som jeg synes er spennende. Dessuten ønsker familien min å bo på Vestlandet.
 > Hilde: Hva vil du si er din største svakhet?
@@ -2114,7 +2843,7 @@ Fragen zur Stelle richtest du an die Abteilungsleiterin Kjersti Nilsen. Bewerbun
 > Lars: Ja, hvordan er opplæringen organisert de første ukene?
 > Hilde: Du får en fadder og følger en erfaren kollega i seks uker.
 > Lars: Og er det prøvetid?
-> Hilde: Ja, seks måneder, som er vanlig i Norge. Hva er lønnsforventningene dine?
+> Hilde: Ja, seks måneder, slik det er vanlig i Norge. Hva er lønnsforventningene dine?
 > Lars: Jeg har sjekket lønnsstatistikken for teknikere i regionen, og jeg tenker meg en lønn på samme nivå, avhengig av ansvar og vaktordning.
 > Hilde: Takk, det var et godt svar. Vi gir deg beskjed innen to uker.
 > Lars: Tusen takk for samtalen, jeg ser fram til å høre fra dere.
@@ -2178,12 +2907,15 @@ Lars: Vielen Dank für das Gespräch, ich freue mich darauf, von euch zu hören.
 - `b2-02.1` *multiple_choice* – Was bedeutet „Fortell litt om deg selv“? \| ✓ Erzähl ein bisschen von dir. / Erzähl von deiner Familie. / Was sind deine Schwächen? / Warum willst du wechseln? → **Erzähl ein bisschen von dir.**
 - `b2-02.2` *word_order* – Jeg søker fordi jeg ønsker mer ansvar („Ich bewerbe mich, weil ich mehr Verantwortung möchte.“) → **Jeg søker fordi jeg ønsker mer ansvar**
 - `b2-02.3` *word_order* – Selv om jeg ikke har jobbet i Norge har jeg mye erfaring („Obwohl ich nicht in Norwegen gearbeitet habe, habe ich viel Erfahrung.“) → **Selv om jeg ikke har jobbet i Norge har jeg mye erfaring**
+- `b2-02.h1` *multiple_choice* – [Hörtext] En av mine styrker er at jeg er nøyaktig. – Was bedeutet der Satz, den du hörst? \| ✓ Eine meiner Stärken ist, dass ich sorgfältig bin. / Ich bewerbe mich auf diese Stelle, weil ich neue Herausforderungen suche. / Was sind deine Gehaltsvorstellungen? → **Eine meiner Stärken ist, dass ich sorgfältig bin.**
 - `b2-02.4` *translation* – DE→NO: Eine meiner Stärken ist, dass ich sorgfältig bin. → **En av mine styrker er at jeg er nøyaktig. \|\| En av styrkene mine er at jeg er nøyaktig.**
 - `b2-02.5` *translation* – DE→NO: Wie ist die Einarbeitung organisiert? → **Hvordan er opplæringen organisert?**
 - `b2-02.6` *match_pairs* – styrke = Stärke; svakhet = Schwäche; utfordring = Herausforderung; prøvetid = Probezeit; lønn = Gehalt
+- `b2-02.s1` *speak* – [Nachsprechen] Jeg søker denne stillingen fordi jeg ønsker nye utfordringer. („Ich bewerbe mich auf diese Stelle, weil ich neue Herausforderungen suche.“) → **Jeg søker denne stillingen fordi jeg ønsker nye utfordringer.**
 - `b2-02.7` *multiple_choice* – Lies das Interview. Was hat der Bewerber gegen die Kundenprobleme getan? \| Er hat neue Kabel verlegt. / ✓ Er hat eine einfache Anleitung für Kunden erstellt. / Er hat die Kunden besucht. / Er hat die Abteilung gewechselt. → **Er hat eine einfache Anleitung für Kunden erstellt.**
 - `b2-02.8` *multiple_choice* – Lies das Interview. Welches Ergebnis nennt er? \| 30 % mehr Kunden / ✓ 30 % weniger Beschwerden / Drei neue Kollegen / Eine Beförderung → **30 % weniger Beschwerden**
 - `b2-02.9` *multiple_choice* – Lies das Interview „Fra et intervju“. Wie lange dauert die Probezeit? \| drei Monate / ✓ sechs Monate / ein Jahr / Es gibt keine Probezeit. → **sechs Monate**
+- `b2-02.d1` *dictation* – [Diktat] Hva er lønnsforventningene dine? („Was sind deine Gehaltsvorstellungen?“) → **Hva er lønnsforventningene dine?**
 - `b2-02.10` *match_pairs* – å trives = sich wohlfühlen; grundig = gründlich; overgang = Umstellung; tilbakemelding = Rückmeldung; nåværende = derzeitig
 - `b2-02.11` *translation* – DE→NO: Ich fühle mich in meinem Job wohl. → **Jeg trives i jobben min. \|\| Jeg trives i jobben. \|\| Jeg trives på jobben. \|\| Jeg trives godt i jobben min.**
 - `b2-02.12` *cloze* – Lønnen er avhengig ___ ansvar og erfaring. [Wortliste: av, på, for] → **av**
@@ -2204,13 +2936,13 @@ Lars: Vielen Dank für das Gespräch, ich freue mich darauf, von euch zu hören.
 
 **Lesetext: E-post etter møtet**
 
-> Hei alle sammen, takk for et godt møte i dag. Vedlagt finner dere referatet. Kort oppsummert: Vi ble enige om å teste den nye løsningen i to uker før vi tar en endelig beslutning. Magnus følger opp med leverandøren, og Aisha avklarer budsjettet. Neste møte blir tirsdag 14. mars klokka ti. Gi beskjed hvis jeg har glemt noe. Vennlig hilsen Marit
+> Hei alle sammen, takk for et godt møte i dag. Vedlagt finner dere referatet. Kort oppsummert: Vi ble enige om å teste den nye løsningen i to uker før vi tar en endelig beslutning. Magnus følger opp leverandøren, og Aisha avklarer budsjettet. Neste møte blir tirsdag 14. mars klokka ti. Gi beskjed hvis jeg har glemt noe. Vennlig hilsen Marit
 > 
 > – Svar fra Magnus: Hei Marit, takk for referatet! Jeg har snakket med leverandøren i dag. De kan levere testversjonen allerede på mandag, men de trenger tilgang til serverne våre innen fredag. Kan IT-avdelingen ordne det? Ellers må vi utsette testperioden med en uke. Jeg har også bedt om en oversikt over hvilke andre kunder som bruker løsningen, slik at vi kan kontakte dem og høre om erfaringene deres. Hilsen Magnus
 > 
-> – Svar fra Aisha: Hei begge to, jeg har gått gjennom budsjettet. Testperioden kan vi dekke innenfor årets budsjett, men hvis vi velger den nye løsningen permanent, blir kostnadene omtrent tjue prosent høyere enn i dag. Jeg ser derfor litt annerledes på saken enn det vi diskuterte i møtet. Før vi tar en endelig beslutning, foreslår jeg at vi også vurderer om vi kan forhandle om prisen. Kanskje vi kunne be leverandøren om et tilbud for tre år? Jeg setter gjerne opp et kort møte om dette på torsdag, hvis det passer for dere. Vennlig hilsen Aisha
+> – Svar fra Aisha: Hei begge to, jeg har gått gjennom budsjettet. Testperioden kan vi dekke innenfor årets budsjett, men hvis vi velger den nye løsningen permanent, blir kostnadene omtrent tjue prosent høyere enn i dag. Jeg ser derfor litt annerledes på saken enn vi gjorde i møtet. Før vi tar en endelig beslutning, foreslår jeg at vi også vurderer om vi kan forhandle om prisen. Kanskje vi kunne be leverandøren om et tilbud for tre år? Jeg setter gjerne opp et kort møte om dette på torsdag hvis det passer for dere. Vennlig hilsen Aisha
 > 
-> – Svar fra Marit: Takk, begge to! Godt poeng, Aisha. Jeg legger saken til på dagsordenen for neste møte og ber IT-avdelingen om å gi Magnus tilgang innen fredag. Torsdag passer dessverre ikke for meg, men vi kan ta det på tirsdag som planlagt. Magnus, kan du i mellomtiden sende meg navnene på referansekundene? Da kan jeg ringe et par av dem før tirsdag. Fint om alle leser gjennom referatet og gir beskjed innen onsdag hvis noe mangler eller er feil. Hilsen Marit
+> – Svar fra Marit: Takk, begge to! Godt poeng, Aisha. Jeg setter saken på dagsordenen for neste møte og ber IT-avdelingen om å gi Magnus tilgang innen fredag. Torsdag passer dessverre ikke for meg, men vi kan ta det på tirsdag som planlagt. Magnus, kan du i mellomtiden sende meg navnene på referansekundene? Da kan jeg ringe et par av dem før tirsdag. Fint om alle leser gjennom referatet og gir beskjed innen onsdag hvis noe mangler eller er feil. Hilsen Marit
 
 <details><summary>Übersetzung</summary>
 
@@ -2258,12 +2990,15 @@ Hallo zusammen, danke für die gute Besprechung heute. Im Anhang findet ihr das 
 - `b2-03.1` *multiple_choice* – Wie widersprichst du höflich? \| Det er feil. / Nei, absolutt ikke. / ✓ Jeg ser det litt annerledes. / Du tar feil. → **Jeg ser det litt annerledes.**
 - `b2-03.2` *word_order* – Jeg foreslår at vi tester løsningen først („Ich schlage vor, dass wir die Lösung zuerst testen.“) → **Jeg foreslår at vi tester løsningen først**
 - `b2-03.3` *translation* – DE→NO: Im Anhang findest du das Protokoll. → **Vedlagt finner du referatet. \|\| I vedlegget finner du referatet. \|\| Referatet ligger vedlagt.**
+- `b2-03.h1` *multiple_choice* – [Hörtext] Jeg foreslår at vi flytter fristen til fredag. – Was bedeutet der Satz, den du hörst? \| Können wir zum nächsten Punkt übergehen? / ✓ Ich schlage vor, dass wir die Frist auf Freitag verschieben. / Ich sehe das etwas anders. → **Ich schlage vor, dass wir die Frist auf Freitag verschieben.**
 - `b2-03.4` *translation* – DE→NO: Sag Bescheid, wenn du Fragen hast. → **Gi beskjed hvis du har spørsmål. \|\| Si fra hvis du har spørsmål. \|\| Gi beskjed om du har spørsmål. \|\| Si ifra hvis du har spørsmål.**
 - `b2-03.5` *cloze* – Kan vi gå videre til neste ___? [Wortliste: sak, ansatt, referat] → **sak**
 - `b2-03.6` *match_pairs* – dagsorden = Tagesordnung; referat = Protokoll; vedlegg = Anhang; beslutning = Entscheidung; forslag = Vorschlag
+- `b2-03.s1` *speak* – [Nachsprechen] Kan vi gå videre til neste sak? („Können wir zum nächsten Punkt übergehen?“) → **Kan vi gå videre til neste sak?**
 - `b2-03.7` *multiple_choice* – Lies die E-Mail. Worauf haben sie sich geeinigt? \| Die Lösung sofort einzuführen / ✓ Die Lösung zwei Wochen zu testen / Den Lieferanten zu wechseln / Das Budget zu kürzen → **Die Lösung zwei Wochen zu testen**
 - `b2-03.8` *multiple_choice* – Lies die E-Mail. Wer kümmert sich um das Budget? \| Marit / Magnus / ✓ Aisha / Der Lieferant → **Aisha**
 - `b2-03.9` *multiple_choice* – Lies die E-Mails „E-post etter møtet“. Was schlägt Aisha vor, bevor endgültig entschieden wird? \| Die Lösung sofort zu kaufen / ✓ Über den Preis zu verhandeln / Den Test abzubrechen / Einen neuen Lieferanten zu suchen → **Über den Preis zu verhandeln**
+- `b2-03.d1` *dictation* – [Diktat] Jeg ser det litt annerledes. („Ich sehe das etwas anders.“) → **Jeg ser det litt annerledes.**
 - `b2-03.10` *match_pairs* – leverandør = Lieferant; budsjett = Budget; tilgang = Zugang; tilbud = Angebot; kostnad = Kosten
 - `b2-03.11` *translation* – DE→NO: Ich schlage vor, dass wir über den Preis verhandeln. → **Jeg foreslår at vi forhandler om prisen.**
 - `b2-03.12` *multiple_choice* – Welche Formulierung passt in einer E-Mail, um höflich zu widersprechen? \| Det er feil, Aisha. / ✓ Jeg ser litt annerledes på saken. / Nei. / Du har misforstått alt. → **Jeg ser litt annerledes på saken.**
@@ -2284,7 +3019,7 @@ Hallo zusammen, danke für die gute Besprechung heute. Im Anhang findet ihr das 
 
 **Lesetext: Diskusjon: Firedagersuke?**
 
-> Noen bedrifter tester en arbeidsuke på fire dager. Tilhengerne påstår at de ansatte blir mer motiverte og produktive. Kritikerne mener derimot at det blir vanskelig å gi kundene god service. Hvis alle ansatte hadde fri på fredag, ville kundene ikke nå noen. En løsning kunne vært at teamene har fri på ulike dager.
+> Noen bedrifter tester en arbeidsuke på fire dager. Tilhengerne påstår at de ansatte blir mer motiverte og produktive. Kritikerne mener derimot at det blir vanskelig å gi kundene god service. Hvis alle ansatte hadde fri på fredager, ville kundene ikke nå noen. En løsning kunne vært at teamene har fri på ulike dager.
 > 
 > Erfaringene fra bedriftene som har prøvd ordningen, er blandede. I et konsulentfirma (fiktivt eksempel) jobbet de ansatte fire dager i uka i et halvt år, men med like mye arbeid som før. Resultatet var at sykefraværet sank, og at flere sa at de var mer fornøyde med jobben. Samtidig ble mange av dagene lengre, og noen syntes det var stressende å rekke alt på fire dager. I en barnehage var situasjonen en helt annen. Ettersom barna må passes fem dager i uka, måtte barnehagen ansette flere folk for å få turnusen til å gå opp. Det ble dyrt, og forsøket ble avsluttet etter tre måneder.
 > 
@@ -2342,12 +3077,15 @@ Meiner Ansicht nach wäre es klug, das Modell zuerst in einigen Abteilungen zu t
 - `b2-04.1` *cloze* – Hvis vi ___ mer tid, ville vi testet grundigere. [Wortliste: har, hadde, ville ha] → **hadde**
 - `b2-04.2` *word_order* – Hvis jeg var deg ville jeg spurt sjefen („Wenn ich du wäre, würde ich den Chef fragen.“) → **Hvis jeg var deg ville jeg spurt sjefen**
 - `b2-04.3` *translation* – DE→NO: Zusammenfassend empfehlen wir Alternative B. → **For å oppsummere anbefaler vi alternativ B. \|\| Oppsummert anbefaler vi alternativ B. \|\| Kort oppsummert anbefaler vi alternativ B.**
+- `b2-04.h1` *multiple_choice* – [Hörtext] Det er riktig at det koster mer, men det sparer tid. – Was bedeutet der Satz, den du hörst? \| Heute spreche ich über die neue Lösung. / Wie ihr auf der Folie seht, sind die Kosten gesunken. / ✓ Es stimmt, dass es mehr kostet, aber es spart Zeit. → **Es stimmt, dass es mehr kostet, aber es spart Zeit.**
 - `b2-04.4` *multiple_choice* – Was bedeutet „derimot“? \| deshalb / ✓ dagegen, hingegen / außerdem / trotzdem → **dagegen, hingegen**
 - `b2-04.5` *translation* – DE→NO: Es wäre klug, früher anzufangen. → **Det ville vært lurt å begynne tidligere. \|\| Det hadde vært lurt å begynne tidligere. \|\| Det ville ha vært lurt å begynne tidligere. \|\| Det kunne vært lurt å begynne tidligere.**
 - `b2-04.6` *match_pairs* – lysbilde = Folie; poeng = Punkt; å oppsummere = zusammenfassen; konsekvens = Folge; å påstå = behaupten
+- `b2-04.s1` *speak* – [Nachsprechen] I dag skal jeg snakke om den nye løsningen. („Heute spreche ich über die neue Lösung.“) → **I dag skal jeg snakke om den nye løsningen.**
 - `b2-04.7` *multiple_choice* – Lies den Text. Was befürchten die Kritiker der Viertagewoche? \| Weniger Motivation / ✓ Schlechteren Kundenservice / Zu wenig Freizeit / Mehr Krankmeldungen → **Schlechteren Kundenservice**
 - `b2-04.8` *multiple_choice* – Lies den Text. Welche Lösung wird für den Kundenservice vorgeschlagen? \| Gar keine Viertagewoche / ✓ Teams haben an unterschiedlichen Tagen frei / Alle arbeiten am Freitag / Die Kunden nur online bedienen → **Teams haben an unterschiedlichen Tagen frei**
 - `b2-04.9` *multiple_choice* – Lies den Text „Diskusjon: Firedagersuke?“. Warum wurde der Versuch im Kindergarten beendet? \| Die Eltern beschwerten sich. / ✓ Er wurde zu teuer, weil mehr Personal nötig war. / Die Kinder waren unzufrieden. / Die Beschäftigten wollten fünf Tage arbeiten. → **Er wurde zu teuer, weil mehr Personal nötig war.**
+- `b2-04.d1` *dictation* – [Diktat] For å oppsummere: Vi anbefaler alternativ B. („Zusammenfassend: Wir empfehlen Alternative B.“) → **For å oppsummere: Vi anbefaler alternativ B.**
 - `b2-04.10` *match_pairs* – tilhenger = Befürworter(in); kritiker = Kritiker(in); ordning = Regelung; behov = Bedarf; forsøk = Versuch
 - `b2-04.11` *cloze* – Hvis resultatene ___ gode, kan flere avdelinger følge etter. [Wortliste: er, var, ville] → **er / blir**
 - `b2-04.12` *translation* – DE→NO: Meiner Ansicht nach wäre es klug, die Regelung zuerst zu testen. → **Etter mitt syn ville det vært lurt å teste ordningen først. \|\| Etter mitt syn hadde det vært lurt å teste ordningen først. \|\| Etter min mening ville det vært lurt å teste ordningen først. \|\| Etter min mening hadde det vært lurt å teste ordningen først.**
@@ -2428,12 +3166,15 @@ Die Demokratie beruht auf mehr als Wahlen. Meinungsfreiheit, freie Medien und ei
 - `b2-05.1` *match_pairs* – stemmerett = Wahlrecht; flertall = Mehrheit; mindretall = Minderheit; valgkamp = Wahlkampf; meningsmåling = Meinungsumfrage
 - `b2-05.2` *multiple_choice* – Was ist „opposisjonen“? \| ✓ die Parteien, die nicht in der Regierung sind / die Regierung / das Präsidium des Parlaments / alle Wähler → **die Parteien, die nicht in der Regierung sind**
 - `b2-05.3` *multiple_choice* – Lies „Valgåret“. Wer darf bei den Kommunalwahlen zusätzlich wählen? \| Jugendliche ab 16 / ✓ ausländische Staatsbürger, die seit drei Jahren in Norwegen gemeldet sind / Touristen / alle EU-Bürger ab dem ersten Tag → **ausländische Staatsbürger, die seit drei Jahren in Norwegen gemeldet sind**
+- `b2-05.h1` *multiple_choice* – [Hörtext] Etter min mening bør kommunen satse mer på barnehager. – Was bedeutet der Satz, den du hörst? \| ✓ Meiner Meinung nach sollte die Kommune mehr auf Kitas setzen. / Die Wahlbeteiligung war höher als bei der letzten Wahl. / Die Partei bekam zwölf Sitze. → **Meiner Meinung nach sollte die Kommune mehr auf Kitas setzen.**
 - `b2-05.4` *multiple_choice* – Lies „Valgåret“. Warum gibt es oft Koalitionen oder Minderheitsregierungen? \| ✓ weil selten eine Partei allein die Mehrheit hat / weil das Gesetz es vorschreibt / weil es nur zwei Parteien gibt / weil der König es so will → **weil selten eine Partei allein die Mehrheit hat**
 - `b2-05.5` *multiple_choice* – Lies „Valgåret“. Welche Gruppen wählen seltener als der Durchschnitt? \| Rentnerinnen und Rentner / ✓ junge Wähler und Einwohner mit Migrationshintergrund / Beschäftigte im öffentlichen Dienst / Menschen auf dem Land → **junge Wähler und Einwohner mit Migrationshintergrund**
 - `b2-05.6` *cloze* – Representantene ___ fra 19 valgdistrikter. [Wortliste: blir valgt, velger, har valgt] → **blir valgt / velges**
+- `b2-05.s1` *speak* – [Nachsprechen] Valgdeltakelsen var høyere enn ved forrige valg. („Die Wahlbeteiligung war höher als bei der letzten Wahl.“) → **Valgdeltakelsen var høyere enn ved forrige valg.**
 - `b2-05.7` *translation* – DE→NO: Ich habe das Recht zu wählen. → **Jeg har rett til å stemme. \|\| Jeg har stemmerett.**
 - `b2-05.8` *translation* – NO→DE: Stortinget har vedtatt en ny lov. → **Das Storting hat ein neues Gesetz beschlossen. \|\| Das Parlament hat ein neues Gesetz beschlossen. \|\| Das Storting hat ein neues Gesetz verabschiedet. \|\| Das Parlament hat ein neues Gesetz verabschiedet.**
 - `b2-05.9` *word_order* – Partiene samarbeider ofte i en koalisjon („Die Parteien arbeiten oft in einer Koalition zusammen.“) → **Partiene samarbeider ofte i en koalisjon**
+- `b2-05.d1` *dictation* – [Diktat] Partiet fikk tolv mandater. („Die Partei bekam zwölf Sitze.“) → **Partiet fikk tolv mandater.**
 - `b2-05.10` *error_detection* – Mange velgere bestemmer seg ikke før de siste dagen → **falsch: „dagen“ → dagene**
 - `b2-05.11` *multiple_choice* – Welcher Satz passt in einen sachlichen Leserbrief? \| Politikerne bryr seg ikke om noen! / ✓ Etter min mening bør kommunen prioritere flere barnehageplasser. / Alle som stemmer på dem, er dumme. / Dette er jo helt idiotisk. → **Etter min mening bør kommunen prioritere flere barnehageplasser.**
 - `b2-05.12` *cloze* – Valgdeltakelsen var høy: Nesten 80 prosent av ___ stemte. [Wortliste: velgerne, partiene, lovene] → **velgerne**
@@ -2457,7 +3198,7 @@ Die Demokratie beruht auf mehr als Wahlen. Meinungsfreiheit, freie Medien und ei
 
 > Da Sigrun begynte som tømrer i et byggefirma i Trondheim, inviterte den tillitsvalgte, Ole, henne på kaffe. «Det er lurt å kjenne rettighetene sine», sa han og la en kopi av arbeidsmiljøloven på bordet.
 > 
-> Ole forklarte at alle arbeidstakere skal ha en skriftlig arbeidskontrakt. Der står blant annet stillingsprosent, arbeidstid, lønn og oppsigelsestid. Sigrun har fast ansettelse i hundre prosent stilling, men firmaet har også noen vikariater, for eksempel når noen har foreldrepermisjon.
+> Ole forklarte at alle arbeidstakere skal ha en skriftlig arbeidskontrakt. Der står blant annet stillingsprosent, arbeidstid, lønn og oppsigelsestid. Sigrun har fast ansettelse i hundre prosents stilling, men firmaet har også noen vikariater, for eksempel når noen har foreldrepermisjon.
 > 
 > Den alminnelige arbeidstiden er etter loven høyst ni timer per dag og 40 timer i uka. Jobber man mer, er det overtid, og da skal man ha et overtidstillegg på minst 40 prosent. Hvor mye man tjener, avtales ofte i en tariffavtale mellom fagforeningen og arbeidsgiverne. Norge har ingen generell minstelønn, men i noen bransjer, blant annet byggebransjen, gjelder tariffavtalen for alle.
 > 
@@ -2522,12 +3263,15 @@ Nach dem Gespräch trat Sigrun in die Gewerkschaft ein. „Es fühlt sich sicher
 - `b2-06.1` *match_pairs* – fagforening = Gewerkschaft; tillitsvalgt = Vertrauensperson; feriepenger = Urlaubsgeld; oppsigelse = Kündigung; verneombud = Sicherheitsbeauftragte(r)
 - `b2-06.2` *multiple_choice* – Lies „Rettigheter på jobben“. Wie hoch ist der Überstundenzuschlag mindestens? \| 10,2 Prozent / 25 Prozent / ✓ 40 Prozent / 100 Prozent → **40 Prozent**
 - `b2-06.3` *multiple_choice* – Lies „Rettigheter på jobben“. Wie lange kann man sich in der Regel ohne Attest krankmelden? \| ✓ bis zu drei Tage am Stück / eine Woche / zwei Wochen / gar nicht → **bis zu drei Tage am Stück**
+- `b2-06.h1` *multiple_choice* – [Hörtext] Jeg er syk og bruker egenmelding i dag. – Was bedeutet der Satz, den du hörst? \| Steht die Kündigungsfrist im Arbeitsvertrag? / ✓ Ich bin krank und melde mich heute per Eigenmeldung krank. / Ich habe gestern zwei Überstunden gemacht. → **Ich bin krank und melde mich heute per Eigenmeldung krank.**
 - `b2-06.4` *multiple_choice* – Lies „Rettigheter på jobben“. Was bedeutet „permittere“ im Text? \| ✓ vorübergehend freistellen, wenn Aufträge fehlen / fristlos kündigen / befördern / in eine andere Stadt versetzen → **vorübergehend freistellen, wenn Aufträge fehlen**
 - `b2-06.5` *cloze* – Feriepengene ___ vanligvis i juni. [Wortliste: utbetales, utbetaler, har utbetalt] → **utbetales / blir utbetalt**
 - `b2-06.6` *cloze* – En oppsigelse må være skriftlig og saklig ___. [Wortliste: begrunnet, betalt, ansatt] → **begrunnet**
+- `b2-06.s1` *speak* – [Nachsprechen] Jeg jobbet to timer overtid i går. („Ich habe gestern zwei Überstunden gemacht.“) → **Jeg jobbet to timer overtid i går.**
 - `b2-06.7` *translation* – DE→NO: Ich möchte kündigen. → **Jeg vil si opp. \|\| Jeg ønsker å si opp. \|\| Jeg vil gjerne si opp. \|\| Jeg vil si opp stillingen min.**
 - `b2-06.8` *translation* – NO→DE: Arbeidsgiveren har ikke lov til å straffe den som varsler. → **Der Arbeitgeber darf die Person, die meldet, nicht bestrafen. \|\| Der Arbeitgeber darf denjenigen, der meldet, nicht bestrafen. \|\| Der Arbeitgeber darf den Hinweisgeber nicht bestrafen. \|\| Der Arbeitgeber darf niemanden bestrafen, der Missstände meldet. \|\| Der Arbeitgeber darf die Person, die Missstände meldet, nicht bestrafen.**
 - `b2-06.9` *word_order* – Hadde jeg visst det, ville jeg ha sagt fra („Hätte ich das gewusst, hätte ich Bescheid gesagt.“) → **Hadde jeg visst det, ville jeg ha sagt fra**
+- `b2-06.d1` *dictation* – [Diktat] Står oppsigelsestiden i arbeidskontrakten? („Steht die Kündigungsfrist im Arbeitsvertrag?“) → **Står oppsigelsestiden i arbeidskontrakten?**
 - `b2-06.10` *error_detection* – Hun meldte seg inn i fagforeningen fordi hun ville ikke stå alene → **falsch: „ville“ → ikke ville (fordi hun ikke ville stå alene)**
 - `b2-06.11` *multiple_choice* – Was regelt eine „tariffavtale“? \| ✓ Lohn und Arbeitsbedingungen zwischen Gewerkschaft und Arbeitgebern / die Steuern / den Mietvertrag / die Krankenversicherung → **Lohn und Arbeitsbedingungen zwischen Gewerkschaft und Arbeitgebern**
 - `b2-06.12` *multiple_choice* – Gibt es in Norwegen einen allgemeinen gesetzlichen Mindestlohn? \| Ja, für alle Branchen / ✓ Nein, aber in einigen Branchen gelten Tarifverträge für alle / Nur für Jugendliche / Nur im öffentlichen Dienst → **Nein, aber in einigen Branchen gelten Tarifverträge für alle**
@@ -2551,9 +3295,9 @@ Nach dem Gespräch trat Sigrun in die Gewerkschaft ein. „Es fühlt sich sicher
 
 **Lesetext: Det første året**
 
-> Det første året i Norge var ikke bare bare. Språket var vanskelig, og flere ganger hadde jeg lyst til å kaste inn håndkleet. Men jeg hadde is i magen. Jeg begynte i et kor, og slik slo jeg to fluer i en smekk: Jeg lærte norsk og fikk nye venner. Nå går hverdagen som hånd i hanske.
+> Det første året i Norge var ikke bare bare. Språket var vanskelig, og flere ganger hadde jeg lyst til å kaste inn håndkleet. Men jeg hadde is i magen. Jeg begynte i et kor, og slik slo jeg to fluer i en smekk: Jeg lærte norsk og fikk nye venner. Nå passer hverdagen meg som hånd i hanske.
 > 
-> Når jeg ser tilbake, skjønner jeg at det var mange små ting som gjorde overgangen tung. I begynnelsen trodde jeg at det holdt å kunne grammatikken. Der var jeg på bærtur. Grammatikken hjalp meg lite når kollegene snakket dialekt i lunsjen, eller når noen sa «det er hipp som happ» og alle andre lo. Jeg tok derfor alt jeg hørte, med en klype salt, og spurte heller én gang for mye. En kollega forklarte meg tålmodig hva uttrykkene betydde, og etter hvert begynte jeg å samle dem i en liten notatbok. Noen av dem var nesten like de tyske, som «å kaste inn håndkleet», mens andre, som «å ha is i magen», ga meg ingen mening i det hele tatt før noen forklarte dem.
+> Når jeg ser tilbake, skjønner jeg at det var mange små ting som gjorde overgangen tung. I begynnelsen trodde jeg at det holdt å kunne grammatikken. Der var jeg på bærtur. Grammatikken hjalp meg lite når kollegene snakket dialekt i lunsjen, eller når noen sa «det er hipp som happ» og alle andre lo. Jeg tok derfor alt jeg hørte, med en klype salt, og spurte heller én gang for mye. En kollega forklarte meg tålmodig hva uttrykkene betydde, og etter hvert begynte jeg å samle dem i en liten notatbok. Noen av dem var nesten like de tyske, som «å kaste inn håndkleet», mens andre, som «å ha is i magen», ga ingen mening for meg i det hele tatt før noen forklarte dem.
 > 
 > Det vanskeligste var likevel ikke språket, men følelsen av å stå utenfor. Nordmenn er hyggelige, men de inviterer sjelden fremmede hjem. Man blir ikke kjent på bussen eller i butikken, men gjennom felles aktiviteter. Derfor ble koret så viktig for meg. Hver tirsdag øvde vi i to timer, og etterpå satt vi ofte igjen og pratet. Der lærte jeg ord som aldri sto i lærebøkene, og der fikk jeg de første vennene som inviterte meg på middag. Koret hadde dessuten en egen humor, og etter hvert skjønte jeg også vitsene.
 > 
@@ -2563,7 +3307,7 @@ Nach dem Gespräch trat Sigrun in die Gewerkschaft ein. „Es fühlt sich sicher
 
 <details><summary>Übersetzung</summary>
 
-Das erste Jahr in Norwegen war nicht so einfach. Die Sprache war schwierig, und mehrmals hätte ich am liebsten das Handtuch geworfen. Aber ich habe Ruhe bewahrt. Ich bin einem Chor beigetreten und habe so zwei Fliegen mit einer Klappe geschlagen: Ich habe Norwegisch gelernt und neue Freunde gefunden. Jetzt läuft der Alltag wie am Schnürchen.
+Das erste Jahr in Norwegen war nicht so einfach. Die Sprache war schwierig, und mehrmals hätte ich am liebsten das Handtuch geworfen. Aber ich habe Ruhe bewahrt. Ich bin einem Chor beigetreten und habe so zwei Fliegen mit einer Klappe geschlagen: Ich habe Norwegisch gelernt und neue Freunde gefunden. Jetzt passt der Alltag zu mir wie angegossen.
 
 Wenn ich zurückblicke, verstehe ich, dass es viele kleine Dinge waren, die den Übergang schwer gemacht haben. Am Anfang dachte ich, es reiche, die Grammatik zu beherrschen. Da lag ich völlig daneben. Die Grammatik half mir wenig, wenn die Kollegen in der Mittagspause Dialekt sprachen oder wenn jemand „det er hipp som happ“ sagte und alle anderen lachten. Ich nahm deshalb alles, was ich hörte, mit Vorsicht und fragte lieber einmal zu viel. Eine Kollegin erklärte mir geduldig, was die Ausdrücke bedeuteten, und mit der Zeit begann ich, sie in einem kleinen Notizbuch zu sammeln. Manche waren den deutschen fast gleich, wie „das Handtuch werfen“, während andere, wie „Eis im Bauch haben“, für mich überhaupt keinen Sinn ergaben, bis jemand sie erklärte.
 
@@ -2583,7 +3327,7 @@ Heute, drei Jahre später, fühle ich mich zu Hause. Ich verstehe die meisten Di
 | å slå to fluer i en smekk |  | zwei Fliegen mit einer Klappe schlagen |  |
 | å ta noe med en klype salt |  | etwas mit Vorsicht genießen |  |
 | det er hipp som happ |  | das ist egal, das ist gehupft wie gesprungen |  |
-| å gå som hånd i hanske |  | wie angegossen passen, reibungslos laufen |  |
+| å passe som hånd i hanske |  | wie angegossen passen |  |
 | å kaste inn håndkleet |  | das Handtuch werfen, aufgeben |  |
 | å være på bærtur |  | auf dem Holzweg sein, danebenliegen |  |
 | å ha is i magen |  | kühlen Kopf bewahren, Ruhe bewahren |  |
@@ -2609,12 +3353,15 @@ Heute, drei Jahre später, fühle ich mich zu Hause. Ich verstehe die meisten Di
 - `c1-01.1` *match_pairs* – ikke bare bare = nicht so einfach; hipp som happ = egal; på bærtur = auf dem Holzweg; is i magen = kühler Kopf; kaste inn håndkleet = aufgeben
 - `c1-01.2` *multiple_choice* – Was bedeutet „å være på bærtur“? \| Beeren pflücken / ✓ danebenliegen, sich irren / Urlaub machen / spazieren gehen → **danebenliegen, sich irren**
 - `c1-01.3` *cloze* – Hvis vi sykler til jobben, slår vi to fluer i en ___. [Wortliste: smekk, klapp, slag] → **smekk**
+- `c1-01.h1` *multiple_choice* – [Hörtext] Om vi møtes på mandag eller tirsdag, er hipp som happ. – Was bedeutet der Satz, den du hörst? \| In ein neues Land zu ziehen ist nicht so einfach. / Wenn wir den Zug nehmen, schlagen wir zwei Fliegen mit einer Klappe. / ✓ Ob wir uns am Montag oder Dienstag treffen, ist egal. → **Ob wir uns am Montag oder Dienstag treffen, ist egal.**
 - `c1-01.4` *multiple_choice* – In welcher Situation passt die lockere Redewendung „Det er hipp som happ“ am wenigsten? \| Chat mit einer Kollegin / Gespräch mit Freunden / ✓ Formelles Bewerbungsschreiben / Small Talk in der Pause → **Formelles Bewerbungsschreiben**
 - `c1-01.5` *translation* – NO→DE: Det er ikke bare bare å finne en leilighet i Oslo. → **Es ist nicht so einfach, eine Wohnung in Oslo zu finden. \|\| Es ist nicht leicht, eine Wohnung in Oslo zu finden. \|\| Eine Wohnung in Oslo zu finden ist nicht so einfach. \|\| Es ist nicht ganz einfach, eine Wohnung in Oslo zu finden.**
 - `c1-01.6` *multiple_choice* – Was bedeutet „Ministeren la seg flat“? \| Der Minister legte sich hin. / ✓ Der Minister entschuldigte sich und gab den Fehler zu. / Der Minister trat zurück. / Der Minister wurde krank. → **Der Minister entschuldigte sich und gab den Fehler zu.**
+- `c1-01.s1` *speak* – [Nachsprechen] Å flytte til et nytt land er ikke bare bare. („In ein neues Land zu ziehen ist nicht so einfach.“) → **Å flytte til et nytt land er ikke bare bare.**
 - `c1-01.7` *multiple_choice* – Lies „Det første året“. Wie hat der Erzähler zwei Fliegen mit einer Klappe geschlagen? \| Durch einen neuen Job / ✓ Durch einen Chor: Norwegisch gelernt und Freunde gefunden / Durch einen Umzug / Durch einen Sprachkurs → **Durch einen Chor: Norwegisch gelernt und Freunde gefunden**
 - `c1-01.8` *multiple_choice* – Lies „Det første året“. Was war laut Erzähler am schwierigsten? \| Die Grammatik / ✓ Das Gefühl, außen vor zu stehen / Das Wetter / Die Arbeit im Büro → **Das Gefühl, außen vor zu stehen**
 - `c1-01.9` *multiple_choice* – Lies „Det første året“. Wie reagierte die Chefin auf den Fehler im Bericht? \| Sie wurde laut. / ✓ Sie blieb ruhig: Alle machen Fehler, wichtig ist, daraus zu lernen. / Sie meldete den Fehler weiter. / Sie ignorierte ihn. → **Sie blieb ruhig: Alle machen Fehler, wichtig ist, daraus zu lernen.**
+- `c1-01.d1` *dictation* – [Diktat] Du må ha is i magen før eksamen. („Du musst vor der Prüfung einen kühlen Kopf bewahren.“) → **Du må ha is i magen før eksamen.**
 - `c1-01.10` *match_pairs* – vendepunkt = Wendepunkt; tålmodig = geduldig; verdt = wert; i stedet = stattdessen; etter hvert = nach und nach
 - `c1-01.11` *cloze* – Til nye innvandrere ___ jeg å si: Ikke gi opp. [Wortliste: pleier, kan, vil] → **pleier / bruker**
 - `c1-01.12` *multiple_choice* – Was bedeutet „Saken var ute av verden“? \| ✓ Die Sache war erledigt. / Die Sache war weltberühmt. / Die Sache war verschwunden. / Die Sache spielte im Ausland. → **Die Sache war erledigt.**
@@ -2709,12 +3456,15 @@ Wer Norwegisch lernt, sollte auf solche Signale achten. Es ist nicht falsch, etw
 - `c1-02.1` *multiple_choice* – „Det blir ___ regn i morgen.“ – Du schätzt vorsichtig ein. Welche Partikel passt? \| jo / ✓ nok / da / ikke → **nok**
 - `c1-02.2` *multiple_choice* – „Det er ___ søndag i dag, butikkene er stengt.“ – Beide wissen es. Welche Partikel passt? \| ✓ jo / nok / ikke / kanskje → **jo**
 - `c1-02.3` *multiple_choice* – Welche Bitte an eine Kollegin klingt am natürlichsten und höflichsten? \| Send meg rapporten. / Rapporten, nå. / ✓ Kunne du sende meg rapporten? / Du må sende meg rapporten. → **Kunne du sende meg rapporten?**
+- `c1-02.h1` *multiple_choice* – [Hörtext] Jeg lurer på om du har tid til et kort møte. – Was bedeutet der Satz, den du hörst? \| ✓ Ich wollte fragen, ob du Zeit für eine kurze Besprechung hast. / Das ist ja nicht so schlimm. / Du hast doch sicher die Neuigkeit gehört? → **Ich wollte fragen, ob du Zeit für eine kurze Besprechung hast.**
 - `c1-02.4` *translation* – DE→NO: Ich wollte fragen, ob du Zeit hast. → **Jeg lurer på om du har tid. \|\| Jeg lurte på om du har tid. \|\| Jeg lurte på om du hadde tid.**
 - `c1-02.5` *translation* – NO→DE: Det ordner seg nok. → **Das wird sich schon regeln. \|\| Das regelt sich schon. \|\| Das wird schon. \|\| Das klappt schon. \|\| Das wird sich wohl regeln.**
 - `c1-02.6` *multiple_choice* – Welche Formulierung ist am formellsten? \| Ring meg! / Ta gjerne kontakt. / ✓ Vennligst ta kontakt ved spørsmål. / Gi en lyd! → **Vennligst ta kontakt ved spørsmål.**
+- `c1-02.s1` *speak* – [Nachsprechen] Det er jo ikke så farlig. („Das ist ja nicht so schlimm.“) → **Det er jo ikke så farlig.**
 - `c1-02.7` *multiple_choice* – Lies „Fire meldinger“. Welche der ersten beiden Nachrichten ist beruflich? \| Nachricht 1 / ✓ Nachricht 2 / Beide / Keine → **Nachricht 2**
 - `c1-02.8` *multiple_choice* – Lies „Fire meldinger“. Warum wirkt Nachricht 3 laut Kommentar altmodisch? \| Wegen der Partikeln / ✓ Wegen der Anrede mit „De/Deres“ / Wegen der Abkürzung „mvh“ / Weil sie so kurz ist → **Wegen der Anrede mit „De/Deres“**
 - `c1-02.9` *multiple_choice* – Lies „Fire meldinger“. Was empfiehlt der Kommentar für den Beruf? \| Sehr formell zu schreiben / Viele Redewendungen zu verwenden / ✓ Einen neutralen, freundlichen Ton / Immer „De“ zu verwenden → **Einen neutralen, freundlichen Ton**
+- `c1-02.d1` *dictation* – [Diktat] Du har vel hørt nyheten? („Du hast doch sicher die Neuigkeit gehört?“) → **Du har vel hørt nyheten?**
 - `c1-02.10` *match_pairs* – henvendelse = Anfrage, Schreiben; vedrørende = betreffend; befaring = Begehung; forespørsel = Bitte, Anfrage; avstand = Distanz
 - `c1-02.11` *multiple_choice* – Welche Anrede verwenden heute die meisten Behörden in Norwegen? \| De / ✓ du / dere (für eine Person) / Herr/Frau + Nachname → **du**
 - `c1-02.12` *translation* – DE→NO: Wir bedauern die Unannehmlichkeiten. → **Vi beklager ulempene. \|\| Vi beklager ulempene dette medfører. \|\| Vi beklager ulempen.**
@@ -2731,7 +3481,7 @@ Wer Norwegisch lernt, sollte auf solche Signale achten. Es ist nicht falsch, etw
 | Koble fra strømmen før du åpner skapet. | Trenne den Strom, bevor du den Schrank öffnest. |
 | Feilen ble lokalisert til en skadet kabel. | Der Fehler wurde auf ein beschädigtes Kabel eingegrenzt. |
 | Alle avvik skal meldes til nærmeste leder. | Alle Abweichungen sind dem direkten Vorgesetzten zu melden. |
-| Regelmessig vedlikehold reduserer antall feil. | Regelmäßige Wartung verringert die Anzahl der Fehler. |
+| Regelmessig vedlikehold reduserer antallet feil. | Regelmäßige Wartung verringert die Anzahl der Fehler. |
 
 **Lesetext: Driftsrapport (fiktiv)**
 
@@ -2741,15 +3491,15 @@ Wer Norwegisch lernt, sollte auf solche Signale achten. Es ist nicht falsch, etw
 > 
 > Hendelsesforløp: Kl. 09.15 fikk kundesenteret de første henvendelsene fra kunder som manglet internett og TV. Overvåkingssystemet viste samtidig at to noder hadde mistet forbindelsen. Vakthavende tekniker ble varslet kl. 09.22 og var på stedet kl. 10.05. Ved hjelp av måleutstyr ble bruddet lokalisert til en grøft der en entreprenør la nye vannrør. Gravearbeidet ble stanset umiddelbart. Etter at området var sikret, startet skjøtingen kl. 11.30. Arbeidet tok lengre tid enn normalt fordi kabelen var skadet på to steder. Tjenesten ble testet og var tilgjengelig igjen kl. 13.40.
 > 
-> Konsekvenser: Om lag 850 husstander og to bedrifter var uten tjenester i inntil fire og en halv time. Det kom 312 henvendelser til kundesenteret. Blant de berørte var også et sykehjem, som har egen reserveløsning via mobilnettet og derfor ikke mistet viktige tjenester. Ingen personer ble skadet, og det oppstod ingen skade på annen infrastruktur.
+> Konsekvenser: Om lag 850 husstander og to bedrifter var uten tjenester i inntil fire og en halv time. Det kom 312 henvendelser til kundesenteret. Blant de berørte var også et sykehjem, som har egen reserveløsning via mobilnettet og derfor ikke mistet viktige tjenester. Ingen personer ble skadet, og det oppsto ingen skade på annen infrastruktur.
 > 
-> Årsak: Entreprenøren hadde bestilt kabelpåvisning, men kartet som ble brukt, var ikke oppdatert etter en omlegging av traseen i fjor. Den skadede kabelen lå derfor om lag to meter fra der kartet viste.
+> Årsak: Entreprenøren hadde bestilt kabelpåvisning, men kartet som ble brukt, var ikke oppdatert etter en omlegging av traseen i fjor. Den skadede kabelen lå derfor om lag to meter fra stedet kartet viste.
 > 
 > Vurdering: Hendelsen skyldes i hovedsak mangelfull dokumentasjon, ikke feil utført arbeid. Responstiden til vakthavende var innenfor kravet på én time. Skjøtingen ble utført i henhold til gjeldende prosedyre, og målingene etter reparasjonen viste normale verdier. Kommunikasjonen med kundene fungerte godt, men informasjonen på nettsiden ble først oppdatert etter en time.
 > 
 > Tiltak: 1) Kartgrunnlaget for traseen oppdateres innen utgangen av måneden. 2) Ved gravearbeid nær fiberkabler skal det heretter brukes søkeutstyr i tillegg til kart. 3) Rutinen for driftsmeldinger på nettsiden endres slik at første melding publiseres innen 15 minutter. 4) Det vurderes å etablere en reserveforbindelse til de to boligområdene. En kostnadsberegning skal legges fram for ledelsen innen 1. juni. Ansvarlig: avdelingsleder for drift.
 > 
-> Læringspunkt: Selv om utstyret og rutinene fungerte, viser hendelsen at dokumentasjonen er like viktig som selve installasjonen. Erfaringene deles med de andre regionene på neste fagmøte. Rapporten er godkjent av driftssjef.
+> Læringspunkt: Selv om utstyret og rutinene fungerte, viser hendelsen at dokumentasjonen er like viktig som selve installasjonen. Erfaringene deles med de andre regionene på neste fagmøte. Rapporten er godkjent av driftssjefen.
 
 <details><summary>Übersetzung</summary>
 
@@ -2789,7 +3539,7 @@ Lernpunkt: Auch wenn Ausrüstung und Abläufe funktioniert haben, zeigt der Vorf
 | å kartlegge | å kartlegge, kartlegger, kartla, har kartlagt | erfassen, kartieren, analysieren |  |
 | avvik (n) | et avvik, avviket, avvik, avvikene | Abweichung (z. B. in Qualitätsberichten) |  |
 | brudd (n) | et brudd, bruddet, brudd, bruddene | Unterbrechung, Bruch, Störung |  |
-| grøft (m) | en grøft, grøfta / grøften, grøfter, grøftene | Graben |  |
+| grøft (f) | ei grøft / en grøft, grøfta / grøften, grøfter, grøftene | Graben |  |
 | entreprenør (m) | en entreprenør, entreprenøren, entreprenører, entreprenørene | Bauunternehmen, Auftragnehmer |  |
 | å skjøte | å skjøte, skjøter, skjøtet, har skjøtet | spleißen, verbinden (Kabel) |  |
 | å gjenopprette | å gjenopprette, gjenoppretter, gjenopprettet, har gjenopprettet | wiederherstellen |  |
@@ -2806,12 +3556,15 @@ Lernpunkt: Auch wenn Ausrüstung und Abläufe funktioniert haben, zeigt der Vorf
 - `c1-03.1` *match_pairs* – installere = installasjon; vedlikeholde = vedlikehold; feilsøke = feilsøking; kartlegge = kartlegging; koble = kobling
 - `c1-03.2` *cloze* – Spenningen skal ___ før arbeidet starter. [Wortliste: kontrollere, kontrolleres, kontrollert] → **kontrolleres**
 - `c1-03.3` *translation* – DE→NO: Trenne den Strom, bevor du anfängst. → **Koble fra strømmen før du begynner. \|\| Slå av strømmen før du begynner. \|\| Koble fra strømmen før du starter. \|\| Slå av strømmen før du starter.**
+- `c1-03.h1` *multiple_choice* – [Hörtext] Koble fra strømmen før du åpner skapet. – Was bedeutet der Satz, den du hörst? \| Nach der Installation wurde das Netzwerk getestet. / ✓ Trenne den Strom, bevor du den Schrank öffnest. / Regelmäßige Wartung verringert die Anzahl der Fehler. → **Trenne den Strom, bevor du den Schrank öffnest.**
 - `c1-03.4` *translation* – NO→DE: Feilen ble lokalisert til en skadet kabel. → **Der Fehler wurde auf ein beschädigtes Kabel eingegrenzt. \|\| Der Fehler wurde in einem beschädigten Kabel lokalisiert. \|\| Der Fehler wurde auf ein beschädigtes Kabel zurückgeführt. \|\| Der Fehler lag in einem beschädigten Kabel. \|\| Der Fehler wurde in einem beschädigten Kabel gefunden.**
-- `c1-03.5` *multiple_choice* – Was bedeutet „Tiltak“ in einem Bericht? \| Ursache / ✓ Maßnahme / Fehlermeldung / Kunde → **Maßnahme**
+- `c1-03.5` *multiple_choice* – Was bedeutet „Tiltak“ in einem Bericht? \| Ursache / ✓ Maßnahme / Fehlermeldung / Kundschaft → **Maßnahme**
 - `c1-03.6` *error_detection* – Alle avvik skal melder til leder → **falsch: „melder“ → meldes**
+- `c1-03.s1` *speak* – [Nachsprechen] Regelmessig vedlikehold reduserer antallet feil. („Regelmäßige Wartung verringert die Anzahl der Fehler.“) → **Regelmessig vedlikehold reduserer antallet feil.**
 - `c1-03.7` *multiple_choice* – Lies den Bericht. Was war die Ursache der Störung? \| Ein Stromausfall / ✓ Ein bei Erdarbeiten beschädigtes Kabel / Ein defekter Router / Ein Softwarefehler → **Ein bei Erdarbeiten beschädigtes Kabel**
 - `c1-03.8` *multiple_choice* – Lies den Bericht. Welche Maßnahme wird beschlossen? \| Neue Router für alle / ✓ Bessere Erfassung vorhandener Kabel vor Erdarbeiten / Mehr Personal in der Hotline / Keine weiteren Erdarbeiten → **Bessere Erfassung vorhandener Kabel vor Erdarbeiten**
 - `c1-03.9` *multiple_choice* – Lies den Bericht „Driftsrapport“. Warum lag das Kabel nicht dort, wo die Karte es zeigte? \| ✓ Die Karte war nach einer Trassenverlegung nicht aktualisiert worden. / Das Bauunternehmen hatte keine Karte. / Das Kabel war gestohlen worden. / Der Techniker hatte die falsche Adresse. → **Die Karte war nach einer Trassenverlegung nicht aktualisiert worden.**
+- `c1-03.d1` *dictation* – [Diktat] Etter installasjonen ble nettverket testet. („Nach der Installation wurde das Netzwerk getestet.“) → **Etter installasjonen ble nettverket testet.**
 - `c1-03.10` *match_pairs* – brudd = Unterbrechung; grøft = Graben; entreprenør = Bauunternehmen; årsak = Ursache; husstand = Haushalt
 - `c1-03.11` *cloze* – Tjenesten ble ___ kl. 13.40. [Wortliste: gjenopprettet, gjenoppretter, gjenopprette] → **gjenopprettet**
 - `c1-03.12` *translation* – DE→NO: Die Ursache war eine veraltete Karte. → **Årsaken var et utdatert kart. \|\| Årsaken var et kart som ikke var oppdatert. \|\| Årsaken var et gammelt kart.**
@@ -2832,13 +3585,13 @@ Lernpunkt: Auch wenn Ausrüstung und Abläufe funktioniert haben, zeigt der Vorf
 
 **Lesetext: Firedagersuke – ja eller nei?**
 
-> På et folkemøte i Drammen ble det i forrige uke debattert om kommunen skal prøve ut firedagersuke for sine ansatte. Ordstyreren, Sigrid Aas, innledet med å minne om at alle innlegg skulle holdes under tre minutter, og at replikkene skulle være saklige.
+> På et folkemøte i Drammen ble det i forrige uke debattert hvorvidt kommunen skal prøve ut firedagersuke for sine ansatte. Ordstyreren, Sigrid Aas, innledet med å minne om at alle innlegg skulle holdes under tre minutter, og at replikkene skulle være saklige.
 > 
 > Første innlegg kom fra Henrik Berg, som representerte de ansatte. Han hevdet at en kortere arbeidsuke ville gi mer motiverte medarbeidere og lavere sykefravær. Påstanden underbygget han med tall fra et forsøk i en nabokommune, der sykefraværet hadde gått ned med nesten en femtedel. «Når folk er uthvilte, gjør de en bedre jobb», sa han.
 > 
 > Lise Mo fra næringslivet var ikke overbevist. Hun påpekte riktignok at forsøket var interessant, men innvendte at det bare hadde vart i seks måneder og omfattet få ansatte. Følgelig var det for tidlig å trekke bastante konklusjoner. «Vi må skille mellom samvariasjon og årsakssammenheng», sa hun. «Kanskje gikk sykefraværet ned av helt andre grunner.»
 > 
-> Deretter tok debatten en mindre heldig vending. En tilhører mente at tilhengerne av firedagersuke «bare vil slippe å jobbe». Ordstyreren grep inn og påpekte at det var en stråmann: Ingen på podiet hadde tatt til orde for mindre innsats, men for en annen organisering av arbeidstiden. Hun ba deltakerne om å holde seg til saken og imøtegå de faktiske argumentene i stedet for å avfeie motparten.
+> Deretter tok debatten en mindre heldig vending. En tilhører mente at tilhengerne av firedagersuke «bare vil slippe å jobbe». Ordstyreren grep inn og påpekte at det var en stråmann: Ingen på podiet hadde tatt til orde for mindre innsats, bare for en annen organisering av arbeidstiden. Hun ba deltakerne om å holde seg til saken og imøtegå de faktiske argumentene i stedet for å avfeie motparten.
 > 
 > Henrik Berg fikk en replikk og nyanserte sitt eget standpunkt. Han innrømmet at forsøket hadde svakheter, og at firedagersuke ikke passer for alle yrker. På sykehjem og i barnehager må noen være til stede hver dag, og der vil en kortere uke kreve flere ansatte. «Premisset mitt er ikke at alle skal jobbe mindre, men at vi skal prøve ut noe nytt der det er mulig», sa han.
 > 
@@ -2904,12 +3657,15 @@ Nach der Versammlung sagten viele, sie hätten ihre Meinung unterwegs geändert 
 - `c1-04.1` *match_pairs* – påstand = Behauptung; innvending = Einwand; standpunkt = Standpunkt; stråmann = Strohmann-Argument; ordstyrer = Moderatorin
 - `c1-04.2` *multiple_choice* – Welche Formulierung räumt etwas ein, bevor man widerspricht? \| ✓ Riktignok …, men … / Følgelig … / Dessuten … / For eksempel … → **Riktignok …, men …**
 - `c1-04.3` *cloze* – Forsøket var kort. ___ er det for tidlig å trekke konklusjoner. [Wortliste: Følgelig, Riktignok, Derimot] → **Følgelig**
+- `c1-04.h1` *multiple_choice* – [Hörtext] Riktignok er tallene usikre, men tendensen er tydelig. – Was bedeutet der Satz, den du hörst? \| Ich würde behaupten, dass der Vorschlag zu teuer ist. / Lass mich meinen Standpunkt etwas differenzieren. / ✓ Zwar sind die Zahlen unsicher, aber die Tendenz ist deutlich. → **Zwar sind die Zahlen unsicher, aber die Tendenz ist deutlich.**
 - `c1-04.4` *multiple_choice* – Was ist ein „stråmann“ in einer Debatte? \| ✓ eine verzerrte Version der Gegenposition, die man dann widerlegt / ein besonders starkes Argument / eine Statistik / ein Kompromissvorschlag → **eine verzerrte Version der Gegenposition, die man dann widerlegt**
 - `c1-04.5` *multiple_choice* – Lies „Firedagersuke – ja eller nei?“. Womit untermauerte Henrik Berg seine Behauptung? \| ✓ mit Zahlen aus einem Versuch in einer Nachbarkommune / mit einer landesweiten Umfrage / mit einem neuen Gesetz / mit seiner eigenen Erfahrung → **mit Zahlen aus einem Versuch in einer Nachbarkommune**
 - `c1-04.6` *multiple_choice* – Lies „Firedagersuke – ja eller nei?“. Welchen Einwand hatte Lise Mo? \| ✓ Der Versuch war zu kurz und umfasste wenige Beschäftigte. / Die Zahlen waren gefälscht. / Sie lehnt Freizeit grundsätzlich ab. / Der Versuch war zu teuer. → **Der Versuch war zu kurz und umfasste wenige Beschäftigte.**
+- `c1-04.s1` *speak* – [Nachsprechen] Jeg vil hevde at forslaget er for dyrt. („Ich würde behaupten, dass der Vorschlag zu teuer ist.“) → **Jeg vil hevde at forslaget er for dyrt.**
 - `c1-04.7` *multiple_choice* – Lies „Firedagersuke – ja eller nei?“. Wofür sprachen sich am Ende mehrere aus? \| für die sofortige Einführung / ✓ für einen neuen, längeren Versuch in ausgewählten Abteilungen mit unabhängiger Evaluation / für einen Abbruch der Debatte / für eine Volksabstimmung → **für einen neuen, längeren Versuch in ausgewählten Abteilungen mit unabhängiger Evaluation**
 - `c1-04.8` *translation* – NO→DE: Han nyanserte standpunktet sitt. → **Er differenzierte seinen Standpunkt. \|\| Er nuancierte seinen Standpunkt. \|\| Er relativierte seinen Standpunkt. \|\| Er hat seinen Standpunkt differenziert.**
 - `c1-04.9` *translation* – DE→NO: Das ist eine Behauptung, keine Tatsache. → **Det er en påstand, ikke et faktum. \|\| Dette er en påstand, ikke et faktum. \|\| Det er en påstand og ikke et faktum.**
+- `c1-04.d1` *dictation* – [Diktat] La meg nyansere standpunktet mitt litt. („Lass mich meinen Standpunkt etwas differenzieren.“) → **La meg nyansere standpunktet mitt litt.**
 - `c1-04.10` *multiple_choice* – Welche Antwort ist sachlich (saklig)? \| Det der er bare tull. / ✓ Jeg forstår argumentet, men tallene bygger på et lite utvalg. / Du skjønner ingenting. / Typisk deg å si noe sånt. → **Jeg forstår argumentet, men tallene bygger på et lite utvalg.**
 - `c1-04.11` *error_detection* – Hun underbygget påstanden sitt med tall → **falsch: „sitt“ → sin**
 - `c1-04.12` *cloze* – Vi må skille mellom samvariasjon og ___. [Wortliste: årsakssammenheng, kompromiss, retorikk] → **årsakssammenheng / kausalitet**
@@ -2937,7 +3693,7 @@ Nach der Versammlung sagten viele, sie hätten ihre Meinung unterwegs geändert 
 > 
 > Skriftspråket er en annen sak. Norsk har to offisielle skriftlige målformer, bokmål og nynorsk, og de er jamstilte etter loven. Rundt ni av ti skriver hovedsakelig bokmål, men nynorsk står sterkt på Vestlandet. I skolen lærer elevene begge: Den målformen som ikke er hovedmålet, kalles sidemål, og sidemålsundervisningen har vært et stridstema i over hundre år. Språkstriden handler både om praktiske spørsmål og om hvem som har rett til å bestemme hva som er «riktig» norsk.
 > 
-> For en innvandrer er det nyttig å kjenne noen kjennetegn. Ordet «jeg» heter for eksempel «eg» mange steder på Vestlandet, «æ» i Trøndelag og Nord-Norge og «je» eller «jæ» i deler av Østlandet. «Ikke» kan bli til «ikkje» eller «itj». Uttalen av r varierer også: Langs kysten i sør og vest bruker mange skarre-r, mens rulle-r er vanlig på Østlandet og i nord. I tillegg har norsk to tonelag, slik at «bønder» og «bønner» høres forskjellige ut, selv om de skrives nesten likt.
+> For en innvandrer er det nyttig å kjenne til noen typiske trekk. Ordet «jeg» heter for eksempel «eg» mange steder på Vestlandet, «æ» i Trøndelag og Nord-Norge og «je» eller «jæ» i deler av Østlandet. «Ikke» kan bli til «ikkje» eller «itj». Uttalen av r varierer også: Langs kysten i sør og vest bruker mange skarre-r, mens rulle-r er vanlig på Østlandet og i nord. I tillegg har norsk to tonelag, slik at «bønder» og «bønner» høres forskjellige ut, selv om de skrives nesten likt.
 > 
 > Holdningene til dialektene er ikke alltid nøytrale. Noen dialekter har høy status, mens andre i perioder har vært utsatt for stigma. Undersøkelser tyder likevel på at de fleste i dag ser på dialektmangfoldet som en styrke. Ved siden av norsk har også samisk status som offisielt språk, og kvensk og romani er anerkjent som minoritetsspråk.
 > 
@@ -2997,12 +3753,15 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `c1-05.1` *match_pairs* – talemål = gesprochene Sprache; skriftspråk = Schriftsprache; sidemål = zweite Schriftform; særpreg = Eigenart; mangfold = Vielfalt
 - `c1-05.2` *multiple_choice* – Was heißt „Eg veit ikkje“ auf Bokmål? \| ✓ Jeg vet ikke. / Jeg vil ikke. / Jeg var ikke. / Jeg ser ikke. → **Jeg vet ikke.**
 - `c1-05.3` *multiple_choice* – Wie sagt man „jeg“ typischerweise in Trøndelag und Nordnorwegen? \| eg / ✓ æ / je / ik → **æ**
+- `c1-05.h1` *multiple_choice* – [Hörtext] Kan du si det en gang til, litt saktere? – Was bedeutet der Satz, den du hörst? \| ✓ Kannst du das noch einmal sagen, etwas langsamer? / Bokmål und Nynorsk sind gleichgestellte Schriftformen. / Er ist stolz auf seinen Dialekt. → **Kannst du das noch einmal sagen, etwas langsamer?**
 - `c1-05.4` *multiple_choice* – Lies „Hva sa du nå?“. Was gilt für das gesprochene Norwegisch? \| Es gibt eine offizielle Standardaussprache. / ✓ Es gibt keine offizielle Standardaussprache; Dialekt ist überall üblich. / Im Storting ist Dialekt verboten. / Nur Bokmål darf gesprochen werden. → **Es gibt keine offizielle Standardaussprache; Dialekt ist überall üblich.**
 - `c1-05.5` *multiple_choice* – Lies „Hva sa du nå?“. Was ist „sidemål“? \| ✓ die Schriftform, die nicht die Hauptform ist und in der Schule zusätzlich gelernt wird / ein Dialekt / eine Fremdsprache / die Gebärdensprache → **die Schriftform, die nicht die Hauptform ist und in der Schule zusätzlich gelernt wird**
 - `c1-05.6` *multiple_choice* – Lies „Hva sa du nå?“. Wie geht der Erzähler mit dem Dialekt um? \| Er kopiert den Dialekt vollständig. / ✓ Er hat sich etwas angepasst, ohne den Dialekt zu kopieren. / Er spricht nur noch Englisch. / Er schreibt jetzt Nynorsk. → **Er hat sich etwas angepasst, ohne den Dialekt zu kopieren.**
+- `c1-05.s1` *speak* – [Nachsprechen] Han er stolt av dialekten sin. („Er ist stolz auf seinen Dialekt.“) → **Han er stolt av dialekten sin.**
 - `c1-05.7` *cloze* – Bokmål og nynorsk er ___ etter loven. [Wortliste: jamstilte, forbudte, ukjente] → **jamstilte / jamstilt / likestilte / likestilt**
 - `c1-05.8` *translation* – NO→DE: Mange ser dialekten som en del av identiteten sin. → **Viele sehen den Dialekt als Teil ihrer Identität. \|\| Viele sehen ihren Dialekt als Teil ihrer Identität. \|\| Viele betrachten den Dialekt als Teil ihrer Identität. \|\| Viele betrachten ihren Dialekt als Teil ihrer Identität.**
 - `c1-05.9` *translation* – DE→NO: Ich verstehe den Dialekt noch nicht so gut. → **Jeg forstår ikke dialekten så godt ennå. \|\| Jeg forstår ikke dialekten så godt enda. \|\| Jeg skjønner ikke dialekten så godt ennå. \|\| Jeg skjønner ikke dialekten så godt enda. \|\| Jeg forstår dialekten ikke så godt ennå.**
+- `c1-05.d1` *dictation* – [Diktat] Bokmål og nynorsk er jamstilte målformer. („Bokmål und Nynorsk sind gleichgestellte Schriftformen.“) → **Bokmål og nynorsk er jamstilte målformer.**
 - `c1-05.10` *error_detection* – Hun er stolt av dialekten hennes → **falsch: „hennes“ → sin**
 - `c1-05.11` *word_order* – Det finnes ikke noe offisielt standardtalemål i Norge („In Norwegen gibt es keine offizielle Standardaussprache.“) → **Det finnes ikke noe offisielt standardtalemål i Norge**
 - `c1-05.12` *multiple_choice* – Welches Wortpaar unterscheidet sich (z. B. im Ostnorwegischen) vor allem durch den Tonakzent? \| ✓ bønder – bønner / hus – huset / bil – biler / stor – større → **bønder – bønner**
@@ -3449,7 +4208,7 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-v2.10` *cloze* – Hver dag ___ ___ bussen. [Wortliste: hun, tar] → **tar \| hun**
 - `g-v2.11` *translation* – DE→NO: Morgen arbeite ich nicht. → **I morgen jobber jeg ikke. \|\| Jeg jobber ikke i morgen. \|\| I morgen arbeider jeg ikke. \|\| Jeg arbeider ikke i morgen.**
 - `g-v2.12` *translation* – DE→NO: Danach trinken wir Tee. → **Etterpå drikker vi te. \|\| Vi drikker te etterpå. \|\| Så drikker vi te.**
-- `g-v2.13` *word_order* – Derfor tar vi toget („Deshalb nehmen wir den Zug.“) → **Derfor tar vi toget \|\| vi tar toget derfor \|\| vi tar derfor toget**
+- `g-v2.13` *word_order* – Derfor tar vi toget („Deshalb nehmen wir den Zug.“) → **Derfor tar vi toget \|\| vi tar derfor toget**
 - `g-v2.14` *multiple_choice* – „I dag ___ …“ – was steht an 2. Stelle? \| jeg / ✓ spiser / ikke / fisk → **spiser**
 - `g-v2.15` *word_order* – Klokka ti legger hun seg („Um zehn geht sie ins Bett.“) → **Klokka ti legger hun seg \|\| hun legger seg klokka ti**
 
@@ -3817,7 +4576,7 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 
 **Typische Fehler**
 
-- ~~Det vil regne i morgen.~~ → Det kommer til å regne i morgen. (Vorhersage mit „kommer til å“; „vil“ = wollen.)
+- ~~Det vil regne i morgen.~~ → Det kommer til å regne i morgen. (Im Alltag nimmt man für Vorhersagen „kommer til å“; „vil“ heißt meist „wollen“ und klingt hier förmlich.)
 
 **Übungen**
 
@@ -3929,8 +4688,8 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 - `g-relativ.3` *multiple_choice* – Wo darf „som“ wegfallen? \| Mannen som ringte, var hyggelig. / ✓ Filmen som vi så, var lang. / Barna som leker ute, er glade. / Bussen som går til sentrum, er full. → **Filmen som vi så, var lang.**
 - `g-relativ.4` *cloze* – Mannen ___ bor ved siden av, er lege. → **som**
 - `g-relativ.5` *cloze* – Boka ___ jeg leser, er spennende. → **som**
-- `g-relativ.6` *multiple_choice* – Kann „som“ wegfallen? „Filmen (som) vi så, var lang.“ \| ✓ Ja / Nein → **Ja**
-- `g-relativ.7` *multiple_choice* – Kann „som“ wegfallen? „Kvinnen (som) står der, er sjefen min.“ \| Ja / ✓ Nein → **Nein**
+- `g-relativ.6` *multiple_choice* – Kann „som“ wegfallen? „Filmen (som) vi så, var lang.“ \| ✓ Ja, es kann wegfallen / Nein, es muss stehen → **Ja, es kann wegfallen**
+- `g-relativ.7` *multiple_choice* – Kann „som“ wegfallen? „Kvinnen (som) står der, er sjefen min.“ \| Ja, es kann wegfallen / ✓ Nein, es muss stehen → **Nein, es muss stehen**
 - `g-relativ.8` *word_order* – Jeg har en venn som bor i Tromsø („Ich habe einen Freund, der in Tromsø wohnt.“) → **Jeg har en venn som bor i Tromsø**
 - `g-relativ.9` *word_order* – Det er huset som vi vil kjøpe („Das ist das Haus, das wir kaufen wollen.“) → **Det er huset som vi vil kjøpe**
 - `g-relativ.10` *error_detection* – Bilen hvem står der er min → **falsch: „hvem“ → som**
@@ -4063,7 +4822,7 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 
 - `h-a1-01.1` *multiple_choice* – [Hörtext] Servitør: Hei! Hva skal det være? Kunde: Jeg vil gjerne ha en kaffe og en vaffel. Servitør: Med syltetøy og rømme? Kunde: Ja takk. Hva koster det? Servitør: Det blir åtti kroner. Kunde: Kan jeg betale med kort? Servitør: Selvfølgelig! – Was bestellt der Kunde? \| Tee und Kuchen / ✓ Kaffee und eine Waffel / Kaffee und ein Brötchen / nur Kaffee → **Kaffee und eine Waffel**
 - `h-a1-01.2` *multiple_choice* – [Hörtext] Servitør: Hei! Hva skal det være? Kunde: Jeg vil gjerne ha en kaffe og en vaffel. Servitør: Med syltetøy og rømme? Kunde: Ja takk. Hva koster det? Servitør: Det blir åtti kroner. Kunde: Kan jeg betale med kort? Servitør: Selvfølgelig! – Wie viel kostet es? \| 18 Kronen / ✓ 80 Kronen / 88 Kronen / 8 Kronen → **80 Kronen**
-- `h-a1-01.3` *multiple_choice* – [Hörtext] Servitør: Hei! Hva skal det være? Kunde: Jeg vil gjerne ha en kaffe og en vaffel. Servitør: Med syltetøy og rømme? Kunde: Ja takk. Hva koster det? Servitør: Det blir åtti kroner. Kunde: Kan jeg betale med kort? Servitør: Selvfølgelig! – Wie bezahlt der Kunde? \| bar / ✓ mit Karte / per App / gar nicht → **mit Karte**
+- `h-a1-01.3` *multiple_choice* – [Hörtext] Servitør: Hei! Hva skal det være? Kunde: Jeg vil gjerne ha en kaffe og en vaffel. Servitør: Med syltetøy og rømme? Kunde: Ja takk. Hva koster det? Servitør: Det blir åtti kroner. Kunde: Kan jeg betale med kort? Servitør: Selvfølgelig! – Wie bezahlt der Kunde? \| mit Bargeld / ✓ mit Karte / per App / gar nicht → **mit Karte**
 - `h-a1-01.4` *dictation* – [Diktat] Jeg vil gjerne ha en kaffe. („Ich hätte gern einen Kaffee.“) → **Jeg vil gjerne ha en kaffe.**
 - `h-a1-01.5` *dictation* – [Diktat] Kan jeg betale med kort? („Kann ich mit Karte bezahlen?“) → **Kan jeg betale med kort?**
 
@@ -4221,12 +4980,12 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Søker | Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. | Ich arbeite seit vielen Jahren mit Netzwerken und möchte jetzt mehr Verantwortung. |
 | Søker | Dessuten har jeg lyst til å bo i Norge med familien min. | Außerdem möchte ich mit meiner Familie in Norwegen leben. |
 | Intervjuer | Hva ser du på som din største styrke? | Was siehst du als deine größte Stärke? |
-| Søker | Jeg er flink til å forklare tekniske ting enkelt, fordi jeg har lært opp mange lærlinger. | Ich kann technische Dinge gut einfach erklären, weil ich viele Auszubildende ausgebildet habe. |
+| Søker | Jeg er flink til å forklare tekniske ting enkelt fordi jeg har lært opp mange lærlinger. | Ich kann technische Dinge gut einfach erklären, weil ich viele Auszubildende ausgebildet habe. |
 | Intervjuer | Det høres relevant ut. Vi kommer tilbake til deg innen en uke. | Das klingt relevant. Wir melden uns innerhalb einer Woche bei dir. |
 
-- `h-b2-01.1` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt, fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Warum bewirbt sich die Person? \| Sie möchte weniger arbeiten. / ✓ Sie möchte mehr Verantwortung. / Sie wurde gekündigt. / Sie möchte studieren. → **Sie möchte mehr Verantwortung.**
-- `h-b2-01.2` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt, fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Was nennt die Person als größte Stärke? \| Pünktlichkeit / ✓ Technische Dinge einfach erklären / Verkaufstalent / Sprachkenntnisse → **Technische Dinge einfach erklären**
-- `h-b2-01.3` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt, fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Wann gibt es eine Rückmeldung? \| sofort / ✓ innerhalb einer Woche / in einem Monat / gar nicht → **innerhalb einer Woche**
+- `h-b2-01.1` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Warum bewirbt sich die Person? \| Sie möchte weniger arbeiten. / ✓ Sie möchte mehr Verantwortung. / Sie wurde gekündigt. / Sie möchte studieren. → **Sie möchte mehr Verantwortung.**
+- `h-b2-01.2` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Was nennt die Person als größte Stärke? \| Pünktlichkeit / ✓ Technische Dinge einfach erklären / Verkaufstalent / Sprachkenntnisse → **Technische Dinge einfach erklären**
+- `h-b2-01.3` *multiple_choice* – [Hörtext] Intervjuer: Kan du fortelle litt om hvorfor du søker denne stillingen? Søker: Jeg har jobbet med nettverk i mange år, og nå ønsker jeg mer ansvar. Søker: Dessuten har jeg lyst til å bo i Norge med familien min. Intervjuer: Hva ser du på som din største styrke? Søker: Jeg er flink til å forklare tekniske ting enkelt fordi jeg har lært opp mange lærlinger. Intervjuer: Det høres relevant ut. Vi kommer tilbake til deg innen en uke. – Wann gibt es eine Rückmeldung? \| sofort / ✓ innerhalb einer Woche / in einem Monat / gar nicht → **innerhalb einer Woche**
 - `h-b2-01.4` *dictation* – [Diktat] Jeg ønsker mer ansvar. („Ich möchte mehr Verantwortung.“) → **Jeg ønsker mer ansvar.**
 
 ### h-b2-02 · Møte om ny turnus (B2)
@@ -4256,13 +5015,13 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Person | Norwegisch | Deutsch |
 |---|---|---|
 | Per | Så du har sagt opp jobben og skal flytte nordover? | Du hast also gekündigt und ziehst in den Norden? |
-| Maja | Ja, men det er ikke bare bare. Jeg har nesten kastet inn håndkleet flere ganger. | Ja, aber das ist nicht so einfach. Ich hätte fast mehrmals das Handtuch geworfen. |
+| Maja | Ja, men det er ikke bare bare. Jeg holdt på å kaste inn håndkleet flere ganger. | Ja, aber das ist nicht so einfach. Ich hätte fast mehrmals das Handtuch geworfen. |
 | Per | Du har jo alltid hatt is i magen. | Du hast ja immer einen kühlen Kopf bewahrt. |
 | Maja | Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk. | Vielleicht. Und mit neuem Job und Nähe zu den Bergen schlage ich zwei Fliegen mit einer Klappe. |
-| Per | Det går nok som hånd i hanske! | Das läuft bestimmt wie geschmiert! |
+| Per | Det går nok på skinner! | Das läuft bestimmt wie geschmiert! |
 
-- `h-c1-01.1` *multiple_choice* – [Hörtext] Per: Så du har sagt opp jobben og skal flytte nordover? Maja: Ja, men det er ikke bare bare. Jeg har nesten kastet inn håndkleet flere ganger. Per: Du har jo alltid hatt is i magen. Maja: Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk. Per: Det går nok som hånd i hanske! – Was bedeutet Majas „det er ikke bare bare“? \| Es ist ganz einfach. / ✓ Es ist nicht so einfach. / Es ist egal. / Es ist schon erledigt. → **Es ist nicht so einfach.**
-- `h-c1-01.2` *multiple_choice* – [Hörtext] Per: Så du har sagt opp jobben og skal flytte nordover? Maja: Ja, men det er ikke bare bare. Jeg har nesten kastet inn håndkleet flere ganger. Per: Du har jo alltid hatt is i magen. Maja: Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk. Per: Det går nok som hånd i hanske! – Was sagt Per über Maja? \| Sie ist oft nervös. / ✓ Sie bewahrt immer einen kühlen Kopf. / Sie gibt schnell auf. / Sie mag keine Berge. → **Sie bewahrt immer einen kühlen Kopf.**
+- `h-c1-01.1` *multiple_choice* – [Hörtext] Per: Så du har sagt opp jobben og skal flytte nordover? Maja: Ja, men det er ikke bare bare. Jeg holdt på å kaste inn håndkleet flere ganger. Per: Du har jo alltid hatt is i magen. Maja: Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk. Per: Det går nok på skinner! – Was bedeutet Majas „det er ikke bare bare“? \| Es ist ganz einfach. / ✓ Es ist nicht so einfach. / Es ist egal. / Es ist schon erledigt. → **Es ist nicht so einfach.**
+- `h-c1-01.2` *multiple_choice* – [Hörtext] Per: Så du har sagt opp jobben og skal flytte nordover? Maja: Ja, men det er ikke bare bare. Jeg holdt på å kaste inn håndkleet flere ganger. Per: Du har jo alltid hatt is i magen. Maja: Kanskje. Og med ny jobb og nærhet til fjellet slår jeg to fluer i en smekk. Per: Det går nok på skinner! – Was sagt Per über Maja? \| Sie ist oft nervös. / ✓ Sie bewahrt immer einen kühlen Kopf. / Sie gibt schnell auf. / Sie mag keine Berge. → **Sie bewahrt immer einen kühlen Kopf.**
 - `h-c1-01.3` *dictation* – [Diktat] Det er ikke bare bare. („Das ist nicht so einfach.“) → **Det er ikke bare bare.**
 
 ## Sprechen
@@ -4572,7 +5331,7 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 
 > Hei Ola, jeg skriver fordi det ikke er varmt vann i leiligheten min (Storgata 12, 2. etasje). Problemet begynte i går kveld, og det har ikke kommet varmt vann siden. Kan du sende en rørlegger så snart som mulig? Jeg er hjemme etter klokka fire alle hverdager. Takk på forhånd! Vennlig hilsen Anna Schmidt
 
-Übersetzung: Hallo Ola, ich schreibe, weil es in meiner Wohnung (Storgata 12, 2. Stock) kein warmes Wasser gibt. Das Problem hat gestern Abend angefangen, und seitdem kommt kein warmes Wasser mehr. Kannst du so bald wie möglich einen Installateur schicken? Ich bin an allen Werktagen ab vier Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt
+Übersetzung: Hallo Ola, ich schreibe, weil es in meiner Wohnung (Storgata 12, 1. Stock) kein warmes Wasser gibt. Das Problem hat gestern Abend angefangen, und seitdem kommt kein warmes Wasser mehr. Kannst du so bald wie möglich einen Installateur schicken? Ich bin an allen Werktagen ab vier Uhr zu Hause. Danke im Voraus! Freundliche Grüße, Anna Schmidt
 
 | Norwegisch | Deutsch |
 |---|---|
@@ -4843,7 +5602,7 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Wer | Norwegisch | Deutsch |
 |---|---|---|
 | Lege | Hei, hva kan jeg hjelpe deg med i dag? | Hallo, wobei kann ich dir heute helfen? |
-| Antwort | Jeg har vondt i halsen og feber. | Ich habe Halsschmerzen und Fieber. |
+| Antwort | Jeg har feber og vondt i halsen. | Ich habe Halsschmerzen und Fieber. |
 | Antwort | Jeg har feber, og halsen gjør vondt. | Ich habe Fieber, und der Hals tut weh. |
 | Lege | Hvor lenge har du hatt det sånn? | Wie lange geht es dir schon so? |
 | Antwort | I tre dager. | Seit drei Tagen. |
@@ -4868,9 +5627,9 @@ Mein bester Rat an andere, die innerhalb des Landes umziehen: lokale Fernsehsend
 | Antwort | Ja, jeg har noen minutter. Hva gjelder det? | Ja, ich habe ein paar Minuten. Worum geht es? |
 | Antwort | Ja da, hva gjelder det? | Ja, klar, worum geht es? |
 | Kollega | Kunden har ringt. De vil ha rapporten innen fredag i stedet for neste uke. | Der Kunde hat angerufen. Er will den Bericht bis Freitag statt nächste Woche. |
-| Antwort | Det blir trangt. Kan noen hjelpe meg? | Das wird knapp. Kann mir jemand helfen? |
+| Antwort | Det blir knapt med tid. Kan noen hjelpe meg? | Das wird knapp. Kann mir jemand helfen? |
 | Antwort | Det rekker jeg ikke alene. Kan noen hjelpe til? | Das schaffe ich allein nicht. Kann jemand mithelfen? |
-| Kollega | Jeg kan ta tabellene, hvis du skriver konklusjonen. | Ich kann die Tabellen übernehmen, wenn du das Fazit schreibst. |
+| Kollega | Jeg kan ta tabellene hvis du skriver konklusjonen. | Ich kann die Tabellen übernehmen, wenn du das Fazit schreibst. |
 | Antwort | Det høres bra ut. Skal vi ta en status i morgen tidlig? | Das klingt gut. Sollen wir morgen früh den Stand besprechen? |
 | Antwort | Flott! La oss snakke om hvordan det går i morgen tidlig. | Super! Lass uns morgen früh besprechen, wie es läuft. |
 | Kollega | Klokka ni passer bra for meg. | Neun Uhr passt mir gut. |
@@ -4919,13 +5678,13 @@ Hei Karin! Takk for sist! Jeg lurer på om du vil være med på kino på lørdag
 
 - Hva vil Lise? → Låne penger av Karin. / **Gå på kino med Karin.** / Lage pizza hjemme. / Selge en billett.
 - Når foreslår Lise at de spiser? → **Klokka 18.** / Klokka 19.30. / På torsdag. / Etter filmen.
-- Hva må Karin gjøre før torsdag? → Kjøpe billett selv. / Ringe kinoen. / **Svare Lise.** / Bestille bord.
+- Hva må Karin gjøre innen torsdag? → Kjøpe billett selv. / Ringe kinoen. / **Svare Lise.** / Bestille bord.
 
 **Åpningstider på biblioteket**
 
-Biblioteket i Storgata er åpent mandag til fredag fra klokka 10 til 19, og på lørdag fra 10 til 15. På søndag er det stengt. I sommerferien, fra 1. juli til 10. august, stenger vi klokka 16 alle hverdager. Du kan låne bøker, filmer og spill gratis med lånekort. Lånekort får du i skranken. Husk å ta med legitimasjon.
+Biblioteket i Storgata er åpent mandag til fredag fra klokka 10 til 19, og på lørdager fra 10 til 15. På søndager er det stengt. I sommerferien, fra 1. juli til 10. august, stenger vi klokka 16 alle hverdager. Du kan låne bøker, filmer og spill gratis med lånekort. Lånekort får du i skranken. Husk å ta med legitimasjon.
 
-- Når er biblioteket stengt? → På lørdag. / **På søndag.** / På mandag. / Hver kveld etter 15.
+- Når er biblioteket stengt? → På lørdager. / **På søndager.** / På mandager. / Hver kveld etter klokka 15.
 - Hva skjer i sommerferien? → Biblioteket er stengt hele tiden. / Biblioteket åpner klokka 16. / **Biblioteket stenger tidligere.** / Det koster penger å låne.
 - Hva trenger du for å få lånekort? → **Legitimasjon.** / Penger. / En bok. / Et brev fra jobben.
 
@@ -4954,7 +5713,7 @@ Ola: Unnskyld, har dere denne jakka i størrelse large? Kari: Et øyeblikk, jeg 
 
 Mustertext: Hei Anne! Jeg er dessverre syk i dag og har feber, så jeg kan ikke komme på jobb. Jeg tror jeg er tilbake på torsdag. Kan noen sende rapporten til kunden i dag? Den ligger i mappen min. Ring meg gjerne hvis det er noe. Hilsen Ahmed
 
-**Schreiben:** Du har nettopp flyttet til en ny by. Skriv en e-post til en venn. Fortell om leiligheten din, om byen og hva du gjør i fritiden.
+**Schreiben:** Du har nettopp flyttet til en ny by. Skriv en e-post til en venn. Fortell om leiligheten din og byen, og om hva du gjør i fritiden.
 
 Mustertext: Hei Jonas! Nå bor jeg i Trondheim. Leiligheten min er liten, men lys og fin, og den har en balkong med utsikt over fjorden. Byen er ikke så stor, og jeg sykler til jobben hver dag. I fritiden går jeg på tur i marka, og på onsdager trener jeg håndball. Det er mange hyggelige folk her. Når kommer du på besøk? Hilsen Sara
 
@@ -4974,7 +5733,7 @@ Fra 1. mars får alle husstander i kommunen en ny beholder for matavfall. Matavf
 
 **Stillingsannonse**
 
-Kafé Fjordlys søker servitør i 60 prosent stilling fra august. Vi er en travel kafé midt i sentrum med mange turister om sommeren. Arbeidstiden er hovedsakelig ettermiddag og kveld, og annenhver helg. Vi ønsker oss en person som er serviceinnstilt, liker å jobbe i team og snakker godt norsk og engelsk. Erfaring fra restaurant er en fordel, men ikke et krav – vi gir opplæring. Søknad med CV sendes innen 15. juni til daglig leder Marit Hansen.
+Kafé Fjordlys søker servitør i 60 prosents stilling fra august. Vi er en travel kafé midt i sentrum med mange turister om sommeren. Arbeidstiden er hovedsakelig ettermiddag og kveld, og annenhver helg. Vi ønsker oss en person som er serviceinnstilt, liker å jobbe i team og snakker godt norsk og engelsk. Erfaring fra restaurant er en fordel, men ikke et krav – vi gir opplæring. Søknad med CV sendes innen 15. juni til daglig leder Marit Hansen.
 
 - Hva slags stilling er det? → En fast heltidsstilling. / **En deltidsstilling.** / En sommerjobb i juni. / En lederstilling.
 - Hva er riktig om erfaring? → Man må ha jobbet i restaurant før. / **Erfaring er ønsket, men ikke nødvendig.** / Man må ha utdanning som kokk. / Erfaring er ikke viktig i det hele tatt.
@@ -5012,7 +5771,7 @@ Anders: Hei, jeg mistet jobben forrige uke og lurer på hva jeg må gjøre nå. 
 
 **Schreiben:** Du har bestilt en sofa på nett. Den kom to uker for sent, og den har en flekk. Skriv en klage til butikken. Fortell hva som har skjedd, hvordan du opplevde det, og hva du ønsker at butikken skal gjøre.
 
-Mustertext: Til kundeservice Jeg bestilte en grå sofa (varenummer 4471) i nettbutikken deres 3. mai. Dere lovet levering innen ti dager, men sofaen kom først 31. mai. Jeg måtte ta fri fra jobben to ganger fordi leveringen ble utsatt. Da jeg pakket ut sofaen, så jeg at den har en stor flekk på det ene setet. Jeg er veldig skuffet, siden sofaen var en gave til meg selv etter flyttingen. Jeg ønsker at dere bytter sofaen så snart som mulig, eller at jeg får et prisavslag på 30 prosent. Jeg legger ved bilder av flekken. Med vennlig hilsen Nadia Rahimi
+Mustertext: Til kundeservice Jeg bestilte en grå sofa (varenummer 4471) i nettbutikken deres 3. mai. Dere lovet levering innen ti dager, men sofaen kom først 31. mai. Jeg måtte ta fri fra jobben to ganger fordi leveringen ble utsatt. Da jeg pakket ut sofaen, så jeg at den har en stor flekk på det ene setet. Jeg er veldig skuffet siden sofaen var en gave til meg selv etter flyttingen. Jeg ønsker at dere bytter sofaen så snart som mulig, eller at jeg får et prisavslag på 30 prosent. Jeg legger ved bilder av flekken. Med vennlig hilsen Nadia Rahimi
 
 **Schreiben:** Mange mener at barn bruker for mye tid foran skjermen. Hva mener du? Skriv en tekst der du forteller om dine erfaringer og gir argumenter for din mening.
 
@@ -5034,7 +5793,7 @@ Flere norske bedrifter har de siste årene testet en arbeidsuke på fire dager m
 
 **Dugnad – en norsk tradisjon under press**
 
-Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig del av norsk kultur. I borettslag rakes løv og males benker, og i idrettslag selger foreldre vafler og kjører barn til kamper. Likevel melder mange foreninger om at det blir stadig vanskeligere å få folk til å stille opp. En forklaring kan være at hverdagen har blitt mer travel, med lange arbeidsdager og mange aktiviteter. En annen er at flere velger å betale seg ut av dugnaden, for eksempel ved å kjøpe seg fri fra loddsalg. Noen foreninger har derfor begynt å gjøre dugnaden kortere og mer sosial, med mat og musikk, i håp om at flere vil delta.
+Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig del av norsk kultur. I borettslag rakes det løv og males benker, og i idrettslag selger foreldre vafler og kjører barn til kamper. Likevel melder mange foreninger om at det blir stadig vanskeligere å få folk til å stille opp. En forklaring kan være at hverdagen har blitt mer travel, med lange arbeidsdager og mange aktiviteter. En annen er at flere velger å betale seg ut av dugnaden, for eksempel ved å kjøpe seg fri fra loddsalg. Noen foreninger har derfor begynt å gjøre dugnaden kortere og mer sosial, med mat og musikk, i håp om at flere vil delta.
 
 - Hva er dugnad? → Betalt arbeid i helgene. / **Frivillig arbeid uten lønn for fellesskapet.** / En type idrett. / Et møte i borettslaget.
 - Hvilken forklaring gir teksten på at færre deltar? → Folk har fått mer fritid. / **Hverdagen er blitt mer travel.** / Dugnad er blitt forbudt. / Foreningene betaler for lite.
@@ -5042,7 +5801,7 @@ Dugnad, frivillig og ulønnet arbeid for fellesskapet, har lenge vært en viktig
 
 **Brev til redaktøren: Bilfritt sentrum**
 
-Byrådet foreslår å stenge hele sentrum for privatbiler fra neste år. Som butikkeier i Kirkegata er jeg bekymret. Mange av kundene mine er eldre og kommer fra bygdene rundt byen, der kollektivtilbudet er dårlig. Hvis de ikke kan parkere i nærheten, frykter jeg at de heller handler på kjøpesenteret utenfor byen. Jeg er ikke imot et grønnere sentrum. Men før man stenger, må det komme flere bussavganger og gode parkeringsplasser ved bygrensen. Ellers risikerer vi et sentrum som er bilfritt, men også folketomt. Tor Eriksen, Lillehammer
+Kommunen foreslår å stenge hele sentrum for privatbiler fra neste år. Som butikkeier i Kirkegata er jeg bekymret. Mange av kundene mine er eldre og kommer fra bygdene rundt byen, der kollektivtilbudet er dårlig. Hvis de ikke kan parkere i nærheten, frykter jeg at de heller handler på kjøpesenteret utenfor byen. Jeg er ikke imot et grønnere sentrum. Men før man stenger, må det komme flere bussavganger og gode parkeringsplasser ved bygrensen. Ellers risikerer vi et sentrum som er bilfritt, men også folketomt. Tor Eriksen, Lillehammer
 
 - Hva er Tors holdning til forslaget? → Han støtter det uten forbehold. / Han er helt imot et grønnere sentrum. / **Han er bekymret og vil ha tiltak først.** / Han bryr seg ikke.
 - Hva frykter Tor? → **At kundene handler andre steder.** / At det blir for mange syklister. / At butikken hans må flytte til bygda. / At bussene blir for dyre.
@@ -5050,7 +5809,7 @@ Byrådet foreslår å stenge hele sentrum for privatbiler fra neste år. Som but
 
 **Radiointervju om språklæring**
 
-Hilde: Mange voksne innvandrere sier at det er vanskelig å lære norsk. Hvorfor er det slik? Martin: Det handler ikke bare om språket. Mange har lite tid, de jobber mye, og de har få muligheter til å snakke norsk i hverdagen. Hilde: Hva kan arbeidsgivere gjøre? Martin: De kan for eksempel la ansatte bruke en time i uka av arbeidstiden på språkopplæring. Våre undersøkelser viser at det lønner seg, fordi misforståelser og feil blir færre. Hilde: Og hva med nordmenn flest? Martin: Vi bytter ofte til engelsk for raskt. Det er godt ment, men det tar fra folk muligheten til å øve.
+Hilde: Mange voksne innvandrere sier at det er vanskelig å lære norsk. Hvorfor er det slik? Martin: Det handler ikke bare om språket. Mange har lite tid, de jobber mye, og de har få muligheter til å snakke norsk i hverdagen. Hilde: Hva kan arbeidsgivere gjøre? Martin: De kan for eksempel la ansatte bruke en time i uka av arbeidstiden på språkopplæring. Våre undersøkelser viser at det lønner seg fordi misforståelser og feil blir færre. Hilde: Og hva med nordmenn flest? Martin: Vi bytter ofte til engelsk for raskt. Det er godt ment, men det tar fra folk muligheten til å øve.
 
 - Hva er ifølge forskeren en viktig grunn til at det er vanskelig å lære norsk? → Norsk grammatikk er umulig. / **Mange har lite tid og få muligheter til å snakke norsk.** / Kursene er for dyre. / Det finnes for få lærebøker.
 - Hva viser undersøkelsene om språkopplæring på jobben? → Det koster bedriftene for mye. / **Det fører til færre feil og misforståelser.** / De ansatte liker det ikke. / Det har ingen effekt.
@@ -5072,13 +5831,13 @@ Antallet turister som besøker Lofoten om vinteren, er nesten doblet på fem år
 
 **Schreiben:** Kommunen vil legge ned den lokale barneskolen og flytte elevene til en større skole i nabobygda. Skriv et leserinnlegg til lokalavisa der du argumenterer for eller mot forslaget.
 
-Mustertext: Behold skolen i bygda vår! Kommunen foreslår å legge ned Nordby skole og flytte elevene til Sørvik. Jeg mener dette er en dårlig løsning, både for barna og for bygda. For det første vil mange barn få over en time på bussen hver dag. Det er tid de heller burde bruke på lek, lekser og søvn. Dessuten blir det vanskeligere for barna å treffe venner etter skolen når de bor langt fra hverandre. For det andre er skolen mer enn et sted for undervisning. Skolens gymsal brukes av idrettslaget, og foreldremøtene er ofte det eneste stedet der naboer møtes. Uten skolen mister bygda et viktig samlingspunkt. Kommunen argumenterer med at en større skole gir et bedre faglig tilbud. Men undersøkelser viser at elevene på små skoler klarer seg minst like godt, fordi lærerne kjenner hver enkelt elev. Derfor ber jeg politikerne om å tenke langsiktig. Hvis skolen forsvinner, flytter småbarnsfamiliene også. Behold skolen – og behold livet i bygda! Linn Berg, Nordby
+Mustertext: Behold skolen i bygda vår! Kommunen foreslår å legge ned Nordby skole og flytte elevene til Sørvik. Jeg mener dette er en dårlig løsning, både for barna og for bygda. For det første vil mange barn få over en time på bussen hver dag. Det er tid de heller burde bruke på lek, lekser og søvn. Dessuten blir det vanskeligere for barna å treffe venner etter skolen når de bor langt fra hverandre. For det andre er skolen mer enn et sted for undervisning. Skolens gymsal brukes av idrettslaget, og foreldremøtene er ofte det eneste stedet der naboer møtes. Uten skolen mister bygda et viktig samlingspunkt. Kommunen argumenterer med at en større skole gir et bedre faglig tilbud. Men undersøkelser viser at elevene på små skoler klarer seg minst like godt fordi lærerne kjenner hver enkelt elev. Derfor ber jeg politikerne om å tenke langsiktig. Hvis skolen forsvinner, flytter småbarnsfamiliene også. Behold skolen – og behold livet i bygda! Linn Berg, Nordby
 
 **Schreiben:** Du har vært med på en språkkafé i ett år og skal skrive en kort rapport til frivilligsentralen. Beskriv hva som har fungert bra, hva som kan bli bedre, og kom med forslag til neste år.
 
 Mustertext: Rapport fra språkkafeen 2026 Språkkafeen har vært holdt hver tirsdag på biblioteket, med i gjennomsnitt femten deltakere. Formålet er å gi innvandrere en uformell arena for å snakke norsk. Det som har fungert best, er de faste frivillige. Deltakerne sier at det er lettere å snakke når de kjenner samtalepartneren. Temakveldene, for eksempel om jul og om jobbsøking, har også vært populære. Et problem har vært at det noen ganger har kommet for få frivillige. Da har gruppene blitt for store, og de mest stille deltakerne har snakket lite. I tillegg har rommet vært for lite i vinterhalvåret. Til neste år foreslår vi derfor å rekruttere flere frivillige gjennom studentorganisasjonene og å dele deltakerne inn i grupper på maks fire personer. Vi foreslår også å be om et større rom på biblioteket. Vi takker alle som har bidratt, og ser fram til et nytt år.
 
-**Sprechen:** Mange mener at hjemmekontor er framtiden. Diskuter fordeler og ulemper, og si hva du selv foretrekker. – Det er flere sider ved denne saken. / På den ene siden … på den andre siden … / Det avhenger av … / Personlig foretrekker jeg …, fordi …
+**Sprechen:** Mange mener at hjemmekontor er framtiden. Diskuter fordeler og ulemper, og si hva du selv foretrekker. – Det er flere sider ved denne saken. / På den ene siden … på den andre siden … / Det avhenger av … / Personlig foretrekker jeg … fordi …
 
 **Sprechen:** Hva kan gjøres for at nye innbyggere skal føle seg velkomne i lokalsamfunnet? Kom med konkrete forslag. – Et godt tiltak kunne vært … / Etter min erfaring … / Det viktigste er kanskje … / Hvis kommunen …, ville flere …
 
@@ -5088,7 +5847,7 @@ Mustertext: Rapport fra språkkafeen 2026 Språkkafeen har vært holdt hver tirs
 
 ### B1: Den første vinteren
 
-Da Amira flyttet til Tromsø i oktober, hadde hun aldri sett snø. Hun hadde hørt om mørketiden, men hun trodde ikke at det ville være så vanskelig. I desember stod hun opp i mørket og gikk hjem fra jobb i mørket. Hun ble trøtt og lei seg, og hun savnet sola hjemme. En dag spurte kollegaen hennes, Tone, om hun ville bli med på ski. «Jeg kan ikke gå på ski», sa Amira. «Det er ikke farlig», svarte Tone. «Vi går i lysløypa, og jeg lærer deg.» Den første turen var ikke lett. Amira falt mange ganger, og hun ble våt og kald. Men da de stod på toppen av bakken, begynte himmelen plutselig å lyse grønt. Det var nordlyset. Etter det gikk Amira på ski to ganger i uka. Hun kjøpte en lampe som ligner på dagslys, og hun begynte å invitere venner hjem på middag. Da sola kom tilbake i januar, stod hele byen ute og så på den. Amira også.
+Da Amira flyttet til Tromsø i oktober, hadde hun aldri sett snø. Hun hadde hørt om mørketiden, men hun trodde ikke at det ville være så vanskelig. I desember stod hun opp i mørket og gikk hjem fra jobb i mørket. Hun ble trøtt og lei seg, og hun savnet sola hjemme. En dag spurte kollegaen hennes, Tone, om hun ville bli med på ski. «Jeg kan ikke gå på ski», sa Amira. «Det er ikke farlig», svarte Tone. «Vi går i lysløypa, og jeg lærer deg.» Den første turen var ikke lett. Amira falt mange ganger, og hun ble våt og kald. Men da de stod på toppen av bakken, begynte himmelen plutselig å lyse grønt. Det var nordlyset. Etter det gikk Amira på ski to ganger i uka. Hun kjøpte en lampe som gir dagslys, og hun begynte å invitere venner hjem på middag. Da sola kom tilbake i januar, stod hele byen ute og så på den. Amira også.
 
 - Hvordan opplevde Amira mørketiden først? → Hun syntes den var koselig. / **Hun ble trøtt og lei seg.** / Hun merket ingen forskjell. / Hun flyttet hjem igjen.
 - Hva skjedde på den første skituren? → Amira gikk veldig fort. / **De så nordlyset.** / Tone ble skadet. / Det var helt lyst ute.
@@ -5104,7 +5863,7 @@ Jon og fru Pedersen hadde vært naboer i tolv år, men de hadde nesten aldri sna
 
 ### B2: Intervjuet
 
-Samir hadde forberedt seg i flere uker. Han hadde lest alt han fant om firmaet, øvd på typiske spørsmål foran speilet og kjøpt en ny skjorte. Stillingen som ingeniør i Bergen var akkurat det han hadde drømt om siden han kom til Norge. Likevel gikk alt galt den morgenen. Toget ble innstilt, og bussen han tok i stedet, satt fast i kø. Han kom tjue minutter for sent, svett og andpusten. Intervjuet ble ledet av en kvinne i femtiårene, som presenterte seg som Ragnhild. Samir beklaget seg flere ganger, men hun bare smilte. «Hvordan løste du problemet da toget ble innstilt?» spurte hun. Samir fortalte ærlig om bussen, om køen og om at han hadde ringt resepsjonen for å si fra. Han hadde også brukt ventetiden til å lese gjennom tegningene han hadde fått tilsendt. «Det er akkurat sånne situasjoner du kommer til å havne i hos oss», sa Ragnhild. «Prosjekter blir sjelden som planlagt. Det viktigste er hvordan man håndterer det.» To dager senere fikk Samir en telefon. Han hadde fått jobben.
+Samir hadde forberedt seg i flere uker. Han hadde lest alt han fant om firmaet, øvd på typiske spørsmål foran speilet og kjøpt en ny skjorte. Stillingen som ingeniør i Bergen var akkurat det han hadde drømt om siden han kom til Norge. Likevel gikk alt galt den morgenen. Toget ble innstilt, og bussen han tok i stedet, satt fast i kø. Han kom tjue minutter for sent, svett og andpusten. Intervjuet ble ledet av en kvinne i femtiårene, som presenterte seg som Ragnhild. Samir beklaget flere ganger, men hun bare smilte. «Hvordan løste du problemet da toget ble innstilt?» spurte hun. Samir fortalte ærlig om bussen, om køen og om at han hadde ringt resepsjonen for å si fra. Han hadde også brukt ventetiden til å lese gjennom tegningene han hadde fått tilsendt. «Det er akkurat sånne situasjoner du kommer til å havne i hos oss», sa Ragnhild. «Prosjekter blir sjelden som planlagt. Det viktigste er hvordan man håndterer det.» To dager senere fikk Samir en telefon. Han hadde fått jobben.
 
 - Hvorfor kom Samir for sent? → Han forsov seg. / **Toget ble innstilt, og bussen satt fast i kø.** / Han gikk feil vei. / Intervjuet ble flyttet.
 - Hva ble Ragnhild mest interessert i? → Skjorta hans. / **Hvordan han håndterte problemet.** / Hvor han kom fra. / Karakterene hans.
@@ -5112,7 +5871,7 @@ Samir hadde forberedt seg i flere uker. Han hadde lest alt han fant om firmaet, 
 
 ### B2: Hytta
 
-Etter at moren døde, stod søsknene Eva, Henrik og Mari overfor et vanskelig valg: hva skulle de gjøre med hytta ved Mjøsa? Henrik, som bodde i Oslo og hadde tre barn, ville beholde den. «Det er der vi har alle minnene våre», sa han. Eva, som bodde i London, var mer praktisk. Hun brukte hytta nesten aldri, og hun syntes det var urettferdig å betale for vedlikehold av noe hun ikke brukte. Mari visste ikke hva hun mente. Hun var glad i hytta, men hun hadde dårlig råd. Diskusjonene ble stadig mer anspente. Gamle konflikter fra barndommen dukket opp igjen, og en kveld la Eva på i sinne midt i en telefonsamtale. Til slutt var det Mari som foreslo en løsning: Henrik kunne kjøpe Evas del, mens Mari beholdt sin og betalte for vedlikeholdet ved å leie ut hytta noen uker om sommeren. Eva skulle få komme dit når hun ville. Den første sommeren etter avtalen kom Eva hjem fra London. Hun ble i hytta i tre uker – lenger enn hun hadde vært der på tjue år.
+Etter at moren døde, stod søsknene Eva, Henrik og Mari overfor et vanskelig valg: Hva skulle de gjøre med hytta ved Mjøsa? Henrik, som bodde i Oslo og hadde tre barn, ville beholde den. «Det er der vi har alle minnene våre», sa han. Eva, som bodde i London, var mer praktisk. Hun brukte hytta nesten aldri, og hun syntes det var urettferdig å betale for vedlikehold av noe hun ikke brukte. Mari visste ikke hva hun mente. Hun var glad i hytta, men hun hadde dårlig råd. Diskusjonene ble stadig mer anspente. Gamle konflikter fra barndommen dukket opp igjen, og en kveld la Eva på i sinne midt i en telefonsamtale. Til slutt var det Mari som foreslo en løsning: Henrik kunne kjøpe Evas del, mens Mari beholdt sin og betalte for vedlikeholdet ved å leie ut hytta noen uker om sommeren. Eva skulle få komme dit når hun ville. Den første sommeren etter avtalen kom Eva hjem fra London. Hun ble i hytta i tre uker – lenger enn hun hadde vært der på tjue år.
 
 - Hvorfor ville Eva selge? → Hun trengte penger til et hus. / **Hun brukte hytta nesten aldri.** / Hun likte ikke Mjøsa. / Hun var uvenner med Mari.
 - Hva gjorde diskusjonene vanskelige? → **Gamle konflikter fra barndommen kom tilbake.** / Hytta var i dårlig stand. / Ingen ville ha hytta. / Advokaten krevde mye penger.
@@ -5148,11 +5907,9 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - aktivitet (subst, m) – Aktivität · en aktivitet, aktiviteten, aktiviteter, aktivitetene
 - aktiv (adj) – aktiv · aktiv, aktivt, aktive
 - aktuell (adj) – aktuell; infrage kommend · aktuell, aktuelt, aktuelle
-- aldri (adv) – nie
 - alene (adv) – allein
 - allemannsrett (subst, m) – Jedermannsrecht · allemannsretten
 - allerede (adv) – schon, bereits
-- alltid (adv) – immer
 - alminnelig (adj) – allgemein, gewöhnlich · alminnelig, alminnelige
 - alt (pron) – alles
 - alternativ (subst, n) – Alternative, Möglichkeit · et alternativ, alternativet, alternativer, alternativene
@@ -5161,7 +5918,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - alvorlig (adj) – ernst, schwer · alvorlig, alvorlige
 - an (adv) – an (det kommer an på = es kommt darauf an)
 - å analysere (verb) – analysieren · å analysere, analyserer, analyserte, har analysert
-- å anbefale (verb) – empfehlen · å anbefale, anbefaler, anbefalte, har anbefalt
 - andpusten (adj) – außer Atem · andpusten, andpustne
 - anerkjent (adj) – anerkannt · anerkjent, anerkjente
 - annen (det) – anderer, andere, anderes · annen, annet, andre
@@ -5172,7 +5928,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - ansvarlig (adj) – verantwortlich, verantwortungsvoll · ansvarlig, ansvarlige
 - antall (subst, n) – Anzahl · et antall, antallet
 - antibiotika (subst, pl) – Antibiotika · antibiotika
-- april (subst) – April
 - arabisk (subst) – Arabisch
 - arbeid (subst, n) – Arbeit · et arbeid, arbeidet, arbeider, arbeidene
 - arbeidsdag (subst, m) – Arbeitstag · en arbeidsdag, arbeidsdagen, arbeidsdager, arbeidsdagene
@@ -5183,7 +5938,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - arbeidssøker (subst, m) – Arbeitssuchende(r) · en arbeidssøker, arbeidssøkeren, arbeidssøkere, arbeidssøkerne
 - arbeidsuke (subst, f) – Arbeitswoche · ei arbeidsuke / en arbeidsuke, arbeidsuka / arbeidsuken, arbeidsuker, arbeidsukene
 - at (konj) – dass
-- august (subst) – August
 - automatisk (adj) – automatisch · automatisk, automatiske
 - avdelingsleder (subst, m) – Abteilungsleiter(in) · en avdelingsleder, avdelingslederen, avdelingsledere, avdelingslederne
 - avdelingsmøte (subst, n) – Abteilungsbesprechung · et avdelingsmøte, avdelingsmøtet, avdelingsmøter, avdelingsmøtene
@@ -5194,7 +5948,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å avslutte (verb) – beenden, abschließen · å avslutte, avslutter, avsluttet, har avsluttet
 - å avta (verb) – nachlassen, abnehmen · å avta, avtar, avtok, har avtatt
 - å be (verb) – bitten · å be, ber, ba, har bedt, bes
-- bak (prep) – hinter
 - bakgrunn (subst, m) – Hintergrund · en bakgrunn, bakgrunnen, bakgrunner, bakgrunnene
 - bakgrunnskunnskap (subst, m) – Vorwissen · en bakgrunnskunnskap, bakgrunnskunnskapen
 - bakke (subst, m) – Hügel; Boden · en bakke, bakken, bakker, bakkene
@@ -5220,7 +5973,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å bestemme (verb) – bestimmen, entscheiden (bestemme seg = sich entscheiden) · å bestemme, bestemmer, bestemte, har bestemt
 - bestevenninne (subst, f) – beste Freundin · ei bestevenninne, bestevenninna, bestevenninner, bestevenninnene
 - besøk (subst, n) – Besuch · et besøk, besøket, besøk, besøkene
-- å besøke (verb) – besuchen · å besøke, besøker, besøkte, har besøkt
 - betydning (subst, m) – Bedeutung · en betydning, betydningen, betydninger, betydningene
 - å bety (verb) – bedeuten · å bety, betyr, betydde, har betydd
 - biblioteksfilial (subst, m) – Zweigstelle der Bibliothek · en biblioteksfilial, biblioteksfilialen
@@ -5273,9 +6025,7 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - dem (pron) – sie, ihnen (Objektform von de)
 - den (pron) – er, sie, es (für en-/ei-Wörter)
 - denne (det) – diese(r) (bei en-/ei-Wörtern) · denne, dette, disse
-- der (adv) – dort, da
 - dermed (adv) – damit, somit
-- desember (subst) – Dezember
 - det (pron) – es; das
 - detalj (subst, m) – Detail · en detalj, detaljen, detaljer, detaljene
 - dialektmangfold (subst, n) – Vielfalt der Dialekte · et dialektmangfold, dialektmangfoldet
@@ -5330,13 +6080,10 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - faktisk (adv) – tatsächlich · faktisk, faktiske
 - faktum (subst, n) – Tatsache · et faktum, faktumet, fakta, faktaene
 - å falle (verb) – fallen · å falle, faller, falt, har falt
-- å finne (verb) – finden (det finnes = es gibt) · å finne, finner, fant, har funnet, finnes, fantes
 - farevarsel (subst, n) – Unwetterwarnung · et farevarsel, farevarselet, farevarsler, farevarslene
 - fargekodet (adj) – farbcodiert
 - fargesyn (subst, n) – Farbsehen · et fargesyn, fargesynet
 - farlig (adj) – gefährlich · farlig, farlige
-- feil (subst, m) – Fehler · en feil, feilen, feil, feilene
-- å feire (verb) – feiern · å feire, feirer, feiret, har feiret
 - å felle (verb) – fällen · å felle, feller, felte, har felt
 - fellesferie (subst, m) – gemeinsame Sommerferien · en fellesferie, fellesferien
 - fellesskap (subst, n) – Gemeinschaft · et fellesskap, fellesskapet
@@ -5352,7 +6099,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - fin (adj) – schön, fein · fin, fint, fine
 - firedagersuke (subst, f) – Vier-Tage-Woche · ei firedagersuke / en firedagersuke, firedagersuka / firedagersuken
 - firma (subst, n) – Firma · et firma, firmaet, firmaer, firmaene
-- fisk (subst, m) – Fisch · en fisk, fisken, fisker, fiskene
 - fjellbygd (subst, f) – Bergdorf · ei fjellbygd, fjellbygda, fjellbygder, fjellbygdene
 - fjelltur (subst, m) – Bergtour · en fjelltur, fjellturen, fjellturer, fjellturene
 - fjerde (num) – vierte(r)
@@ -5362,14 +6108,12 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - flest (det) – die meisten (de fleste = die meisten) · flest, fleste
 - flink (adj) – tüchtig, gut (flink til = gut in) · flink, flinkt, flinke
 - flott (adj) – toll, prima · flott, flotte
-- flyplass (subst, m) – Flughafen · en flyplass, flyplassen, flyplasser, flyplassene
 - flytting (subst, m) – Umzug · en flytting, flyttingen, flyttinger, flyttingene
 - folk (subst, n) – Leute; Volk · et folk, folket
 - folkeavstemning (subst, m) – Volksabstimmung · en folkeavstemning, folkeavstemningen, folkeavstemninger, folkeavstemningene
 - folkemøte (subst, n) – Bürgerversammlung · et folkemøte, folkemøtet, folkemøter, folkemøtene
 - folketom (adj) – menschenleer · folketom, folketomt, folketomme
 - for (prep) – für; (for … siden = vor … Zeit)
-- foran (prep) – vor (räumlich)
 - å forberede (verb) – vorbereiten · å forberede, forbereder, forberedte, har forberedt
 - forbindelse (subst, m) – Verbindung · en forbindelse, forbindelsen, forbindelser, forbindelsene
 - å fordele (verb) – verteilen · å fordele, fordeler, fordelte, har fordelt
@@ -5383,7 +6127,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å forme (verb) – formen · å forme, former, formet, har formet
 - å formidle (verb) – vermitteln · å formidle, formidler, formidlet, har formidlet
 - formulering (subst, m) – Formulierung · en formulering, formuleringen, formuleringer, formuleringene
-- fornøyd (adj) – zufrieden · fornøyd, fornøyde
 - forresten (adv) – übrigens
 - forrige (det) – vorige(r), letzte(r) (forrige uke = letzte Woche)
 - forsikringsordning (subst, m) – Versicherung(sleistung) · en forsikringsordning, forsikringsordningen, forsikringsordninger, forsikringsordningene
@@ -5428,7 +6171,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å gjelde (verb) – gelten · å gjelde, gjelder, gjaldt, har gjeldt
 - til gjengjeld (phrase) – im Gegenzug
 - gjennom (prep) – durch
-- gjest (subst, m) – Gast · en gjest, gjesten, gjester, gjestene
 - å glede seg (verb) – sich freuen (glede seg til = sich freuen auf) · å glede seg, gleder, gledet, har gledet
 - godkjent (adj) – genehmigt · godkjent, godkjente
 - grammatikk (subst, m) – Grammatik · en grammatikk, grammatikken
@@ -5443,7 +6185,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - grunnlov (subst, m) – Verfassung · en grunnlov, grunnloven
 - grunnpilar (subst, m) – Grundpfeiler · en grunnpilar, grunnpilaren
 - gruppe (subst, m) – Gruppe · en gruppe, gruppen, grupper, gruppene
-- grønn (adj) – grün · grønn, grønt, grønne, grønnere
 - guide (subst, m) – Anleitung; Reiseführer(in) · en guide, guiden
 - gull (subst, n) – Gold · et gull, gullet
 - gulv (subst, n) – Fußboden · et gulv, gulvet, gulv, gulvene
@@ -5463,7 +6204,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - i henhold til (phrase) – gemäß
 - henne (pron) – sie, ihr (Objektform von hun)
 - hennes (det) – ihr, ihre (Besitz einer Frau)
-- her (adv) – hier
 - heretter (adv) – von nun an
 - hilsen (subst, m) – Gruß · en hilsen, hilsenen, hilsener, hilsenene
 - himmel (subst, m) – Himmel · en himmel, himmelen, himler, himlene
@@ -5473,8 +6213,7 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å holde (verb) – halten · å holde, holder, holdt, har holdt
 - holdning (subst, m) – Haltung, Einstellung · en holdning, holdningen, holdninger, holdningene
 - hos (prep) – bei (jemandem)
-- hotell (subst, n) – Hotel · et hotell, hotellet, hoteller, hotellene
-- hovedmål (subst, n) – Hauptziel · et hovedmål, hovedmålet
+- hovedmål (subst, n) – Hauptziel; Hauptschriftsprache (in der Schule) · et hovedmål, hovedmålet
 - i hovedsak (phrase) – hauptsächlich
 - hovedsakelig (adv) – hauptsächlich
 - hudlege (subst, m) – Hautarzt, Hautärztin · en hudlege, hudlegen
@@ -5519,24 +6258,17 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - intervjuer (subst, m) – Interviewer(in) · en intervjuer, intervjueren, intervjuere, intervjuerne
 - is (subst, m) – Eis (ha is i magen = Ruhe bewahren) · en is, isen
 - janteloven (subst, m) – das Gesetz von Jante · janteloven
-- januar (subst) – Januar
 - jevn (adj) – gleichmäßig · jevn, jevnt, jevne
 - i jobbsammenheng (phrase) – im beruflichen Zusammenhang
 - julaften (subst, m) – Heiligabend · en julaften, julaftenen
 - julebord (subst, n) – Weihnachtsfeier (mit Kollegen) · et julebord, julebordet
-- juli (subst) – Juli
-- juni (subst) – Juni
 - kabelpåvisning (subst, m) – Kabelortung · en kabelpåvisning, kabelpåvisningen
-- kafé (subst, m) – Café · en kafé, kafeen, kafeer, kafeene
 - kaffemaskin (subst, m) – Kaffeemaschine · en kaffemaskin, kaffemaskinen
 - å kalle (verb) – nennen (kalles = heißen, genannt werden) · å kalle, kaller, kalte
-- kamp (subst, m) – Kampf; Spiel (Sport) · en kamp, kampen, kamper, kampene
 - å kunne (verb) – können · å kunne, kan, kunne, har kunnet
-- kart (subst, n) – Landkarte · et kart, kartet, kart, kartene
 - kasserer (subst, m) – Kassierer(in) · en kasserer, kassereren, kasserere, kassererne
 - å kaste (verb) – werfen; wegwerfen · å kaste, kaster, kastet, har kastet, kast
 - katt (subst, m) – Katze · en katt, katten, katter, kattene
-- kirke (subst, f) – Kirche · ei kirke, kirka, kirker, kirkene
 - kjeller (subst, m) – Keller · en kjeller, kjelleren, kjellere, kjellerne
 - kjempegøy (adj) – super lustig, toll
 - å kjenne (verb) – kennen · å kjenne, kjenner, kjente, har kjent
@@ -5564,8 +6296,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - konsulentfirma (subst, n) – Beratungsfirma · et konsulentfirma, konsulentfirmaet
 - konsultasjon (subst, m) – Sprechstunde, Beratung · en konsultasjon, konsultasjonen
 - kontakt (subst, m) – Kontakt · en kontakt, kontakten
-- kopp (subst, m) – Tasse · en kopp, koppen, kopper, koppene
-- koselig (adj) – gemütlich · koselig, koselige
 - kostnadsberegning (subst, m) – Kostenberechnung · en kostnadsberegning, kostnadsberegningen
 - kr (phrase) – Kronen (Abkürzung von kroner)
 - å kreve (verb) – fordern, verlangen · å kreve, krever, krevde, har krevd
@@ -5576,7 +6306,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - kultur (subst, m) – Kultur · en kultur, kulturen, kulturer, kulturene
 - kunde (subst, m) – Kunde, Kundin · en kunde, kunden, kunder, kundene
 - kundesenter (subst, n) – Kundenzentrum · et kundesenter, kundesenteret
-- kundeservice (subst, m) – Kundenservice · en kundeservice, kundeservicen
 - kunnskap (subst, m) – Wissen · en kunnskap, kunnskapen, kunnskaper, kunnskapene
 - kurs (subst, n) – Kurs · et kurs, kurset, kurs, kursene
 - kurv (subst, m) – Korb · en kurv, kurven, kurver, kurvene
@@ -5586,10 +6315,7 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - kyst (subst, m) – Küste · en kyst, kysten, kyster, kystene
 - kø (subst, m) – Warteschlange · en kø, køen, køer, køene
 - å la (verb) – lassen · å la, lar, lot, har latt
-- lader (subst, m) – Ladegerät · en lader, laderen, ladere, laderne
 - ladestasjon (subst, m) – Ladestation · en ladestasjon, ladestasjonen, ladestasjoner, ladestasjonene
-- lag (subst, n) – Mannschaft, Team · et lag, laget, lag, lagene
-- lang (adj) – lang · lang, langt, lange, lengre, lengst
 - lenger (adv) – länger (ikke lenger = nicht mehr)
 - langrenn (subst, n) – Skilanglauf · et langrenn, langrennet
 - langs (prep) – entlang
@@ -5605,10 +6331,8 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å leke (verb) – spielen (Kinder) · å leke, leker, lekte, har lekt
 - lesesal (subst, m) – Lesesaal · en lesesal, lesesalen
 - å lete (verb) – suchen (lete etter = suchen nach) · å lete, leter, lette, har lett
-- å ligge (verb) – liegen · å ligge, ligger, lå, har ligget
 - å ligne (verb) – ähneln · å ligne, ligner, lignet, har lignet
 - lik (adj) – gleich, ähnlich · lik, likt, like
-- å like (verb) – mögen · å like, liker, likte, har likt
 - litteratur (subst, m) – Literatur · en litteratur, litteraturen
 - livstruende (adj) – lebensbedrohlich
 - å le (verb) – lachen · å le, ler, lo, har ledd
@@ -5633,19 +6357,15 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - i løpet av (phrase) – im Laufe von, innerhalb
 - løv (subst, n) – Laub · et løv, løvet
 - lånekort (subst, n) – Bibliotheksausweis · et lånekort, lånekortet
-- mai (subst) – Mai
 - maling (subst, m) – Farbe (zum Streichen) · en maling, malingen
 - man (pron) – man
 - å mangle (verb) – fehlen · å mangle, mangler, manglet, har manglet
-- mars (subst) – März
 - matavfall (subst, n) – Essensreste, Biomüll · et matavfall, matavfallet
 - medarbeider (subst, m) – Mitarbeiter(in) · en medarbeider, medarbeideren, medarbeidere, medarbeiderne
 - medier (subst, pl) – Medien · medier, mediene
 - medlem (subst, n) – Mitglied · et medlem, medlemmet, medlemmer, medlemmene
 - meg (pron) – mich, mir (Objektform von jeg)
 - meldekort (subst, n) – Meldekarte (beim Arbeitsamt) · et meldekort, meldekortet
-- melding (subst, m) – Nachricht, Meldung · en melding, meldingen, meldinger, meldingene
-- mellom (prep) – zwischen
 - menneske (subst, n) – Mensch · et menneske, mennesket, mennesker, menneskene
 - mer (adv) – mehr
 - å merke (verb) – merken · å merke, merker, merket, har merket
@@ -5665,7 +6385,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - minus (subst) – minus
 - misforståelse (subst, m) – Missverständnis · en misforståelse, misforståelsen, misforståelser, misforståelsene
 - å miste (verb) – verlieren · å miste, mister, mistet, har mistet
-- mobil (subst, m) – Handy · en mobil, mobilen, mobiler, mobilene
 - mobilnett (subst, n) – Mobilfunknetz · et mobilnett, mobilnettet
 - mobiltelefon (subst, m) – Mobiltelefon · en mobiltelefon, mobiltelefonen
 - modell (subst, m) – Modell · en modell, modellen, modeller, modellene
@@ -5682,7 +6401,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - mulig (adj) – möglich · mulig, mulige
 - mulighet (subst, m) – Möglichkeit · en mulighet, muligheten, muligheter, mulighetene
 - muntlig (adj) – mündlich · muntlig, muntlige
-- musikk (subst, m) – Musik · en musikk, musikken
 - mvh (phrase) – Mit freundlichen Grüßen (Abkürzung)
 - mye (adv) – viel
 - mørk (adj) – dunkel · mørk, mørkt, mørke
@@ -5704,7 +6422,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - nett (subst, n) – Netz; Internet · et nett, nettet
 - nettopp (adv) – gerade (eben); genau
 - nettselskap (subst, n) – Netzbetreiber · et nettselskap, nettselskapet
-- nettside (subst, m) – Webseite · en nettside, nettsiden, nettsider, nettsidene
 - nivå (subst, n) – Niveau · et nivå, nivået, nivåer, nivåene
 - node (subst, m) – Knoten (im Netz) · en node, noden, noder, nodene
 - noe (pron) – etwas
@@ -5714,8 +6431,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - normal (adj) – normal · normal, normalt, normale
 - norskkunnskaper (subst, pl) – Norwegischkenntnisse · norskkunnskaper
 - norskkurs (subst, n) – Norwegischkurs · et norskkurs, norskkurset
-- november (subst) – November
-- nummer (subst, n) – Nummer · et nummer, nummeret, numre, numrene
 - nylig (adv) – kürzlich
 - nyttig (adj) – nützlich · nyttig, nyttige
 - nyvalg (subst, n) – Neuwahl · et nyvalg
@@ -5732,8 +6447,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - nå (adv) – jetzt
 - offentlig (adj) – öffentlich · offentlig, offentlige
 - offisiell (adj) – offiziell · offisiell, offisielt, offisielle
-- ofte (adv) – oft
-- oktober (subst) – Oktober
 - oljefond (subst, n) – Ölfonds (Staatsfonds) · oljefondet
 - å omfatte (verb) – umfassen · å omfatte, omfatter, omfattet, har omfattet
 - omlegging (subst, m) – Umstellung · en omlegging, omleggingen
@@ -5747,7 +6460,7 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å oppløse (verb) – auflösen · å oppløse, oppløser, oppløste, har oppløst
 - oppmerksom (adj) – aufmerksam · oppmerksom, oppmerksomt, oppmerksomme
 - å opprettholde (verb) – aufrechterhalten · å opprettholde, opprettholder, opprettholdt, har opprettholdt
-- å oppstå (verb) – entstehen · å oppstå, oppstår, oppstod, har oppstått
+- å oppstå (verb) – entstehen · å oppstå, oppstår, oppstod, oppsto, har oppstått
 - opptil (prep) – bis zu
 - å ordne (verb) – ordnen, erledigen · å ordne, ordner, ordnet, har ordnet
 - ordre (subst, m) – Befehl · en ordre, ordren
@@ -5764,16 +6477,13 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - papir (subst, n) – Papier · et papir, papiret
 - pappa (subst, m) – Papa · en pappa, pappaen
 - par (subst, n) – Paar · et par, paret
-- park (subst, m) – Park · en park, parken, parker, parkene
 - å parkere (verb) – parken · å parkere, parkerer, parkerte, har parkert
 - parkering (subst, m) – Parken; Parkplatz · en parkering, parkeringen
 - parkeringsplass (subst, m) – Parkplatz · en parkeringsplass, parkeringsplassen, parkeringsplasser, parkeringsplassene
 - partikkel (subst, m) – Teilchen · en partikkel, partikkelen, partikler, partiklene
-- pass (subst, n) – Reisepass · et pass, passet
 - passasjer (subst, m) – Fahrgast · en passasjer, passasjeren, passasjerer, passasjerene
 - passiv (subst, m) – Passiv · en passiv
 - å peke (verb) – zeigen (peke på = zeigen auf) · å peke, peker, pekte, har pekt
-- pen (adj) – hübsch, schön · pen, pent, pene
 - pensjon (subst, m) – Rente · en pensjon, pensjonen
 - per (prep) – pro
 - periode (subst, m) – Zeitraum · en periode, perioden, perioder, periodene
@@ -5808,7 +6518,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - punkt (subst, n) – Punkt · et punkt, punktet, punkter, punktene
 - å pusse opp (verb) – renovieren · å pusse opp, pusser, pusset, har pusset
 - å pynte (verb) – schmücken · å pynte, pynter, pyntet, har pyntet
-- påske (subst, m) – Ostern · en påske, påsken
 - påskekrim (subst, m) – Oster-Krimi · en påskekrim
 - påtatt (adj) – gekünstelt
 - radio (subst, m) – Radio · en radio, radioen
@@ -5834,11 +6543,8 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - reparasjon (subst, m) – Reparatur · en reparasjon, reparasjonen
 - å reparere (verb) – reparieren · å reparere, reparerer, reparerte, har reparert
 - å representere (verb) – vertreten · å representere, representerer, representerte, har representert
-- resepsjon (subst, m) – Rezeption · en resepsjon, resepsjonen
-- å reservere (verb) – reservieren · å reservere, reserverer, reserverte, har reservert
 - reserveløsning (subst, m) – Ausweichlösung · en reserveløsning
 - responstid (subst, m) – Reaktionszeit · en responstid, responstiden
-- restaurant (subst, m) – Restaurant · en restaurant, restauranten, restauranter, restaurantene
 - restavfall (subst, n) – Restmüll · et restavfall, restavfallet
 - rest (subst, m) – Rest · en rest, resten
 - resultat (subst, n) – Ergebnis · et resultat, resultatet, resultater, resultatene
@@ -5847,11 +6553,9 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - rettighet (subst, m) – Recht (Anspruch) · en rettighet, rettigheten, rettigheter, rettighetene
 - riksvei (subst, m) – Fernstraße · en riksvei, riksveien
 - riktig (adj) – richtig · riktig, riktige
-- å ringe (verb) – anrufen; klingeln · å ringe, ringer, ringte, har ringt, ring
 - ringnett (subst, n) – Ringnetz · et ringnett
 - å risikere (verb) – riskieren · å risikere, risikerer, risikerte, har risikert
 - ro (subst, m) – Ruhe · en ro, roen
-- rolig (adj) – ruhig · rolig, rolige
 - romani (subst) – Romani (Minderheitensprache)
 - å rulle (verb) – rollen · å rulle, ruller, rullet, har rullet
 - russ (subst, m) – Abschlussschüler (bei der Abschlussfeier) · en russ, russen
@@ -5879,14 +6583,12 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - selger (subst, m) – Verkäufer(in) · en selger, selgeren, selgere, selgerne
 - selv (pron) – selbst
 - selve (det) – selbst (der/die/das … selbst)
-- å sende (verb) – schicken · å sende, sender, sendte, har sendt, send
 - sent (adv) – spät
 - server (subst, m) – Server · en server, serveren, servere, serverne
 - service (subst, m) – Service · en service, servicen
 - serviceinnstilt (adj) – serviceorientiert
 - servicetekniker (subst, m) – Servicetechniker(in) · en servicetekniker, serviceteknikeren
 - servicetorg (subst, n) – Bürgerbüro · et servicetorg, servicetorget
-- servitør (subst, m) – Kellner(in) · en servitør, servitøren, servitører, servitørene
 - å ses (verb) – sich sehen (vi ses = bis bald) · å ses, ses, sås, har sest
 - setning (subst, m) – Satz · en setning, setningen, setninger, setningene
 - side (subst, m) – Seite · en side, siden, sider, sidene
@@ -5898,7 +6600,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - sinne (subst, n) – Wut · et sinne, sinnet
 - sint (adj) – wütend · sint, sinte
 - siste (adj) – letzte(r)
-- å sitte (verb) – sitzen · å sitte, sitter, satt, har sittet
 - situasjon (subst, m) – Situation · en situasjon, situasjonen, situasjoner, situasjonene
 - sivilsamfunn (subst, n) – Zivilgesellschaft · et sivilsamfunn
 - å sjekke (verb) – prüfen, nachsehen · å sjekke, sjekker, sjekket, har sjekket
@@ -5913,7 +6614,7 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å skjønne (verb) – verstehen · å skjønne, skjønner, skjønte, har skjønt
 - skjøting (subst, m) – Spleißen (Kabel) · en skjøting, skjøtingen
 - skoletid (subst, m) – Schulzeit, Unterrichtszeit · en skoletid, skoletiden
-- skolevalg (subst, n) – Wahl der Schule · et skolevalg
+- skolevalg (subst, n) – Schulwahl: Probewahl der Schüler vor einer echten Wahl · et skolevalg
 - skranke (subst, m) – Schalter · en skranke, skranken
 - skrik (subst, n) – Schrei · et skrik, skriket
 - å skryte (verb) – angeben, prahlen · å skryte, skryter, skrøt, har skrytt
@@ -5933,7 +6634,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - spansk (subst) – Spanisch
 - speil (subst, n) – Spiegel · et speil, speilet
 - spennende (adj) – spannend
-- spill (subst, n) – Spiel · et spill, spillet, spill, spillene
 - spor (subst, n) – Gleis; Spur · et spor, sporet, spor, sporene
 - sporarbeid (subst, n) – Gleisarbeiten · et sporarbeid
 - språkkafé (subst, m) – Sprachcafé · en språkkafé
@@ -5954,10 +6654,8 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - strekning (subst, m) – Strecke · en strekning, strekningen
 - stressende (adj) – stressig
 - stridstema (subst, n) – Streitthema · et stridstema
-- størrelse (subst, m) – Größe · en størrelse, størrelsen
 - støtte (subst, m) – Unterstützung · en støtte, støtten
 - å stå (verb) – stehen · å stå, står, stod, sto, har stått, stående
-- å synge (verb) – singen · å synge, synger, sang, har sunget
 - super (adj) – super, toll · super, supert, supre
 - svar (subst, n) – Antwort · et svar, svaret, svar, svarene
 - svartedauden (subst, m) – der Schwarze Tod (Pest) · svartedauden
@@ -5966,7 +6664,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - sykdom (subst, m) – Krankheit · en sykdom, sykdommen, sykdommer, sykdommene
 - sykehjem (subst, n) – Pflegeheim · et sykehjem, sykehjemmet
 - å sykle (verb) – Rad fahren · å sykle, sykler, syklet, har syklet
-- syltetøy (subst, n) – Marmelade · et syltetøy, syltetøyet
 - syn (subst, n) – Sicht; Sehvermögen · et syn, synet
 - synd (adj) – schade (så synd = wie schade)
 - å synes (verb) – finden, meinen · å synes, synes, syntes, har synes
@@ -5978,7 +6675,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - taco (subst, m) – Taco · en taco, tacoen
 - tall (subst, n) – Zahl · et tall, tallet, tall, tallene
 - tariff (subst, m) – Tarif · en tariff, tariffen
-- te (subst, m) – Tee · en te, teen
 - team (subst, n) – Team · et team, teamet, team, teamene
 - tegning (subst, m) – Zeichnung · en tegning, tegningen, tegninger, tegningene
 - tekniker (subst, m) – Techniker(in) · en tekniker, teknikeren, teknikere, teknikerne
@@ -6009,12 +6705,10 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - å tjene (verb) – verdienen · å tjene, tjener, tjente, har tjent
 - tjeneste (subst, m) – Dienst(leistung) · en tjeneste, tjenesten, tjenester, tjenestene
 - tjueto (num) – zweiundzwanzig
-- toalett (subst, n) – Toilette · et toalett, toalettet, toaletter, toalettene
 - tone (subst, m) – Ton (Tonfall) · en tone, tonen
 - topp (subst, m) – Gipfel, Spitze · en topp, toppen
 - trappeoppgang (subst, m) – Treppenhaus · en trappeoppgang, trappeoppgangen
 - travel (adj) – beschäftigt, hektisch · travel, travelt, travle
-- tredje (num) – dritte(r)
 - å trekke (verb) – ziehen · å trekke, trekker, trakk, har trukket
 - trettito (num) – zweiunddreißig
 - å tro (verb) – glauben · å tro, tror, trodde, har trodd
@@ -6022,7 +6716,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - tunnel (subst, m) – Tunnel · en tunnel, tunnelen
 - tur (subst, m) – Ausflug, Tour · en tur, turen, turer, turene
 - turistavgift (subst, m) – Touristenabgabe · en turistavgift
-- turist (subst, m) – Tourist(in) · en turist, turisten, turister, turistene
 - tydelig (adj) – deutlich · tydelig, tydelige
 - å tyde (verb) – hindeuten (tyde på = auf etwas hindeuten) · å tyde, tyder, tydet, har tydet
 - tynn (adj) – dünn · tynn, tynt, tynne
@@ -6064,7 +6757,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - utstyr (subst, n) – Ausrüstung · et utstyr, utstyret
 - uttrykk (subst, n) – Ausdruck · et uttrykk, uttrykket, uttrykk, uttrykkene
 - utvalgt (adj) – ausgewählt · utvalgt, utvalgte
-- vaffel (subst, m) – Waffel · en vaffel, vaffelen, vafler, vaflene
 - vaktmester (subst, m) – Hausmeister(in) · en vaktmester, vaktmesteren
 - valgbod (subst, m) – Wahlstand · en valgbod, valgboder
 - valgdag (subst, m) – Wahltag · valgdagen
@@ -6080,11 +6772,9 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - vekst (subst, m) – Wachstum · en vekst, veksten
 - velbekomme (interj) – Gern geschehen! (Antwort auf „Takk for maten“)
 - veldig (adv) – sehr
-- å velge (verb) – wählen · å velge, velger, valgte, har valgt
 - velkommen (interj) – willkommen
 - vending (subst, m) – Wendung · en vending, vendingen
 - vennlig (adj) – freundlich · vennlig, vennlige
-- å vente (verb) – warten · å vente, venter, ventet, har ventet
 - venterom (subst, n) – Wartezimmer · et venterom, venterommet
 - ventetid (subst, m) – Wartezeit · en ventetid, ventetiden
 - verdi (subst, m) – Wert · en verdi, verdien, verdier, verdiene
@@ -6094,7 +6784,6 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - vikingskip (subst, n) – Wikingerschiff · et vikingskip, vikingskipet
 - å ville (verb) – wollen · å ville, vil, ville, har villet
 - å vinne (verb) – gewinnen · å vinne, vinner, vant, har vunnet
-- å virke (verb) – wirken; funktionieren · å virke, virker, virket, har virket
 - å vise (verb) – zeigen · å vise, viser, viste, har vist
 - vits (subst, m) – Witz · en vits, vitsen, vitser, vitsene
 - voksen (adj) – erwachsen · voksen, voksent, voksne
@@ -6114,28 +6803,22 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - åpenhet (subst, m) – Offenheit · en åpenhet
 - åttende (num) – achte(r)
 - å skrive (verb) – schreiben · å skrive, skriver, skrev, har skrevet
-- sko (subst, m) – Schuh · en sko, skoen, sko, skoene
-- skole (subst, m) – Schule · en skole, skolen, skoler, skolene
 - sykkel (subst, m) – Fahrrad · en sykkel, sykkelen, sykler, syklene
 - vei (subst, m) – Weg, Straße · en vei, veien, veier, veiene
-- venn (subst, m) – Freund(in) · en venn, vennen, venner, vennene
 - viktig (adj) – wichtig · viktig, viktige, viktigere, viktigst
 - åpen (adj) – offen, geöffnet · åpen, åpent, åpne
 - ord (subst, n) – Wort · et ord, ordet, ord, ordene
 - pris (subst, m) – Preis · en pris, prisen, priser, prisene
-- natt (subst, f) – Nacht · ei natt / en natt, natta / natten, netter, nettene
 - ung (adj) – jung · ung, ungt, unge, yngre, yngst
 - vanlig (adj) – gewöhnlich, normal · vanlig, vanlige
 - slutt (subst, m) – Ende · en slutt, slutten
 - tekst (subst, m) – Text · en tekst, teksten, tekster, tekstene
 - område (subst, n) – Gebiet · et område, området, områder, områdene
 - å søke (verb) – suchen; sich bewerben (søke på = sich bewerben um) · å søke, søker, søkte, har søkt
-- å spille (verb) – spielen · å spille, spiller, spilte, har spilt
 - å møte (verb) – treffen · å møte, møter, møtte, har møtt
 - å oppleve (verb) – erleben · å oppleve, opplever, opplevde, har opplevd
 - navn (subst, n) – Name · et navn, navnet, navn, navnene
 - eksempel (subst, n) – Beispiel · et eksempel, eksempelet, eksempler, eksemplene
-- bibliotek (subst, n) – Bibliothek · et bibliotek, biblioteket, biblioteker, bibliotekene
 - sakte (adv) – langsam · sakte, saktere
 - kontor (subst, n) – Büro · et kontor, kontoret, kontorer, kontorene
 - å huske (verb) – sich erinnern; an etwas denken (husk! = denk dran!) · å huske, husker, husket, har husket, husk
@@ -6146,6 +6829,24 @@ Da kommunen ansatte Jørgen for å «effektivisere» tjenestene, fikk han tilgan
 - samefolk (subst, n) – das samische Volk (samefolkets dag = Tag des samischen Volkes) · samefolket
 - kl. (phrase) – Uhr (Abkürzung von klokka)
 - åtti (num) – achtzig
+- bit (subst, m) – Stück, Bissen · en bit, biten, biter, bitene
+- dame (subst, f) – Frau, Dame · ei dame / en dame, dama / damen, damer, damene
+- dum (adj) – dumm; ärgerlich · dum, dumt, dumme
+- erme (subst, n) – Ärmel · et erme, ermet, ermer, ermene
+- fjord (subst, m) – Fjord · en fjord, fjorden, fjorder, fjordene
+- grønnsak (subst, m) – Gemüse (eine Sorte) · en grønnsak, grønnsaken, grønnsaker, grønnsakene
+- å henge (verb) – hängen · å henge, henger, hang, har hengt
+- kjempegod (adj) – superlecker, richtig gut · kjempegod, kjempegodt, kjempegode
+- lengre (adj) – länger (Komparativ von lang) · lengre, lengst
+- å logge (verb) – loggen (logge inn = einloggen) · å logge, logger, logget, har logget
+- mamma (subst, m) – Mama · en mamma, mammaen, mammaer, mammaene
+- overraskelse (subst, m) – Überraschung · en overraskelse, overraskelsen, overraskelser, overraskelsene
+- resepsjonist (subst, m) – Rezeptionist(in) · en resepsjonist, resepsjonisten, resepsjonister, resepsjonistene
+- salat (subst, m) – Salat · en salat, salaten, salater, salatene
+- å skru (verb) – schrauben; drehen (skru av/på = aus-/einschalten) · å skru, skrur, skrudde, har skrudd
+- trådløs (adj) – kabellos, drahtlos · trådløs, trådløst, trådløse
+- ubehagelig (adj) – unangenehm · ubehagelig, ubehagelige
+- vakrere (adj) – schöner (Komparativ von vakker) · vakrere, vakrest
 
 ## Kultur & Geschichte
 

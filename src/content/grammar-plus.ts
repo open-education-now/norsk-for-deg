@@ -64,7 +64,7 @@ export const grammarTopicsPlus: RawTopic[] = [
       explanation: [
         'Reflexive Verben beziehen sich auf das Subjekt zurück: „Jeg vasker meg.“ (Ich wasche mich.)',
         'Viele entsprechen dem Deutschen: føle seg (sich fühlen), sette seg (sich setzen), legge seg (sich hinlegen), glede seg til (sich freuen auf).',
-        'Andere sind nur im Norwegischen reflexiv: gifte seg (heiraten), skynde seg (sich beeilen), forelske seg (sich verlieben), kle på seg (sich anziehen).',
+        'Wie im Deutschen auch: skynde seg (sich beeilen), forelske seg (sich verlieben), kle på seg (sich anziehen). Nur im Norwegischen reflexiv: gifte seg (heiraten).',
         'Im Hauptsatz mit Inversion steht das Reflexivpronomen nach dem Subjekt: „I dag føler jeg meg bedre.“',
       ],
       contrast: 'Deutsch „sich“ gilt für alle Personen der 3. Person und Höflichkeitsform; Norwegisch „seg“ entsprechend. Achtung: „Han vasker seg“ (sich selbst) ≠ „Han vasker ham“ (einen anderen Mann).',
@@ -141,7 +141,7 @@ export const grammarTopicsPlus: RawTopic[] = [
         { no: 'Det kommer til å bli travelt.', de: 'Es wird stressig werden.' },
         { no: 'Vi ses i morgen.', de: 'Wir sehen uns morgen.' },
       ],
-      commonErrors: [{ wrong: 'Det vil regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Vorhersage mit „kommer til å“; „vil“ = wollen.' }],
+      commonErrors: [{ wrong: 'Det vil regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Im Alltag nimmt man für Vorhersagen „kommer til å“; „vil“ heißt meist „wollen“ und klingt hier förmlich.' }],
     },
     (x) => [
       x.cloze('Det ___ til å regne i kveld.', [['kommer']], { why: 'Vorhersage: kommer til å.', cat: 'verb_present' }, ['skal', 'kommer', 'vil']),

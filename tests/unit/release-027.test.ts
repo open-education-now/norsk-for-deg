@@ -48,10 +48,10 @@ test('Basic dictionary: valid lines, no duplicate of a lesson word, English for 
   const lines = parseLexicon();
   assert.ok(lines.length > 950);
   const c = loadContent();
-  const lex = c.vocabulary.filter((x) => x.id.startsWith('v.lex.'));
-  assert.ok(lex.length > 950);
+  const lex = c.vocabulary.filter((x) => x.id.startsWith('v.lex.') && !x.lessonId); // 0.30.0: words taught in a lesson keep their dictionary id
+  assert.ok(lex.length > 900);
   assert.ok(lex.every((x) => x.lessonId === null && x.topic === 'Grundwortschatz'));
-  const lesson = new Set(c.vocabulary.filter((x) => !x.id.startsWith('v.lex.')).map((x) => `${x.lemma}|${x.pos}`));
+  const lesson = new Set(c.vocabulary.filter((x) => x.lessonId).map((x) => `${x.lemma}|${x.pos}`));
   assert.ok(!lex.some((x) => lesson.has(`${x.lemma}|${x.pos}`)));
   for (const l of lines) assert.ok(l.en.trim().length > 0, l.lemma);
 });

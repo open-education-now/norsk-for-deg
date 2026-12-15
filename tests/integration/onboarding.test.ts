@@ -68,14 +68,14 @@ test('Placement: A0 and A1 passed, A2 not → lessons up to A1 skipped, can be u
   assert.equal(t.done, true);
   assert.equal(t.status, 'finished');
   assert.equal(t.resultLevel, 'A1');
-  assert.equal(t.unlockCount, 13); // A0 (5) + A1 (8, since 0.13.0 with „Været og klærne“)
+  assert.equal(t.unlockCount, 17); // A0 (5) + A1 (12 since 0.30.0)
   assert.deepEqual(t.blocks.map((b: any) => b.passed), [true, true, false]);
 
   // an answer after the end of the test is rejected
   assert.equal((await c.post(`/api/placement/${t.id}/answer`, { exerciseId: 'x', answer: {} })).status, 409);
 
   const applied = (await c.post(`/api/placement/${t.id}/apply`)).data;
-  assert.equal(applied.unlocked, 13);
+  assert.equal(applied.unlocked, 17);
   const path = (await c.get('/api/path')).data;
   const byId = new Map(path.lessons.map((l: any) => [l.id, l]));
   assert.equal((byId.get('a1-07') as any).status, 'completed');
@@ -83,16 +83,16 @@ test('Placement: A0 and A1 passed, A2 not → lessons up to A1 skipped, can be u
   assert.equal((byId.get('a2-01') as any).status, 'available');
   const dash = (await c.get('/api/dashboard')).data;
   assert.equal(dash.nextLesson.id, 'a2-01');
-  assert.equal(dash.lessonsPlaced, 13);
+  assert.equal(dash.lessonsPlaced, 17);
   // there are no flashcards for skipped lessons
   assert.equal(dash.newCardsAvailable, 0);
   // A1 grammar is unlocked
   const ov = (await c.get('/api/placement')).data;
   assert.equal(ov.test, null);
-  assert.equal(ov.placedLessons, 13);
+  assert.equal(ov.placedLessons, 17);
 
   const undo = (await c.post('/api/placement/undo')).data;
-  assert.equal(undo.removed, 13);
+  assert.equal(undo.removed, 17);
   const after = (await c.get('/api/path')).data;
   assert.equal(after.lessons.find((l: any) => l.id === 'a0-02').status, 'locked');
 });

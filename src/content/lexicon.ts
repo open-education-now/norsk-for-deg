@@ -46,6 +46,19 @@ export function parseLexicon(data: string = LEXICON_DATA): LexiconLine[] {
 
 const LINES = parseLexicon();
 
+/** Id of a dictionary word (also kept when a lesson teaches the word later, see `keepLexiconId`). */
+const lexiconId = (lemma: string, pos: string): string => `v.lex.${pos}.${lemma.toLowerCase().replace(/^å /, '').replace(/é/g, 'e').replace(/[^a-z0-9æøå]+/g, '-') || 'aa'}`;
+
+const LEXICON_KEYS = new Set(LINES.map((l) => `${l.lemma.toLowerCase()}|${l.pos}`));
+
+/**
+ * 0.30.0: a dictionary word that becomes a lesson word keeps its id – otherwise cards learners made from the dictionary
+ * would point to a word that no longer exists (phone app) or the word would appear twice (server).
+ */
+export function keepLexiconId(v: VocabItem): VocabItem {
+  return LEXICON_KEYS.has(`${v.lemma.toLowerCase()}|${v.pos}`) ? { ...v, id: lexiconId(v.lemma, v.pos) } : v;
+}
+
 /** English meanings of the basic dictionary (German meaning → English). */
 export const LEXICON_EN: Record<string, string> = Object.fromEntries(LINES.map((l) => [l.de, l.en]));
 
@@ -53,6 +66,6 @@ export const LEXICON_EN: Record<string, string> = Object.fromEntries(LINES.map((
 export function lexiconVocabulary(lessonVocab: VocabItem[]): VocabItem[] {
   const known = new Set(lessonVocab.map((v) => `${v.lemma.toLowerCase()}|${v.pos}`));
   return LINES.filter((l) => !known.has(`${l.lemma.toLowerCase()}|${l.pos}`)).map((l) =>
-    vocab(null, l.level, 'Grundwortschatz')(l.lemma, l.pos, l.gender, l.de, { forms: l.forms, id: `v.lex.${l.pos}.${l.lemma.toLowerCase().replace(/^å /, '').replace(/é/g, 'e').replace(/[^a-z0-9æøå]+/g, '-') || 'aa'}` }),
+    vocab(null, l.level, 'Grundwortschatz')(l.lemma, l.pos, l.gender, l.de, { forms: l.forms, id: lexiconId(l.lemma, l.pos) }),
   );
 }

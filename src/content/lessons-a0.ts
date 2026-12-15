@@ -78,7 +78,7 @@ export const lessonA0_01 = {
     e1.mc('Was sagst du morgens zur Begrüßung?', ['God kveld', 'God morgen', 'Ha det', 'Takk'], 1, { why: '„God morgen“ = Guten Morgen. „God kveld“ sagt man abends, „Ha det“ zum Abschied.' }),
     e1.pairs(
       [
-        ['hei', 'hallo'],
+        ['hei', 'hallo, hi'],
         ['takk', 'danke'],
         ['nei', 'nein'],
         ['unnskyld', 'Entschuldigung'],
@@ -255,7 +255,7 @@ export const lessonA0_03 = {
   ],
   reading: {
     title: 'Hotell Fjord',
-    text: 'Velkommen til Hotell Fjord! Du har rom nummer elleve. Frokost er fra sju til ti. Hotellet har tre etasjer og tjue rom. Ring ni for resepsjonen. Ha det bra!',
+    text: 'Velkommen til Hotell Fjord! Du har rom nummer elleve. Frokosten er fra sju til ti. Hotellet har tre etasjer og tjue rom. Ring ni for resepsjonen. Ha det bra!',
     translation: 'Willkommen im Hotel Fjord! Du hast Zimmer Nummer elf. Frühstück gibt es von sieben bis zehn. Das Hotel hat drei Stockwerke und zwanzig Zimmer. Wähle die Neun für die Rezeption. Alles Gute!',
   },
   vocabularyIds: vocabA0_03.map((v) => v.id),
@@ -358,7 +358,7 @@ export const lessonA0_04 = {
     e4.pairs(
       [
         ['jeg', 'ich'],
-        ['han', 'er'],
+        ['han', 'er (Mann)'],
         ['hun', 'sie (Singular)'],
         ['vi', 'wir'],
         ['de', 'sie (Plural)'],
@@ -461,7 +461,7 @@ export const lessonA0_05 = {
     e5.toDe('Ikke så verst.', ['Nicht so schlecht.', 'Nicht schlecht.', 'Gar nicht schlecht.', 'Ganz gut.'], { why: 'Wörtlich „nicht so schlecht“ – gemeint ist meist „ganz gut“.' }),
     e5.flash('Danke für das letzte Mal! (beim Wiedersehen)', 'Takk for sist!', { why: 'Ein typisch norwegisches Ritual beim Wiedersehen.' }),
     e5.findError('Hvordan er du det', 1, 'har', { why: 'Die feste Wendung lautet „Hvordan har du det?“ – mit „har“ (hast).', cat: 'question' }),
-    e5.mc('Lies den Dialog „Takk for sist!“. Wer ist krank?', ['Per', 'Astrid', 'Niemand', 'Alle'], 1, { why: '„Men Astrid er syk.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
+    e5.mc('Lies den Dialog „Takk for sist!“. Wer ist krank?', ['Per', 'Astrid', 'Niemand', 'Alle drei'], 1, { why: '„Men Astrid er syk.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.pairs(
       [
         ['trøtt', 'müde, schläfrig'],

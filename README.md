@@ -28,14 +28,15 @@ see below). There are two variants:
 - **Study sessions** with a time choice (5/15/30/60/90 min or custom): the planner combines due reviews,
   the next lesson, grammar and application. Pause, shorten, extend, swap exercises, browse back to earlier
   exercises – every answer is saved immediately, after a reload you continue at the same place.
-- **38 lessons from A0 to C1** with introduction, examples, a reading text per lesson (length per level according
-  to public standards, see [`docs/NIVEAUSTANDARDS.md`](docs/NIVEAUSTANDARDS.md)) and more than 460 exercises in
-  9 exercise types (multiple choice, translation, cloze, word order, word pairs, flashcard, find the error,
-  conjugation, noun forms). After each answer the whole solution sentence is shown with a translation and
+- **46 lessons from A0 to C1** with introduction, examples, a reading text per lesson (length per level according
+  to public standards, see [`docs/NIVEAUSTANDARDS.md`](docs/NIVEAUSTANDARDS.md)) and more than 700 exercises in
+  11 exercise types (multiple choice, translation, cloze, word order, word pairs, flashcard, find the error,
+  conjugation, noun forms, dictation, repeat aloud). Every lesson also trains listening and speaking; these exercises can
+  be skipped without sound. After each answer the whole solution sentence is shown with a translation and
   clickable words.
 - **Competence check**: a few days after a lesson, four exercises check whether it has stuck – passed means
   „consolidated“, otherwise the check comes back.
-- **Dictionary & flashcards** (839 words/phrases): FSRS-5, both directions separately, synonyms and antonyms,
+- **Dictionary & flashcards** (about 1,030 words/phrases from the lessons): FSRS-5, both directions separately, synonyms and antonyms,
   own words and notes, CSV import and export, specialist vocabulary for your own job (with AI).
   **Form training** (also without AI): about 560 exercises generated from the stored word forms – nouns,
   verbs and adjectives of the lessons you have completed or are doing.

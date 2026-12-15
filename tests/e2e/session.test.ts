@@ -88,7 +88,7 @@ test('First start: registration and empty dashboard without invented data', asyn
   // 0.29.0: short overview for beginners – cards without data wait
   const text = await page.locator('main').innerText();
   assert.match(text, /Deine erste Lektion: „Hei!“/);
-  assert.doesNotMatch(text, /0 \/ 38|Noch keine Lernserie|Teilkompetenzen|So entsteht dein Plan/);
+  assert.doesNotMatch(text, /0 \/ 46|Noch keine Lernserie|Teilkompetenzen|So entsteht dein Plan/);
   await page.getByTestId('more-later').waitFor();
   await shot('02-dashboard-empty');
   await page.getByTestId('arrange-open').click();
@@ -96,7 +96,7 @@ test('First start: registration and empty dashboard without invented data', asyn
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
   // arranged by the person → every chosen card is shown, with real (empty) values
   const arranged = await page.locator('main').innerText();
-  for (const re of [/unbekannt/, /0 \/ 38/, /0 Min\./, /0 \/ 15 Min\. heute/, /Noch keine Lernserie/]) assert.match(arranged, re);
+  for (const re of [/unbekannt/, /0 \/ 46/, /0 Min\./, /0 \/ 15 Min\. heute/, /Noch keine Lernserie/]) assert.match(arranged, re);
   await page.getByTestId('arrange-open').click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Standard wiederherstellen' }).click();
   await page.getByTestId('arrange-panel').getByRole('button', { name: 'Fertig' }).click();
@@ -160,6 +160,13 @@ test('AC-02: choose 15 minutes, introduction, answer exercises, resume at the sa
   await page.getByText('Noch nicht richtig').waitFor();
   await page.getByText('Bitte sehr (beim Geben)', { exact: false }).first().waitFor();
   await shot('05-feedback-wrong');
+  await page.getByRole('button', { name: 'Weiter' }).click();
+  // 0.30.0: listening inside the lesson – hear the sentence, choose the meaning; it can be skipped without sound
+  await page.getByText('Was bedeutet der Satz, den du hörst?').waitFor();
+  assert.equal(await page.getByTestId('no-audio').count(), 1);
+  assert.doesNotMatch(await page.locator('main').innerText(), /Vi ses/, 'the sentence is not shown before the answer');
+  await page.getByRole('radio', { name: /Mach's gut! Bis bald!/ }).click();
+  await page.getByText('Richtig', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Weiter' }).click();
   // Exercise 4: translation with the æøå bar and an alternative solution
   await page.getByText('Ich heiße Maxim.').first().waitFor();

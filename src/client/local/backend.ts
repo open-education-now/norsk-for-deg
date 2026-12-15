@@ -10,6 +10,7 @@ import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/pla
 import type { NoAudioCandidate } from '../../domain/no-audio.ts';
 import { publicCulture } from '../../content/kultur.ts';
 import { FORMS_PRACTICE, formsReady } from '../../content/form-drills.ts';
+import { isOptionalExercise } from '../../content/lesson-audio.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
@@ -377,12 +378,13 @@ export class LocalBackend {
     const ids = lesson.exercises.map((e) => e.id);
     const prev = this.data.lessonProgress[lessonId];
     const latest = this.latest(ids);
-    const missing = ids.filter((id) => !latest.has(id));
+    const missing = ids.filter((id) => !latest.has(id) && !isOptionalExercise(id)); // 0.30.0: sound exercises are optional
     const weak = ids.filter((id) => {
       const l = latest.get(id);
       return l && !(l.result === 'correct' || l.result === 'correct_with_typo');
     });
-    const accuracy = latest.size === 0 ? null : ids.map((id) => latest.get(id)?.score ?? 0).reduce((a, b) => a + b, 0) / ids.length;
+    const counted = ids.filter((id) => latest.has(id) || !isOptionalExercise(id));
+    const accuracy = latest.size === 0 ? null : counted.map((id) => latest.get(id)?.score ?? 0).reduce((a, b) => a + b, 0) / counted.length;
     const passed = missing.length === 0 && accuracy !== null && accuracy >= 0.6;
     const alreadyCompleted = prev?.status === 'completed';
     let newCards = 0;

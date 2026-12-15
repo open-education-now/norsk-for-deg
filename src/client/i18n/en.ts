@@ -221,7 +221,7 @@ export const EN: Record<string, string> = {
   Deutsch: 'German',
   'Deutsch – Erklärungen auf Deutsch, Norwegisch in Beispielen (Standard)': 'English – explanations in English, Norwegian in examples (default)',
   'Deutsch → Norwegisch': 'English → Norwegian',
-  'Deutsch ↔ Norwegisch': 'German ↔ Norwegian',
+  'Deutsch ↔ Norwegisch': 'English ↔ Norwegian',
   'Dialog abspielen': 'Play dialogue',
   'Dialoge aus Alltag und Beruf – erst hören, dann Fragen beantworten und Sätze als Diktat aufschreiben. Tempo und Wiederholung bestimmst du selbst.':
     'Dialogues from everyday life and work – listen first, then answer questions and write sentences as a dictation. You set the speed and repetition.',
@@ -822,6 +822,7 @@ export const EN: Record<string, string> = {
   'Nach Abschluss der Lektion werden Karteikarten in beiden Richtungen angelegt.': 'After completing the lesson, flashcards are created in both directions.',
   'Nachricht an den Tutor': 'Message to the tutor',
   Nachsprechen: 'Repeat after',
+  Diktat: 'Dictation',
   'Nächste Lektion': 'Next lesson',
   'Nächste Schritte': 'Next steps',
   Navigation: 'Navigation',

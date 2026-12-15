@@ -12,6 +12,7 @@ const LEMMAS = [
   // family and people
   'jente', 'kvinne', 'dame', 'mor', 'søster', 'datter', 'kone', 'bestemor', 'oldemor', 'mormor', 'farmor', 'tante', 'kusine', 'niese', 'svigermor', 'svigerdatter', 'stemor', 'jentunge',
   // house and everyday life
+  'grøft', 'jul', 'påske', 'havn', 'bro', 'gulrot', 'stekepanne', 'strand', 'nettside',
   'bok', 'dør', 'hytte', 'uke', 'side', 'klokke', 'avis', 'seng', 'stue', 'trapp', 'hylle', 'lampe', 'pute', 'dyne', 'tavle', 'veske', 'lue', 'jakke', 'skjorte', 'bukse', 'truse', 'strømpe', 'flaske', 'kanne', 'panne', 'gryte', 'skje', 'kake', 'suppe', 'pære', 'plomme', 'melk', 'mus', 'ku', 'geit', 'høne',
   // place, nature, time
   'gate', 'bru', 'øy', 'elv', 'bygd', 'ferje', 'hånd', 'tå', 'natt', 'sol', 'jord', 'helg', 'tid', 'vik', 'li', 'myr', 'øks', 'pipe', 'stripe', 'eng', 'grind',

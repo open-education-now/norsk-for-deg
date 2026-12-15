@@ -44,6 +44,7 @@ export function isNorwegianSegment(raw: string): boolean {
   // Place names such as „Köln“ or „Grünerløkka“ do not count as German
   // (only in sentences – a single word like „Tschüss“ is not a place name)
   const segment = /\s/.test(raw.trim()) ? raw.replace(/(^|[^\p{L}])\p{Lu}[\p{L}-]*/gu, (m) => (/[äöüß]/i.test(m) ? ' ' : m)) : raw;
+  if (/^einwanderer/i.test(segment)) return false; // „Einwanderer-Bokmål“: German compound with a Norwegian part
   if (/[æøå]/i.test(segment)) return true;
   if (/[äöüß]/i.test(segment)) return false;
   const ws = tokens(segment);

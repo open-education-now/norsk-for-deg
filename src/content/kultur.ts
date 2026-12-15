@@ -355,7 +355,7 @@ export const PEOPLE: Person[] = [
 ];
 
 export const FACTS: Fact[] = [
-  { value: '5,6 Mio.', label: 'Einwohner', note: 'weniger als Berlin und Hamburg zusammen' },
+  { value: '5,6 Mio.', label: 'Einwohner', note: 'etwa so viele wie Berlin und Hamburg zusammen' },
   { value: '385 000 km²', label: 'Fläche mit Svalbard', note: 'etwas größer als Deutschland' },
   { value: '≈ 100 000 km', label: 'Küste mit allen Inseln', note: 'zweieinhalbmal um die Erde' },
   { value: '2469 m', label: 'Galdhøpiggen', note: 'der höchste Berg Nordeuropas' },

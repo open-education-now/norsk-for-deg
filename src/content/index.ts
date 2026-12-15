@@ -18,6 +18,8 @@ import { lessonsC1, vocabC1 } from './lessons-c1.ts';
 import { lessonsPlus, vocabPlus } from './lessons-plus.ts';
 import { lessonsPlus2, vocabPlus2 } from './lessons-plus2.ts';
 import { RELATIONS } from './relations.ts';
+import { lessonsEveryday, vocabEveryday } from './lessons-everyday.ts';
+import { speakable, withAudio } from './lesson-audio.ts';
 import { norwayWorlds, norwayWorldSchema, type NorwayWorld } from './norway.ts';
 import { listeningExercises, listeningItems, listeningItemSchema, type ListeningItem } from './listening.ts';
 import { speakingExercises, speakingScenarios, speakingScenarioSchema, speakingSets, speakingSetSchema, type SpeakingScenario, type SpeakingSet } from './speaking.ts';
@@ -25,7 +27,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 16;
+export const CONTENT_VERSION = 18;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [
@@ -42,6 +44,10 @@ const rawSkills: Skill[] = [
   { id: 'a1.daily', level: 'A1', area: 'writing', title: 'Alltag', prerequisiteIds: ['a1.shopping'] },
   { id: 'a1.questions', level: 'A1', area: 'grammar', title: 'Fragen', prerequisiteIds: ['a1.daily'] },
   { id: 'a1.weather', level: 'A1', area: 'vocabulary', title: 'Wetter & Kleidung', prerequisiteIds: ['a1.questions'] },
+  { id: 'a1.cafe', level: 'A1', area: 'vocabulary', title: 'Café', prerequisiteIds: ['a1.weather'] },
+  { id: 'a1.hobbies', level: 'A1', area: 'vocabulary', title: 'Hobbys', prerequisiteIds: ['a1.cafe'] },
+  { id: 'a1.dates', level: 'A1', area: 'vocabulary', title: 'Geburtstag & Datum', prerequisiteIds: ['a1.hobbies'] },
+  { id: 'a1.town', level: 'A1', area: 'vocabulary', title: 'In der Stadt', prerequisiteIds: ['a1.dates'] },
   { id: 'g.pronouns', level: 'A0', area: 'grammar', title: 'Personalpronomen', prerequisiteIds: [] },
   { id: 'g.verb_present', level: 'A0', area: 'grammar', title: 'Verben im Präsens', prerequisiteIds: ['g.pronouns'] },
   { id: 'g.negation', level: 'A0', area: 'grammar', title: 'Verneinung', prerequisiteIds: ['g.verb_present'] },
@@ -64,6 +70,10 @@ const rawSkills: Skill[] = [
   { id: 'a2.leisure', level: 'A2', area: 'vocabulary', title: 'Freizeit', prerequisiteIds: ['a2.health'] },
   { id: 'a2.plans', level: 'A2', area: 'writing', title: 'Pläne & Verabredungen', prerequisiteIds: ['a2.leisure'] },
   { id: 'a2.money', level: 'A2', area: 'vocabulary', title: 'Bank & Geld', prerequisiteIds: ['a2.plans'] },
+  { id: 'a2.cooking', level: 'A2', area: 'vocabulary', title: 'Kochen', prerequisiteIds: ['a2.money'] },
+  { id: 'a2.travel', level: 'A2', area: 'vocabulary', title: 'Reise & Hotel', prerequisiteIds: ['a2.cooking'] },
+  { id: 'a2.phone', level: 'A2', area: 'vocabulary', title: 'Telefon & Internet', prerequisiteIds: ['a2.travel'] },
+  { id: 'a2.clothes', level: 'A2', area: 'vocabulary', title: 'Kleidung kaufen', prerequisiteIds: ['a2.phone'] },
   { id: 'g.preterite', level: 'A2', area: 'grammar', title: 'Präteritum', prerequisiteIds: ['g.verb_present'] },
   { id: 'g.reflexive', level: 'A2', area: 'grammar', title: 'Reflexive Verben', prerequisiteIds: ['g.pronouns'] },
   { id: 'g.comparison', level: 'A2', area: 'grammar', title: 'Komparation', prerequisiteIds: ['g.adjectives'] },
@@ -130,7 +140,7 @@ export function loadContent(): Content {
     return r.data;
   };
   const skills = rawSkills.map((s) => parse(skillSchema, s, `Skill ${s.id}`)).filter((x): x is Skill => !!x);
-  const lessonVocab = [...vocabA0, ...vocabA1, ...vocabA2, ...vocabB1, ...vocabB2, ...vocabC1, ...vocabPlus, ...vocabPlus2];
+  const lessonVocab = [...vocabA0, ...vocabA1, ...vocabA2, ...vocabB1, ...vocabB2, ...vocabC1, ...vocabPlus, ...vocabPlus2, ...vocabEveryday];
   // 0.27.0: basic dictionary – every word of the learning texts that no lesson contains (content/lexicon-data.ts)
   const vocabulary = [...lessonVocab, ...lexiconVocabulary(lessonVocab)].map((v) => parse(vocabSchema, v, `Vokabel ${v.id}`)).filter((x): x is VocabItem => !!x);
   // Attach synonyms/antonyms; every lemma must occur in the vocabulary
@@ -142,7 +152,13 @@ export function loadContent(): Content {
       v.antonyms = rel.ant ?? [];
     }
   }
-  const lessons = [...lessonsA0, ...lessonsA1, ...lessonsA2, ...lessonsB1, ...lessonsB2, ...lessonsC1, ...lessonsPlus, ...lessonsPlus2].map((l) => parse(lessonSchema, l, `Lektion ${l.id}`)).filter((x): x is Lesson => !!x);
+  // 0.30.0: lessons are numbered here (level, then `order` within the level) – new ones only need an order within their level
+  const LEVEL_ORDER = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+  const drafts = [...lessonsA0, ...lessonsA1, ...lessonsA2, ...lessonsB1, ...lessonsB2, ...lessonsC1, ...lessonsPlus, ...lessonsPlus2, ...lessonsEveryday]
+    .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.order - b.order)
+    // 0.30.0: listening and speaking in every lesson; wrong answers may come from the neighbouring lesson
+    .map((l, i, all) => withAudio({ ...l, order: i + 1 }, (all[i === 0 ? 1 : i - 1]!.examples as { no: string; de: string }[]).filter(speakable)));
+  const lessons = drafts.map((l) => parse(lessonSchema, l, `Lektion ${l.id}`)).filter((x): x is Lesson => !!x);
   // 0.27.0: fuller explanations (grammar-more.ts), new topics (grammar-new.ts), sorted like the learning path
   const lessonOrder = new Map(lessons.map((l) => [l.id, l.order]));
   const LEVEL_RANK = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];

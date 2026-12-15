@@ -343,7 +343,7 @@ hjemmehjelp|subst|m|Haushaltshilfe|home help|en hjemmehjelp;hjemmehjelpen|C1
 holdning|subst|m|Haltung, Einstellung|attitude|en holdning;holdningen;holdninger;holdningene|C1
 hos|prep||bei (jemandem)|at (someone's place)||A1
 hotell|subst|n|Hotel|hotel|et hotell;hotellet;hoteller;hotellene|A0
-hovedmål|subst|n|Hauptziel|main goal|et hovedmål;hovedmålet|C1
+hovedmål|subst|n|Hauptziel; Hauptschriftsprache (in der Schule)|main goal; main written form (at school)|et hovedmål;hovedmålet|C1
 i hovedsak|phrase||hauptsächlich|mainly||B2
 hovedsakelig|adv||hauptsächlich|mainly||B1
 hudlege|subst|m|Hautarzt, Hautärztin|dermatologist|en hudlege;hudlegen|B1
@@ -620,7 +620,7 @@ opplært|adj||geschult|trained||B2
 å oppløse|verb||auflösen|to dissolve|å oppløse;oppløser;oppløste;har oppløst|B2
 oppmerksom|adj||aufmerksam|attentive|oppmerksom;oppmerksomt;oppmerksomme|B1
 å opprettholde|verb||aufrechterhalten|to maintain|å opprettholde;opprettholder;opprettholdt;har opprettholdt|C1
-å oppstå|verb||entstehen|to arise|å oppstå;oppstår;oppstod;har oppstått|C1
+å oppstå|verb||entstehen|to arise|å oppstå;oppstår;oppstod;oppsto;har oppstått|C1
 opptil|prep||bis zu|up to||B1
 å ordne|verb||ordnen, erledigen|to arrange, to sort out|å ordne;ordner;ordnet;har ordnet|B2
 ordre|subst|m|Befehl|order|en ordre;ordren|C1
@@ -787,7 +787,7 @@ skille|subst|n|Trennlinie, Unterschied|divide|et skille;skillet|C1
 å skjønne|verb||verstehen|to understand|å skjønne;skjønner;skjønte;har skjønt|C1
 skjøting|subst|m|Spleißen (Kabel)|splicing|en skjøting;skjøtingen|C1
 skoletid|subst|m|Schulzeit, Unterrichtszeit|school hours|en skoletid;skoletiden|B1
-skolevalg|subst|n|Wahl der Schule|choice of school|et skolevalg|B2
+skolevalg|subst|n|Schulwahl: Probewahl der Schüler vor einer echten Wahl|school election: mock vote before a real election|et skolevalg|B2
 skranke|subst|m|Schalter|counter|en skranke;skranken|A2
 skrik|subst|n|Schrei|scream|et skrik;skriket|A2
 å skryte|verb||angeben, prahlen|to brag|å skryte;skryter;skrøt;har skrytt|A2
@@ -1022,4 +1022,22 @@ innvandrerbokmål|subst|n|Bokmål, wie es Zugewanderte sprechen|Bokmål as spoke
 samefolk|subst|n|das samische Volk (samefolkets dag = Tag des samischen Volkes)|the Sámi people (samefolkets dag = Sámi National Day)|samefolket|A2
 kl.|phrase||Uhr (Abkürzung von klokka)|o'clock (abbreviation of klokka)||A1
 åtti|num||achtzig|eighty||A1
+bit|subst|m|Stück, Bissen|piece, bite|en bit;biten;biter;bitene|A2
+dame|subst|f|Frau, Dame|lady, woman|ei dame / en dame;dama / damen;damer;damene|A1
+dum|adj||dumm; ärgerlich|stupid; annoying|dum;dumt;dumme|A2
+erme|subst|n|Ärmel|sleeve|et erme;ermet;ermer;ermene|A2
+fjord|subst|m|Fjord|fjord|en fjord;fjorden;fjorder;fjordene|A1
+grønnsak|subst|m|Gemüse (eine Sorte)|vegetable|en grønnsak;grønnsaken;grønnsaker;grønnsakene|A2
+å henge|verb||hängen|to hang|å henge;henger;hang;har hengt|A1
+kjempegod|adj||superlecker, richtig gut|really good|kjempegod;kjempegodt;kjempegode|A2
+lengre|adj||länger (Komparativ von lang)|longer (comparative of lang)|lengre;lengst|A2
+å logge|verb||loggen (logge inn = einloggen)|to log (logge inn = log in)|å logge;logger;logget;har logget|A2
+mamma|subst|m|Mama|mum, mom|en mamma;mammaen;mammaer;mammaene|A1
+overraskelse|subst|m|Überraschung|surprise|en overraskelse;overraskelsen;overraskelser;overraskelsene|A2
+resepsjonist|subst|m|Rezeptionist(in)|receptionist|en resepsjonist;resepsjonisten;resepsjonister;resepsjonistene|A2
+salat|subst|m|Salat|salad, lettuce|en salat;salaten;salater;salatene|A2
+å skru|verb||schrauben; drehen (skru av/på = aus-/einschalten)|to screw, turn (skru av/på = turn off/on)|å skru;skrur;skrudde;har skrudd|A2
+trådløs|adj||kabellos, drahtlos|wireless|trådløs;trådløst;trådløse|A2
+ubehagelig|adj||unangenehm|unpleasant|ubehagelig;ubehagelige|A2
+vakrere|adj||schöner (Komparativ von vakker)|more beautiful (comparative of vakker)|vakrere;vakrest|A2
 `;

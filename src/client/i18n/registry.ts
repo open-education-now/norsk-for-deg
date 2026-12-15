@@ -10,9 +10,11 @@ export interface EnglishPack {
   fixes: Record<string, string>;
   /** machine translations of the learning content (i18n/en-learning.ts) */
   learning: Record<string, string>;
+  /** meanings that are also Norwegian words – only for fields that hold a meaning (EN_MEANINGS) */
+  meanings: Record<string, string>;
 }
 
-let pack: EnglishPack = { ui: {}, fixes: {}, learning: {} };
+let pack: EnglishPack = { ui: {}, fixes: {}, learning: {}, meanings: {} };
 let version = 0;
 
 export function registerEnglish(p: EnglishPack): void {

@@ -63,7 +63,7 @@ export const RELATIONS: Record<string, WordRelations> = {
   endelig: { syn: ['til slutt'] },
   derfor: { syn: ['altså', 'følgelig'] },
   følgelig: { syn: ['derfor', 'altså'] },
-  likevel: { syn: ['allikevel', 'uansett'] },
+  likevel: { syn: ['allikevel'] },
   dessuten: { syn: ['i tillegg', 'også'] },
   // verbs
   'å kjøpe': { ant: ['å selge'] },

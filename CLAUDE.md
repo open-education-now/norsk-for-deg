@@ -130,7 +130,7 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   light/dark button (`components/ThemeSwitch.tsx`).
 - 0.13.0: competence check (`domain/check.ts`, migration 8), tutor in the session (`POST /api/sessions/:id/tutor`,
   `revealsSolution`, `components/SessionTutor.tsx`), additional lessons in `content/lessons-plus.ts`; next lesson via
-  `domain/next-lesson.ts`. Append new lessons the same way and increase `order` of all later lessons; adjust test counts.
+  `domain/next-lesson.ts`. Append new lessons the same way (since 0.30.0 without renumbering); adjust test counts.
 - 0.14.0: https in network mode (`server/certs.ts`, own port 3443 since 0.14.4, download `/zertifikat.crt`), „Again“ round
   (`queueCardRepeat`), CSV import (`domain/csv-import.ts`), synonyms/antonyms (`content/relations.ts`, migration 9),
   specialist vocabulary (`professionVocabulary`), tutor language „auto“ (migration 10), `estimateLevel`/`learnerLevel`.
@@ -253,6 +253,15 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   in `LocalData` must be added to `phoneBackupSchema`**). E2E: `tests/e2e/flow.ts` (`toOverview`, `throughIntro`).
 - 0.29.1: adjective labels in the form training (`ADJ_LABELS`, `COMPARISON_LABELS` for words stored with their comparison, `IG_RULE` in
   `content/form-drills.ts`); English in `en-korrekturen.ts`. CONTENT_VERSION 16.
+- 0.30.0: `docs/COMPARISON.md` (Babbel). Sound exercises in every lesson (`content/lesson-audio.ts`: `withAudio` in `loadContent`, ids
+  `<lesson>.h1/.s1/.d1` from the example sentences, `isOptionalExercise` → not needed for completion, in progress.ts and
+  local/backend.ts). New lessons in `content/lessons-everyday.ts`; `loadContent` numbers all lessons (`order` only counts
+  within the level). Dictionary words that become lesson words keep their id (`keepLexiconId`). `uebersetzen.ts` with
+  gemma3:12b is chatty for single words – read new entries and correct them in `en-korrekturen.ts`. CONTENT_VERSION 17.
+- 0.30.1: language review of all content (`docs/LANGUAGE-REVIEW.md`, guards in `tests/unit/language-review.test.ts`). `i18n/content.ts`
+  looks up the whole text first (`lookup`), then line by line. English explanations must not compare with German. German answer options
+  must not be a Norwegian word („bar“, „Alle“), otherwise they stay untranslated. Word meanings that are
+  also Norwegian („er“, „alt“) belong in `EN_MEANINGS` (only translated in meaning fields). CONTENT_VERSION 18.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

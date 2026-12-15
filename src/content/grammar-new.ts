@@ -51,7 +51,7 @@ export const grammarTopicsNew: RawTopic[] = [
       ],
       contrast: tr(
         'Das deutsche „es gibt“ hat kein Wort-für-Wort-Gegenstück: „det gir …“ ist falsch – man sagt „det er“ oder „det finnes“.',
-        'There is no word-for-word „it gives“: „det gir …“ is wrong – say „det er“ or „det finnes“.',
+        'Don’t translate “there” word for word: say „det er“ or „det finnes“ – „det gir …“ is wrong here.',
       ),
       examples: [
         ex('Det regner i Bergen.', 'Es regnet in Bergen.', 'It is raining in Bergen.'),

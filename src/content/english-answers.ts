@@ -5,7 +5,7 @@
  * no_de exercise has an entry. Add new no_de exercises here.
  */
 import type { Exercise } from '../domain/exercise-schema.ts';
-import { EN_FIXES } from '../client/i18n/en-korrekturen.ts';
+import { EN_FIXES, EN_MEANINGS } from '../client/i18n/en-korrekturen.ts';
 import { EN_LEARNING } from '../client/i18n/en-learning.ts';
 
 export const NO_EN_ACCEPTED: Record<string, string[]> = {
@@ -30,6 +30,14 @@ export const NO_EN_ACCEPTED: Record<string, string[]> = {
   'Arbeidsgiveren har ikke lov til å straffe den som varsler.': ['The employer is not allowed to punish the person who reports.', 'The employer is not allowed to punish the whistleblower.', 'The employer may not punish the whistleblower.', 'The employer may not punish the person who reports.', 'The employer must not punish the whistleblower.', 'The employer is not allowed to punish someone who blows the whistle.'],
   'Mange ser dialekten som en del av identiteten sin.': ['Many see the dialect as part of their identity.', 'Many people see their dialect as part of their identity.', 'Many see their dialect as part of their identity.', 'Many people see the dialect as part of their identity.', 'Many regard their dialect as part of their identity.'],
   'Butikken åpnes klokka ti.': ['The shop opens at ten.', 'The shop is opened at ten.', 'The store opens at ten.', 'The store is opened at ten.', "The shop opens at ten o'clock.", "The store opens at ten o'clock.", "The shop is opened at ten o'clock."],
+  "Vi venter på servitøren.": ["We are waiting for the waiter.","We're waiting for the waiter.","We are waiting for the waitress.","We're waiting for the waitress.","We wait for the waiter.","We are waiting for the server."],
+  "Han ser aldri på fotball.": ["He never watches football.","He never watches soccer.","He never looks at football."],
+  "Gratulerer med dagen!": ["Happy birthday!","Happy birthday to you!","Congratulations!"],
+  "Museet ligger ved havna.": ["The museum is by the harbour.","The museum is by the harbor.","The museum is at the harbour.","The museum is at the harbor.","The museum is near the harbour.","The museum lies by the harbour.","The museum is located by the harbour."],
+  "Kan du dekke bordet?": ["Can you set the table?","Can you lay the table?","Could you set the table?","Could you lay the table?"],
+  "Rommet har utsikt over havna.": ["The room has a view of the harbour.","The room has a view of the harbor.","The room has a view over the harbour.","The room has a view over the harbor.","The room overlooks the harbour.","The room overlooks the harbor."],
+  "Nettet er veldig tregt i dag.": ["The internet is very slow today.","The Internet is very slow today.","The network is very slow today.","Today the internet is very slow."],
+  "Har dere denne i en større størrelse?": ["Do you have this in a larger size?","Do you have this in a bigger size?","Do you have this one in a larger size?","Do you have this one in a bigger size?","Have you got this in a larger size?","Have you got this in a bigger size?"],
 };
 
 /**
@@ -55,6 +63,6 @@ export function meaningAnswers(meaningDe: string, lang: 'de' | 'en' | undefined)
   };
   const de = split(meaningDe);
   if (lang !== 'en') return de;
-  const en = EN_FIXES[meaningDe] ?? EN_LEARNING[meaningDe];
+  const en = EN_MEANINGS[meaningDe] ?? EN_FIXES[meaningDe] ?? EN_LEARNING[meaningDe];
   return en ? [...split(en), ...de] : de;
 }

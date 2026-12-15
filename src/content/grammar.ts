@@ -266,7 +266,7 @@ export const grammarTopics: RawTopic[] = [
       explanation: [
         'i: i Norge, i Oslo, i huset, i bilen.',
         'på: på bordet, på jobb, på skolen, på kino, på butikken, auch bei vielen norwegischen Orten (på Hamar, på Lillehammer).',
-        'Viele Verbindungen sind feste Wendungen und müssen gelernt werden – die App markiert sie dir im Wörterbuch.',
+        'Viele Verbindungen sind feste Wendungen – lerne sie am besten gleich mit einem Beispiel.',
       ],
       contrast: 'Deutsch „auf der Arbeit“ – Norwegisch „på jobb“ passt; aber „im Kino“ heißt „på kino“.',
       examples: [
@@ -410,8 +410,8 @@ export const grammarTopics: RawTopic[] = [
       rule: 'Kein Verb am Satzende. Satzadverbien wie „ikke“ stehen im Nebensatz vor dem finiten Verb.',
       explanation: [
         'Nebensätze werden mit at (dass), fordi (weil), når (wenn/als), hvis (falls), som (der/die/das) eingeleitet.',
-        'Die Wortstellung ist wie im Hauptsatz ohne Inversion: „…, fordi jeg vil bo i Norge.“',
-        'Aber: „ikke“, „alltid“, „aldri“ rücken vor das Verb: „…, fordi jeg ikke har tid.“',
+        'Die Wortstellung ist wie im Hauptsatz ohne Inversion: „… fordi jeg vil bo i Norge.“',
+        'Aber: „ikke“, „alltid“, „aldri“ rücken vor das Verb: „… fordi jeg ikke har tid.“',
       ],
       contrast: 'Deutsch: „weil ich keine Zeit habe“ (Verb am Ende). Norwegisch: „fordi jeg ikke har tid“ – Verb direkt nach Subjekt und „ikke“.',
       examples: [

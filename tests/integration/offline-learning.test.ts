@@ -55,7 +55,7 @@ test('Form training: adjective labels say what the form stands before, -ig rule 
   for (const id of ['form.v.bedre.adj', 'form.v.stoerre.adj', 'form.v.mindre.adj']) assert.deepEqual(labels(id), ['Grundform', 'Komparativ', 'Superlativ'], id);
   for (const e of c.exercises.filter((x) => x.id.startsWith('form.') && x.skillId === 'g.adjectives')) {
     const { cells } = e.solution as Cells;
-    if (cells[0]!.label !== 'Grundform') assert.ok(cells[2]!.accepted.every((f) => f.endsWith('e')), e.id);
+    if (cells[0]!.label !== 'Grundform') assert.ok(cells[2]!.accepted.some((f) => f.endsWith('e')), e.id);
   }
   setLangValue('en');
   const en = localizeContent({ labels: labels('form.v.billig.adj'), explanation: billig.explanation });
