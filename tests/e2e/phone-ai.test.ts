@@ -158,6 +158,14 @@ test('phone app: settings as a list of areas, changes save themselves', async ()
 
 test('phone app: calendar reminder as a file with the chosen time and days', async () => {
   await go('/einstellungen/erinnerungen');
+  // 0.31.1: the time field stays inside its card, also on very narrow phones
+  const size = page.viewportSize()!;
+  for (const width of [320, size.width]) {
+    await page.setViewportSize({ width, height: size.height });
+    const field = (await page.getByLabel('Uhrzeit').boundingBox())!;
+    const card = (await page.getByTestId('reminder-calendar').boundingBox())!;
+    assert.ok(field.x >= card.x && field.x + field.width <= card.x + card.width && field.width < 200, `${width}px: ${JSON.stringify({ field, card })}`);
+  }
   await page.getByLabel('Uhrzeit').fill('18:15');
   await page.getByRole('button', { name: 'Sonntag' }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'In den Kalender eintragen' }).click()]);

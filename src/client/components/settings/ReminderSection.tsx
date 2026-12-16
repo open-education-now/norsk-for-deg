@@ -56,7 +56,7 @@ export function ReminderSection() {
       <Group title={t('Erinnerung im Kalender')} hint={t('Dein Kalender erinnert dich zur gewünschten Zeit – auch wenn die App geschlossen ist. Das funktioniert auf jedem Gerät.')} testId="reminder-calendar">
         <div>
           <label htmlFor="rem-time" className="mb-1.5 block text-sm font-medium">{t('Uhrzeit')}</label>
-          <Input id="rem-time" type="time" value={r.time} onChange={(e: { target: { value: string } }) => (e.target.value ? update({ ...r, time: e.target.value }) : undefined)} className="w-36" />
+          <Input id="rem-time" type="time" value={r.time} onChange={(e: { target: { value: string } }) => (e.target.value ? update({ ...r, time: e.target.value }) : undefined)} className="time-input" />
         </div>
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium">{t('Tage')}</legend>

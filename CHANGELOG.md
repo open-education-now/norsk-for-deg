@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.1 – 2026-12-16
+
+- **Fixed (iPhone):** the time field under Settings → „Erinnerungen“ stuck out of its card. It now has a fixed width and no longer the iPhone's own minimum width.
+- Confirmed by the owner on a real phone: the app 0.31.0 works; details were not named.
+- Tested: typecheck, lint, 367 unit/integration tests, build, 38 e2e (new check: the time field stays inside its card, also on a 320 px wide screen). Not tested: Safari itself – there is no Safari on the PC.
+
 ## 0.31.0 – 2026-12-16
 
 Goal of the owner: user-friendly interface, modern design that fits Norway, more Christmas in winter, sorted settings, learning animation, check push notifications, AI tutor in the phone app with an own API key.
