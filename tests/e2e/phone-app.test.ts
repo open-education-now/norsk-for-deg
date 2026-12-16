@@ -165,7 +165,7 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
     assert.equal(await page.getByRole('button', { name: 'Wiederholen' }).count(), 0);
     assert.equal(await page.evaluate('document.documentElement.scrollWidth - window.innerWidth'), 0);
     // backup → PC
-    await go('/einstellungen');
+    await go('/einstellungen/daten');
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Backup herunterladen' }).click()]);
     const file = await download.path();
     const desk = await (await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' })).newPage();
@@ -178,7 +178,7 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
     for (let i = 0; i < 3; i++) await desk.getByRole('button', { name: 'Weiter' }).click();
     await desk.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await toOverview(desk);
-    await desk.goto(`${pc.base}/einstellungen`);
+    await desk.goto(`${pc.base}/einstellungen/daten`);
     await desk.getByTestId('phone-import').locator('input[type=file]').setInputFiles(file);
     await desk.getByText('Übernommen: 0 abgeschlossene Lektionen, 1 Antworten, 0 Wörter.').waitFor();
     await desk.getByTestId('phone-import').locator('input[type=file]').setInputFiles(file);

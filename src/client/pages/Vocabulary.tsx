@@ -3,7 +3,7 @@ import { RichText } from '../components/RichText.tsx';
 import { useEffect, useState, type FormEvent } from 'react';
 import { LuBriefcase, LuDownload, LuEllipsis, LuLanguages, LuLayers, LuPlus, LuSearch, LuSlidersHorizontal, LuTrash2, LuUpload } from 'react-icons/lu';
 import { FORMS_PRACTICE } from '../../content/form-drills.ts';
-import { useApp } from '../app-context.ts';
+import { fullAi, useApp } from '../app-context.ts';
 import { del, downloadFile, errorMessage, post, put } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { cx, GENDER_LABELS, POS_LABELS } from '../lib/format.ts';
@@ -250,7 +250,7 @@ export function VocabularyPage() {
           >
             {data?.formsReady === false ? tr('Formen üben (ab A1 „Substantiv“)') : tr("Formen üben")}
           </Button>
-          {me.ai.configured ? (
+          {fullAi(me) ? (
             <Button variant="secondary" size="sm" icon={LuBriefcase} onClick={() => setShowProfession(!showProfession)} aria-expanded={showProfession}>{tr("Fachwortschatz")}</Button>
           ) : null}
           <Button variant="secondary" size="sm" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
@@ -269,7 +269,7 @@ export function VocabularyPage() {
           <ImportCsv onImported={reload} />
         </div>
       ) : null}
-      {showProfession && me.ai.configured ? (
+      {showProfession && fullAi(me) ? (
         <div className="mb-6">
           <ProfessionVocab initial={me.profile?.profession ?? ''} onSaved={(t) => {
             setTopic(t);

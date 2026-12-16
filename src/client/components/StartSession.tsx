@@ -69,13 +69,15 @@ export function useStarter() {
 export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung starten") }: { defaultMinutes: number; opts?: StartOptions; label?: string }) {
   const [minutes, setMinutes] = useState<number>(OPTIONS.includes(defaultMinutes) ? defaultMinutes : 15);
   const [custom, setCustom] = useState(OPTIONS.includes(defaultMinutes) ? '' : String(defaultMinutes));
+  // 0.31.0: the free choice only on request – five buttons are enough for almost everyone
+  const [free, setFree] = useState(Boolean(custom));
   const { start, busy, error, conflictUi } = useStarter();
   const effective = custom ? Math.max(1, Math.min(240, Number(custom) || 0)) : minutes;
   return (
     <div className="space-y-4">
       <fieldset>
         <legend className="mb-2 text-sm font-medium">{t("Wie viel Zeit hast du?")}</legend>
-        <div className="flex flex-wrap gap-2" role="radiogroup">
+        <div className="time-row" role="radiogroup">
           {OPTIONS.map((m) => (
             <button
               key={m}
@@ -87,14 +89,16 @@ export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung sta
                 setCustom('');
               }}
               className={cx(
-                'min-w-16 rounded-xl border px-3 py-2 text-sm font-medium transition-colors',
+                'rounded-xl border font-medium transition-colors',
                 !custom && minutes === m ? 'border-fjord-strong bg-fjord-strong text-white' : 'border-line-strong bg-white hover:bg-sage-soft dark:border-night-line-strong dark:bg-night dark:hover:bg-night-line',
               )}
             >
               {m}{t(" Min.")}</button>
           ))}
-          <label className="flex items-center gap-2 text-sm">
-            <span className="sr-only">{t("Freie Dauer in Minuten")}</span>
+        </div>
+        {free ? (
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            <span>{t("Freie Dauer in Minuten")}</span>
             <Input
               type="number"
               min={1}
@@ -106,12 +110,13 @@ export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung sta
               aria-label={t("Freie Dauer in Minuten")}
             />
           </label>
-        </div>
-        <p className="mt-2 text-xs text-forest-soft dark:text-night-muted">{t("Zeiten sind Schätzungen. Pausen sind jederzeit möglich – ohne Nachteile.")}</p>
+        ) : (
+          <button type="button" onClick={() => setFree(true)} className="mt-2 rounded-lg py-1 text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage">{t('Andere Zeit')}</button>
+        )}
       </fieldset>
       {error ? <Alert tone="danger">{error}</Alert> : null}
       {conflictUi}
-      <Button size="lg" icon={LuPlay} loading={busy} onClick={() => void start(effective, opts)} disabled={effective < 1}>
+      <Button size="lg" icon={LuPlay} loading={busy} className="w-full sm:w-auto" onClick={() => void start(effective, opts)} disabled={effective < 1}>
         {label} · {effective}{t(" Min.")}</Button>
     </div>
   );

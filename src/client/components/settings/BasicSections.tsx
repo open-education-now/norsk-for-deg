@@ -1,0 +1,164 @@
+/** Settings areas „Profil“, „Lernen“, „Aussehen & Sprache“ and „Über die App“ (0.31.0, taken out of the long settings page). */
+import { useState, type FormEvent } from 'react';
+import { LuCompass, LuSave } from 'react-icons/lu';
+import { useApp } from '../../app-context.ts';
+import { errorMessage, post, put } from '../../lib/api.ts';
+import { APP_VERSION } from '../../lib/app-update.ts';
+import { instantCheck, setInstantCheck } from '../../lib/exercise-prefs.ts';
+import { navigate } from '../../lib/router.tsx';
+import { setWinterDesign, winterDesignEnabled } from '../../lib/season.ts';
+import { LANG_LABELS, LANGS, t } from '../../i18n/index.ts';
+import { PrivacyLink, REPO_URL } from '../../pages/Privacy.tsx';
+import { useLang } from '../LanguageSwitch.tsx';
+import { PlacementSettings } from '../PlacementSettings.tsx';
+import { TOUR_RESTART_EVENT } from '../Tour.tsx';
+import { Button, Card, Field, Input, Select } from '../ui.tsx';
+import { Choice, Group, Saved, Segmented, Toggle, useSettings, type Message } from './common.tsx';
+
+const minutes = (list: number[]) => list.map((n) => [n, t('{0} Min.', { 0: n })] as const);
+
+export function ProfileSection() {
+  const { me, refreshMe } = useApp();
+  const [p, setP] = useState({ displayName: me.profile?.displayName ?? '', targetLevel: me.profile?.targetLevel ?? 'B2', goal: me.profile?.goal ?? '', profession: me.profile?.profession ?? '', interests: (me.profile?.interests ?? []).join(', ') });
+  const [msg, setMsg] = useState<Message>(null);
+  const set = (k: keyof typeof p) => (e: { target: { value: string } }) => setP({ ...p, [k]: e.target.value });
+  const save = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    try {
+      await put('/api/profile', { ...p, interests: p.interests.split(',').map((x) => x.trim()).filter(Boolean) });
+      await refreshMe();
+      setMsg({ tone: 'success', text: t('Profil gespeichert.') });
+    } catch (err) {
+      setMsg({ tone: 'danger', text: errorMessage(err) });
+    }
+  };
+  return (
+    <Card>
+      <form className="space-y-4" onSubmit={(e: FormEvent<HTMLFormElement>) => void save(e)}>
+        <Field label={t('Anzeigename')} htmlFor="p-name">
+          <Input id="p-name" value={p.displayName} onChange={set('displayName')} required maxLength={60} />
+        </Field>
+        <Field label={t('Zielniveau')} htmlFor="p-level" hint={t('A0 ist der Einstieg vor A1. Einstufungen sind Lernschätzungen, keine Zertifikate.')}>
+          <Select id="p-level" value={p.targetLevel} onChange={set('targetLevel')}>
+            {['A2', 'B1', 'B2', 'C1'].map((l) => (
+              <option key={l}>{l}</option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('Ziel')} htmlFor="p-goal">
+          <Input id="p-goal" value={p.goal} onChange={set('goal')} maxLength={300} />
+        </Field>
+        <Field label={t('Beruf / Branche')} htmlFor="p-prof" hint={t('Der KI-Tutor wählt damit passende Wörter und Situationen. Keine Arbeitgeberdaten nötig.')}>
+          <Input id="p-prof" value={p.profession} onChange={set('profession')} maxLength={120} />
+        </Field>
+        <Field label={t('Interessen (kommagetrennt)')} htmlFor="p-int">
+          <Input id="p-int" value={p.interests} onChange={set('interests')} />
+        </Field>
+        <Saved msg={msg} />
+        <Button type="submit" icon={LuSave} className="w-full sm:w-auto">{t('Profil speichern')}</Button>
+      </form>
+    </Card>
+  );
+}
+
+export function LearningSection() {
+  const { s, change, status, notifySaved } = useSettings();
+  const [instant, setInstant] = useState(instantCheck);
+  return (
+    <>
+      <Group title={t('Dein Pensum')}>
+        <Choice id="s-goal" label={t('Tagesziel')} hint={t('Die Lernserie zählt jeden Tag, an dem du übst – auch unter dem Tagesziel.')} value={s.dailyGoalMinutes ?? 10} options={minutes([3, 5, 10, 15, 20, 30, 45, 60])} onChange={(v) => void change({ dailyGoalMinutes: v })} />
+        <Choice id="s-min" label={t('Übliche Lernzeit')} hint={t('Ist auf der Übersicht schon ausgewählt. Du kannst sie dort jedes Mal ändern.')} value={s.defaultMinutes} options={minutes([5, 10, 15, 20, 30, 45, 60, 90])} onChange={(v) => void change({ defaultMinutes: v })} />
+        <Choice id="s-new" label={t('Neue Karteikarten pro Tag')} hint={t('Weniger neue Karten bedeuten später weniger Wiederholungen.')} value={s.maxNewCards} options={[0, 5, 10, 15, 20, 30, 50].map((n) => [n, n === 0 ? t('keine') : String(n)] as const)} onChange={(v) => void change({ maxNewCards: v })} />
+      </Group>
+      <Group title={t('Übungen')}>
+        <Toggle
+          label={t('Auswahlaufgaben sofort prüfen')}
+          hint={t('Antippen genügt, ohne „Prüfen“. Schalte es aus, wenn du dich öfter vertippst. Gilt nur auf diesem Gerät.')}
+          checked={instant}
+          onChange={(on) => {
+            setInstant(on);
+            setInstantCheck(on);
+            notifySaved();
+          }}
+          testId="instant-check"
+        />
+      </Group>
+      <PlacementSettings />
+      {status}
+    </>
+  );
+}
+
+export function LookSection() {
+  const { setLang } = useLang();
+  const { s, change, status, notifySaved } = useSettings();
+  const [winter, setWinter] = useState(winterDesignEnabled);
+  return (
+    <>
+      <Group title={t('Sprache')}>
+        <Segmented
+          label={t('Standardsprache der Oberfläche')}
+          value={s.uiLanguage ?? 'de'}
+          options={LANGS.map((l) => [l, LANG_LABELS[l]] as const)}
+          onChange={(l) => {
+            void change({ uiLanguage: l }).then((ok) => (ok ? setLang(l) : undefined));
+          }}
+        />
+        <p className="text-xs text-forest-soft dark:text-night-muted">{t('Über die Flagge oben rechts kannst du jederzeit umschalten.')}</p>
+      </Group>
+      <Group title={t('Aussehen')}>
+        <Segmented label={t('Farbschema')} value={s.theme} options={[['light', t('Hell')], ['dark', t('Dunkel')], ['system', t('Wie das Gerät')]] as const} onChange={(v) => void change({ theme: v })} />
+        <Segmented label={t('Schriftgröße')} value={s.fontScale} options={[[0.9, t('Klein')], [1, t('Normal')], [1.125, t('Groß')], [1.25, t('Sehr groß')]] as const} onChange={(v) => void change({ fontScale: v })} />
+      </Group>
+      <Group title={t('Bewegung und Jahreszeit')}>
+        <Toggle label={t('Animationen reduzieren')} hint={t('Hält Schnee, Nordlicht, Wanderfigur und alle anderen Bewegungen an.')} checked={s.reducedMotion} onChange={(on) => void change({ reducedMotion: on })} testId="reduced-motion" />
+        {/* 0.19.0: winter design – per device */}
+        <Toggle
+          label={t('Winterliche Gestaltung')}
+          hint={t('Vom 1. Advent bis 13. Januar weihnachtlich mit Lichterkette, Nisse und Adventskalender, danach verschneit bis Ende Februar. Gilt nur auf diesem Gerät.')}
+          checked={winter}
+          onChange={(on) => {
+            setWinter(on);
+            setWinterDesign(on);
+            notifySaved();
+          }}
+          testId="winter-design"
+        />
+      </Group>
+      {status}
+    </>
+  );
+}
+
+export function AboutSection() {
+  const { me, refreshMe } = useApp();
+  const [msg, setMsg] = useState<Message>(null);
+  const restartTour = (): void => {
+    void post('/api/tour', { done: false })
+      .then(() => refreshMe())
+      .then(() => {
+        window.dispatchEvent(new Event(TOUR_RESTART_EVENT));
+        navigate('/');
+      })
+      .catch((err: unknown) => setMsg({ tone: 'danger', text: errorMessage(err) }));
+  };
+  return (
+    <>
+      <Group title={t('Hilfe')} hint={t('Die kurze Tour zeigt dir noch einmal, wo du was findest.')}>
+        <Button variant="secondary" icon={LuCompass} onClick={restartTour}>{t('App-Tour noch einmal ansehen')}</Button>
+        <Saved msg={msg} />
+      </Group>
+      <Group title={t('Version und Rechtliches')}>
+        <p className="text-sm">
+          {t('App-Version {0}', { 0: APP_VERSION })} · {t('Lerninhalte Version ')}{me.content.version}
+        </p>
+        <p className="text-sm text-forest-soft dark:text-night-muted">{t(me.content.source)}</p>
+        <p className="flex flex-wrap gap-4 text-sm">
+          <PrivacyLink className="text-fjord-strong underline underline-offset-2 dark:text-sage" />
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-fjord-strong underline underline-offset-2 dark:text-sage">{t('Projektseite auf GitHub')}</a>
+        </p>
+      </Group>
+    </>
+  );
+}

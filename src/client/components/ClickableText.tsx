@@ -52,7 +52,7 @@ function WordPanel({ word, sentence, onClose }: { word: string; sentence: string
       alive = false;
     };
   }, [word]);
-  const aiReady = me.ai.configured && me.mode !== 'local';
+  const aiReady = me.ai.configured;
 
   const addSeed = async (id: string): Promise<void> => {
     setBusy(id);

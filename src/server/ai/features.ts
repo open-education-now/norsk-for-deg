@@ -16,70 +16,16 @@ import { allGrammar, allLessons, completedLessonIds, displayName, getExercise, g
 import { learnerLevel, nextLessonFor } from '../services/plan-input.ts';
 import { answerText, overrideAttempt } from '../services/progress.ts';
 import { getUserText, saveTextAnalysis } from '../services/practice.ts';
-import { detectLanguage, hasLanguagePart, languageScores, mixedLanguageQuote } from '../../domain/language.ts';
+import { ASKS_FOR_TASK, composeScenarioReply, explanationCheck, falseCompletionClaim, noTasksYet, ownTextOnly, POINTS_TO_START, revealsSolution, scenarioLanguageCheck, tutorLanguageCheck } from './checks.ts';
 import { correctionsForMessage } from '../../domain/correction-filter.ts';
 import { SCENARIO_REMINDER, SCENARIO_START, scenarioSystem } from './prompts.ts';
-import { conversationReviewSystem, generateSystem, LANG_WORDS, languageForLevel, nameLine, openGradeSystem, professionVocabSystem, recommendationSystem, tutorLanguageReminder, tutorSystem, writingSystem, type ExplainLang, type TutorLanguage, readingAnalysisSystem, wordExplainSystem } from './prompts.ts';
-import { scenarioReplySchema, type ScenarioReply } from './schemas.ts';
+import { conversationReviewSystem, generateSystem, languageForLevel, nameLine, openGradeSystem, professionVocabSystem, recommendationSystem, tutorLanguageReminder, tutorSystem, writingSystem, type ExplainLang, type TutorLanguage, readingAnalysisSystem, wordExplainSystem } from './prompts.ts';
+import { scenarioReplySchema } from './schemas.ts';
 import { parseScenario, type Scenario } from '../services/scenarios.ts';
 import { conversationReviewSchema, generatedExercisesSchema, openGradeSchema, professionVocabSchema, recommendationSchema, tutorReplySchema, writingFeedbackSchema, type Correction , readingAnalysisSchema, wordExplainSchema } from './schemas.ts';
 import type { AiService } from './service.ts';
 
-// ───────────── Language check of the explanations ─────────────
-
-const DETECTED_NAME = { de: 'Deutsch', en: 'Englisch', no: 'Norwegisch', unclear: 'einer anderen Sprache' } as const;
-
-/** Is the text recognisably in a language other than the desired explanation language? */
-function wrongLanguage(text: string, lang: ExplainLang): boolean {
-  const d = detectLanguage(text);
-  if (d === 'no' || (lang === 'de' && d === 'en') || (lang === 'en' && d === 'de')) return true;
-  // English interface: also fix mixed texts with clearly more German than English words
-  const sc = languageScores(text);
-  return lang === 'en' && sc.de >= 3 && sc.de > sc.en * 1.5;
-}
-
-/** Formal address („Sie“, „Ihnen“) in the middle of a sentence – the AI should always use the informal „du“. */
-const FORMAL = /(?<!(?:^|[.!?:„"(])\s*)\b(?:Sie|Ihnen|Ihre[mnrs]?)\b/;
-/** Writing about the person in the third person („Die Lernende hat …“, „the learner“) instead of addressing them directly (0.15.4). */
-const THIRD_PERSON = /\b(?:die|der|den|dem|des|eine[mnr]?|ein)\s+(?:Lernende[nrs]?|lernende[nrs]?\s+Person|Lerner(?:in)?|Schüler(?:in)?|Nutzer(?:in)?)\b|\bthe\s+(?:learner|student|user)\b/i;
-export function formalAddress(texts: (string | null | undefined)[]): string | null {
-  if (texts.some((t) => t && FORMAL.test(t))) return 'Du hast die lernende Person gesiezt („Sie“). Sprich sie immer mit „du“ an – auch in deutschen Übersetzungen (du/dich/dir/dein).';
-  if (texts.some((t) => t && THIRD_PERSON.test(t))) return 'Du hast über die Person in der dritten Person geschrieben („die Lernende“, „der Lernende“, „the learner“). Sprich sie direkt mit „du“ an („Du hast …“, „You …“) oder mit ihrem Namen.';
-  return null;
-}
-
-/** Reports a problem if one of the texts is recognisably not in the explanation language (interface language). */
-export function explanationCheck(texts: (string | null | undefined)[], lang: ExplainLang = 'de'): string | null {
-  const w = LANG_WORDS[lang];
-  if (texts.some((t) => t && wrongLanguage(t, lang))) return `Deine Erklärungen waren nicht auf ${w.name}. Der Lernende liest ${w.name}: Schreibe alle Erklärungen auf ${w.upper}, Norwegisch nur in Beispielen und Korrekturen.`;
-  if (lang === 'de') return formalAddress(texts);
-  return texts.some((t) => t && THIRD_PERSON.test(t)) ? 'You wrote about the person in the third person („the learner“). Address them directly as „you“ or by their name.' : null;
-}
-
-/** Reports a problem if one of the texts is recognisably Norwegian instead of German. */
-export function germanCheck(texts: (string | null | undefined)[]): string | null {
-  return explanationCheck(texts, 'de');
-}
-
-/** Checks a tutor answer against the chosen tutor language and the explanation language. */
-export function tutorLanguageCheck(language: TutorLanguage, data: { reply: string; corrections: { explanation: string }[]; exercise_suggestion: { description: string } | null }, lang: ExplainLang = 'de'): string | null {
-  const w = LANG_WORDS[lang];
-  const explanations = [...data.corrections.map((c) => c.explanation), data.exercise_suggestion?.description];
-  // 0.15.6: no sentence half German, half Norwegian (e.g. „Ja, ich kann hjelpe deg.“)
-  const mixed = mixedLanguageQuote(`${data.reply}
-${data.exercise_suggestion?.description ?? ''}`);
-  if (mixed) return `Der Satz „${mixed}“ mischt ${w.name} und Norwegisch. Schreibe jeden Satz ganz in einer Sprache: einen Satz zum Übersetzen vollständig auf ${w.name}, Norwegisches vollständig auf Norwegisch.`;
-  if (lang === 'de' && language !== 'no') {
-    const formal = formalAddress([data.reply]);
-    if (formal) return formal;
-  }
-  if (language === 'de') {
-    if (wrongLanguage(data.reply, lang)) return `Deine Antwort im Feld "reply" war auf ${DETECTED_NAME[detectLanguage(data.reply)]}. Schreibe "reply" auf ${w.upper} (Norwegisch nur in Beispielen mit Übersetzung).`;
-    return explanationCheck(explanations, lang);
-  }
-  if (language === 'mixed' && !hasLanguagePart(data.reply, lang)) return `Im Feld "reply" fehlt der Teil auf ${w.name}. Ergänze nach dem norwegischen Text eine Leerzeile und "${w.marker}" mit Übersetzung.`;
-  return explanationCheck(explanations, lang);
-}
+export { composeScenarioReply, explanationCheck, falseCompletionClaim, formalAddress, germanCheck, ownTextOnly, revealsSolution, scenarioLanguageCheck, tutorLanguageCheck } from './checks.ts';
 
 /** Tutor language: fixed choice or „automatic by level“ (DID-02). */
 export function tutorLanguageFor(db: Db, userId: string): TutorLanguage {
@@ -93,23 +39,6 @@ function completedTitles(db: Db, completed: Set<string>): string {
   if (completed.size === 0) return 'keine';
   const titles = allLessons(db).filter((l) => completed.has(l.id)).map((l) => `„${l.title}“`);
   return (titles.length > 10 ? ['…', ...titles.slice(-10)] : titles).join(', ');
-}
-
-/**
- * Does an AI text claim that a still open lesson is completed? (0.15.0)
- * Looks for the lesson title and words like „abgeschlossen“, „fertig“, „geschafft“ (completed/done) nearby.
- */
-export function falseCompletionClaim(text: string, openTitles: string[]): string | null {
-  const claim = /(abgeschlossen|fertig|geschafft|beendet|absolviert|erledigt|completed|finished|done with)/;
-  // Check sentence by sentence so that „You completed A. Now start B.“ does not count as a claim about B
-  const sentences = text.toLowerCase().split(/(?<=[.!?])\s+/);
-  for (const title of openTitles) {
-    const needle = title.toLowerCase();
-    if (sentences.some((s) => s.includes(needle) && claim.test(s))) {
-      return `Die Lektion „${title}“ ist noch NICHT abgeschlossen. Schreibe nicht, dass sie abgeschlossen oder fertig ist – empfiehl, sie zu beginnen bzw. fortzusetzen.`;
-    }
-  }
-  return null;
 }
 
 /** Titles of all lessons not yet completed (for checking completion claims). */
@@ -174,17 +103,6 @@ ${system}`;
 
 // ───────────── Tutor ─────────────
 
-/**
- * Tutor in the study session (UX-05): does the answer reveal a solution of the still open exercise?
- * Short solutions (under 4 characters, e.g. „en“) are not checked – they occur in every explanation.
- */
-export function revealsSolution(reply: string, forbidden: string[]): string | null {
-  const norm = (x: string): string => ` ${x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
-  const r = norm(reply);
-  const hit = forbidden.map(norm).find((f) => f.trim().length >= 4 && r.includes(f));
-  return hit ? 'Deine Antwort verrät die Lösung der Aufgabe, die die Person gerade bearbeitet. Nenne die Lösung NICHT – gib nur Denkanstöße, die Regel und ein anderes Beispiel.' : null;
-}
-
 export interface TutorExtra {
   /** Additional context for the system prompt (e.g. current exercise of the study session) */
   context: string;
@@ -199,14 +117,6 @@ export interface TutorExtra {
 export function tutorExercisesAllowed(db: Db, userId: string): boolean {
   if (completedLessonIds(db, userId).size > 0) return true;
   return Boolean(db.get("SELECT 1 FROM placement_tests WHERE user_id = ? AND status IN ('finished','applied') LIMIT 1", userId));
-}
-
-const ASKS_FOR_TASK = /(?<!\p{L})(aufgabe|aufgaben|übung|übungen|üben|abfragen|quiz|test(?:e)? mich|exercise|exercises|task|tasks|practi[cs]e|quiz me|test me|oppgave|oppgaver|øvelse)(?!\p{L})/iu;
-const POINTS_TO_START = /lektion|einstufung|lernpfad|lesson|placement|learning path|leksjon/i;
-
-function noTasksYet(db: Db): string {
-  const first = allLessons(db)[0]?.title ?? 'Hei!';
-  return `WICHTIG: Die Person hat noch keine Lektion abgeschlossen und keinen Einstufungstest gemacht. Stelle KEINE Übungsaufgaben, keine Quizfragen und keine Übersetzungsaufgaben. Fragt sie nach Aufgaben oder Übungen, verweise sie freundlich auf die erste Lektion „${first}“ im Lernpfad oder auf den Einstufungstest (Startseite) – danach kannst du ihr gern Aufgaben stellen. Möchte sie ein bestimmtes Thema üben, fülle "exercise_suggestion" mit der passenden Lektion ("lesson_id" aus der Lektionsliste) – nie null; die App zeigt dann den Weg dorthin. Fragen beantworten, erklären und sich unterhalten darfst du.`;
 }
 
 /** Lesson list with status for the tutor (0.16.1) – so that it recognises matching, free or locked lessons. */
@@ -262,7 +172,7 @@ ${lessonCatalog(db, userId)}`, settings?.correction_mode ?? 'immediate', languag
 
 ${extra.context}` : '') + (tasksAllowed ? '' : `
 
-${noTasksYet(db)}`)),
+${noTasksYet(allLessons(db)[0]?.title ?? 'Hei!')}`)),
     // Language hint only in the model request, not in the stored history
     messages: [...history, { role: 'user', content: `${text}\n\n${tutorLanguageReminder(language, lang)}` }],
     schema: tutorReplySchema,
@@ -302,23 +212,6 @@ function scenarioContext(db: Db, userId: string): string {
   const p = db.get<{ display_name: string; goal: string; profession: string }>('SELECT display_name, goal, profession FROM profiles WHERE user_id = ?', userId);
   // Deliberately without the error journal: old mistakes would otherwise be „corrected“ again in the conversation
   return [`Name: ${displayName(db, userId)}`, `Ziel: ${p?.goal || 'Leben und Arbeiten in Norwegen'}${p?.profession ? `; Beruf: ${p.profession}` : ''}`].join('\n');
-}
-
-/** Language check for conversation exercises: role in Norwegian, help and explanations in the explanation language. */
-export function scenarioLanguageCheck(language: TutorLanguage, d: ScenarioReply, lang: ExplainLang = 'de'): string | null {
-  const w = LANG_WORDS[lang];
-  const role = detectLanguage(d.role_reply);
-  if (role === 'de' || role === 'en') return `Das Feld "role_reply" war auf ${DETECTED_NAME[role]}. Schreibe "role_reply" auf Norwegisch – das sind deine Worte in der Rolle. Hilfe auf ${w.name} gehört in "help_de".`;
-  if (language !== 'no' && !d.translation_de?.trim()) return `Es fehlt "translation_de": die ${w.adj} Übersetzung von role_reply.`;
-  return explanationCheck([d.translation_de, d.help_de, ...d.corrections.map((c) => c.explanation)], lang);
-}
-
-/** Assembles the displayed answer; only the role text is read aloud. */
-export function composeScenarioReply(language: TutorLanguage, d: ScenarioReply, lang: ExplainLang = 'de'): string {
-  const parts = [d.role_reply.trim()];
-  if (language !== 'no' && d.translation_de?.trim()) parts.push(`(${LANG_WORDS[lang].marker} ${d.translation_de.trim()})`);
-  if (d.help_de?.trim()) parts.push(`${lang === 'en' ? 'Tip' : 'Tipp'}: ${d.help_de.trim()}`);
-  return parts.join('\n\n');
 }
 
 async function scenarioModelReply(ai: AiService, db: Db, userId: string, conversationId: string, scenario: Scenario, userText: string | null, lang: ExplainLang = 'de', onReply?: OnReply) {
@@ -627,27 +520,6 @@ export async function writingFeedback(ai: AiService, db: Db, userId: string, inp
   const result = ownTextOnly(input.text, data);
   const logged = logCorrections(db, userId, result.changes, 'writing');
   return { ...result, model, loggedErrors: logged, label: 'KI-Bewertung – kann sich irren.' };
-}
-
-const norm = (s: string): string => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
-/**
- * Keeps the writing feedback on the learner's text: changes whose „original“ is not in the text
- * or that rewrite one sentence into several new sentences (= invented model solution) are dropped.
- * If the text misses the task, there are no individual corrections and no error journal entries.
- */
-export function ownTextOnly<T extends { corrected_text: string; changes: Correction[]; off_task?: boolean }>(text: string, data: T): T {
-  if (data.off_task) return { ...data, changes: [], corrected_text: text };
-  const own = norm(text);
-  const counts = new Map<string, number>();
-  for (const c of data.changes) counts.set(norm(c.original), (counts.get(norm(c.original)) ?? 0) + 1);
-  const changes = data.changes.filter((c) => {
-    const o = norm(c.original);
-    return o.length > 0 && own.includes(o) && (counts.get(o) ?? 0) === 1;
-  });
-  // Almost everything rejected and the „correction“ has hardly anything in common with the text → treat as „task missed“
-  const rewritten = data.changes.length >= 2 && changes.length === 0;
-  return rewritten ? { ...data, off_task: true, changes: [], corrected_text: text } : { ...data, changes };
 }
 
 // ───────────── Learning recommendation (LP-02) ─────────────

@@ -2,8 +2,8 @@
  * Local backend for the HTML version (without server): implements the same
  * /api routes as the Node server, in the browser. Uses the same domain logic
  * (FSRS-5, grading, planner, mastery) and the same editorial content.
- * Persistence: IndexedDB (see storage.ts). AI functions are deliberately
- * disabled here because an API key would not be protected in the browser (TECH-03).
+ * Persistence: IndexedDB (see storage.ts). AI only with the person's own key (0.31.0, local/ai.ts, loaded on demand);
+ * without a key the AI routes answer „not set up“.
  */
 import { chooseSwap } from '../../domain/swap-core.ts';
 import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
@@ -12,7 +12,7 @@ import { publicCulture } from '../../content/kultur.ts';
 import { FORMS_PRACTICE, formsReady } from '../../content/form-drills.ts';
 import { isOptionalExercise } from '../../content/lesson-audio.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
-import { pickNextLesson } from '../../domain/next-lesson.ts';
+import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
 import type { Lesson, VocabItem } from '../../content/schema.ts';
 import { AREAS, ERROR_CATEGORY_LABELS, type ErrorCategory, type Exercise, type ExerciseType, type GradeResult } from '../../domain/exercise-schema.ts';
@@ -32,6 +32,9 @@ import { solutionWithTranslation } from '../../content/solution-lookup.ts';
 import { exerciseForLang, meaningAnswers } from '../../content/english-answers.ts';
 import { getLang } from '../i18n/index.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
+import { languageForLevel } from '../../server/ai/prompts.ts';
+import type { Scenario } from '../../server/services/scenarios.ts';
+import { aiKeySettings, aiUsage } from './ai-settings.ts';
 
 // ───────────────────────── Data model ─────────────────────────
 
@@ -97,7 +100,7 @@ interface Attempt {
 interface ErrorEvent {
   id: string;
   attemptId: string | null;
-  source: 'exercise';
+  source: 'exercise' | 'tutor';
   category: string;
   skillId: string | null;
   original: string;
@@ -144,6 +147,17 @@ interface Session {
   completedAt: string | null;
 }
 
+/** Tutor conversation on the phone (0.31.0). */
+export interface Conversation {
+  id: string;
+  title: string;
+  mode: 'free' | 'guided';
+  scenario: Scenario | null;
+  createdAt: string;
+  updatedAt: string;
+  messages: { id: string; role: 'user' | 'assistant' | 'system_note'; content: string; structured: Record<string, unknown> | null; createdAt: string }[];
+}
+
 export interface LocalData {
   format: 'norsk-local-backup';
   version: 1;
@@ -160,7 +174,9 @@ export interface LocalData {
   mastery: Record<string, MasteryState>;
   errors: ErrorEvent[];
   /** Own reading texts (L-01); not present in older backups. */
-  userTexts?: { id: string; title: string; body: string; createdAt: string }[];
+  userTexts?: { id: string; title: string; body: string; createdAt: string; /** AI translation (0.31.0) */ analysis?: unknown }[];
+  /** Tutor conversations (0.31.0); not present in older backups. The API key is never stored here. */
+  conversations?: Conversation[];
   /** Placement test (DID-05); not present in older backups. */
   placement?: { id: string; status: 'active' | 'finished' | 'applied' | 'cancelled'; state: PlacementState; createdAt: string } | null;
 }
@@ -253,6 +269,40 @@ export class LocalBackend {
   private nextLesson(): Lesson | null {
     const c = this.completed();
     return pickNextLesson(lessons, c);
+  }
+
+  private level(): string {
+    return estimateLevel(lessons, this.completed());
+  }
+  private autoLanguage(): { level: string; language: 'de' | 'mixed' | 'no' } {
+    const level = this.level();
+    return { level, language: languageForLevel(level) };
+  }
+  /** Learning status for the AI tutor (local/ai.ts) – only what the instructions need. */
+  learner() {
+    const completed = this.completed();
+    const p = this.data.placement;
+    return {
+      name: this.data.profile.displayName,
+      level: this.level(),
+      lessons,
+      completed,
+      next: this.nextLesson(),
+      isUnlocked: (l: Lesson): boolean => this.unlocked(l, completed),
+      tasksAllowed: completed.size > 0 || p?.status === 'finished' || p?.status === 'applied',
+      errors: this.data.errors.filter((e) => e.status === 'open').slice(-6).reverse().map((e) => ({ category: e.category, original: e.original, correction: e.correction })),
+      words: Object.entries(this.data.userVocab)
+        .sort((a, b) => b[1].createdAt.localeCompare(a[1].createdAt))
+        .slice(0, 25)
+        .map(([id]) => this.getVocab(id)?.lemma)
+        .filter((x): x is string => Boolean(x)),
+      due: this.dueCardIds(new Date()).length,
+      rule: this.recommendation().text,
+      areas: this.areaMastery()
+        .filter((a) => a.score !== null)
+        .map((a) => `${a.area}: ${Math.round((a.score ?? 0) * 100)} % (${a.attempts} Versuche)`)
+        .join(', '),
+    };
   }
 
   // ── Progress ──
@@ -915,12 +965,12 @@ export class LocalBackend {
       return Math.round(n);
     };
     const R = (data: unknown, mutated = false) => ({ data, mutated });
-    const aiOff = (): never => fail(503, 'In der HTML-Version ist die KI nicht verfügbar. Nutze dafür die Vollversion mit start.bat. Alle Lernfunktionen bleiben nutzbar.', 'ai_not_configured');
+    const aiOff = (): never => fail(503, 'Diese KI-Funktion gibt es hier nicht, oder der KI-Tutor ist noch nicht eingerichtet (Einstellungen → KI-Tutor). Alle Lernfunktionen bleiben nutzbar.', 'ai_not_configured');
 
     // Account
     if (is('GET', 'auth', 'status')) return R({ hasUsers: true, registrationOpen: false });
     if (is('GET', 'me'))
-      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), welcomeDone: this.welcomeDone(), tourDone: this.tourDone() }, settings: { ...this.data.settings, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? 'de' }, ai: { configured: false }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
+      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), welcomeDone: this.welcomeDone(), tourDone: this.tourDone() }, settings: { ...this.data.settings, tutorLanguageAuto: this.data.settings.tutorLanguage === 'auto' ? this.autoLanguage() : null, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? 'de' }, ai: { configured: aiKeySettings() !== null }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
     if (is('PUT', 'profile')) {
       const name = String(b.displayName ?? '').trim();
       if (!name) fail(400, 'Bitte einen Namen angeben.', 'validation');
@@ -1079,7 +1129,7 @@ export class LocalBackend {
             const available = completed.has(l.id) || !!this.data.lessonProgress[l.id] || this.unlocked(l, completed);
             return { lessonId: l.id, level: l.level, lessonTitle: l.title, available, reading: available ? l.reading : { title: l.reading!.title, text: '', translation: '' } };
           }),
-        ownTexts: (this.data.userTexts ?? []).map((t) => ({ id: t.id, title: t.title, preview: t.body.slice(0, 140), analyzed: false, createdAt: t.createdAt })).reverse(),
+        ownTexts: (this.data.userTexts ?? []).map((t) => ({ id: t.id, title: t.title, preview: t.body.slice(0, 140), analyzed: Boolean(t.analysis), createdAt: t.createdAt })).reverse(),
       });
     }
     if (is('GET', 'reading', 'lookup')) {
@@ -1098,7 +1148,7 @@ export class LocalBackend {
     }
     if (is('GET', 'reading', 'texts', '*')) {
       const t = (this.data.userTexts ?? []).find((x) => x.id === p[2]) ?? fail(404, 'Text nicht gefunden.', 'not_found');
-      return R({ ...t, analysis: null });
+      return R({ ...t, analysis: t.analysis ?? null });
     }
     if (is('DELETE', 'reading', 'texts', '*')) {
       const before = (this.data.userTexts ?? []).length;
@@ -1497,9 +1547,12 @@ export class LocalBackend {
     }
     if (is('POST', 'account', 'change-password')) fail(400, 'Die HTML-Version hat kein Passwort – sie läuft nur in deinem Browser.');
 
-    // AI (not available)
-    if (is('GET', 'ai', 'status'))
-      return R({ configured: false, mode: this.data.settings.aiMode, monthSpentUsd: 0, monthlyBudgetUsd: 0, budgetReached: false, monthRequests: 0, monthInputTokens: 0, monthOutputTokens: 0, models: { main: '–', light: '–' }, pricesPerMTok: { main: { input: 0, output: 0 }, light: { input: 0, output: 0 } }, costIsEstimate: true });
+    // AI with the person's own key: those requests go to local/ai.ts before they get here – this answers without a key
+    if (is('GET', 'ai', 'status')) {
+      const k = aiKeySettings();
+      const u = aiUsage();
+      return R({ configured: k !== null, mode: this.data.settings.aiMode, provider: k?.provider ?? 'none', free: false, monthSpentUsd: 0, monthlyBudgetUsd: 0, budgetReached: false, monthRequests: u.requests, monthInputTokens: u.inputTokens, monthOutputTokens: u.outputTokens, models: { main: k?.model ?? '–', light: k?.model ?? '–' }, pricesPerMTok: { main: { input: 0, output: 0 }, light: { input: 0, output: 0 } }, costIsEstimate: true });
+    }
     if (is('GET', 'tutor', 'conversations') || is('GET', 'ai', 'exercises') || is('GET', 'ai', 'usage')) return R([]);
     if (p[0] === 'ai' || p[0] === 'tutor') return aiOff();
     if (is('GET', 'meta')) return R({ minuteOptions: MINUTE_OPTIONS, errorCategories: Object.keys(ERROR_CATEGORY_LABELS), contentVersion: CONTENT_VERSION });

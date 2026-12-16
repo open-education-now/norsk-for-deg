@@ -16,6 +16,8 @@ function walk(dir: string): string[] {
   });
 }
 
+/** Files that may read the AI key entered by the person (phone app). */
+const KEY_FILES = ['ai-settings.ts', 'ai.ts', 'backend.ts', 'main-local.tsx', 'AiSection.tsx'];
 const rel = (f: string): string => path.relative(root, f);
 const srcFiles = walk(path.join(root, 'src'));
 
@@ -33,6 +35,8 @@ for (const file of srcFiles) {
       if (/process\.env/.test(line)) problems.push(`${at} process.env im Client – Konfiguration gehört auf den Server (TECH-03)`);
       if (/fetch\(\s*['"`]https?:/.test(line)) problems.push(`${at} direkter Aufruf externer Dienste aus dem Browser`);
       if (/sk-ant-/.test(line)) problems.push(`${at} möglicher API-Schlüssel im Client`);
+      // 0.31.0: the person's own key is read in one place and only goes to the provider adapter
+      if (/aiKeySettings\(/.test(line) && !KEY_FILES.some((f) => file.endsWith(f))) problems.push(`${at} Zugriff auf den eigenen KI-Schlüssel außerhalb der dafür vorgesehenen Dateien`);
       // Effects with an expression body return the value as cleanup function (e.g. a Promise from scrollIntoView → blank page)
       if (/use(Layout)?Effect\(\(\) => (?!\{|onVoicesChanged\()/.test(line)) problems.push(`${at} useEffect mit Ausdruckskörper – Blockkörper { … } verwenden`);
     }

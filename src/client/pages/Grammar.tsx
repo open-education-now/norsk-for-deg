@@ -2,7 +2,7 @@
 import { RichText } from '../components/RichText.tsx';
 import { useState } from 'react';
 import { LuBookOpen, LuLock, LuMessageCircleQuestion, LuPlay, LuSearch, LuSparkles, LuTriangleAlert } from 'react-icons/lu';
-import { useApp } from '../app-context.ts';
+import { fullAi, useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { setHandoff } from '../lib/handoff.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -183,7 +183,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
 
   // 0.16.1: with AI every start creates 10 new exercises on the topic; without AI the existing exercises are used
   const practise = (): void => {
-    if (me.ai.configured) void starter.start(15, { mode: 'grammar', grammarTopicId: t.id, aiGenerate: true });
+    if (fullAi(me)) void starter.start(15, { mode: 'grammar', grammarTopicId: t.id, aiGenerate: true });
     else void starter.start(10, { mode: 'grammar', grammarTopicId: t.id });
   };
 
@@ -195,7 +195,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
         subtitle={t.rule}
         actions={
           t.unlocked ? (
-            <Button icon={LuPlay} loading={starter.busy} onClick={practise}>{me.ai.configured ? tr('Üben (10 neue Aufgaben)') : <>{tr("Üben (")}{t.exerciseIds.length}{tr(" Übungen)")}</>}</Button>
+            <Button icon={LuPlay} loading={starter.busy} onClick={practise}>{fullAi(me) ? tr('Üben (10 neue Aufgaben)') : <>{tr("Üben (")}{t.exerciseIds.length}{tr(" Übungen)")}</>}</Button>
           ) : (
             <Badge tone="outline">
               <LuLock className="h-3 w-3" aria-hidden />{' '}{tr('Übungen nach Lektion „{0}“', { 0: t.unlockLessonTitle })}
@@ -203,7 +203,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
           )
         }
       />
-      {starter.busy && me.ai.configured ? (
+      {starter.busy && fullAi(me) ? (
         <Alert tone="info" className="mb-4">
           <LuSparkles className="mr-1 inline h-4 w-4" aria-hidden />{tr('Die KI erstellt 10 neue Aufgaben zu diesem Thema – das dauert etwa eine halbe Minute …')}
         </Alert>
@@ -227,7 +227,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
                 ),
               )}
             </div>
-            {me.ai.configured && me.mode !== 'local' ? (
+            {fullAi(me) ? (
               <Button variant="secondary" size="sm" icon={LuMessageCircleQuestion} className="mt-4" onClick={() => void askTutor()}>{tr("Mit dem Tutor vertiefen")}</Button>
             ) : null}
           </Card>

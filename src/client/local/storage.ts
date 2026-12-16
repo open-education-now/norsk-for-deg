@@ -28,11 +28,15 @@ export async function loadState<T>(): Promise<T | null> {
   });
 }
 
-export async function saveState(value: unknown): Promise<void> {
+export const saveState = (value: unknown): Promise<void> => put(KEY, value);
+/** Switch and texts of the app's own reminder (lib/reminder.ts) – read by the service worker (0.31.0). */
+export const saveReminderState = (value: { on: boolean; title: string; body: string }): Promise<void> => put('reminder', value);
+
+async function put(key: string, value: unknown): Promise<void> {
   const d = await db();
   return new Promise((resolve, reject) => {
     const tx = d.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(value, KEY);
+    tx.objectStore(STORE).put(value, key);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error ?? new Error('Speichern fehlgeschlagen'));
   });

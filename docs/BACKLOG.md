@@ -19,7 +19,7 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 
 | ID | Prio | Status | Note |
 | --- | --- | --- | --- |
-| UX-01 | P0 | ✅ | Palette from the catalogue + high-contrast variants (≥ 4.5:1 calculated). Inter/Manrope are used if installed locally (no web fonts embedded), otherwise the system font. |
+| UX-01 | P0 | ✅ | 0.31.0: Norwegian landscape by time and season, Christmas design, learning animation. Palette from the catalogue + high-contrast variants (≥ 4.5:1 calculated). Inter/Manrope are used if installed locally (no web fonts embedded), otherwise the system font. |
 | UX-02 | P0 | ✅ | Sidebar in groups (learn, practise, apply, evaluate; settings at the bottom) with counters for due cards and open mistakes; on phones a bottom bar with 4 main destinations + „more“ (0.12.0); back button on every page (0.15.6); lint checks that every menu entry has a route. |
 | UX-03 | P0 | ✅ | Dashboard with next lesson, due cards, time choice, recommendation, daily goal and streak, real values and empty states; daily notice when vocabulary is due (0.16.1). Language choice on the first start of a device (0.17.0), welcome flow, then a short app tour with highlighted menu items (0.17.0, once per account, again via the settings). Study session in focus mode without sidebar, with „previous exercise“ (0.16.1). |
 | UX-04 | P0 | 🟡 | Contrast re-measured in 0.12.0: text ≥ 4.5:1 in light and dark, input borders ≥ 3:1, smallest font 12 px, menu items on phones ≥ 44 px. Keyboard operation (all exercises via click/Enter, multiple choice and cards with 1–4), visible focus, semantic elements, ARIA, `lang="nb"`, audio never automatic, click alternative instead of drag and drop. No formal WCAG 2.2 audit carried out. |
@@ -51,7 +51,7 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 
 | ID | Prio | Status | Note |
 | --- | --- | --- | --- |
-| KI-01 | P0 | ✅ | Free chat, targeted server-side context; tested with test mocks and with local models (Gemma 3/4 via Ollama). Claude API not tested with a real key. |
+| KI-01 | P0 | ✅ | 0.31.0: also in the phone app/HTML version with the person's own key (Claude, ChatGPT, Gemini, Mistral; simulated in tests, no real key tested). Free chat, targeted server-side context; tested with test mocks and with local models (Gemma 3/4 via Ollama). Claude API not tested with a real key. |
 | KI-02 | P0 | ✅ | Explain, correct, exercise suggestion (matched to a lesson, 0.16.1), exercise generation, recommendation, vocabulary suggestions with confirmation, three correction modes incl. conversation review. Exercises only after the placement test or first lesson (0.15.4). |
 | KI-03 | P0 | ✅ | Error journal with category, original, correction, explanation, learning goal, relevant attempts, timestamp; influences planning; gradings can be corrected. Filters by status, topic/error type, source, period and search text (0.14.3). |
 | KI-04 | P1 | ✅ | 14 role plays (Norway) + 8 speaking scenarios incl. free conversation and exam simulation; voice mode (microphone, read aloud) in the tutor; conversation review. |
@@ -124,16 +124,18 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 installation of the phone app on iPhone/Android, formal WCAG audit, native-speaker review of the content.
 
 History: 2026-12-01 sandbox 78 tests/14 E2E · 0.13.0 169/18 · 0.14.0 187/20 · 0.15.0 208/21 · 0.16.1 235/21.
-Details per version: `CHANGELOG.md`.
+0.31.0: 367 tests/38 E2E (2026-12-16). Details per version: `CHANGELOG.md`.
 
 ## Variants
 
 - **Server version** (`npm start` or `start.bat`): all functions, data in SQLite.
-- **HTML version** (`dist/norsk-sprakcoach.html`): no installation, same learning logic, data in IndexedDB with backup export/import, without AI.
+- **HTML version** (`dist/norsk-sprakcoach.html`): no installation, same learning logic, data in IndexedDB with backup export/import, AI tutor with an own key.
 - **Phone app** (`/app/`, installable web app): like the HTML version, offline after installation.
 
 ## Known limitations
 
+- Real push messages need a server and are not possible in the phone app; calendar and (Android) app notice instead (`docs/PUSH-NOTIFICATIONS.md`).
+- AI in the phone app: no AI-made exercises, no tutor inside the session, no specialist vocabulary (PC version only).
 - `node:sqlite` is experimental in Node 22 (works; the warning is suppressed).
 - Headless Chromium has no Norwegian voice → read-aloud is disabled there (correct behaviour).
 - If the phone cannot reach the PC although everything is correct on the PC: disconnect the PC from the Wi-Fi once and reconnect.

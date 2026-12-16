@@ -8,7 +8,8 @@ Machine-specific and personal notes are in `CLAUDE.local.md` (not committed).
 ## Working with the user
 
 - Requests of the owner, to be followed strictly:
-  - API keys must never be stored in the frontend or in publicly accessible source code.
+  - API keys must never be stored in the frontend or in publicly accessible source code. Exception requested by the owner
+    (2026-12-16): in the phone app/HTML version people may enter **their own** key in the settings; it stays on their device.
   - Do not book paid services and do not publish/deploy the application without the owner's consent.
   - Do not claim to have successfully tested a function if that did not actually happen.
   - Do not remove working features without a comprehensible reason.
@@ -64,7 +65,9 @@ Windows helper scripts (`scripts/*.ps1`, ASCII only + BOM, CRLF): `setup-ki.bat`
 8. **AI:** only via `AiService.structured()` (budget, rate limit, timeout, Zod validation, max. 1 repair attempt,
    usage log). The model gets no database access; AI content is marked, can be reported/disabled.
    Invalid AI content is stored but never published. Assemble context specifically (`learnerContext`).
-9. **Keys** only on the server (`.env`), never in the client, logs or Git. `scripts/lint.ts` checks this.
+9. **Keys** of the project only on the server (`.env`), never in the client, logs or Git. The person's own key in the phone app:
+   only via `client/local/ai-settings.ts`, only in a request header to the chosen provider, never in `LocalData`/backups.
+   `scripts/lint.ts` checks this (`KEY_FILES`).
 10. **Security:** no HTML interpretation of user/AI text (React escaping, `Paragraphs`), logs without user content.
 11. **Changing content:** edit `src/content/*`, increase `CONTENT_VERSION` → the seed updates via upsert;
     **only append new exercises** (IDs are sequential, `lesson.N`), only extend reading texts so that existing
@@ -92,7 +95,7 @@ Windows helper scripts (`scripts/*.ps1`, ASCII only + BOM, CRLF): `setup-ki.bat`
 Scandinavian minimalism (UX-01). Palette in `src/client/styles.css` (`@theme`): snow #F7F6F2, sage #DCE4DA,
 fjord #648675, forest #283B34, sand #C9A789 plus high-contrast variants (`fjord-strong`, `forest-soft`,
 `sand-strong`). Always use the high-contrast variants for text/buttons. Icons: Lucide via `react-icons/lu`.
-Keyboard operation, visible focus, `lang="nb"` for Norwegian text (`<No>`), audio never automatic.
+Accent `barn` („låverød“ #9B2D20) for „you are here“ and Christmas. Keyboard operation, visible focus, `lang="nb"` for Norwegian text (`<No>`), audio never automatic.
 Check new texts/colours in both modes for ≥ 4.5:1 (text) or ≥ 3:1 (borders). Tailwind arbitrary values with
 brackets are not recognised by the class scanner – use plain CSS classes instead (e.g. `safe-top`, `safe-bottom`).
 
@@ -150,7 +153,7 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   language-mix check `mixedLanguageQuote`.
 - 0.16.0: **phone app** = installable web app under `/app/` (`buildMobileApp` in `scripts/build-lib.ts`, entry `main-local.tsx`,
   manifest, versioned `sw.js`, icons from `public/app-icons/`). `<html data-app="mobile">` switches hash routes, service
-  worker and wording (`appWording`). `/api/me` → `phoneApp` (`phoneAppInfo`). Without AI: no AI tutor in the menu (`LOCAL_TABS`).
+  worker and wording (`appWording`). `/api/me` → `phoneApp` (`phoneAppInfo`). Without AI: „Hören“ instead of the tutor in the bottom bar.
 - 0.16.1: AI exercises as a session: `POST /api/sessions` with `aiGenerate` (+ `grammarTopicId` | `lessonId` | `aiTopic`) →
   `generateExercises` (10 exercises, main model) → `createSession` with `exerciseIds`. The tutor gets `lessonCatalog`, suggests
   `lesson_id`, `resolveSuggestion` sets `locked`/`startLesson`. Review `GET /api/sessions/:id/steps/:index` (≤ cursor),
@@ -262,6 +265,13 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   looks up the whole text first (`lookup`), then line by line. English explanations must not compare with German. German answer options
   must not be a Norwegian word („bar“, „Alle“), otherwise they stay untranslated. Word meanings that are
   also Norwegian („er“, „alt“) belong in `EN_MEANINGS` (only translated in meaning fields). CONTENT_VERSION 18.
+- 0.31.0: landscape `components/FjordScene.tsx`/`Hero.tsx`, time and season from `lib/scene.ts` (`<html data-season>` for styles: `christmas`,
+  `winter` …; `snowcap`, `knit-band`, `season-accent`). Learning animation `components/LearningTrail.tsx`, series `lib/combo.ts`.
+  Settings areas: `AREAS` in `pages/Settings.tsx` (`/einstellungen/<id>`), parts in `components/settings/`; `useSettings().change()` saves at
+  once. New settings belong into an area, not onto a new page. AI in the phone app: `local/ai.ts` (`LocalAi`, outside the data queue, saving via
+  `save`), `local/ai-provider.ts`, shared rules `server/ai/checks.ts`; `fullAi(me)` = functions only the PC has. New AI routes: server **and**
+  `LocalAi.handle` (or hide them with `fullAi`). New provider hosts: `AI_HOSTS` in `server/http.ts`. Claude API: no `temperature`, effort
+  instead. Reminders `lib/reminder.ts` + `remind()` in the service worker (`build-lib.ts`), findings `docs/PUSH-NOTIFICATIONS.md`.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

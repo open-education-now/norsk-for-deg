@@ -279,14 +279,13 @@ test('HTML version: navigation via hash routes incl. reload', async () => {
   await page.goto(`${url}#/grammatik/g-v2`);
   await page.reload();
   await page.getByText('Deutsch ↔ Norwegisch').waitFor();
-  // 0.16.0: without AI no „KI-Tutor“ in the menu – but the page still explains why
-  assert.equal(await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /^KI-Tutor/ }).count(), 0);
-  await page.goto(`${url}#/tutor`);
-  await page.getByText('KI nur in der Vollversion').waitFor();
+  // 0.31.0: without a key the tutor page leads to the set-up
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /^KI-Tutor/ }).click();
+  await page.getByRole('button', { name: 'KI-Tutor einrichten' }).waitFor();
 });
 
 test('HTML version: download backup, delete learning data, restore backup', async () => {
-  await page.goto(`${url}#/einstellungen`);
+  await page.goto(`${url}#/einstellungen/daten`);
   await page.getByText('Deine Daten liegen nur in diesem Browser').waitFor();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Backup herunterladen' }).click()]);
   const backupPath = path.join(shots, 'html-backup.json');
@@ -300,7 +299,7 @@ test('HTML version: download backup, delete learning data, restore backup', asyn
   await page.goto(`${url}#/`);
   await page.getByText('Heute lernen').waitFor();
   assert.equal(await page.getByRole('button', { name: 'Fortsetzen' }).count(), 0);
-  await page.goto(`${url}#/einstellungen`);
+  await page.goto(`${url}#/einstellungen/daten`);
   await page.locator('input[type=file]').setInputFiles(backupPath);
   await page.getByText('Backup wiederhergestellt.').waitFor();
   await page.goto(`${url}#/`);

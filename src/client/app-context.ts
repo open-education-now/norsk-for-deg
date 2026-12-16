@@ -46,3 +46,9 @@ export function useApp(): AppCtx {
   if (!ctx) throw new Error('AppContext fehlt');
   return ctx;
 }
+
+/**
+ * Everything the AI can do on the PC (0.31.0). The phone app with the person's own key has tutor, role plays, writing
+ * feedback and explanations – but no AI-made exercises, no tutor inside the session and no specialist vocabulary.
+ */
+export const fullAi = (me: Me): boolean => me.ai.configured && me.mode !== 'local';

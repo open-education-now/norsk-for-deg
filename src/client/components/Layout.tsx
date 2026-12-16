@@ -25,7 +25,6 @@ import { LuScrollText, LuGraduationCap,
   LuX,
 } from 'react-icons/lu';
 import { goBack, Link } from '../lib/router.tsx';
-import { isLocalMode } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
 import { useApp } from '../app-context.ts';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
@@ -100,8 +99,8 @@ export const NAV: NavItem[] = [...NAV_GROUPS.flatMap((g) => g.items), SETTINGS_I
 
 /** The four most common destinations for the bar at the bottom on phones. */
 const MOBILE_TABS: NavItem[] = [NAV[0]!, NAV[1]!, NAV_GROUPS[2]!.items[0]!, NAV_GROUPS[1]!.items[0]!];
-/** Without AI (HTML version, phone app): quick access to „Hören“ (listening) instead of „KI-Tutor“ (0.16.0) */
-const LOCAL_TABS: NavItem[] = [NAV[0]!, NAV[1]!, NAV.find((i) => i.to === '/hoeren') ?? NAV_GROUPS[1]!.items[0]!, NAV_GROUPS[1]!.items[0]!];
+/** Without AI: quick access to „Hören“ (listening) instead of „KI-Tutor“ (0.16.0) */
+const TABS_WITHOUT_AI: NavItem[] = [NAV[0]!, NAV[1]!, NAV.find((i) => i.to === '/hoeren') ?? NAV_GROUPS[1]!.items[0]!, NAV_GROUPS[1]!.items[0]!];
 
 type Counts = { dueCards: number; openErrors: number };
 
@@ -153,12 +152,12 @@ function NavList({ path, counts, large, onNavigate }: { path: string; counts: Co
       {NAV_GROUPS.map((g) => (
         <div key={g.label} data-tour={`group-${g.label}`}>
           {/* Group heading emphasised (0.14.2): bold, accent colour, divider; as a heading for screen readers */}
-          <h2 className="mb-1.5 flex items-center gap-2 px-3 text-[0.8rem] font-bold tracking-[0.12em] text-fjord-strong uppercase dark:text-sage">
+          <h2 className="season-accent mb-1.5 flex items-center gap-2 px-3 text-xs font-bold tracking-widest text-fjord-strong uppercase dark:text-sage">
             <span>{t(g.label)}</span>
             <span className="h-px flex-1 bg-line-strong/60 dark:bg-night-line-strong/70" aria-hidden />
           </h2>
           <ul className="space-y-0.5">
-            {g.items.filter((item) => !(item.to === '/tutor' && isLocalMode())).map((item) => (
+            {g.items.map((item) => (
               <li key={item.to}>
                 <NavLink item={item} path={path} counts={counts} large={large} onNavigate={onNavigate} />
               </li>
@@ -172,25 +171,29 @@ function NavList({ path, counts, large, onNavigate }: { path: string; counts: Co
 
 /** Bar at the bottom on phones: four main destinations and „Mehr“ (more, opens the whole menu). */
 function MobileTabBar({ path, counts, onMore }: { path: string; counts: Counts | null; onMore: () => void }) {
-  const tab = 'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[0.75rem] font-medium';
+  const { me } = useApp();
+  const tab = 'flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium';
   return (
     <nav aria-label={t('Schnellzugriff')} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-paper/95 safe-bottom backdrop-blur lg:hidden dark:border-night-line dark:bg-night-card/95">
-      {(isLocalMode() ? LOCAL_TABS : MOBILE_TABS).map((item) => {
+      {(me.ai.configured ? MOBILE_TABS : TABS_WITHOUT_AI).map((item) => {
         const active = isActive(item, path);
         const Icon = item.icon;
         const n = item.count && counts ? counts[item.count] : 0;
         return (
           <Link key={item.to} to={item.to} ariaCurrent={active} className={cx(tab, active ? 'text-fjord-strong dark:text-sage' : 'text-forest-soft dark:text-night-muted')}>
-            <span className="relative">
-              <Icon className="h-6 w-6" aria-hidden />
-              {n ? <span className="absolute -top-1 -right-2 h-2.5 w-2.5 rounded-full bg-sand-strong dark:bg-sand" aria-hidden /> : null}
+            {/* 0.31.0: the open page is marked with a pill, not only by colour */}
+            <span className={cx('relative rounded-full px-4 py-1 transition-colors', active && 'bg-sage dark:bg-fjord/40')}>
+              <Icon className="h-5 w-5" aria-hidden />
+              {n ? <span className="absolute top-0.5 right-2 h-2.5 w-2.5 rounded-full bg-sand-strong dark:bg-sand" aria-hidden /> : null}
             </span>
             {t(item.short ?? item.label)}
           </Link>
         );
       })}
       <button type="button" onClick={onMore} className={cx(tab, 'text-forest-soft dark:text-night-muted')} aria-label={t('Menü öffnen')}>
-        <LuMenu className="h-6 w-6" aria-hidden />
+        <span className="px-4 py-1">
+          <LuMenu className="h-5 w-5" aria-hidden />
+        </span>
         {t('Mehr')}
       </button>
     </nav>
@@ -204,6 +207,12 @@ function Brand() {
         <rect width="64" height="64" rx="14" fill="#283B34" />
         <path d="M12 46 L26 24 L34 36 L40 28 L52 46 Z" fill="#DCE4DA" />
         <circle cx="45" cy="18" r="5" fill="#C9A789" />
+        {/* Christmas season: nisse hat on the mountain top */}
+        <g className="brand-hat">
+          <path d="M17 27 Q21 8 35 12 Q40 14 41 20 Q35 18 36 26 Z" fill="#C0342B" />
+          <path d="M15 27 Q26 21 38 26" stroke="#FDFCFA" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <circle cx="41.5" cy="21.5" r="3.4" fill="#FDFCFA" />
+        </g>
       </svg>
       <span className="leading-tight">
         <span className="block font-display text-lg font-semibold whitespace-nowrap">{t("Norsk ")}<span className="font-normal text-forest-soft dark:text-night-muted">{t("for Deg")}</span>
@@ -248,7 +257,7 @@ function FocusLayout({ path, children }: { path: string; children: ReactNode }) 
 
 /** Parent page if there is no history within the app (e.g. link opened directly). */
 function parentOf(path: string): string {
-  const parents: [string, string][] = [['/lektion/', '/pfad'], ['/grammatik/', '/grammatik'], ['/hoeren/', '/hoeren'], ['/lesen/', '/lesen'], ['/tutor/', '/tutor'], ['/norwegen/', '/norwegen']];
+  const parents: [string, string][] = [['/einstellungen/', '/einstellungen'], ['/lektion/', '/pfad'], ['/grammatik/', '/grammatik'], ['/hoeren/', '/hoeren'], ['/lesen/', '/lesen'], ['/tutor/', '/tutor'], ['/norwegen/', '/norwegen']];
   for (const [prefix, parent] of parents) if (path.startsWith(prefix)) return parent;
   return '/';
 }
@@ -305,7 +314,7 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
       </p>
       {me.mode === 'local' ? (
         <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}
-          <Link to="/einstellungen" className="underline">{t("Backup")}</Link>
+          <Link to="/einstellungen/daten" className="underline">{t("Backup")}</Link>
         </p>
       ) : (
         <button type="button" onClick={() => void logout()} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-forest-soft hover:bg-sage-soft hover:text-forest dark:text-night-muted dark:hover:bg-night-line">
@@ -324,6 +333,7 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
           <NavList path={path} counts={counts} />
         </div>
         {footer()}
+        <div className="knit-band shrink-0 rounded-lg" aria-hidden />
       </aside>
       {/* Mobile header */}
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-snow/90 px-4 py-3 safe-top-bar backdrop-blur lg:hidden dark:border-night-line dark:bg-night/90">

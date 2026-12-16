@@ -169,7 +169,11 @@ export async function downloadFile(path: string, filename: string, mime: string)
     return;
   }
   const data = await localHandler('GET', path, undefined);
-  const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+  saveTextFile(typeof data === 'string' ? data : JSON.stringify(data, null, 2), filename, mime);
+}
+
+/** Offers a text as a file to save. */
+export function saveTextFile(text: string, filename: string, mime: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
   const a = document.createElement('a');
   a.href = url;

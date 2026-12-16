@@ -98,6 +98,16 @@ export function PrivacyPage({ mode, standalone = false }: { mode?: 'local' | 'se
           <Section title={t('KI-Tutor')}>
             <p>{t('Mit einem lokalen KI-Modell (Ollama) bleibt alles auf dem PC. Hat der Betreiber stattdessen einen KI-Dienst im Internet eingerichtet, gehen deine Tutor-Nachrichten und dafür nötige Angaben (zum Beispiel dein Niveau) an diesen Dienst.')}</p>
           </Section>
+        ) : (
+          <Section title={t('KI-Tutor')}>
+            <p>{t('Der KI-Tutor ist freiwillig. Er arbeitet erst, wenn du einen eigenen API-Schlüssel von Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google) oder Mistral einträgst. Dann schickt die App deine Nachrichten und Texte direkt an diesen Anbieter, dazu Anzeigename, Niveau, Ziel, Beruf, letzte Fehler und einige gelernte Wörter. Der Anbieter verarbeitet sie nach seinen eigenen Bedingungen, meist auch außerhalb der EU. Wir erhalten davon nichts.')}</p>
+            <p>{t('Den Schlüssel speichert die App nur auf diesem Gerät, unverschlüsselt im Speicher des Browsers. Er steht nicht in Backups. Entfernen kannst du ihn unter Einstellungen → KI-Tutor.')}</p>
+          </Section>
+        )}
+        {v === 'phone' ? (
+          <Section title={t('Erinnerungen')}>
+            <p>{t('Die Erinnerung im Kalender ist eine Datei, die du selbst in deinen Kalender einträgst. Schaltest du die Benachrichtigung der App ein, prüft dein Gerät selbst, ob du heute geübt hast. In beiden Fällen gehen keine Daten an uns oder einen anderen Server.')}</p>
+          </Section>
         ) : null}
         <Section title={t('Deine Rechte')}>
           <p>

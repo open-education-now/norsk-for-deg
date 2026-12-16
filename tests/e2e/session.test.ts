@@ -252,10 +252,9 @@ test('AC-08: mobile view without horizontal overflow, navigation collapsible', a
 
 test('Dark mode and keyboard focus visible (UX-04, UX-05)', async () => {
   await page.setViewportSize({ width: 1360, height: 900 });
-  await page.goto(app.base + '/einstellungen');
-  await page.getByLabel('Farbschema').selectOption('dark');
-  await page.getByRole('button', { name: 'Einstellungen speichern' }).click();
-  await page.getByText('Einstellungen gespeichert.').waitFor();
+  await page.goto(app.base + '/einstellungen/aussehen');
+  await page.getByRole('radio', { name: 'Dunkel' }).click();
+  await page.getByTestId('settings-saved').waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), true);
   await page.goto(app.base + '/');
   await page.locator('main h1').first().waitFor();

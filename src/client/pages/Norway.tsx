@@ -56,7 +56,7 @@ export function NorwayPage() {
   if (!data) return null;
   const world = data.worlds.find((w) => w.id === active) ?? data.worlds[0];
   if (!world) return null;
-  const aiReady = me.ai.configured && me.mode !== 'local';
+  const aiReady = me.ai.configured;
 
   // Role plays: the tutor opens the conversation itself (the scenario is in the system prompt on the server).
   // Specialist vocabulary: normal tutor request, prepared in the input field.
@@ -183,7 +183,7 @@ export function NorwayPage() {
             <h3 className="mb-1 font-semibold">{t("Rollenspiele mit dem KI-Tutor")}</h3>
             <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p>
             {!aiReady ? (
-              <Alert tone="info">{me.mode === 'local' ? t("In der HTML-Version gibt es keine KI. Nutze für Rollenspiele die Vollversion (start.bat).") : t("Für Rollenspiele wird die KI benötigt. Richte in .env ein lokales Sprachmodell (AI_PROVIDER=ollama) ein.")}</Alert>
+              <Alert tone="info">{me.mode === 'local' ? t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.") : t("Für Rollenspiele wird die KI benötigt. Richte in .env ein lokales Sprachmodell (AI_PROVIDER=ollama) ein.")}</Alert>
             ) : null}
             <ul className="space-y-2">
               {world.roleplays.map((r) => (

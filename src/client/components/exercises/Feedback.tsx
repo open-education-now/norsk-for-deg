@@ -6,6 +6,8 @@ import { errorMessage, post } from '../../lib/api.ts';
 import { cx } from '../../lib/format.ts';
 import { Alert, Badge, Button, No, SpeakButton } from '../ui.tsx';
 import { ClickableText } from '../ClickableText.tsx';
+import { Sparks } from '../LearningTrail.tsx';
+import { praise } from '../../lib/combo.ts';
 import { t, tText } from '../../i18n/index.ts';
 
 export interface Attempt {
@@ -62,7 +64,7 @@ function SolutionSentence({ solution }: { solution: { no: string; de: string | n
   );
 }
 
-export function Feedback({ attempt, exerciseType, aiConfigured, onChanged }: { attempt: Attempt; exerciseType: string; aiConfigured: boolean; onChanged: () => void }) {
+export function Feedback({ attempt, combo = 0, exerciseType, aiConfigured, onChanged }: { attempt: Attempt; /** correct answers in a row (0.31.0) */ combo?: number; exerciseType: string; aiConfigured: boolean; onChanged: () => void }) {
   const [busy, setBusy] = useState<'' | 'override' | 'ai'>('');
   const [error, setError] = useState('');
   const fb = attempt.feedback;
@@ -98,12 +100,24 @@ export function Feedback({ attempt, exerciseType, aiConfigured, onChanged }: { a
   return (
     <div className={cx('space-y-4 rounded-2xl border p-5 animate-fade-in', tone)} role="status" aria-live="polite">
       <div className="flex items-center gap-3">
-        <span className={cx('grid h-9 w-9 place-items-center rounded-full', good ? 'bg-success text-white' : revealed ? 'bg-forest-soft text-white' : 'bg-danger text-white')}>
-          {good ? <LuCheck className="h-5 w-5" aria-hidden /> : <LuX className="h-5 w-5" aria-hidden />}
-        </span>
+        {good ? (
+          <span className="check-pop">
+            <LuCheck className="h-5 w-5" aria-hidden />
+            <Sparks />
+          </span>
+        ) : (
+          <span className={cx('grid h-9 w-9 place-items-center rounded-full text-white', revealed ? 'bg-forest-soft' : 'bg-danger')}>
+            <LuX className="h-5 w-5" aria-hidden />
+          </span>
+        )}
         <div>
           <p className="font-semibold">{good ? (attempt.result === 'correct_with_typo' ? t("Richtig – kleiner Tippfehler") : t('Richtig')) : revealed ? t("Lösung aufgedeckt") : attempt.result === 'almost' ? t("Fast richtig") : t("Noch nicht richtig")}</p>
           <div className="flex flex-wrap gap-1.5">
+            {good && praise(combo) ? (
+              <Badge tone="sand">
+                <No className="font-semibold">{praise(combo)}</No> {t('{0} richtig in Folge', { 0: combo })}
+              </Badge>
+            ) : null}
             {attempt.gradedBy === 'ai' ? <Badge tone="sand">{t("KI-Bewertung")}</Badge> : null}
             {attempt.gradedBy === 'user' ? <Badge tone="outline">{t("von dir korrigiert")}</Badge> : null}
           </div>

@@ -67,7 +67,10 @@ export function sendJson(res: ServerResponse, status: number, data: unknown): vo
   res.end(body);
 }
 
-export function securityHeaders(res: ServerResponse): void {
+/** AI providers the phone app may talk to directly with the person's own key (0.31.0, client/local/ai-settings.ts). */
+const AI_HOSTS = ['api.anthropic.com', 'api.openai.com', 'generativelanguage.googleapis.com', 'api.mistral.ai'];
+
+export function securityHeaders(res: ServerResponse, phoneApp = false): void {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -75,7 +78,7 @@ export function securityHeaders(res: ServerResponse): void {
   res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
   res.setHeader(
     'Content-Security-Policy',
-    `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' https://${RADIO_HOST}; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
+    `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'${phoneApp ? AI_HOSTS.map((h) => ` https://${h}`).join('') : ''}; media-src 'self' https://${RADIO_HOST}; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
   );
 }
 

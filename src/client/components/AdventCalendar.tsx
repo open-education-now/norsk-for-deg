@@ -89,7 +89,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
     );
   }
   return (
-    <Card data-testid="advent-calendar">
+    <Card data-testid="advent-calendar" className="snowcap">
       <div className="mb-1 flex items-center gap-2">
         <LuGift className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
         <h2 className="flex-1 font-semibold">
@@ -123,7 +123,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
                   'flex aspect-square w-full flex-col items-center justify-center rounded-lg border text-sm font-semibold transition-colors focus-visible:outline-3',
                   locked && 'cursor-not-allowed border-line text-forest-soft/60 dark:border-night-line dark:text-night-muted/60',
                   !locked && isOpen && 'border-sage bg-sage-soft text-forest dark:border-night-line-strong dark:bg-night-line dark:text-night-text',
-                  !locked && !isOpen && 'border-sand-strong bg-sand-soft text-sand-strong hover:bg-sand/30 dark:border-sand dark:bg-sand/15 dark:text-sand',
+                  !locked && !isOpen && 'door-new border-sand-strong bg-sand-soft text-sand-strong hover:bg-sand/30 dark:border-sand dark:bg-sand/15 dark:text-sand',
                   today && 'ring-2 ring-fjord-strong ring-offset-1 dark:ring-sage dark:ring-offset-night-card',
                   selected === d.day && 'ring-2 ring-forest dark:ring-night-text',
                 )}

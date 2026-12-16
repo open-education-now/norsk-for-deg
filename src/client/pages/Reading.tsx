@@ -184,7 +184,7 @@ export function OwnTextPage({ id }: { id: string }) {
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
-  const aiReady = me.ai.configured && me.mode !== 'local';
+  const aiReady = me.ai.configured;
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBlock error={error} onRetry={reload} />;
   if (!data) return null;
@@ -225,11 +225,11 @@ export function OwnTextPage({ id }: { id: string }) {
         <div className="space-y-4">
           <Card>
             <h2 className="mb-2 font-semibold">{tr("KI-Hilfe")}</h2>
-            {!aiReady ? <Alert tone="info">{me.mode === 'local' ? tr("In der HTML-Version gibt es keine KI.") : tr("Für Übersetzung und Fragen wird die KI benötigt.")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
+            {!aiReady ? <Alert tone="info">{me.mode === 'local' ? tr("Dafür brauchst du den KI-Tutor (Einstellungen → KI-Tutor).") : tr("Für Übersetzung und Fragen wird die KI benötigt.")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
             {aiReady && !a ? (
               <Button icon={LuSparkles} loading={busy === 'analyze'} onClick={() => void analyze()}>{tr("Übersetzen & Fragen erstellen")}</Button>
             ) : null}
-            {busy === 'analyze' ? <p className="mt-2 text-xs text-forest-soft">{tr("Das lokale Modell braucht für längere Texte etwas Zeit …")}</p> : null}
+            {busy === 'analyze' ? <p className="mt-2 text-xs text-forest-soft">{tr("Bei längeren Texten dauert das etwas …")}</p> : null}
             {a ? (
               <div className="space-y-2 text-sm">
                 <p>

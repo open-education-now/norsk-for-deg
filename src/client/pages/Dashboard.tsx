@@ -2,14 +2,15 @@
  * Overview (UX-03): next lesson, due reviews, time choice, recommendation, real progress.
  * 0.20.0: the cards can be arranged and hidden („Übersicht anpassen“, lib/dashboard-layout.ts, per device).
  */
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
-import { useApi, useDocumentTitle } from '../lib/hooks.ts';
+import { useApi, useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { Link, navigate } from '../lib/router.tsx';
 import { AREA_LABELS, pct } from '../lib/format.ts';
-import { Alert, Badge, Button, Card, ErrorBlock, PageHeader, ProgressBar, Spinner, Stat } from '../components/ui.tsx';
+import { Alert, Badge, Button, Card, ErrorBlock, ProgressBar, Spinner, Stat } from '../components/ui.tsx';
+import { Hero } from '../components/Hero.tsx';
 import { StartSession, useStarter } from '../components/StartSession.tsx';
 import { DailyGoalCard, type DailyProgress } from '../components/DailyGoal.tsx';
 import { RadioCard } from '../components/RadioCard.tsx';
@@ -83,21 +84,8 @@ function PlanExplainer({ data }: { data: Dashboard }) {
         <li>{t("Anwendung (ca. {0} %): Aufgaben aus abgeschlossenen Lektionen, die länger her sind oder schiefgingen.", { 0: pctOf(BLOCK_RATIOS.application) })}</li>
       </ol>
       <p className="mt-2 pb-1 text-xs text-forest-soft dark:text-night-muted">{t("Was in einem Bereich nicht gebraucht wird, bekommt der nächste. Bei vielen fälligen Karten steigt der Anteil der Wiederholungen auf bis zu 40 %. Drei Tage nach einer Lektion kommt ein kurzer Kompetenz-Check dazu.")}</p>
+      <p className="pb-1 text-xs text-forest-soft dark:text-night-muted">{t("Zeiten sind Schätzungen. Pausen sind jederzeit möglich – ohne Nachteile.")}</p>
     </details>
-  );
-}
-
-/** Wide screen (Tailwind „lg“): two columns, otherwise one column – the DOM order always matches what is seen. */
-const WIDE = '(min-width: 1024px)';
-function useWideScreen(): boolean {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(WIDE);
-      m.addEventListener('change', cb);
-      return () => m.removeEventListener('change', cb);
-    },
-    () => window.matchMedia(WIDE).matches,
-    () => true,
   );
 }
 
@@ -276,9 +264,9 @@ export function DashboardPage() {
 
   const cards: Record<DashboardCardId, () => ReactNode> = {
     today: () => (
-      <Card className="p-6" data-tour="today">
+      <Card className="snowcap p-6" data-tour="today">
         <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
-        <p className="mb-5 text-sm text-forest-soft dark:text-night-muted">{beginner && data.nextLesson ? t('Deine erste Lektion: „{0}“ – {1}.', { 0: data.nextLesson.title, 1: t(data.nextLesson.subtitle) }) : t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
+        <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{data.nextLesson ? t(beginner ? 'Deine erste Lektion: „{0}“ – {1}.' : 'Als Nächstes: „{0}“ – {1}.', { 0: data.nextLesson.title, 1: t(data.nextLesson.subtitle) }) : t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
         <StartSession defaultMinutes={data.defaultMinutes} />
         {beginner ? null : <PlanExplainer data={data} />}
       </Card>
@@ -415,17 +403,10 @@ export function DashboardPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow={new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
+      <Hero
+        date={new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}
         title={name === 'Du' ? `${season.greeting ?? greeting()}!` : `${season.greeting ?? greeting()}, ${name}`}
-        subtitle={motivation(data)}
-        actions={
-          arranging || waiting ? null : (
-            <Button variant="ghost" size="sm" icon={LuSlidersHorizontal} onClick={() => setArranging(true)} data-testid="arrange-open">
-              {t('Übersicht anpassen')}
-            </Button>
-          )
-        }
+        note={motivation(data)}
       />
 
       {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
@@ -491,13 +472,14 @@ export function DashboardPage() {
           </button>
         </p>
       ) : null}
-      {hiddenCount > 0 && !arranging && !waiting ? (
-        <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted">
-          {hiddenCount === 1 ? t('1 Bereich ist ausgeblendet.') : t('{0} Bereiche sind ausgeblendet.', { 0: hiddenCount })}{' '}
-          <button type="button" className="font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" onClick={() => setArranging(true)}>
+      {/* 0.31.0: at the bottom instead of next to the greeting – seldom needed, the top belongs to learning */}
+      {!arranging && !waiting ? (
+        <div className="mt-6 flex flex-col items-center gap-1 text-center text-sm text-forest-soft dark:text-night-muted">
+          <Button variant="ghost" size="sm" icon={LuSlidersHorizontal} onClick={() => setArranging(true)} data-testid="arrange-open">
             {t('Übersicht anpassen')}
-          </button>
-        </p>
+          </Button>
+          {hiddenCount > 0 ? <span>{hiddenCount === 1 ? t('1 Bereich ist ausgeblendet.') : t('{0} Bereiche sind ausgeblendet.', { 0: hiddenCount })}</span> : null}
+        </div>
       ) : null}
     </>
   );

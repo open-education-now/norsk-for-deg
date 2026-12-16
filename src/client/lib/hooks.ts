@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiError, get } from './api.ts';
 import { getLang, t } from '../i18n/index.ts';
 
@@ -44,6 +44,20 @@ export function useStepTimer(key: string | number): () => number {
     start.current = Date.now();
   }, [key]);
   return () => Date.now() - start.current;
+}
+
+/** Wide screen (Tailwind „lg“). */
+const WIDE = '(min-width: 1024px)';
+export function useWideScreen(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(WIDE);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
 }
 
 export function useDocumentTitle(title: string): void {

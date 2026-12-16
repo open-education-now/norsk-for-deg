@@ -64,7 +64,7 @@ export function createApp(opts: AppOptions) {
 }
 
 function serveStatic(dir: string, req: http.IncomingMessage, res: http.ServerResponse): void {
-  securityHeaders(res);
+  securityHeaders(res, (req.url ?? '').startsWith('/app/'));
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405).end();
     return;

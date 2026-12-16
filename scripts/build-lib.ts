@@ -253,6 +253,39 @@ async function audio(req, url) {
   }
   return ranged(req, hit);
 }
+// 0.31.0: reminder of the installed app (Chrome/Edge): the browser wakes the app about once a day. Notice only if it is
+// switched on, nothing was practised today, it is daytime and there was no notice today yet.
+function idb(mode, job) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('norsk-sprakcoach', 1);
+    // no data yet: create nothing here (the app sets up the store itself)
+    open.onupgradeneeded = () => open.transaction.abort();
+    open.onerror = () => resolve(undefined);
+    open.onsuccess = () => {
+      const req = job(open.result.transaction('state', mode).objectStore('state'));
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    };
+  });
+}
+async function remind(now = new Date()) {
+  const r = await idb('readonly', (s) => s.get('reminder'));
+  if (!r || !r.on) return;
+  const day = (d) => new Date(d).toDateString();
+  if (now.getHours() < 8 || now.getHours() >= 22 || r.last === day(now)) return;
+  const data = await idb('readonly', (s) => s.get('data'));
+  const last = [...(data?.attempts ?? []).slice(-1).map((a) => a.createdAt), ...(data?.reviews ?? []).slice(-1).map((x) => x.reviewedAt)];
+  if (last.some((d) => day(d) === day(now))) return;
+  await self.registration.showNotification(r.title, { body: r.body, tag: 'norsk-erinnerung', icon: './icon-192.png', lang: 'de' });
+  await idb('readwrite', (s) => s.put({ ...r, last: day(now) }, 'reminder'));
+}
+self.addEventListener('periodicsync', (e) => {
+  if (e.tag === 'norsk-erinnerung') e.waitUntil(remind());
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((list) => (list[0] ? list[0].focus() : self.clients.openWindow('./'))));
+});
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);

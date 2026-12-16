@@ -21,6 +21,7 @@ import { LessonPage } from './pages/Lesson.tsx';
 import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
+import { useScene } from './lib/scene.ts';
 
 function applySettings(me: Me | null): void {
   const s = me?.settings;
@@ -112,12 +113,18 @@ const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/fortschritt', () => <ProgressPage tab="stats" />],
   ['/fehlerjournal', () => <ProgressPage tab="errors" />],
   ['/einstellungen', () => <SettingsPage />],
+  ['/einstellungen/:bereich', (p) => <SettingsPage section={p.bereich as string} />],
   ['/willkommen', () => <OnboardingPage />],
   ['/einstufung', () => <PlacementPage />],
 ];
 
 export function App() {
   const path = usePath();
+  // 0.31.0: season for the styles (Christmas, winter …)
+  const { season } = useScene();
+  useEffect(() => {
+    document.documentElement.dataset.season = season;
+  }, [season]);
   const [me, setMe] = useState<Me | null>(null);
   const [state, setState] = useState<'loading' | 'anon' | 'ready' | 'error'>('loading');
   const [error, setError] = useState<ApiError | null>(null);

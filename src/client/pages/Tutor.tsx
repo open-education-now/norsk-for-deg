@@ -7,10 +7,10 @@ import { plainText } from '../../domain/rich-text.ts';
 import { del, errorMessage, post, postStream, put } from '../lib/api.ts';
 import { clearHandoff, peekHandoff } from '../lib/handoff.ts';
 import { dictationDevice, micLanguage, type MicLanguage, recognize, setMicLanguage, sttAvailability, sttConsent } from '../lib/stt.ts';
-import { getRate, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
+import { getRate, isPhoneApp, releaseAudio, speak, stopSpeaking } from '../lib/tts.ts';
 import { setVoiceMode, voiceMode } from '../lib/voice-mode.ts';
 import { DictationHint, SttConsent, SttUnavailable, useDictation, useVoice } from '../components/Speech.tsx';
-import { useApi, useDocumentTitle } from '../lib/hooks.ts';
+import { useApi, useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { Link, navigate } from '../lib/router.tsx';
 import { cx, ERROR_LABELS } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, EmptyState, ErrorBlock, insertAtCursor, No, PageHeader, Paragraphs, SpecialChars, Spinner, Textarea } from '../components/ui.tsx';
@@ -249,7 +249,8 @@ function Conversation({ id }: { id: string }) {
   const [busy, setBusy] = useState<'' | 'send' | 'review' | 'start'>('');
   const [err, setErr] = useState('');
   const [voiceOn, setVoiceOn] = useState(voiceMode);
-  const hasVoice = useVoice();
+  // the phone app reads aloud with recordings only – there are none for AI answers
+  const hasVoice = useVoice() && !isPhoneApp();
   const ref = useRef<HTMLTextAreaElement | null>(null);
   useEffect(() => {
     return () => stopSpeaking();
@@ -395,56 +396,64 @@ function Conversation({ id }: { id: string }) {
           <Spinner label={tr("Der Tutor denkt nach …")} />
         ) : null}
         {starter.conflictUi}
+        {data.messages.some((m) => m.role === 'user') && !busy ? (
+          <div className="flex justify-center">
+            <Button variant="ghost" size="sm" icon={LuClipboardCheck} onClick={() => void review()}>{tr("Gespräch auswerten")}</Button>
+          </div>
+        ) : busy === 'review' ? (
+          <Spinner label={tr("Der Tutor wertet das Gespräch aus …")} />
+        ) : null}
         <div ref={endRef} />
       </div>
-      <form className="sticky bottom-0 mt-6 space-y-2 bg-snow/95 pt-3 pb-2 backdrop-blur dark:bg-night/95" onSubmit={(e: FormEvent<HTMLFormElement>) => void send(e)}>
+      {/* 0.31.0: stands above the bar at the bottom on phones; text field and „Senden“ in one row */}
+      <form className="chat-form" onSubmit={(e: FormEvent<HTMLFormElement>) => void send(e)}>
         {err ? <Alert tone="danger">{err}</Alert> : null}
         <label htmlFor="tutor-input" className="sr-only">{tr("Nachricht an den Tutor")}</label>
-        <Textarea
-          id="tutor-input"
-          ref={ref}
-          value={text}
-          onChange={(e: { target: { value: string } }) => setText(e.target.value)}
-          onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              void send();
-            }
-          }}
-          placeholder={scenario ? tr("Antworte auf Norwegisch – bei Fragen gern auf Deutsch … (Enter senden)") : tr("Schreib auf Deutsch oder Norwegisch … (Enter senden, Umschalt+Enter neue Zeile)")}
-          className="min-h-20"
-          maxLength={2000}
-        />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
-            <TutorMic
-              exercise={!!scenario}
-              focusInput={() => ref.current?.focus()}
-              disabled={busy === 'send' || busy === 'start'}
-              onText={(t) => {
-                // In voice mode send directly, otherwise insert for editing
-                if (voiceOn) void send(undefined, t);
-                else setText((prev) => (prev.trim() ? `${prev.trim()} ${t}` : t));
-              }}
-            />
-            {hasVoice ? (
-              <label className="flex items-center gap-1.5 text-sm">
-                <input
-                  type="checkbox"
-                  checked={voiceOn}
-                  onChange={(e: { target: { checked: boolean } }) => {
-                    setVoiceOn(e.target.checked);
-                    setVoiceMode(e.target.checked);
-                    if (!e.target.checked) stopSpeaking();
-                  }}
-                />{tr("Sprachmodus (Antworten vorlesen, Gesprochenes direkt senden)")}</label>
-            ) : null}
-          </div>
-          <div className="flex gap-2">
-            <Button variant="secondary" size="sm" icon={LuClipboardCheck} loading={busy === 'review'} onClick={() => void review()} disabled={!data.messages.some((m) => m.role === 'user')}>{tr("Gespräch auswerten")}</Button>
-            <Button type="submit" icon={LuSend} loading={busy === 'send'} disabled={!text.trim() || busy === 'start'}>{tr("Senden")}</Button>
-          </div>
+        <div className="flex items-end gap-2">
+          <Textarea
+            id="tutor-input"
+            ref={ref}
+            value={text}
+            onChange={(e: { target: { value: string } }) => setText(e.target.value)}
+            onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                void send();
+              }
+            }}
+            placeholder={scenario ? tr("Antworte auf Norwegisch …") : tr("Schreib auf Deutsch oder Norwegisch …")}
+            className="chat-input"
+            rows={2}
+            maxLength={2000}
+          />
+          <Button type="submit" icon={LuSend} loading={busy === 'send'} disabled={!text.trim() || busy === 'start'} className="min-h-12 shrink-0" aria-label={tr("Senden")}>
+            <span className="hidden sm:inline">{tr("Senden")}</span>
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
+          <TutorMic
+            exercise={!!scenario}
+            focusInput={() => ref.current?.focus()}
+            disabled={busy === 'send' || busy === 'start'}
+            onText={(t) => {
+              // In voice mode send directly, otherwise insert for editing
+              if (voiceOn) void send(undefined, t);
+              else setText((prev) => (prev.trim() ? `${prev.trim()} ${t}` : t));
+            }}
+          />
+          {hasVoice ? (
+            <label className="flex items-center gap-1.5 text-sm">
+              <input
+                type="checkbox"
+                checked={voiceOn}
+                onChange={(e: { target: { checked: boolean } }) => {
+                  setVoiceOn(e.target.checked);
+                  setVoiceMode(e.target.checked);
+                  if (!e.target.checked) stopSpeaking();
+                }}
+              />{tr("Sprachmodus (Antworten vorlesen, Gesprochenes direkt senden)")}</label>
+          ) : null}
         </div>
       </form>
     </div>
@@ -544,6 +553,7 @@ function SuggestionBox({ sug, starter }: { sug: NonNullable<Structured['exercise
 export function TutorPage({ conversationId }: { conversationId?: string }) {
   useDocumentTitle('KI-Tutor');
   const { me } = useApp();
+  const wide = useWideScreen();
   const list = useApi<{ id: string; title: string; updated_at: string }[]>(me.ai.configured ? '/api/tutor/conversations' : null);
   const [err, setErr] = useState('');
   const create = async (): Promise<void> => {
@@ -559,9 +569,13 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
     return (
       <>
         <PageHeader eyebrow={tr("KI")} title={tr("KI-Tutor")} subtitle={tr("Dein persönlicher Norwegischlehrer – erklärt, korrigiert und übt mit dir.")} />
-        <EmptyState icon={LuSparkles} title={me.mode === 'local' ? tr("KI nur in der Vollversion") : tr("KI ist noch nicht eingerichtet")}>
+        <EmptyState
+          icon={LuSparkles}
+          title={tr("KI ist noch nicht eingerichtet")}
+          action={me.mode === 'local' ? <Button icon={LuSparkles} onClick={() => navigate('/einstellungen/ki')}>{tr("KI-Tutor einrichten")}</Button> : undefined}
+        >
           {me.mode === 'local' ? (
-            <p>{tr("Die HTML-Version läuft nur in deinem Browser und hat deshalb keine KI – ein API-Schlüssel wäre dort nicht geschützt. Für den KI-Tutor nutze die Vollversion (start.bat). Lektionen, Wiederholungen und der Lernplan funktionieren hier vollständig.")}</p>
+            <p>{tr("Du brauchst dafür einen eigenen API-Schlüssel von Claude, ChatGPT, Gemini oder Mistral. Die Einrichtung dauert ein paar Minuten. Alles andere in der App funktioniert auch ohne KI.")}</p>
           ) : (
             <p>{tr("Richte ein kostenloses lokales Sprachmodell ein (")}<code>AI_PROVIDER=ollama</code>{tr(" in ")}<code>.env</code>{tr(", siehe README) oder hinterlege einen Claude-Schlüssel und starte die App neu. Lektionen, Wiederholungen und der regelbasierte Lernplan funktionieren auch ohne KI.")}</p>
           )}
@@ -569,42 +583,61 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
       </>
     );
   }
+  const conversations = (
+    <aside aria-label={tr("Gespräche")} className="space-y-1">
+      {list.data && list.data.length === 0 ? <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Noch keine Gespräche.")}</p> : null}
+      {list.data?.map((c) => (
+        <div key={c.id} className="group flex items-center gap-1">
+          <Link to={`/tutor/${c.id}`} ariaCurrent={c.id === conversationId} className={cx('flex-1 truncate rounded-xl px-3 py-2 text-sm', c.id === conversationId ? 'bg-sage font-medium dark:bg-fjord/30' : 'hover:bg-sage-soft dark:hover:bg-night-line')}>
+            {tr(c.title)}
+          </Link>
+          <button
+            type="button"
+            className="rounded-lg p-2.5 text-forest-soft hover:bg-danger-soft hover:text-danger lg:p-1.5 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100"
+            aria-label={tr(`Gespräch „${c.title}“ löschen`)}
+            onClick={async () => {
+              await del(`/api/tutor/conversations/${c.id}`);
+              if (c.id === conversationId) navigate('/tutor');
+              list.reload();
+            }}
+          >
+            <LuTrash2 className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+      ))}
+    </aside>
+  );
+  const newChat = (
+    <Button icon={LuMessageSquarePlus} onClick={() => void create()}>{tr("Neues Gespräch")}</Button>
+  );
+  // 0.31.0: phone with an open conversation – the conversation gets the room, everything else is folded
+  if (!wide && conversationId) {
+    return (
+      <>
+        <div className="mb-4 flex items-start gap-2">
+          <details className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-4 dark:border-night-line dark:bg-night-card">
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">{tr("Gespräche und Sprache")}</summary>
+            <div className="space-y-4 pb-4">
+              {conversations}
+              {me.settings ? <LanguageSwitch /> : null}
+            </div>
+          </details>
+          <Button variant="secondary" icon={LuMessageSquarePlus} onClick={() => void create()} className="min-h-11" aria-label={tr("Neues Gespräch")} title={tr("Neues Gespräch")} />
+        </div>
+        <h1 className="sr-only">{tr("KI-Tutor")}</h1>
+        {err ? <Alert tone="danger" className="mb-4">{err}</Alert> : null}
+        <Conversation key={conversationId} id={conversationId} />
+      </>
+    );
+  }
   return (
     <>
-      <PageHeader
-        eyebrow={tr("KI")}
-        title={tr("KI-Tutor")}
-        subtitle={tr("Erklärungen auf Deutsch, Korrekturen mit Begründung, Hinweise vor Lösungen. Fehler landen im Fehlerjournal.")}
-        actions={
-          <Button icon={LuMessageSquarePlus} onClick={() => void create()}>{tr("Neues Gespräch")}</Button>
-        }
-      />
+      <PageHeader title={tr("KI-Tutor")} subtitle={tr("Erklärungen auf Deutsch, Korrekturen mit Begründung, Hinweise vor Lösungen. Fehler landen im Fehlerjournal.")} actions={newChat} />
       {err ? <Alert tone="danger" className="mb-4">{err}</Alert> : null}
       {me.settings ? <LanguageSwitch /> : null}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr]">
-        <aside aria-label={tr("Gespräche")} className="space-y-1">
-          {list.data && list.data.length === 0 ? <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Noch keine Gespräche.")}</p> : null}
-          {list.data?.map((c) => (
-            <div key={c.id} className="group flex items-center gap-1">
-              <Link to={`/tutor/${c.id}`} ariaCurrent={c.id === conversationId} className={cx('flex-1 truncate rounded-xl px-3 py-2 text-sm', c.id === conversationId ? 'bg-sage font-medium dark:bg-fjord/30' : 'hover:bg-sage-soft dark:hover:bg-night-line')}>
-                {tr(c.title)}
-              </Link>
-              <button
-                type="button"
-                className="rounded-lg p-1.5 text-forest-soft opacity-0 group-hover:opacity-100 hover:bg-danger-soft hover:text-danger focus:opacity-100"
-                aria-label={tr(`Gespräch „${c.title}“ löschen`)}
-                onClick={async () => {
-                  await del(`/api/tutor/conversations/${c.id}`);
-                  if (c.id === conversationId) navigate('/tutor');
-                  list.reload();
-                }}
-              >
-                <LuTrash2 className="h-4 w-4" aria-hidden />
-              </button>
-            </div>
-          ))}
-        </aside>
-        <div>{conversationId ? <Conversation key={conversationId} id={conversationId} /> : <EmptyState icon={LuSparkles} title={tr("Starte ein Gespräch")} action={<Button icon={LuMessageSquarePlus} onClick={() => void create()}>{tr("Neues Gespräch")}</Button>}>{tr("Wähle links ein Gespräch oder beginne ein neues.")}</EmptyState>}</div>
+        {conversations}
+        <div>{conversationId ? <Conversation key={conversationId} id={conversationId} /> : wide || !list.data?.length ? <EmptyState icon={LuSparkles} title={tr("Starte ein Gespräch")} action={newChat}>{tr("Frag etwas, lass dir einen Satz korrigieren oder übe ein Gespräch.")}</EmptyState> : null}</div>
       </div>
     </>
   );

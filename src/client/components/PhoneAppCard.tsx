@@ -1,6 +1,6 @@
 /**
  * Settings → „Als App aufs Handy“ (as an app on your phone, 0.16.0): explains how to install the phone app (web app under /app/).
- * After installation the app runs without PC and internet, without AI, with its own learning progress on the phone.
+ * After installation the app runs without PC and internet (AI tutor with an own key), with its own learning progress on the phone.
  */
 import { LuExternalLink, LuSmartphone } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -20,7 +20,7 @@ export function PhoneAppCard({ id }: { id?: string }) {
         {t('Als App aufs Handy')}
       </h2>
       <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">
-        {t('Die Handy-App läuft nach der Installation ohne PC und ohne Internet: Lektionen, Übungen, Karteikarten, Hören, Lesen und Grammatik. Ohne KI-Tutor; vorgelesen wird mit den Stimmen des Handys. Der Lernstand der App bleibt auf dem Handy und ist nicht mit diesem Konto verbunden (Sicherung über Einstellungen → Daten).')}
+        {t('Die Handy-App läuft nach der Installation ohne PC und ohne Internet: Lektionen, Übungen, Karteikarten, Hören, Lesen und Grammatik. Den KI-Tutor kannst du dort mit einem eigenen API-Schlüssel einrichten. Der Lernstand der App bleibt auf dem Handy und ist nicht mit diesem Konto verbunden (Sicherung über Einstellungen → Daten & Sicherung).')}
       </p>
       <ol className="mb-3 list-decimal space-y-1.5 pl-5 text-sm">
         <li>{t('Am PC „netzwerk.bat“ starten (Handy und PC im selben WLAN). Am iPhone einmalig das Zertifikat installieren – wie beim Mikrofon.')}</li>

@@ -7,12 +7,14 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type R
 import { LuArrowLeft, LuArrowRight, LuClock, LuEllipsis, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
 import { SessionTutor } from '../components/SessionTutor.tsx';
 import { useStarter } from '../components/StartSession.tsx';
-import { useApp } from '../app-context.ts';
+import { fullAi, useApp } from '../app-context.ts';
+import { Arrival, LearningTrail } from '../components/LearningTrail.tsx';
+import { countCombo } from '../lib/combo.ts';
 import { ApiError, errorMessage, get, post, requestId } from '../lib/api.ts';
 import { useDocumentTitle, useStepTimer } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
 import { BLOCK_LABELS, cx, daysLabel, ERROR_LABELS, GENDER_LABELS, pct, POS_LABELS, TYPE_LABELS } from '../lib/format.ts';
-import { Alert, Badge, Button, Card, ErrorBlock, Input, insertAtCursor, Kbd, No, ProgressBar, SpecialChars, SpeakButton, Spinner } from '../components/ui.tsx';
+import { Alert, Badge, Button, Card, ErrorBlock, Input, insertAtCursor, Kbd, No, SpecialChars, SpeakButton, Spinner } from '../components/ui.tsx';
 import { IntroStep, type IntroLesson } from '../components/IntroStep.tsx';
 import { ExerciseInput, type PublicExercise } from '../components/exercises/ExerciseInput.tsx';
 import { Feedback, type Attempt } from '../components/exercises/Feedback.tsx';
@@ -139,7 +141,7 @@ export function SessionPage({ id }: { id: string }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-6 space-y-3">
+      <div className="mb-3 space-y-1.5 sm:mb-6 sm:space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-forest-soft dark:text-night-muted">
             {cur ? <Badge tone={cur.block === 'retry' ? 'sand' : 'green'}>{BLOCK_LABELS[cur.block] ?? cur.block}</Badge> : null}
@@ -149,7 +151,7 @@ export function SessionPage({ id }: { id: string }) {
               <LuClock className="h-3.5 w-3.5" aria-hidden /> {Math.round(s.activeSeconds / 60)} / {s.plannedMinutes}{t(" Min.")}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {me.ai.configured && s.status === 'active' ? (
+            {fullAi(me) && s.status === 'active' ? (
               <Button variant="secondary" size="sm" icon={LuMessageCircleQuestion} onClick={() => {
                 setTutorUsed(true);
                 setTutorOpen(!tutorOpen);
@@ -167,7 +169,7 @@ export function SessionPage({ id }: { id: string }) {
           ) : null}
           <SessionControls view={s} busy={busy} act={act} />
         </div>
-        <ProgressBar value={done / Math.max(1, s.steps.length)} label={t("Fortschritt der Sitzung")} />
+        <LearningTrail value={done / Math.max(1, s.steps.length)} label={t("Fortschritt der Sitzung")} />
         {s.cursor === 0 && s.reasons.length > 0 && !answered ? (
           <p className="text-xs text-forest-soft dark:text-night-muted">{t("Plan")}{s.plannerSource === 'ai' ? t(" (KI-Schwerpunkt, vom Planer geprüft)") : ''}: {s.reasons.map((r) => tText(r)).join(' ')}
           </p>
@@ -204,7 +206,7 @@ export function SessionPage({ id }: { id: string }) {
           {actionError}
         </Alert>
       ) : null}
-      {tutorUsed && me.ai.configured ? <SessionTutor sessionId={id} open={tutorOpen} onClose={() => setTutorOpen(false)} /> : null}
+      {tutorUsed && fullAi(me) ? <SessionTutor sessionId={id} open={tutorOpen} onClose={() => setTutorOpen(false)} /> : null}
     </div>
   );
 }
@@ -331,7 +333,7 @@ function ExerciseStep({ sessionId, cur, busy, act, onNext, elapsed, reload, read
           </ul>
         ) : null}
       </Card>
-      {cur.attempt ? <Feedback attempt={cur.attempt} exerciseType={ex.type} aiConfigured={me.ai.configured && !readOnly} onChanged={() => void reload()} /> : null}
+      {cur.attempt ? <Feedback attempt={cur.attempt} combo={readOnly ? 0 : countCombo(sessionId, cur.attempt.id, cur.attempt.result === 'correct' || cur.attempt.result === 'correct_with_typo')} exerciseType={ex.type} aiConfigured={fullAi(me) && !readOnly} onChanged={() => void reload()} /> : null}
       {readOnly && !cur.attempt && !cur.result ? <Alert tone="info">{t('Diese Aufgabe wurde nicht beantwortet.')}</Alert> : null}
       {!cur.attempt && cur.result?.status === 'skipped' ? <Alert tone="info">{t("Übersprungen – die Aufgabe bleibt für später offen.")}</Alert> : null}
       {done ? (
@@ -637,7 +639,8 @@ function SessionSummary({ id, view, onExtended }: { id: string; view: SessionVie
   if (!sum) return err ? <Alert tone="danger">{err}</Alert> : <Spinner />;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Card className="p-7">
+      <Arrival />
+      <Card className="-mt-6 rounded-t-none border-t-0 p-7">
         <p className="text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">{t("Sitzung beendet")}</p>
         <h1 lang="nb" className="mt-1 text-3xl font-semibold">
           Bra jobba!

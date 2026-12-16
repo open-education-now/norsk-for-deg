@@ -86,7 +86,7 @@ export function SpeakingPage() {
   const [levelFilter, setLevelFilter] = useState('');
   // 0.18.0: guided dialogue without AI (scenario id) – also in the HTML version and the phone app
   const [dialogueId, setDialogueId] = useState<string | null>(null);
-  const aiReady = me.ai.configured && me.mode !== 'local';
+  const aiReady = me.ai.configured;
 
   const startScenario = async (s: Scenario): Promise<void> => {
     setBusy(s.id);

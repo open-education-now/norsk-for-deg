@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.31.0 – 2026-12-16
+
+Goal of the owner: user-friendly interface, modern design that fits Norway, more Christmas in winter, sorted settings, learning animation, check push notifications, AI tutor in the phone app with an own API key.
+
+- **Norwegian landscape on the overview** (`FjordScene`, `Hero`): fjord, mountains and red cabins instead of a plain heading; follows time of day and season (morning, day, evening, night; spring to winter). Dark design: landscape at night.
+- **Christmas** (1st Advent Sunday to 13 January): fairy lights, knitted band with „selburose“, Christmas tree, nisse, northern lights, snow on the cards, nisse cap on the logo, red/green/gold calendar doors, red accents. From 14 January to the end of February snow without Christmas. Switch as before („Winterliche Gestaltung“).
+- **Learning animation** (`LearningTrail`): the progress of a session is a hike to the cabin (on skis in winter); sparks and check mark for a correct answer, Norwegian praise from three correct answers in a row, arrival at the cabin at the end. „Animationen reduzieren“ stops everything.
+- **Settings sorted into areas** (profile, learning, reminders, appearance & language, reading aloud, AI tutor, phone app, data, users, about): list on the phone, list and area side by side on wide screens; changes save themselves.
+- **Simpler to use:** time choice in one row with „Andere Zeit“ on request, big start button, „Übersicht anpassen“ moved to the bottom; learning path as a trail with the next lesson marked and full titles (they were cut off on phones); bottom bar with a marked active page; chat on phones: text field and „Senden“ were covered by the bottom bar, conversations could not be deleted by touch.
+- **AI tutor in the phone app and HTML version** with an own key for Claude, ChatGPT, Gemini or Mistral (`client/local/ai*.ts`): tutor with corrections and mistake journal, role plays, conversation review, writing feedback, word and text explanations, recommendation. Same instructions and checks as on the PC (`server/ai/checks.ts`). The key stays on the device, is not in backups and can be forgotten on closing. Not in the phone app: AI-made exercises, tutor inside the session, specialist vocabulary.
+- **Reminders:** calendar entry for every device, notice from the installed app on Android. Findings on push: `docs/PUSH-NOTIFICATIONS.md`.
+- **Fixed (PC version with Claude):** the app sent `temperature`, which the Claude API rejects since October 2026; thinking could cut off answers; refusals are explained. Long instructions are cached (cheaper).
+- Privacy notice extended (AI with own key, reminders).
+- Tested: typecheck, lint, 367 unit/integration tests (18 new), build, 38 e2e (6 new: AI tutor in the phone app from the set-up to the backup, settings, calendar file, notice from the service worker); all pages opened in English (114, no German text left); colour contrast of the new design calculated.
+- Not tested: no real AI provider and no real key (the provider was simulated in the tests; only the addresses and browser permission of all four providers were checked without a key); real iPhone/Android phone; calendar import on a phone.
+
 ## 0.30.1 – 2026-12-15
 
 Language review of all content (goal of the owner: native-speaker level). Method, scope and limits: `docs/LANGUAGE-REVIEW.md`.

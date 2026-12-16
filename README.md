@@ -11,7 +11,7 @@ German speakers; the English version translates explanations, exercises and solu
 see below). There are two variants:
 
 - **Online version** (server on your PC, Node.js): everything including AI tutor and Piper voices.
-- **Phone app / HTML version** (no server needed): installable web app and single HTML file, without AI.
+- **Phone app / HTML version** (no server needed): installable web app and single HTML file; AI tutor optional with your own API key.
 
 > 📱 **Try it on your phone right now – no installation of anything on a PC:**
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
@@ -193,13 +193,20 @@ tests them and plays a sample sentence. Then restart Norsk.
 ## HTML version (no installation)
 
 `npm run build` additionally creates `dist/norsk-sprakcoach.html` – a single file that runs in the browser by
-double-click. Learning progress stays in the browser (IndexedDB) with backup export/import under *settings*; no AI.
+double-click. Learning progress stays in the browser (IndexedDB) with backup export/import under *settings*; AI tutor only with your own API key.
 
-## Phone app (installable, without AI)
+## Phone app (installable)
+
+**AI tutor with your own key (since 0.31.0):** *Settings → AI tutor* – choose Claude, ChatGPT, Gemini or Mistral, create a key
+there, paste it. The provider bills you directly; set a monthly limit there. The key is stored only on your device (unencrypted
+browser storage), goes only to the chosen provider and is not part of backups. No key = no AI, everything else works.
+**Reminders:** *Settings → Reminders* – calendar entry for every device, notice from the installed app on Android
+([findings on push notifications](docs/PUSH-NOTIFICATIONS.md)).
+
 
 Norsk is also available as an app for your phone – without an app store, free of charge. It contains lessons,
 exercises, flashcards, form training, listening, reading, grammar, writing with model texts, guided speaking
-dialogues and radio, but **no AI tutor** and no Piper voices.
+dialogues and radio, but no AI-made exercises and no Piper voices.
 After installation it runs **without the PC and without internet** (only the radio needs internet).
 
 ### Install on your phone – the easy way (no PC needed)
@@ -295,7 +302,7 @@ written in German directly in the code – they also serve as keys for the Engli
 - Learning data is stored locally in an SQLite file; by default the server only listens on `127.0.0.1`.
 - Passwords hashed with scrypt; sessions as HttpOnly/SameSite=Strict cookie; origin check against CSRF.
 - Every request checks ownership; other users' data cannot be retrieved (tested).
-- The API key is never delivered to the browser (tested); AI output is never rendered as HTML.
+- The API key of the server is never delivered to the browser (tested); an own key in the phone app stays on the device and out of backups (tested); AI output is never rendered as HTML.
 - Only specifically selected learning data goes to the AI (level, current lesson, a few open mistakes, word sample).
 
 ## Important notes

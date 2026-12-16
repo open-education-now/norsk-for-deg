@@ -5,13 +5,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
-import { initialLang } from './i18n/index.ts';
+import { getLang, initialLang } from './i18n/index.ts';
 import { loadEnglish } from './i18n/registry.ts';
 import { ApiError, setLocalHandler } from './lib/api.ts';
 import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
 import { loadState, requestPersistence, saveState } from './local/storage.ts';
 import { watchForUpdates } from './lib/app-update.ts';
 import { loadPrerender } from './lib/tts.ts';
+import { aiKeySettings } from './local/ai-settings.ts';
+import type { LocalAi } from './local/ai.ts';
 
 async function boot(): Promise<void> {
   const el = document.getElementById('root');
@@ -29,7 +31,39 @@ async function boot(): Promise<void> {
 
   // Process requests one after another so that saving and reading stay consistent
   let queue: Promise<unknown> = Promise.resolve();
-  setLocalHandler((method, path, body) => {
+  const inQueue = <T,>(job: () => Promise<T>): Promise<T> => {
+    const p = queue.then(job, job);
+    queue = p.catch(() => undefined);
+    return p;
+  };
+  // 0.31.0: AI tutor with the person's own key – own file, loaded on the first use. Requests to the provider take
+  // seconds and must not hold up the learning data, therefore outside the queue; only saving goes through it.
+  let ai: Promise<LocalAi> | null = null;
+  const loadAi = (): Promise<LocalAi> =>
+    (ai ??= import('./local/ai.ts').then(
+      (m) =>
+        new m.LocalAi(
+          backend,
+          (change) =>
+            inQueue(async () => {
+              const result = change(backend);
+              await saveState(backend.data);
+              return result;
+            }),
+          getLang,
+        ),
+      (e: unknown) => {
+        ai = null; // try again next time
+        throw e;
+      },
+    ));
+  const isAiPath = (path: string): boolean => /^\/api\/(tutor|ai)\/|^\/api\/reading\/(explain|texts\/[^/]+\/analyze)/.test(path) && path !== '/api/ai/status';
+
+  setLocalHandler(async (method, path, body) => {
+    if (isAiPath(path) && aiKeySettings()) {
+      const answer = (await loadAi()).handle(method, path, body);
+      if (answer) return JSON.parse(JSON.stringify(await answer)) as unknown;
+    }
     const run = async (): Promise<unknown> => {
       if (method === 'POST' && path === '/api/local/import') {
         backend.data = validateBackup(body);
@@ -46,9 +80,7 @@ async function boot(): Promise<void> {
       }
       return JSON.parse(JSON.stringify(data));
     };
-    const p = queue.then(run, run);
-    queue = p.catch(() => undefined);
-    return p;
+    return inQueue(run);
   });
 
   // 0.28.0: English texts are a separate file – load them first if the app starts in English

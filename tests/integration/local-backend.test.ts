@@ -87,7 +87,7 @@ test('HTML version: correcting a grading and planning with error weight', () => 
   const o = call('POST', `/api/attempts/${v.current.attempt.id}/override`, { correct: true });
   assert.equal(o.attempt.result, 'correct');
   assert.equal(call('GET', `/api/sessions/${s.id}`).steps[v.cursor].result, 'correct');
-  assert.throws(() => call('POST', '/api/tutor/conversations/x/messages', { text: 'Hei' }), /keine KI|nicht verfügbar/);
+  assert.throws(() => call('POST', '/api/tutor/conversations/x/messages', { text: 'Hei' }), /KI-Funktion gibt es hier nicht/);
 });
 
 test('HTML version: backup export contains real data and can be restored', () => {
@@ -121,7 +121,7 @@ test('HTML version: listening/speaking as practice set, word look-up, own texts 
   assert.equal(f('GET', '/api/reading/lookup?w=leiligheten').matches[0].lemma, 'leilighet');
   const t = f('POST', '/api/reading/texts', { title: 'Test', body: 'Jeg bor i Oslo.' });
   assert.equal(f('GET', '/api/reading').ownTexts.length, 1);
-  assert.throws(() => f('POST', `/api/reading/texts/${t.id}/analyze`, {}), /HTML-Version/);
+  assert.throws(() => f('POST', `/api/reading/texts/${t.id}/analyze`, {}), /KI-Funktion gibt es hier nicht/);
   f('DELETE', `/api/reading/texts/${t.id}`);
   assert.equal(f('GET', '/api/reading').ownTexts.length, 0);
 });

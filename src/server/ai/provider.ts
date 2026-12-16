@@ -1,6 +1,7 @@
 /**
  * Exchangeable AI provider (TECH-03). The Claude adapter talks to the Messages API
- * via fetch – without an SDK dependency. The key stays on the server.
+ * via fetch – without an SDK dependency. On the PC the key stays on the server; in the phone app the person enters
+ * their own key, which stays on the device (client/local/ai-settings.ts, 0.31.0).
  */
 export interface AiMessage {
   role: 'user' | 'assistant';
@@ -39,12 +40,21 @@ export class AiUnavailableError extends Error {
   }
 }
 
+/**
+ * Claude models from 4.6 on think before they answer and take „effort“ instead of a temperature. The thinking counts
+ * towards max_tokens – therefore low effort and room on top, otherwise the JSON answer would be cut off (0.31.0).
+ */
+const THINKING_HEADROOM = 4000;
+const takesEffort = (model: string): boolean => !/haiku-4|sonnet-4-5|-3-/.test(model);
+
 export class AnthropicProvider implements AiProvider {
   readonly name = 'anthropic';
   constructor(
     private readonly apiKey: string,
     private readonly baseUrl: string,
     private readonly timeoutMs: number,
+    /** phone app: the request comes directly from the browser with the person's own key */
+    private readonly fromBrowser = false,
   ) {}
 
   async complete(req: AiRequest): Promise<AiResponse> {
@@ -55,13 +65,15 @@ export class AnthropicProvider implements AiProvider {
     try {
       res = await fetch(`${this.baseUrl.replace(/\/$/, '')}/v1/messages`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-api-key': this.apiKey, 'anthropic-version': '2023-06-01' },
+        headers: { 'content-type': 'application/json', 'x-api-key': this.apiKey, 'anthropic-version': '2023-06-01', ...(this.fromBrowser ? { 'anthropic-dangerous-direct-browser-access': 'true' } : {}) },
+        // no temperature: the Messages API rejects it since 2026-10-21 (0.31.0)
         body: JSON.stringify({
           model: req.model,
-          max_tokens: req.maxTokens,
-          system: req.system,
+          max_tokens: req.maxTokens + (takesEffort(req.model) ? THINKING_HEADROOM : 0),
+          // the long instructions stay the same within a conversation – cached they cost a fraction
+          system: [{ type: 'text', text: req.system, cache_control: { type: 'ephemeral' } }],
           messages: req.messages,
-          ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+          ...(takesEffort(req.model) ? { output_config: { effort: 'low' } } : {}),
         }),
         signal: controller.signal,
       });
@@ -77,12 +89,14 @@ export class AnthropicProvider implements AiProvider {
       if (res.status === 401 || res.status === 403) throw new AiUnavailableError('Der API-Schlüssel wurde abgelehnt. Bitte die Konfiguration prüfen.', 'http');
       throw new AiUnavailableError(`Die KI hat einen Fehler gemeldet (HTTP ${res.status}).`, 'http');
     }
-    const data = (await res.json()) as { content?: { type: string; text?: string }[]; usage?: { input_tokens?: number; output_tokens?: number }; model?: string };
+    const data = (await res.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string; usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }; model?: string };
+    if (data.stop_reason === 'refusal') throw new AiUnavailableError('Die KI möchte darauf nicht antworten. Formuliere es bitte anders.', 'invalid_output');
     const text = (data.content ?? [])
       .filter((c) => c.type === 'text')
       .map((c) => c.text ?? '')
       .join('');
-    return { text, inputTokens: data.usage?.input_tokens ?? 0, outputTokens: data.usage?.output_tokens ?? 0, model: data.model ?? req.model };
+    const u = data.usage;
+    return { text, inputTokens: (u?.input_tokens ?? 0) + (u?.cache_creation_input_tokens ?? 0) + (u?.cache_read_input_tokens ?? 0), outputTokens: data.usage?.output_tokens ?? 0, model: data.model ?? req.model };
   }
 }
 
