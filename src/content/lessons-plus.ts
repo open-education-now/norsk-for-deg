@@ -4,7 +4,7 @@
  * debate & argumentation (C1).
  * They build on the last lesson of their level; the next level stays reachable as before
  * (anyone who is already further along is not sent back – see domain/next-lesson.ts).
- * Created editorially; a review by a Norwegian teacher is recommended (docs/inhalte-pruefung.md).
+ * Created editorially; a review by a Norwegian teacher is recommended.
  */
 import { exercises, vocab } from './builders.ts';
 import type { VocabItem } from './schema.ts';

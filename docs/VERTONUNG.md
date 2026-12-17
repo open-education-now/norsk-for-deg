@@ -1,11 +1,23 @@
-# Voicing the texts for the phone app (`npm run vertonen`)
+# Voicing the texts (`npm run vertonen -- de|no`)
 
-The phone app reads Norwegian only from pre-rendered recordings (`public/app-audio/<key>.mp3` + `index.json`),
-because Safari on the iPhone only gives web apps the built-in „Nora“. The recordings are created once on the PC and
-committed; only new or changed texts are rendered again.
+The phone app reads only from recordings (`public/app-audio` Norwegian, `public/app-audio-de` German: `<key>.mp3` + `index.json`), because Safari on the
+iPhone gives web apps only a few built-in voices. They are made once on the PC; only new or changed texts are rendered again.
 
-Since 0.24.0 the recordings are made with **CosyVoice 3** and the Norwegian fine-tune **cosy-norwegian**.
-Piper (0.23.x) is still possible with `--engine=piper`.
+## German voices (2026-12)
+
+| Part | Source | Licence |
+|---|---|---|
+| Model | CosyVoice 3, Fun-CosyVoice3-0.5B-2512 (without the Norwegian fine-tune) | Apache-2.0 |
+| Reference speakers | Multilingual LibriSpeech, German (huggingface.co/datasets/facebook/multilingual_librispeech), readings from LibriVox | CC BY 4.0 |
+
+Reference clips of about 10 s in `tools/stimmen-de/<Name>.wav` + `.json` (text, source, speaker, licence; not in Git). Choice: 26 samples (also
+Thorsten-Voice, CC0) read five test sentences; the speech recogniser of Windows wrote them down and the agreement with the text decided
+(chosen voices 0.87–0.94, others down to 0.30). Speakers: Frau A 8325, Frau B 4739, Frau C 7120, Mann A 3797, Mann B 8743, Mann C 6880.
+Numbers, times, dates and abbreviations are written out before (`scripts/german-speech.ts`). The voices were not judged by a native listener yet.
+
+The folder of CosyVoice is taken from `COSY_ROOT`, `tools/cosyvoice` or the Norwegian project next door.
+
+## Norwegian voices
 
 ## What is used (licences)
 
@@ -58,12 +70,13 @@ A recording whose length does not fit the text is rendered again up to three tim
 
 ## Recordings outside Git (since 0.25.0)
 
-`public/app-audio/` is no longer in Git (`.gitignore`) – the recordings would make every content change grow the history
+Both recording folders are not in Git (`.gitignore`) – the recordings would make every content change grow the history
 by megabytes. Instead they live in a GitHub release (prerelease, tag `audio-<hash of index.json>`):
 
 ```bash
-npm run vertonen            # render new/changed texts
-npm run vertonen -- --check # all lengths plausible?
+npm run vertonen -- de      # render new/changed texts (or: no)
+npm run vertonen -- de --check # all lengths plausible?
+npm run vertonen -- de --hoerprobe # two sentences of every voice: tools/hoerprobe-de.mp3
 npm run audio:paket         # app-audio.tar.gz + audio-release.json (tag, SHA-256, size) – commit audio-release.json
 npm run audio:hochladen     # creates the release and uploads the package (GitHub login via Git Credential Manager)
 npm run audio:holen         # downloads the package named in audio-release.json, checks SHA-256, extracts it
@@ -71,3 +84,15 @@ npm run audio:holen         # downloads the package named in audio-release.json,
 
 The Pages workflow runs `npm run audio:holen` before the build. Order when publishing: upload the package first,
 then push – otherwise the Pages build does not find it. Older recordings are still in the existing Git history.
+
+## How good are the German recordings? (2026-12-17)
+
+Nobody has listened to them yet. What was measured:
+
+- **Length:** every recording is compared with the usual pace of its voice (`RATE` in `cosy_render.py`). About 90 of 2,880 were too short (end cut
+  off) or too long and were rendered again with a stricter check.
+- **Speech recognition built into Windows**, 96 random sentences: agreement 0.57 (0.76 once the recogniser had heard the voice before). The human
+  readers the voices come from reach 0.61 with other sentences, the Windows voice „Hedda“ 0.87. So this recogniser is too weak for a verdict: it does
+  not show that the recordings are worse than human readers, but it does not prove that they are good either.
+
+A better check needs ears (a native speaker) or a stronger recogniser (a Whisper model would have to be downloaded – ask the owner first).

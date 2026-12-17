@@ -5,6 +5,10 @@
 import { EN } from './en.ts';
 import { EN_FIXES, EN_MEANINGS } from './en-korrekturen.ts';
 import { EN_LEARNING } from './en-learning.ts';
-import { registerEnglish } from './registry.ts';
+import { LEXICON_EN } from '../../content/lexicon.ts';
+import { GRAMMAR_EN } from '../../content/grammar-more.ts';
+import '../../content/grammar-new.ts';
+import '../../content/solution-translations-more.ts';
+import type { UiPack } from '../../course/types.ts';
 
-registerEnglish({ ui: EN, fixes: EN_FIXES, learning: EN_LEARNING, meanings: EN_MEANINGS });
+export const EN_PACK: UiPack = { ui: EN, fixes: EN_FIXES, learning: { ...LEXICON_EN, ...EN_LEARNING, ...GRAMMAR_EN }, meanings: EN_MEANINGS };

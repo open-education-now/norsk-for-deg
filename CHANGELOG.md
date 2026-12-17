@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.0 – 2026-12-17
+
+**New name: „Vennskap – Learn together“** for the whole app; the courses keep their names „Deutsch für Dich“ and „Norsk for Deg“.
+
+Goal of the owner: a second language to learn – German – with the same depth and a focus on grammar, explained in English and Norwegian, own design
+and seasons, open-source voices; at the end both projects in one application.
+
+- **One app, two courses** (`src/course/`): choice at the first start, switch in the menu and the settings, separate progress. Learners of „Norsk for
+  Deg“ keep their data and are not asked.
+- **German course:** 50 lessons A0–C1, 60 grammar topics (14–30 exercises each), about 2,050 words with forms, form training, 13 listening dialogues,
+  12 speaking sets, 6 guided dialogues, 18 writing tasks with model texts, practice tests A2/B1/B2, 6 stories, culture & history, 5 topic worlds, Advent calendar.
+- **Explanations in English and Norwegian** for everything; the interface is new in Norwegian (about 1,450 texts).
+- **Own design:** Rhine landscape with castle and half-timbered houses, dachshund as companion, colours, splash animation, radio kitchen with cuckoo clock;
+  carnival, Easter, harvest & Oktoberfest, St Martin, Christmas market. German radio (Deutschlandfunk).
+- **Grading for German:** umlauts and ß with ae/oe/ue/ss, look-alike words (einen/keinen, dem/den) are never typos, hint for nouns without a capital letter.
+- **Tutor** teaches German: prompts and language checks per course.
+- **Voices:** CosyVoice 3 (Apache-2.0) with six speakers from LibriVox (CC BY 4.0), chosen by how well a speech recogniser understood them.
+- **Proofreading:** all exercises read once more; about 30 in which a second answer was right as well made unambiguous. Word lists from Excel: German first, der/die/das recognised.
+- Removed: PC server with accounts (the app runs without one). It still exists in the old project.
+- Tested: typecheck, lint, 286 unit/integration tests, build, 28 e2e (both courses; German: all 25 areas in English and Norwegian, grading, switching,
+  existing Norwegian learners, offline, word list import/export), all 3,078 German recordings within the usual pace of their voice; virtual Android
+  phone (Chrome): 16 pages without anything sticking out, sound plays, offline, switch to the Norwegian course.
+  Not tested: real phones, iPhone, the AI tutor with a real provider; nobody has listened to the German recordings or read the content as a teacher.
+
+The entries below belong to „Norsk for Deg“ before the merger.
+
 ## 0.32.1 – 2026-12-17
 
 First test on a virtual Android phone (Android 16, Chrome 133) with 0.32.0: 23 screens without anything sticking out, installation, offline use, time picker and keyboard work. Two findings fixed:

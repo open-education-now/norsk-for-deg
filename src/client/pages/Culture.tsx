@@ -4,7 +4,10 @@
  * numbers and a small quiz in Norwegian. Every Norwegian word/sentence can be read aloud (recordings in the phone app).
  * 0.26.1: the chapters are drop-down sections (owner's request), the open ones are remembered per device.
  */
+import { course } from '../../course/current.ts';
 import { useState, type ReactNode } from 'react';
+import { Landscape } from '../components/Landscape.tsx';
+import { useScene } from '../lib/scene.ts';
 import type { IconType } from 'react-icons';
 import {
   LuCalendarDays,
@@ -28,6 +31,7 @@ import {
   LuLeaf,
   LuMap,
   LuMapPin,
+  LuPartyPopper,
   LuRotateCcw,
   LuSailboat,
   LuScrollText,
@@ -43,7 +47,7 @@ import type { CultureCard, Fact, MomentIcon, Person, Region, Station, StationIco
 import { errorMessage } from '../lib/api.ts';
 import { useNightTime } from '../lib/daytime.ts';
 import { cx } from '../lib/format.ts';
-import { useApi, useDocumentTitle } from '../lib/hooks.ts';
+import { useApi, useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { checkAnswers, ExamQuestions, type CheckResult, type PublicQuestion } from '../components/ExamQuestions.tsx';
 import { Alert, Badge, Button, Card, ErrorBlock, No, SpeakButton, Spinner } from '../components/ui.tsx';
 import { t } from '../i18n/index.ts';
@@ -73,13 +77,13 @@ const STATION_ICONS: Record<StationIcon, IconType> = {
   globe: LuGlobe,
   heart: LuHeart,
 };
-const MOMENT_ICONS: Record<MomentIcon, IconType> = { snow: LuSnowflake, 'sun-flag': LuSun, egg: LuEgg, flag: LuFlag, flame: LuFlame, tent: LuTentTree, leaf: LuLeaf, gift: LuGift };
+const MOMENT_ICONS: Record<MomentIcon, IconType> = { snow: LuSnowflake, 'sun-flag': LuSun, egg: LuEgg, flag: LuFlag, flame: LuFlame, tent: LuTentTree, leaf: LuLeaf, gift: LuGift, mask: LuPartyPopper };
 
 type ChapterId = 'zeit' | 'typisch' | 'regionen' | 'jahr' | 'koepfe' | 'zahlen' | 'quiz';
 /** The seven chapters as drop-down sections (0.26.1); the count is shown next to the title. */
 const CHAPTERS: { id: ChapterId; icon: IconType; title: string; text: string; count: (d: CultureData) => string }[] = [
   { id: 'zeit', icon: LuHourglass, title: 'Zeitreise', text: 'Von der Eiszeit bis heute – jede Station mit einem Wort zum Mitnehmen.', count: (d) => t('{0} Stationen', { 0: d.timeline.length }) },
-  { id: 'typisch', icon: LuLayers, title: 'Typisch norsk', text: 'Dreh die Karten um: Was steckt hinter den Wörtern, die du in Norwegen ständig hörst?', count: (d) => t('{0} Karten', { 0: d.culture.length }) },
+  { id: 'typisch', icon: LuLayers, title: course().id === 'de' ? 'Typisch deutsch' : 'Typisch norsk', text: 'Dreh die Karten um: Was steckt hinter den Wörtern, die du in Norwegen ständig hörst?', count: (d) => t('{0} Karten', { 0: d.culture.length }) },
   { id: 'regionen', icon: LuMap, title: 'Fünf Landesteile', text: 'Von Nord nach Süd – angeordnet wie auf der Landkarte. Und so klingt es dort.', count: (d) => t('{0} Landesteile', { 0: d.regions.length }) },
   { id: 'jahr', icon: LuCalendarDays, title: 'Ein Jahr in Norwegen', text: 'Die Feste und Zeiten, über die alle reden – von der Dunkelzeit bis Heiligabend.', count: (d) => t('{0} Zeiten', { 0: d.year.length }) },
   { id: 'koepfe', icon: LuUsers, title: 'Köpfe, die man kennt', text: 'Acht Menschen, über die in Norwegen jedes Kind etwas weiß.', count: (d) => t('{0} Köpfe', { 0: d.people.length }) },
@@ -88,7 +92,7 @@ const CHAPTERS: { id: ChapterId; icon: IconType; title: string; text: string; co
 ];
 
 /** Which chapters are open – remembered per device (all closed at first: a calm overview). */
-const OPEN_KEY = 'norsk.kultur.offen';
+const OPEN_KEY = `${course().storage.prefix}.kultur.offen`;
 function loadOpen(): ChapterId[] {
   try {
     const v = JSON.parse(window.localStorage.getItem(OPEN_KEY) ?? '[]') as unknown;
@@ -147,8 +151,28 @@ function Say({ no, className }: { no: string; className?: string }) {
   );
 }
 
+/** German course: the landscape of the overview, without the feasts. */
+function GermanHero() {
+  const scene = useScene();
+  const wide = useWideScreen();
+  const night = document.documentElement.classList.contains('dark') || scene.time === 'night' || scene.time === 'evening';
+  return (
+    <div className={cx('kultur-hero mb-6', night && 'is-night')} data-testid="kultur-hero">
+      <Landscape scene={{ ...scene, time: night ? 'night' : scene.time, feast: null }} narrow={!wide} />
+      <div className="kultur-hero-text">
+        <p className="text-xs font-semibold uppercase tracking-widest">{t('Geschichte & Kultur')}</p>
+        <h1 lang="de" className="font-display text-3xl font-semibold sm:text-4xl">Deutschland – kurz erzählt</h1>
+        <p className="mt-1 max-w-xl text-sm sm:text-base">{t('Vierzig Jahrtausende, fünf Landesteile und jede Menge Brot – kurz erklärt, mit den wichtigsten Wörtern zum Anhören.')}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Fjord landscape; at night with northern lights. */
 function Hero() {
+  return course().id === 'de' ? <GermanHero /> : <NorwegianHero />;
+}
+function NorwegianHero() {
   const night = useNightTime();
   return (
     <div className={cx('kultur-hero mb-6', night && 'is-night')} data-testid="kultur-hero">
@@ -192,7 +216,7 @@ function Hero() {
       </svg>
       <div className="kultur-hero-text">
         <p className="text-xs font-semibold uppercase tracking-widest">{t('Geschichte & Kultur')}</p>
-        <h1 lang="nb" className="font-display text-3xl font-semibold sm:text-4xl">Norge – kort fortalt</h1>
+        <h1 lang={course().tag} className="font-display text-3xl font-semibold sm:text-4xl">Norge – kort fortalt</h1>
         <p className="mt-1 max-w-xl text-sm sm:text-base">{t('Elf Jahrtausende, fünf Landesteile und jede Menge „kos“ – kurz erklärt, mit den wichtigsten Wörtern zum Anhören.')}</p>
       </div>
     </div>
@@ -236,9 +260,9 @@ function FlipCard({ card }: { card: CultureCard }) {
     <li className={cx('flip-card', flipped && 'is-flipped')} data-testid={`flip-${card.id}`}>
       <div className="flip-inner">
         <div className="flip-face relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper p-4 shadow-soft dark:border-night-line dark:bg-night-card" inert={flipped}>
-          <span lang="nb" className="flip-watermark" aria-hidden>{card.no[0]}</span>
+          <span lang={course().tag} className="flip-watermark" aria-hidden>{card.no[0]}</span>
           <button type="button" className="relative flex flex-1 flex-col items-start rounded-lg pr-8 text-left focus-visible:outline-3" onClick={() => setFlipped(true)} aria-label={t('{0} – umdrehen für die Erklärung', { 0: card.no })}>
-            <span lang="nb" className={cx('font-display font-semibold text-fjord-strong dark:text-sage', long ? 'text-lg' : 'text-2xl')}>{card.no}</span>
+            <span lang={course().tag} className={cx('font-display font-semibold text-fjord-strong dark:text-sage', long ? 'text-lg' : 'text-2xl')}>{card.no}</span>
             <span className="mt-1 text-sm text-forest-soft dark:text-night-muted">{card.de}</span>
             <span className="mt-auto pt-4 text-xs font-medium text-fjord-strong dark:text-sage">{t('Tippen zum Umdrehen')} ↻</span>
           </button>
@@ -270,25 +294,25 @@ function RegionMap({ regions }: { regions: Region[] }) {
           <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
           <path d="M60 12 L68 60 L60 108 L52 60 Z" className="fill-fjord" opacity="0.9" />
           <path d="M12 60 L60 52 L108 60 L60 68 Z" className="fill-sand" opacity="0.8" />
-          {[['N', 60, 8], ['S', 60, 118], ['V', 4, 64], ['Ø', 116, 64]].map(([l, x, y]) => (
+          {(course().id === 'de' ? [['N', 60, 8], ['S', 60, 118], ['W', 4, 64], ['O', 116, 64]] : [['N', 60, 8], ['S', 60, 118], ['V', 4, 64], ['Ø', 116, 64]]).map(([l, x, y]) => (
             <text key={l as string} x={x as number} y={y as number} textAnchor="middle" className="fill-current" fontSize="12" fontWeight="700">{l as string}</text>
           ))}
         </svg>
       </div>
       <p className="region-compass-legend text-xs text-forest-soft dark:text-night-muted">
-        <span lang="nb">nord · sør · øst · vest</span> = {t('Norden · Süden · Osten · Westen')}
+        <span lang={course().tag}>{course().id === 'de' ? 'Norden · Süden · Osten · Westen' : 'nord · sør · øst · vest'}</span> = {t('Norden · Süden · Osten · Westen')}
       </p>
       {regions.map((r) => (
         <Card key={r.id} as="article" className={cx('space-y-2', `region-${r.id}`)}>
           <div className="flex items-center justify-between gap-2">
-            <h3 lang="nb" className="font-display text-xl font-semibold">{r.name}</h3>
+            <h3 lang={course().tag} className="font-display text-xl font-semibold">{r.name}</h3>
             <Badge tone="green">{r.direction}</Badge>
           </div>
           <p className="text-sm leading-relaxed text-forest-soft dark:text-night-muted">{r.text}</p>
           <p className="rounded-lg border-l-4 border-sand bg-sand-soft/60 px-3 py-1.5 text-sm dark:bg-sand/10">🗣 {r.sound}</p>
           <p className="flex flex-wrap gap-1.5">
             {r.sights.map((s) => (
-              <span key={s} lang="nb" className="inline-flex items-center gap-1 rounded-full bg-sage px-2.5 py-0.5 text-xs dark:bg-night-line">
+              <span key={s} lang={course().tag} className="inline-flex items-center gap-1 rounded-full bg-sage px-2.5 py-0.5 text-xs dark:bg-night-line">
                 <LuMapPin className="h-3 w-3" aria-hidden /> {s}
               </span>
             ))}
@@ -336,7 +360,7 @@ function People({ people }: { people: Person[] }) {
               {p.name.split(' ').map((x) => x[0]).join('')}
             </span>
             <div className="min-w-0">
-              <h3 lang="nb" className="font-semibold">{p.name}</h3>
+              <h3 lang={course().tag} className="font-semibold">{p.name}</h3>
               <p className="text-xs text-forest-soft dark:text-night-muted">{p.role} · {p.years}</p>
             </div>
           </div>

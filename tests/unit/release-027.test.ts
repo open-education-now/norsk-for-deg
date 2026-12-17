@@ -1,4 +1,5 @@
 /** 0.27.0: typo tolerance, no-audio replacement, dictionary look-up, basic dictionary, grammar order and tables. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { matchAgainst } from '../../src/domain/grading.ts';

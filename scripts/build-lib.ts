@@ -25,13 +25,6 @@ function walk(dir: string, exts: string[]): string[] {
   return out;
 }
 
-export async function buildCss(): Promise<number> {
-  const css = await compileCss();
-  fs.mkdirSync(publicOut, { recursive: true });
-  fs.writeFileSync(path.join(publicOut, 'app.css'), css);
-  return css.length;
-}
-
 export async function compileCss(): Promise<string> {
   const twDir = path.dirname(require.resolve('tailwindcss/package.json'));
   const inputPath = path.join(root, 'src/client/styles.css');
@@ -77,26 +70,6 @@ export const clientOptions: BuildOptions = {
   logLevel: 'warning',
 };
 
-export const serverOptions: BuildOptions = {
-  entryPoints: [path.join(root, 'src/server/index.ts')],
-  bundle: true,
-  format: 'esm',
-  platform: 'node',
-  target: ['node22'],
-  outfile: path.join(outDir, 'server.mjs'),
-  sourcemap: true,
-  logLevel: 'warning',
-  banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
-};
-
-export function copyStatic(): void {
-  fs.mkdirSync(publicOut, { recursive: true });
-  for (const f of fs.readdirSync(path.join(root, 'public'), { withFileTypes: true })) {
-    // Subfolders (e.g. app-icons for the phone app) are copied by buildMobileApp itself
-    if (f.isFile()) fs.copyFileSync(path.join(root, 'public', f.name), path.join(publicOut, f.name));
-  }
-}
-
 /**
  * HTML version: a single file with embedded JS and CSS. Runs by
  * double-click (file://) without a server; data in IndexedDB, no AI.
@@ -104,7 +77,7 @@ export function copyStatic(): void {
 export async function buildStandalone(): Promise<string> {
   const result = await build({
     ...clientOptions,
-    entryPoints: [path.join(root, 'src/client/main-local.tsx')],
+    entryPoints: [path.join(root, 'src/client/main.tsx')],
     format: 'iife',
     // a single file (opened via file://): everything inside, no extra files
     splitting: false,
@@ -125,7 +98,7 @@ export async function buildStandalone(): Promise<string> {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
 <meta name="google" content="notranslate" />
-<title>Norsk for Deg</title>
+<title>Vennskap – Learn together</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}" />
 <style>${css}</style>
 </head>
@@ -136,7 +109,7 @@ export async function buildStandalone(): Promise<string> {
 </body>
 </html>
 `;
-  const out = path.join(outDir, 'norsk-sprakcoach.html');
+  const out = path.join(outDir, 'vennskap.html');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(out, html);
   return out;
@@ -152,7 +125,7 @@ export async function buildMobileApp(): Promise<string> {
   fs.mkdirSync(appDir, { recursive: true });
   const result = await build({
     ...clientOptions,
-    entryPoints: [path.join(root, 'src/client/main-local.tsx')],
+    entryPoints: [path.join(root, 'src/client/main.tsx')],
     // 0.28.0: ES modules with separate files (English, rarely used pages); the service worker stores all of them
     format: 'esm',
     splitting: true,
@@ -173,16 +146,16 @@ export async function buildMobileApp(): Promise<string> {
   for (const c of chunks) hasher.update(c);
   const hash = hasher.digest('hex').slice(0, 10);
   const manifest = {
-    name: 'Norsk for Deg',
-    short_name: 'Norsk',
-    description: 'Norwegisch lernen – Lektionen, Übungen, Karteikarten, Hören und Lesen. Läuft offline auf dem Handy.',
-    lang: 'de',
+    name: 'Vennskap – Learn together',
+    short_name: 'Vennskap',
+    description: 'Learn German or Norwegian: lessons, exercises, flashcards, listening and reading. Works offline on your phone.',
+    lang: 'en',
     start_url: './',
     scope: './',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#F7F6F2',
-    theme_color: '#283B34',
+    background_color: '#FAF6EC',
+    theme_color: '#24365C',
     icons: [
       { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -191,8 +164,10 @@ export async function buildMobileApp(): Promise<string> {
   };
   fs.writeFileSync(path.join(appDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
   // 0.23.0: recordings (scripts/vertonen.ts) – not part of the install, stored when first played or via the settings
-  const audioSrc = path.join(root, 'public/app-audio');
-  if (fs.existsSync(audioSrc)) fs.cpSync(audioSrc, path.join(appDir, 'audio'), { recursive: true, filter: (f) => path.basename(f) !== '.release' });
+  for (const [from, to] of [['public/app-audio', 'audio'], ['public/app-audio-de', 'audio-de']] as const) {
+    const src = path.join(root, from);
+    if (fs.existsSync(src)) fs.cpSync(src, path.join(appDir, to), { recursive: true, filter: (f) => path.basename(f) !== '.release' });
+  }
   const files = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', ...icons.map((f) => `./${f}`), ...chunks.map((c) => `./chunks/${c}`)];
   // Service worker: store app files on install, afterwards always serve from the cache first (offline).
   // New version = new cache name → updated on the next start with a connection to the PC.
@@ -200,7 +175,7 @@ export async function buildMobileApp(): Promise<string> {
   // „max-age=600“ – before, an update within 10 minutes stored the OLD app.js in the new cache and kept it.
   fs.writeFileSync(
     path.join(appDir, 'sw.js'),
-    `/* Norsk for Deg – offline storage of the phone app (${pkg.version}, ${hash}) */
+    `/* Vennskap – offline storage of the phone app (${pkg.version}, ${hash}) */
 const CACHE = 'norsk-app-${pkg.version}-${hash}';
 const FILES = ${JSON.stringify(files)};
 self.addEventListener('install', (e) => {
@@ -218,7 +193,7 @@ self.addEventListener('activate', (e) => {
 });
 // 0.23.0: recordings – own cache that survives app updates (file names = content hash, never change)
 const AUDIO = 'norsk-audio-1';
-const AUDIO_PATH = new URL('./audio/', self.location).pathname;
+const AUDIO_PATHS = ['./audio/', './audio-de/'].map((p) => new URL(p, self.location).pathname);
 /** Part of a file for range requests – Safari (iPhone) loads audio in pieces and expects 206 responses. */
 async function ranged(req, res) {
   const range = req.headers.get('range');
@@ -256,9 +231,9 @@ async function audio(req, url) {
 }
 // 0.31.0: reminder of the installed app (Chrome/Edge): the browser wakes the app about once a day. Notice only if it is
 // switched on, nothing was practised today, it is daytime and there was no notice today yet.
-function idb(mode, job) {
+function idb(name, mode, job) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('norsk-sprakcoach', 1);
+    const open = indexedDB.open(name, 1);
     // no data yet: create nothing here (the app sets up the store itself)
     open.onupgradeneeded = () => open.transaction.abort();
     open.onerror = () => resolve(undefined);
@@ -269,16 +244,23 @@ function idb(mode, job) {
     };
   });
 }
+// One reminder per day, whichever course is learned: practising one of them counts.
+const COURSE_DBS = ['deutsch-fuer-dich', 'norsk-sprakcoach'];
 async function remind(now = new Date()) {
-  const r = await idb('readonly', (s) => s.get('reminder'));
-  if (!r || !r.on) return;
   const day = (d) => new Date(d).toDateString();
-  if (now.getHours() < 8 || now.getHours() >= 22 || r.last === day(now)) return;
-  const data = await idb('readonly', (s) => s.get('data'));
-  const last = [...(data?.attempts ?? []).slice(-1).map((a) => a.createdAt), ...(data?.reviews ?? []).slice(-1).map((x) => x.reviewedAt)];
-  if (last.some((d) => day(d) === day(now))) return;
-  await self.registration.showNotification(r.title, { body: r.body, tag: 'norsk-erinnerung', icon: './icon-192.png', lang: 'de' });
-  await idb('readwrite', (s) => s.put({ ...r, last: day(now) }, 'reminder'));
+  if (now.getHours() < 8 || now.getHours() >= 22) return;
+  const list = [];
+  for (const name of COURSE_DBS) {
+    const r = await idb(name, 'readonly', (s) => s.get('reminder')).catch(() => undefined);
+    const data = await idb(name, 'readonly', (s) => s.get('data')).catch(() => undefined);
+    const last = [...(data?.attempts ?? []).slice(-1).map((a) => a.createdAt), ...(data?.reviews ?? []).slice(-1).map((x) => x.reviewedAt)];
+    if (last.some((d) => day(d) === day(now)) || (r && r.last === day(now))) return;
+    if (r && r.on) list.push({ name, r });
+  }
+  if (!list.length) return;
+  const { name, r } = list[0];
+  await self.registration.showNotification(r.title, { body: r.body, tag: 'norsk-erinnerung', icon: './icon-192.png' });
+  await idb(name, 'readwrite', (s) => s.put({ ...r, last: day(now) }, 'reminder'));
 }
 self.addEventListener('periodicsync', (e) => {
   if (e.tag === 'norsk-erinnerung') e.waitUntil(remind());
@@ -292,7 +274,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // Only own app files; radio (NRK) and everything else goes straight to the network
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(new URL('./', self.location).pathname)) return;
-  if (url.pathname.startsWith(AUDIO_PATH)) {
+  if (AUDIO_PATHS.some((p) => url.pathname.startsWith(p))) {
     e.respondWith(audio(req, url));
     return;
   }
@@ -309,12 +291,12 @@ self.addEventListener('fetch', (e) => {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="google" content="notranslate" />
-<meta name="theme-color" content="#283B34" />
+<meta name="theme-color" content="#24365C" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Norsk" />
-<title>Norsk for Deg</title>
+<meta name="apple-mobile-web-app-title" content="Deutsch &amp; Norsk" />
+<title>Vennskap – Learn together</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -333,14 +315,11 @@ self.addEventListener('fetch', (e) => {
 
 export async function buildAll(): Promise<void> {
   fs.rmSync(outDir, { recursive: true, force: true });
-  copyStatic();
-  await build(clientOptions);
-  const cssSize = await buildCss();
-  await build(serverOptions);
+  fs.mkdirSync(publicOut, { recursive: true });
   const standalone = await buildStandalone();
-  await buildMobileApp();
-  const js = fs.statSync(path.join(publicOut, 'app.js')).size;
-  process.stdout.write(`Build ok: app.js ${(js / 1024).toFixed(0)} KB, app.css ${(cssSize / 1024).toFixed(0)} KB, server.mjs, ${path.basename(standalone)} ${(fs.statSync(standalone).size / 1024).toFixed(0)} KB\n`);
+  const app = await buildMobileApp();
+  const size = (f: string): string => `${(fs.statSync(f).size / 1024).toFixed(0)} KB`;
+  process.stdout.write(`Build ok: app.js ${size(path.join(app, 'app.js'))}, app.css ${size(path.join(app, 'app.css'))}, ${path.basename(standalone)} ${size(standalone)}\n`);
 }
 
 export { context };

@@ -1,4 +1,5 @@
 /** Arrangeable overview (0.20.0): order, hiding, repair of stored layouts, balanced columns. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyCards, DASHBOARD_CARDS, DEFAULT_LAYOUT, moveCard, normalizeLayout, setHidden, splitColumns } from '../../src/client/lib/dashboard-layout.ts';

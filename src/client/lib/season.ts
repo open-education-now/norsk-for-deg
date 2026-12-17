@@ -6,6 +6,7 @@
  * The design can be switched off per device (settings); „reduce motion“ stops all movement (CSS).
  */
 import { useEffect, useState } from 'react';
+import { course } from '../../course/current.ts';
 
 const DAY = 86_400_000;
 const dateOnly = (d: Date): number => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
@@ -31,7 +32,7 @@ export function adventCandles(d: Date = new Date()): number {
 
 /** Paper star in the window: from the 1st Advent Sunday until 13 January („tjuendedag“, the end of Christmas). */
 export function starSeason(d: Date = new Date()): boolean {
-  if (d.getMonth() === 0) return d.getDate() <= 13;
+  if (d.getMonth() === 0) return d.getDate() <= (course().id === 'de' ? 6 : 13); // Epiphany in Germany, „tjuendedag“ in Norway
   return adventCandles(d) > 0 || (d.getMonth() === 11 && d.getDate() > 26);
 }
 
@@ -42,12 +43,43 @@ export function calendarDay(d: Date = new Date()): number | null {
   return null;
 }
 
-export type SeasonalGreeting = 'God jul' | 'Godt nyttår' | 'God vinter';
+export type SeasonalGreeting = string;
+
+/** Easter Sunday (Gregorian calendar). */
+export function easter(year: number): Date {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return new Date(year, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
+
+/** Feasts of the German year besides Christmas (landscape and greeting). */
+export type Feast = 'carnival' | 'easter' | 'harvest' | 'lanterns';
+export function germanFeast(d: Date = new Date()): Feast | null {
+  const days = Math.round((dateOnly(d) - easter(d.getFullYear()).getTime()) / DAY);
+  if (days >= -55 && days <= -47) return 'carnival'; // up to Shrove Tuesday
+  if (days >= -14 && days <= 1) return 'easter'; // until Easter Monday
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  if (md >= 918 && md <= 1007) return 'harvest';
+  if (md >= 1105 && md <= 1112) return 'lanterns';
+  return null;
+}
+const FEAST_GREETING: Record<Feast, string> = { carnival: 'Helau und Alaaf', easter: 'Frohe Ostern', harvest: 'Schöne Herbsttage', lanterns: 'Laterne, Laterne' };
 
 /** Greeting on the overview: Christmas until 26 December, New Year until 6 January, then winter. */
 export function seasonalGreeting(d: Date = new Date()): SeasonalGreeting | null {
   const m = d.getMonth();
   const day = d.getDate();
+  if (course().id === 'de') {
+    const feast = germanFeast(d);
+    if (feast) return FEAST_GREETING[feast];
+    if (m === 11) return day <= 23 ? 'Schöne Adventszeit' : day <= 26 ? 'Frohe Weihnachten' : 'Guten Rutsch';
+    return m === 0 && day <= 6 ? 'Frohes neues Jahr' : null;
+  }
   if (m === 11) return day <= 26 ? 'God jul' : 'Godt nyttår';
   if (m === 0 && day <= 6) return 'Godt nyttår';
   if (m <= 1) return 'God vinter';

@@ -439,6 +439,70 @@ body:has(.tab-bar.is-typing) .chat-form { bottom: 0; }
 [data-season='christmas'] .season-accent { color: #9B2D20; }
 .dark[data-season='christmas'] .season-accent { color: #F0A79B; }
 
+
+/* ── German course („Deutsch für Dich“, <html data-course="de">): cornflower blue, gold and brick red on cream ───────── */
+:root[data-course='de'] {
+  --color-snow: #FAF6EC;
+  --color-paper: #FFFDF8;
+  --color-sage: #DDE6F5;
+  --color-sage-soft: #EDF2FA;
+  --color-fjord: #6C8CC7;
+  --color-fjord-strong: #34508F;
+  --color-forest: #1F2A44;
+  --color-forest-soft: #475371;
+  --color-sand: #E5B84B;
+  --color-sand-soft: #FBF0D3;
+  --color-sand-strong: #7A5510;
+  --color-line: #E6DFCF;
+  --color-line-strong: #857F72;
+  --color-barn: #B23A24;
+  --color-night: #131A2C;
+  --color-night-card: #1B2440;
+  --color-night-line: #2F3B5E;
+  --color-night-text: #EBEEF6;
+  --color-night-muted: #B3BCD3;
+  --color-night-line-strong: #7482AC;
+  --shadow-soft: 0 1px 2px rgb(31 42 68 / 0.05), 0 4px 16px rgb(31 42 68 / 0.06);
+}
+[data-course='de'] .hero { color: #17233F; }
+[data-course='de'] .hero.is-dark { color: #FAF6EC; }
+[data-course='de'] .dark .settings-link[aria-current='page'], .dark[data-course='de'] .settings-link[aria-current='page'] { background: rgb(108 140 199 / 0.3); }
+/* ribbon with stars instead of the Norwegian knitting pattern */
+[data-course='de'][data-season='christmas'] .knit-band {
+  background-color: #1F3A6B; background-size: auto 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 24'%3E%3Cpath d='M0 1h44M0 23h44' stroke='%23E5B84B' stroke-width='1.6'/%3E%3Cpath d='M12 4l1.6 5 4.4-3-3 4.4 5 1.6-5 1.6 3 4.4-4.4-3L12 20l-1.6-5-4.4 3 3-4.4-5-1.6 5-1.6-3-4.4 4.4 3z' fill='%23FFCF5C'/%3E%3Ccircle cx='34' cy='12' r='2.6' fill='%23FDFCFA'/%3E%3Cpath d='M34 5v2M34 17v2M27 12h2M39 12h2' stroke='%23FDFCFA' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+/* the dachshund trots along while the figure walks */
+.splash-dog { animation: trail-step 240ms ease-in-out 8; transform-box: fill-box; transform-origin: bottom center; }
+[data-course='de'] .kultur-hero.is-night { background: #131A2C; color: #EBEEF6; }
+@keyframes scene-pyramid { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@keyframes dog-tail { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(11deg); } }
+@keyframes scene-dog { 0%, 86%, 100% { transform: translateY(0); } 90% { transform: translateY(-4px); } 94% { transform: translateY(0); } 97% { transform: translateY(-2px); } }
+.scene-pyramid { animation: scene-pyramid 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+.dog-tail { animation: dog-tail 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: right bottom; }
+.scene-dog { animation: scene-dog 8s ease-in-out infinite; }
+/* map of Germany: north on top, the middle in the middle */
+@media (min-width: 768px) {
+  [data-course='de'] .region-map { grid-template-areas: "compass nord" "legend nord" "west ost" "mitte ost" "sued sued"; }
+  .region-west { grid-area: west; }
+  .region-mitte { grid-area: mitte; }
+  .region-sued { grid-area: sued; }
+}
+/* first start: which language do you want to learn? (client/course-choice.ts) */
+.course-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; min-height: 100vh; padding: 1.5rem; text-align: center; }
+.course-choice h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; }
+.course-choice p { font-size: 0.9rem; color: var(--color-forest-soft); }
+.dark .course-choice p, .dark .course-choice small { color: var(--color-night-muted); }
+.course-choice ul { display: grid; gap: 0.9rem; width: 100%; max-width: 26rem; margin: 1.25rem 0; list-style: none; }
+.course-choice button { display: flex; align-items: center; gap: 1.1rem; width: 100%; min-height: 6rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-line-strong); border-radius: 1.25rem; background: var(--color-paper); text-align: left; transition: border-color 150ms ease, transform 150ms ease; }
+.course-choice button:hover { border-color: #34508F; transform: translateY(-2px); }
+.course-choice button:focus-visible { outline: 3px solid #34508F; outline-offset: 2px; }
+.dark .course-choice button { background: var(--color-night-card); border-color: var(--color-night-line-strong); }
+.course-choice strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.course-choice small { font-size: 0.875rem; color: var(--color-forest-soft); }
+.course-flag { flex: none; width: 4rem; height: 2.75rem; overflow: hidden; border-radius: 0.4rem; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
+.course-flag svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 @media (prefers-reduced-motion: reduce) {
   .hero *, .arrival *, .trail * { animation: none !important; }
   .sparks, .arrival-confetti { display: none; }

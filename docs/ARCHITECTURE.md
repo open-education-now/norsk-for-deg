@@ -1,60 +1,34 @@
-# Architecture overview
+# Architecture
+
+One engine, two courses. The app is a static website (React 19, Tailwind v4, esbuild); there is no server.
 
 ```
-Browser (React 19, Tailwind 4)
-   │  JSON via /api/*  (cookie session, x-requested-with, origin check)
-   ▼
-Node HTTP server  ── src/server/http.ts (router, Zod, errors, security headers)
-   │
-   ├─ routes.ts ─────────── thin layer: validation + calling the services
-   ├─ services/ ─────────── application logic + SQL (content, progress, cards, sessions, plan-input, stats)
-   │      └─ uses src/domain (pure, testable): fsrs, grading, planner, mastery, exercise-schema
-   ├─ ai/ ───────────────── AiService (budget, rate limit, mode, validation, usage log)
-   │      └─ AiProvider  ← AnthropicProvider (fetch) | OpenAI-compatible (Ollama, LM Studio …) | test mock
-   ├─ tts.ts ────────────── Piper speech output (local, optional) with cache and byte ranges
-   └─ db/ ───────────────── node:sqlite, migrations, seed (from src/content), CLI
+src/client/main.tsx        start: choose the course (address ?kurs=, stored choice, existing Norwegian learners) → setCourse → main-local.tsx
+src/client/course-choice.ts  first question „Which language do you want to learn?“ (plain DOM, nothing of a course is loaded yet)
+src/course/                types.ts = everything a course has to provide; norwegian.ts, german.ts; current.ts = course of this start
+src/course/text.ts         T('English', 'Norsk'): a text that carries both explanation languages (German course)
+src/content/               Norwegian content
+src/content-de/            German content (compact text format with strict checks: dsl.ts)
+src/domain/                pure logic: FSRS, planner, grading, look-up, placement – same for both courses
+src/ai/                    tutor prompts and checks; `target()` in prompts.ts adapts them to the German course
+src/client/local/          backend in the browser (IndexedDB), AI tutor with the person's own key
+src/client/i18n/           interface texts; German source text = key; en.ts, no.ts, en-de.ts (texts that name the language being learned)
 ```
 
-The **HTML version and the phone app** use the same React interface without a server:
-`src/client/local/backend.ts` answers the same `/api/*` requests in the browser (data in IndexedDB, no AI).
-New learning logic therefore always has to be mirrored there as well.
+## Rules of the split
 
-## Data model (excerpt)
+- A module may call `course()` only after `setCourse()` – therefore `main.tsx` imports everything else dynamically, and tests start with
+  `import '../../src/course/use-norwegian.ts'` or `use-german.ts`.
+- Switching the course stores the choice and reloads the page. Each course has its own database (`norsk-sprakcoach`, `deutsch-fuer-dich`).
+  Storage keys that belong to one course use `course().storage.prefix`.
+- Field names in the content are historical: `no` = the language being learned, `de` = the explanation; directions `no_de`/`de_no` likewise.
+- Languages: the Norwegian course looks up its German texts in the English pack; the German course resolves `T(…)` with `locDeep`
+  when an answer leaves the local backend (`i18n/content.ts`) and before grading (`exerciseForLang`).
+- Colours: the German course overrides the `--color-*` variables under `html[data-course='de']` (styles.css).
 
-| Area | Tables |
-| --- | --- |
-| Account | `users`, `auth_sessions`, `profiles`, `user_settings` |
-| Content (versioned, seed) | `skills`, `lessons`, `grammar_topics`, `exercises`*, `vocabulary`*, `content_meta` |
-| Learning progress | `lesson_progress`, `attempts`, `mastery`, `error_events`, `learning_sessions` |
-| Vocabulary | `user_vocabulary`, `cards` (per direction), `reviews` (history with state before/after) |
-| AI | `conversations`, `messages`, `generated_content` (incl. invalid output), `usage_events` |
+## German content format (`src/content-de/dsl.ts`)
 
-\* `owner_user_id` = NULL for editorial content, otherwise a user's own/AI-generated entries.
-
-Idempotency: `attempts(user_id, request_id)` and `reviews(user_id, request_id)` are UNIQUE.
-
-## Study session (LP-01..03)
-
-1. `POST /api/sessions {minutes, mode}` → `buildPlannerInput` (DB) → `planSession` (pure) → store the steps.
-   With `aiGenerate` the AI first creates 10 exercises and the session uses exactly these (`exerciseIds`).
-2. Steps in the order review (`review` …) → new (`intro`, `exercise` …, `lesson_complete`) → grammar → application.
-3. Every answer: `POST …/steps/:i/answer` → `grade()` → `attempts` + `mastery` + possibly `error_events` (transaction).
-4. `POST …/advance {from}` moves the cursor (idempotent via `from`). A reload reads the same state;
-   `GET …/steps/:i` shows earlier steps read-only.
-5. `lesson_complete` evaluates the lesson (≥ 60 %) → `lesson_progress` + cards in both directions.
-6. Pause/resume, shorten, extend, swap, finish, summary.
-
-## AI flow (KI-01..05)
-
-`learnerContext()` assembles specifically the level, current lesson, up to 6 open mistakes and 25 words
-(for the tutor additionally the lesson list with status). `AiService.structured()` checks configuration,
-budget and rate limit → calls the model → extracts JSON → validates with Zod → on error exactly one repair attempt
-→ otherwise 502 with an understandable message. Every call (also invalid ones) is logged in `usage_events` with
-estimated costs. The backend decides what is stored (e.g. only corrections of kind „error“ go into the error
-journal, vocabulary only after confirmation, generated exercises only after the schema and unlock checks).
-
-## Languages
-
-Interface texts are written in German in the code and translated with `t()` (`src/client/i18n/en.ts`).
-Learning content is German; with the English interface `localizeContent` (`src/client/i18n/content.ts`)
-replaces it in every API response with the English version (`en-learning.ts`, `en-korrekturen.ts`).
+`{English|Norsk}` is a text in two languages. Lessons: `@` head, `!` goals, `#` introduction, `>` example, `+` word, `R`/`r` reading text and
+translation, `=` summary; exercises `mc`, `rq`, `gap`, `de`, `to`, `ord`, `err`, `pair`, `conj` – the first option is always the right one, the
+position is mixed with a fixed seed. Grammar: `@` head, `!` rule, `|` table, `~` explanation, `%` contrast, `x wrong → right : why`. Further
+exercises per topic come from `grammar-more.ts` and are generated in `drills.ts` (only forms that follow from fixed tables).

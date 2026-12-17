@@ -2,6 +2,7 @@
  * Study session (LP-03): introduction → exercises → reviews → completion.
  * Every answer and the position are saved immediately; a reload continues at the same place.
  */
+import { course } from '../../course/current.ts';
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { LuArrowLeft, LuArrowRight, LuClock, LuEllipsis, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
@@ -397,7 +398,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
         {card.isNew ? <Badge tone="sand">{t("neu")}</Badge> : null}
       </div>
       <div className="mb-5 flex min-h-28 items-center justify-center gap-2 rounded-2xl bg-sage-soft p-6 text-center dark:bg-night-line">
-        {card.promptLang === 'nb' ? <SpeakButton text={card.prompt} auto /> : null}
+        {card.promptLang === course().tag ? <SpeakButton text={card.prompt} auto /> : null}
         <p lang={card.promptLang} className="font-display text-2xl font-semibold">
           {card.prompt}
         </p>
@@ -417,7 +418,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
             ref={inputRef}
             value={typed}
             autoFocus
-            lang={card.direction === 'de_no' ? 'nb' : 'de'}
+            lang={card.direction === 'de_no' ? course().tag : getLang()}
             onChange={(e: { target: { value: string } }) => setTyped(e.target.value)}
             onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
               if (e.key === 'Enter') {
@@ -435,7 +436,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
         <div className="space-y-5 animate-fade-in">
           <div className="text-center">
             <p className="text-sm text-forest-soft dark:text-night-muted">{t("Antwort")}</p>
-            <p lang={card.direction === 'de_no' ? 'nb' : 'de'} className="font-display text-2xl font-semibold">
+            <p lang={card.direction === 'de_no' ? course().tag : getLang()} className="font-display text-2xl font-semibold">
               {back.answer}
             </p>
             {back.check ? (
@@ -642,7 +643,7 @@ function SessionSummary({ id, view, onExtended }: { id: string; view: SessionVie
       <Arrival />
       <Card className="-mt-6 rounded-t-none border-t-0 p-7">
         <p className="text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">{t("Sitzung beendet")}</p>
-        <h1 lang="nb" className="mt-1 text-3xl font-semibold">
+        <h1 lang={course().tag} className="mt-1 text-3xl font-semibold">
           Bra jobba!
         </h1>
         <p className="text-forest-soft dark:text-night-muted">{t("Gut gemacht – hier ist dein Ergebnis.")}</p>

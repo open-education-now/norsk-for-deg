@@ -1,5 +1,6 @@
 /** API client: JSON, understandable errors, aborting long requests (NFR-02). */
 import { getLang, t } from '../i18n/index.ts';
+import { loc } from '../../course/text.ts';
 import { localizeContent } from '../i18n/content.ts';
 export class ApiError extends Error {
   constructor(
@@ -169,7 +170,7 @@ export async function downloadFile(path: string, filename: string, mime: string)
     return;
   }
   const data = await localHandler('GET', path, undefined);
-  saveTextFile(typeof data === 'string' ? data : JSON.stringify(data, null, 2), filename, mime);
+  saveTextFile(typeof data === 'string' ? loc(data, getLang()) : JSON.stringify(data, null, 2), filename, mime);
 }
 
 /** Offers a text as a file to save. */

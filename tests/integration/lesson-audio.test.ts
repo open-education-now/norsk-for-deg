@@ -2,9 +2,10 @@
  * Listening and speaking inside the lessons (0.30.0): every lesson has sound exercises, they are optional for the
  * completion – on the server and in the phone app – and words that moved from the dictionary into a lesson keep their id.
  */
-import { test, before, after } from 'node:test';
+import '../../src/course/use-norwegian.ts';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Client, correctAnswer, reqId, startTestApp } from '../helpers.ts';
+import { correctAnswer, reqId } from '../helpers.ts';
 import { loadContent } from '../../src/content/index.ts';
 import { isOptionalExercise, speakable } from '../../src/content/lesson-audio.ts';
 import { vocabEveryday } from '../../src/content/lessons-everyday.ts';
@@ -79,20 +80,7 @@ async function silentLesson(post: (p: string, b: unknown) => Promise<View>, get:
   return { skipped, status: path.lessons[0].status };
 }
 
-let app: Awaited<ReturnType<typeof startTestApp>>;
-before(async () => {
-  app = await startTestApp();
-});
-after(async () => {
-  await app.close();
-});
 
-test('Server: a lesson can be completed without sound', async () => {
-  const cl = new Client(app.base);
-  await cl.post('/api/auth/register', { username: 'stille', password: 'geheim123', displayName: 'Stille' });
-  const r = await silentLesson((p, b) => cl.post(p, b), (p) => cl.get(p));
-  assert.deepEqual(r, { skipped: 3, status: 'completed' });
-});
 
 test('Phone app: a lesson can be completed without sound', async () => {
   const be = new LocalBackend(emptyData());

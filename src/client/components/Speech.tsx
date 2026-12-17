@@ -132,7 +132,7 @@ export function SttUnavailable() {
   const a = sttAvailability();
   if (a === 'insecure')
     return (
-      <Alert tone="warning" title={tr("Mikrofon hier nicht verfügbar")}>{tr("Browser erlauben das Mikrofon nur über eine sichere Verbindung. Am PC funktioniert es unter ")}<code>http://127.0.0.1:3000</code>{tr("; auf dem Handy über die https-Adresse, die Norsk beim Start anzeigt (einmalig das Zertifikat installieren, siehe README). Bis dahin kannst du tippen.")}</Alert>
+      <Alert tone="warning" title={tr("Mikrofon hier nicht verfügbar")}>{tr("Der Browser erlaubt die Spracherkennung hier nicht.")}</Alert>
     );
   return (
     <Alert tone="warning" title={tr("Spracherkennung nicht unterstützt")}>{tr("Dein Browser bietet keine Spracherkennung an (z. B. Firefox). Nutze Chrome oder Edge – oder tippe deine Antwort.")}</Alert>

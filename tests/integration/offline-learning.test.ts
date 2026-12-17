@@ -2,18 +2,23 @@
  * More to learn without AI (0.18.0): grammar bank, form training from the vocabulary, writing tasks with model text,
  * guided dialogues. Structure, server and HTML version (local backend).
  */
-import { test, before, after } from 'node:test';
+import '../../src/course/use-norwegian.ts';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Client, correctAnswer, reqId, startTestApp } from '../helpers.ts';
+import { correctAnswer } from '../helpers.ts';
 import { loadContent } from '../../src/content/index.ts';
-import { FORMS_PRACTICE, IG_RULE } from '../../src/content/form-drills.ts';
+import { IG_RULE } from '../../src/content/form-drills.ts';
+import { FORMS_PRACTICE } from '../../src/domain/forms.ts';
 import { WRITING_MODELS, writingModelFor } from '../../src/content/writing.ts';
 import { GUIDED_DIALOGUES, dialogueFor } from '../../src/content/dialogues.ts';
 import { emptyData, LocalBackend } from '../../src/client/local/backend.ts';
 import { grade } from '../../src/domain/grading.ts';
-import '../../src/client/i18n/en-pack.ts';
+import { EN_PACK } from '../../src/client/i18n/en-pack.ts';
+import { registerPack } from '../../src/client/i18n/registry.ts';
 import { localizeContent } from '../../src/client/i18n/content.ts';
 import { setLangValue } from '../../src/client/i18n/index.ts';
+
+registerPack('en', EN_PACK);
 
 const c = loadContent();
 const exById = new Map(c.exercises.map((e) => [e.id, e]));
@@ -88,42 +93,7 @@ test('Guided dialogues for every guided speaking scenario, at least two suggesti
   }
 });
 
-let app: Awaited<ReturnType<typeof startTestApp>>;
-let cl: Client;
-before(async () => {
-  app = await startTestApp();
-  cl = new Client(app.base);
-  await cl.post('/api/auth/register', { username: 'former', password: 'geheim123', displayName: 'Former' });
-});
-after(async () => {
-  await app.close();
-});
 
-test('Server: form training only with words of completed lessons and only after the path taught the forms (0.27.1)', async () => {
-  const before = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
-  assert.equal(before.status, 404);
-  assert.match(before.data.error, /Formentraining startet/);
-  const me = (await cl.get('/api/me')).data;
-  const done = (id: string): void => void app.db.run("INSERT INTO lesson_progress (user_id, lesson_id, status, accuracy, completed_at, updated_at) VALUES (?, ?, 'completed', 1, ?, ?)", me.user.id, id, new Date().toISOString(), new Date().toISOString());
-  done(formLesson.id);
-  // a completed lesson with words is not enough – the forms are taught in „Substantiv“ (a1-03)
-  const early = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
-  assert.equal(early.status, 404, JSON.stringify(early.data));
-  assert.equal((await cl.get('/api/vocabulary')).data.formsReady, false);
-  done('a1-03');
-  assert.equal((await cl.get('/api/vocabulary')).data.formsReady, true);
-  const s = await cl.post('/api/sessions', { minutes: 10, mode: 'practice', practiceId: FORMS_PRACTICE });
-  assert.equal(s.status, 200, JSON.stringify(s.data));
-  assert.ok(s.data.steps.length > 0);
-  const cur = (await cl.get(`/api/sessions/${s.data.id}`)).data.current;
-  const e = exById.get(cur.exercise.id)!;
-  assert.ok(e.id.startsWith('form.'), e.id);
-  assert.ok([`forms.${formLesson.id}`, 'forms.a1-03'].includes(e.practiceId ?? ''), 'only words of completed lessons');
-  const steps = (await cl.get(`/api/sessions/${s.data.id}`)).data.steps as { exerciseId?: string }[];
-  assert.ok(steps.every((st) => !st.exerciseId || exById.get(st.exerciseId)?.skillId !== 'g.preterite'), 'no verb forms before „Flyttedagen“ (a2-02)');
-  const r = await cl.post(`/api/sessions/${s.data.id}/steps/0/answer`, { requestId: reqId(), answer: correctAnswer(e, cur.exercise), durationMs: 900 });
-  assert.equal(r.data.current.attempt.result, 'correct');
-});
 
 test('HTML version: form training the same way, without server', () => {
   const data = emptyData();

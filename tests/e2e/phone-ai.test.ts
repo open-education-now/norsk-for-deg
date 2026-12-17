@@ -38,7 +38,7 @@ before(async () => {
     res.end(fs.readFileSync(f));
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-  url = `http://localhost:${(server.address() as { port: number }).port}/`;
+  url = `http://localhost:${(server.address() as { port: number }).port}/?kurs=no`;
   browser = await chromium.launch();
   const { defaultBrowserType: _unused, ...phone } = devices['iPhone 14'];
   ctx = await browser.newContext({ ...phone, reducedMotion: 'reduce', locale: 'de-DE', permissions: ['notifications'] });

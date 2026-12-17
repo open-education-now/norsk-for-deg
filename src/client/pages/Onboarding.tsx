@@ -2,6 +2,7 @@
  * Welcome flow on first start: name, goal, interests, daily goal, prior knowledge.
  * The AI tutor uses the answers for suitable examples; everything can be changed later in the settings.
  */
+import { course } from '../../course/current.ts';
 import { useState, type FormEvent } from 'react';
 import { LuArrowLeft, LuArrowRight, LuGauge, LuSprout } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -12,7 +13,7 @@ import { navigate } from '../lib/router.tsx';
 import { Alert, Button, Card, Field, Input, ProgressBar } from '../components/ui.tsx';
 import { t } from '../i18n/index.ts';
 
-const GOALS = ['Arbeit in Norwegen', 'Leben in Norwegen', 'Familie und Freunde', 'Reisen', 'Aus Interesse'];
+const GOALS = [course().id === 'de' ? 'Arbeit in Deutschland' : 'Arbeit in Norwegen', course().id === 'de' ? 'Leben in Deutschland' : 'Leben in Norwegen', 'Familie und Freunde', 'Reisen', 'Aus Interesse'];
 const LEVELS: [string, string][] = [
   ['A2', 'Alltag sicher meistern'],
   ['B1', 'Selbstständig kommunizieren'],
@@ -94,7 +95,7 @@ export function OnboardingPage() {
       <form onSubmit={next} className="space-y-5">
         {step === 0 ? (
           <Card className="p-7">
-            <p lang="nb" className="mb-1 text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">
+            <p lang={course().tag} className="mb-1 text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">
               Velkommen!
             </p>
             <h1 className="mb-2 text-3xl font-semibold">{t("Schön, dass du da bist")}</h1>

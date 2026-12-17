@@ -2,6 +2,7 @@
  * Short menu for beginners (0.32.0): until five lessons are completed the menu only shows the most important areas,
  * the others are one tap away („Alle Bereiche anzeigen“). Nothing is locked – every address keeps working.
  */
+import { course } from '../../course/current.ts';
 export interface Counts {
   dueCards: number;
   openErrors: number;
@@ -9,7 +10,7 @@ export interface Counts {
 }
 
 export const FULL_MENU_FROM = 5;
-const KEY = 'norsk.menu.alles';
+const KEY = `${course().storage.prefix}.menu.alles`;
 
 /** Areas of the short menu (the settings are always there). */
 export const BASIC_AREAS: readonly string[] = ['/', '/pfad', '/wortschatz', '/hoeren', '/sprechen', '/fortschritt'];

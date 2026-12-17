@@ -1,3 +1,4 @@
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planSession, type CandidateExercise, type PlannerInput } from '../../src/domain/planner.ts';
@@ -118,7 +119,7 @@ test('A card rated „Again“ comes back once at the end of the same session (0
 
 test('Working level and tutor language by level (0.14.0)', async () => {
   const { estimateLevel } = await import('../../src/domain/next-lesson.ts');
-  const { languageForLevel } = await import('../../src/server/ai/prompts.ts');
+  const { languageForLevel } = await import('../../src/ai/prompts.ts');
   const L = (id: string, level: string, pre: string[] = []) => ({ id, level, prerequisiteIds: pre });
   const path = [L('a0-01', 'A0'), L('a1-01', 'A1', ['a0-01']), L('b1-01', 'B1', ['a1-01'])];
   assert.equal(estimateLevel(path, new Set()), 'A0');

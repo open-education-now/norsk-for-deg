@@ -3,6 +3,7 @@
  * guided and free speaking dialogues as well as exam simulation with the AI tutor.
  * No pronunciation scoring – only what the speech recognition understood.
  */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuMessageSquarePlus, LuMic, LuPlay, LuShieldOff } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -15,7 +16,7 @@ import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Select, 
 import { DictationHint, MicButton, SttConsent, SttUnavailable, useDictation, VoiceHint } from '../components/Speech.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { GuidedDialogueView } from '../components/GuidedDialogue.tsx';
-import { dialogueFor } from '../../content/dialogues.ts';
+import { dialogueFor } from '../../course/find.ts';
 import { t, translated } from '../i18n/index.ts';
 
 interface SpeakingSet {
@@ -47,7 +48,7 @@ function MicSetup() {
     return (
       <div className="space-y-3">
         <label htmlFor="mic-test" className="block text-sm">{t("Teste die Diktierfunktion: Tippe ins Feld und sag zum Beispiel ")}<No className="font-medium">„Hei, jeg heter …“</No>.</label>
-        <Input id="mic-test" lang="nb" autoComplete="off" value={heard} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={t("Hier erscheint, was du sagst")} />
+        <Input id="mic-test" lang={course().tag} autoComplete="off" value={heard} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={t("Hier erscheint, was du sagst")} />
         <DictationHint confirm={false} onUseApp={() => setDictation('app')} />
       </div>
     );
@@ -142,7 +143,7 @@ export function SpeakingPage() {
                   <Badge tone="outline">{s.level}</Badge>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{t(s.title)}</p>
-                    <p lang="nb" className="truncate text-xs text-forest-soft dark:text-night-muted">{s.sentences.map((x) => x.no).join(' · ')}</p>
+                    <p lang={course().tag} className="truncate text-xs text-forest-soft dark:text-night-muted">{s.sentences.map((x) => x.no).join(' · ')}</p>
                   </div>
                   {s.stats.done ? <Badge tone={s.stats.correct === s.stats.total ? 'success' : 'sand'}>{s.stats.correct}/{s.stats.total}</Badge> : null}
                   <Button size="sm" variant="secondary" icon={LuPlay} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'practice', practiceId: s.id })}>{t("Üben")}</Button>
@@ -154,7 +155,6 @@ export function SpeakingPage() {
           <Card>
             <h2 className="mb-1 font-semibold">{t("Sprechszenarien")}</h2>
             <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{!aiReady ? t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: Du bekommst zu jeder Antwort Vorschläge und kannst sie anhören oder selbst sprechen.") : t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
-            {!aiReady && me.mode !== 'local' ? <Alert tone="info" className="mb-3">{t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
             {err ? <Alert tone="danger" className="mb-3">{err}</Alert> : null}
             <ul className="grid gap-2 sm:grid-cols-2">
               {scenarios.map((s) => (

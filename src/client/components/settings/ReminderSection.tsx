@@ -1,4 +1,5 @@
 /** Settings area „Erinnerungen“ (0.31.0): calendar entry for every device, notice from the installed app where possible. */
+import { course } from '../../../course/current.ts';
 import { useEffect, useState } from 'react';
 import { LuCalendarPlus } from 'react-icons/lu';
 import { appNoticeActive, appNoticeSupported, disableAppNotice, enableAppNotice, loadReminder, reminderCalendar, saveReminder, type Reminder } from '../../lib/reminder.ts';
@@ -36,7 +37,7 @@ export function ReminderSection() {
   };
   const addToCalendar = (): void => {
     const where = `${window.location.origin}${window.location.pathname}`;
-    saveTextFile(reminderCalendar(r, { title: t('Norwegisch lernen'), note: `${t('Schon ein paar Minuten zählen. Ha det gøy!')}\n${where}` }), 'norsk-erinnerung.ics', 'text/calendar');
+    saveTextFile(reminderCalendar(r, { title: course().id === 'de' ? t('Deutsch lernen') : t('Norwegisch lernen'), note: `${t('Schon ein paar Minuten zählen. Ha det gøy!')}\n${where}` }), `${course().storage.prefix}-erinnerung.ics`, 'text/calendar');
     setAdded(true);
   };
   const switchNotice = async (on: boolean): Promise<void> => {
@@ -79,7 +80,7 @@ export function ReminderSection() {
           </div>
         </fieldset>
         <Button icon={LuCalendarPlus} onClick={addToCalendar} className="w-full sm:w-auto">{t('In den Kalender eintragen')}</Button>
-        {added ? <Alert tone="success">{t('Öffne die Datei „norsk-erinnerung.ics“ und bestätige den Termin in deinem Kalender. Änderst du später die Zeit, trage ihn neu ein und lösche den alten Termin, falls er noch da ist.')}</Alert> : null}
+        {added ? <Alert tone="success">{t('Öffne die Datei „{0}“ und bestätige den Termin in deinem Kalender. Änderst du später die Zeit, trage ihn neu ein und lösche den alten Termin, falls er noch da ist.', { 0: `${course().storage.prefix}-erinnerung.ics` })}</Alert> : null}
       </Group>
       {notice?.supported ? (
         <Group title={t('Benachrichtigung der App')} testId="reminder-notice">

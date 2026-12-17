@@ -1,4 +1,5 @@
 /** English version (0.16.1): translations Norwegian → German expect English answers. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';

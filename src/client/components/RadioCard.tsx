@@ -6,33 +6,25 @@
  * - The allowed source is in the CSP (`media-src`, `server/http.ts` → `RADIO_HOST`).
  * Addresses checked on 2026-12-07 (official NRK streaming server, audio/mpeg).
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuRadio, LuSquare, LuPlay } from 'react-icons/lu';
 import { Button, Card, Select } from './ui.tsx';
 import { t } from '../i18n/index.ts';
-import { RADIO_HOST } from '../../domain/radio.ts';
 import { RadioScene } from './RadioScene.tsx';
 import { useNightTime } from '../lib/daytime.ts';
 import { useSeason } from '../lib/season.ts';
 
-const STATIONS = [
-  { id: 'p2', name: 'NRK P2', hint: 'Kultur, Gespräche und Nachrichten – viel gesprochenes Norwegisch.' },
-  { id: 'nyheter', name: 'NRK Alltid Nyheter', hint: 'Rund um die Uhr Nachrichten – klare, deutliche Aussprache.' },
-  { id: 'p1', name: 'NRK P1', hint: 'Das große Programm: Musik, Unterhaltung und Regionales.' },
-  { id: 'p3', name: 'NRK P3', hint: 'Junges Programm mit Pop und lockerer Alltagssprache.' },
-  { id: 'klassisk', name: 'NRK Klassisk', hint: 'Klassische Musik mit norwegischer Moderation.' },
-] as const;
-type StationId = (typeof STATIONS)[number]['id'];
+const STATIONS = course().radio.stations;
+const KEY = `${course().storage.prefix}.radio`;
+const streamUrl = (id: string): string => STATIONS.find((s) => s.id === id)!.url;
 
-const KEY = 'norsk.radio';
-const streamUrl = (id: StationId): string => `https://${RADIO_HOST}/${id}_mp3_h`;
-
-function storedStation(): StationId {
+function storedStation(): string {
   try {
     const v = localStorage.getItem(KEY);
-    return STATIONS.some((s) => s.id === v) ? (v as StationId) : 'p2';
+    return STATIONS.some((s) => s.id === v) ? v! : STATIONS[0]!.id;
   } catch {
-    return 'p2';
+    return STATIONS[0]!.id;
   }
 }
 
@@ -41,7 +33,7 @@ export function RadioCard() {
   const night = useNightTime();
   // Winter design (0.19.0): snow, paper star and Advent candles
   const season = useSeason();
-  const [station, setStation] = useState<StationId>(storedStation);
+  const [station, setStation] = useState<string>(storedStation);
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
   const audio = useRef<HTMLAudioElement | null>(null);
   const info = STATIONS.find((s) => s.id === station)!;
@@ -60,7 +52,7 @@ export function RadioCard() {
     setState('idle');
   }
 
-  function play(id: StationId): void {
+  function play(id: string): void {
     const a = audio.current;
     if (!a) return;
     setState('loading');
@@ -68,7 +60,7 @@ export function RadioCard() {
     a.play().catch(() => setState('error'));
   }
 
-  const choose = (id: StationId): void => {
+  const choose = (id: string): void => {
     setStation(id);
     try {
       localStorage.setItem(KEY, id);
@@ -83,7 +75,7 @@ export function RadioCard() {
     <Card>
       <div className="mb-3 flex items-center gap-2">
         <LuRadio className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
-        <h2 className="font-semibold">{t("Norwegisches Radio")}</h2>
+        <h2 className="font-semibold">{t(course().radio.title)}</h2>
         {state === 'playing' ? (
           <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-success">
             <span className="h-2 w-2 animate-pulse rounded-full bg-success motion-reduce:animate-none" aria-hidden />{t("live")}
@@ -108,7 +100,7 @@ export function RadioCard() {
         <RadioScene playing={state === 'playing'} night={night} season={season} />
       </button>
       <div className="flex flex-wrap items-center gap-3">
-        <Select value={station} onChange={(e: { target: { value: string } }) => choose(e.target.value as StationId)} aria-label={t("Sender")} className="w-auto">
+        <Select value={station} onChange={(e: { target: { value: string } }) => choose(e.target.value as string)} aria-label={t("Sender")} className="w-auto">
           {STATIONS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </Select>
         {active ? (
@@ -119,7 +111,7 @@ export function RadioCard() {
       </div>
       <p className="mt-3 text-sm text-forest-soft dark:text-night-muted">{t(info.hint)}</p>
       {state === 'error' ? <p className="mt-2 text-sm text-danger" role="alert">{t("Der Sender ist gerade nicht erreichbar. Prüfe die Internetverbindung oder versuch einen anderen Sender.")}</p> : null}
-      <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">{t("Tipp: Erst nur zuhören und einzelne Wörter heraushören – nicht alles verstehen wollen. Beim Abspielen verbindet sich dein Gerät direkt mit NRK; die App speichert dabei nichts.")}</p>
+      <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">{t("Tipp: Erst nur zuhören und einzelne Wörter heraushören – nicht alles verstehen wollen. Beim Abspielen verbindet sich dein Gerät direkt mit dem Sender; die App speichert dabei nichts.")}</p>
       <audio
         ref={audio}
         preload="none"

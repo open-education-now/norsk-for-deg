@@ -2,6 +2,7 @@
  * Overview of the HTML version / phone app (0.25.0): keep the learning progress safe – add to the home screen (phone app
  * in a browser tab) and download a backup regularly. „Später“ hides both for three days.
  */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuDownload, LuShieldAlert, LuSmartphone } from 'react-icons/lu';
 import { downloadFile, errorMessage } from '../lib/api.ts';
@@ -23,7 +24,7 @@ export function DataSafetyNotice({ hasProgress, phoneApp, className = 'mb-6' }: 
     setBusy(true);
     setError('');
     try {
-      await downloadFile('/api/export', `norsk-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      await downloadFile('/api/export', `${course().storage.prefix}-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
       markBackup();
       setLast(lastBackup());
     } catch (e) {

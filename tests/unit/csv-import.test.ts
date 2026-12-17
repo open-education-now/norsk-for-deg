@@ -1,4 +1,5 @@
 /** CSV import of own words (V-03, 0.14.0). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { IMPORT_MAX_ROWS, parseCsv, parseVocabularyCsv } from '../../src/domain/csv-import.ts';

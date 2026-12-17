@@ -3,6 +3,7 @@
  * speaking (microphone or keyboard dictation on the iPhone) or typing and then sees possible answers with translation.
  * No grading – content in content/dialogues.ts. Works in all versions, also offline.
  */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuArrowRight, LuEye, LuRotateCcw, LuX } from 'react-icons/lu';
 import type { GuidedDialogue } from '../../content/dialogues.ts';
@@ -88,7 +89,7 @@ export function GuidedDialogueView({ dialogue, title, onClose }: { dialogue: Gui
 
           <div className="space-y-2">
             <p className="text-sm font-medium">{t('Deine Antwort')}: <span className="font-normal">{turnL.task}</span></p>
-            <Input lang="nb" autoComplete="off" value={answer} onChange={(e: { target: { value: string } }) => setAnswer(e.target.value)} placeholder={dictation ? t('Hier erscheint, was du sagst') : t('Sprich oder tippe deine Antwort')} aria-label={t('Deine Antwort')} />
+            <Input lang={course().tag} autoComplete="off" value={answer} onChange={(e: { target: { value: string } }) => setAnswer(e.target.value)} placeholder={dictation ? t('Hier erscheint, was du sagst') : t('Sprich oder tippe deine Antwort')} aria-label={t('Deine Antwort')} />
             {dictation ? <DictationHint confirm={false} onUseApp={() => setDictation('app')} /> : <MicButton label={t('Antwort sprechen')} onInterim={setAnswer} onResult={setAnswer} onUseDictation={() => setDictation('dictation')} />}
           </div>
 

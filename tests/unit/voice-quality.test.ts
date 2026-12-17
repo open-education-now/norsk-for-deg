@@ -1,4 +1,5 @@
 /** 0.21.0: „automatic“ takes the best Norwegian device voice – e.g. a downloaded „Nora (Erweitert)“ on the iPhone. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { voiceQuality } from '../../src/client/lib/tts.ts';

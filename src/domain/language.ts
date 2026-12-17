@@ -60,8 +60,8 @@ export function detectLanguage(text: string): Lang {
 }
 
 /** Does the text contain a recognisable part in this language (at least a few function words)? */
-export function hasLanguagePart(text: string, lang: 'de' | 'en'): boolean {
-  const set = lang === 'en' ? ENGLISH : GERMAN;
+export function hasLanguagePart(text: string, lang: 'de' | 'en' | 'no'): boolean {
+  const set = lang === 'en' ? ENGLISH : lang === 'no' ? NORWEGIAN : GERMAN;
   return words(text).filter((w) => set.has(w)).length >= 3;
 }
 

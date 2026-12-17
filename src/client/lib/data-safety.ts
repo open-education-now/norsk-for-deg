@@ -4,9 +4,10 @@
  * screen is much safer. Hence: a notice to add the app to the home screen while it runs in a browser tab, and a
  * reminder to download a backup regularly.
  */
+import { course } from '../../course/current.ts';
 
-const LAST_BACKUP_KEY = 'norsk.lastBackup';
-const SNOOZE_KEY = 'norsk.safetySnooze';
+const LAST_BACKUP_KEY = `${course().storage.prefix}.lastBackup`;
+const SNOOZE_KEY = `${course().storage.prefix}.safetySnooze`;
 export const BACKUP_INTERVAL_DAYS = 14;
 const SNOOZE_DAYS = 3;
 const DAY = 24 * 60 * 60 * 1000;

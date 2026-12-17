@@ -1,4 +1,5 @@
 /** 0.25.0: own mistakes come back like flashcards – next day, after the first correct answer three days later. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mistakeExercises, mistakeState } from '../../src/domain/mistakes.ts';

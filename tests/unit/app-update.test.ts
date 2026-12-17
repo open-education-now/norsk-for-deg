@@ -3,6 +3,7 @@
  * already controlled when it loaded (not on the very first installation); coming back to the foreground checks for
  * a new version. Test doubles for window, document and the service worker container.
  */
+import '../../src/course/use-norwegian.ts';
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { UPDATE_READY_EVENT, watchForUpdates } from '../../src/client/lib/app-update.ts';

@@ -2,6 +2,7 @@
  * Clickable words (L-01): clicking a word shows base form, meaning and forms from the
  * dictionary, optionally an AI explanation in context, and adds the word to the vocabulary.
  */
+import { course } from '../../course/current.ts';
 import { Fragment, useEffect, useState } from 'react';
 import { LuBookPlus, LuCheck, LuSparkles, LuX } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -176,7 +177,7 @@ export function ClickableText({ text, className }: { text: string; className?: s
   }
   return (
     <div>
-      <p lang="nb" className={cx('leading-loose', className)}>
+      <p lang={course().tag} className={cx('leading-loose', className)}>
         {groups.map((g, gi) => {
           const inner = g.map((t, i) =>
           t.word ? (

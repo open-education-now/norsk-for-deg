@@ -2,6 +2,7 @@
  * Arrangeable overview (0.20.0): order and visibility of the overview cards, stored per device and account
  * (localStorage, like other display choices). Pure functions – tested in tests/unit/dashboard-layout.test.ts.
  */
+import { course } from '../../course/current.ts';
 
 export const DASHBOARD_CARDS = ['today', 'nextLesson', 'reviews', 'daily', 'calendar', 'radio', 'recommendation', 'progress', 'areas'] as const;
 export type DashboardCardId = (typeof DASHBOARD_CARDS)[number];
@@ -78,7 +79,7 @@ export function splitColumns<T>(items: readonly T[], weight: (item: T) => number
   return cols;
 }
 
-const key = (userId: string): string => `norsk.uebersicht.${userId}`;
+const key = (userId: string): string => `${course().storage.prefix}.uebersicht.${userId}`;
 
 export function loadLayout(userId: string): DashboardLayout {
   try {

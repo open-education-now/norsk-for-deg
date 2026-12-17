@@ -1,4 +1,5 @@
 /** Answer word by word: read a text field from incomplete JSON (0.15.0). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { partialJsonString } from '../../src/domain/partial-json.ts';

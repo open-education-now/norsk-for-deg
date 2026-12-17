@@ -1,4 +1,5 @@
 /** Story from B1 upwards (0.25.0): text with clickable words, read-aloud and comprehension questions. */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
 import { errorMessage } from '../lib/api.ts';
@@ -40,7 +41,7 @@ export function StoryPage({ id }: { id: string }) {
       <div className="space-y-6">
         <Card className="space-y-4">
           <ReadAloud text={data.text} />
-          <div lang="nb" className="leading-relaxed">
+          <div lang={course().tag} className="leading-relaxed">
             <ReadingBody text={data.text} />
           </div>
           <p className="text-xs text-forest-soft dark:text-night-muted">{t('Tipp: Klick auf ein Wort, um es nachzuschlagen.')}</p>

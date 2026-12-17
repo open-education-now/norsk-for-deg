@@ -2,6 +2,7 @@
  * Read-aloud voice per device (0.12.3): Piper automatically, otherwise or on request a specific device voice.
  * Browser speech output and the audio element are simulated here (test double), no real browser.
  */
+import '../../src/course/use-norwegian.ts';
 import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 

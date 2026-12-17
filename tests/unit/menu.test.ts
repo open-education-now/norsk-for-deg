@@ -1,3 +1,4 @@
+import '../../src/course/use-norwegian.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BASIC_AREAS, FULL_MENU_FROM, inShortMenu, isBeginner } from '../../src/client/lib/menu.ts';

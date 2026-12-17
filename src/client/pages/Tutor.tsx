@@ -1,4 +1,5 @@
 /** AI tutor (KI-01, KI-02): chat with corrections, vocabulary suggestions (with confirmation) and exercise suggestion. */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { LuBookmarkPlus, LuCheck, LuClipboardCheck, LuKeyboard, LuMessageSquarePlus, LuMic, LuMicOff, LuPlay, LuRoute, LuSend, LuSparkles, LuTrash2 } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -351,10 +352,10 @@ function Conversation({ id }: { id: string }) {
           <Card className="bg-sage-soft dark:bg-night-line/60">
             <p className="font-medium">{tr("Wie kann ich dir helfen?")}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-forest-soft dark:text-night-muted">
-              <li>{tr("„Erkläre mir den Unterschied zwischen en, ei und et.“")}</li>
-              <li>{tr("„Korrigiere: Jeg har jobbe i dag.“")}</li>
+              <li>{course().id === 'de' ? tr('„Erkläre mir den Unterschied zwischen dem und den.“') : tr('„Erkläre mir den Unterschied zwischen en, ei und et.“')}</li>
+              <li>{course().id === 'de' ? tr('„Korrigiere: Ich habe gestern gearbeiten.“') : tr('„Korrigiere: Jeg har jobbe i dag.“')}</li>
               <li>{tr("„Lass uns ein kurzes Gespräch im Café üben.“")}</li>
-              <li>{tr("„Gib mir drei Übungssätze zur V2-Regel.“")}</li>
+              <li>{course().id === 'de' ? tr('„Gib mir drei Übungssätze zum Dativ.“') : tr('„Gib mir drei Übungssätze zur V2-Regel.“')}</li>
             </ul>
           </Card>
         ) : null}
@@ -572,13 +573,9 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
         <EmptyState
           icon={LuSparkles}
           title={tr("KI ist noch nicht eingerichtet")}
-          action={me.mode === 'local' ? <Button icon={LuSparkles} onClick={() => navigate('/einstellungen/ki')}>{tr("KI-Tutor einrichten")}</Button> : undefined}
+          action={<Button icon={LuSparkles} onClick={() => navigate('/einstellungen/ki')}>{tr("KI-Tutor einrichten")}</Button>}
         >
-          {me.mode === 'local' ? (
-            <p>{tr("Du brauchst dafür einen eigenen API-Schlüssel von Claude, ChatGPT, Gemini oder Mistral. Die Einrichtung dauert ein paar Minuten. Alles andere in der App funktioniert auch ohne KI.")}</p>
-          ) : (
-            <p>{tr("Richte ein kostenloses lokales Sprachmodell ein (")}<code>AI_PROVIDER=ollama</code>{tr(" in ")}<code>.env</code>{tr(", siehe README) oder hinterlege einen Claude-Schlüssel und starte die App neu. Lektionen, Wiederholungen und der regelbasierte Lernplan funktionieren auch ohne KI.")}</p>
-          )}
+          <p>{tr("Du brauchst dafür einen eigenen API-Schlüssel von Claude, ChatGPT, Gemini oder Mistral. Die Einrichtung dauert ein paar Minuten. Alles andere in der App funktioniert auch ohne KI.")}</p>
         </EmptyState>
       </>
     );

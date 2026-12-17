@@ -3,6 +3,7 @@
  * sentences, a quick question, next section. „Alles auf einmal“ shows the whole introduction as before; looking back at
  * the step („Vorherige Aufgabe“) always shows everything.
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowLeft, LuArrowRight, LuCheck, LuX } from 'react-icons/lu';
 import { introParts, type IntroSource, type QuickCheck } from '../../domain/intro-parts.ts';
@@ -88,7 +89,7 @@ function Head({ l, compact }: { l: IntroLesson; compact: boolean }) {
         {t('Neue Lektion · ')}
         {l.level}
       </p>
-      <h1 lang="nb" className="text-3xl font-semibold">
+      <h1 lang={course().tag} className="text-3xl font-semibold">
         {l.title}
       </h1>
       <p className="mt-1 text-forest-soft dark:text-night-muted">{t(l.subtitle)}</p>

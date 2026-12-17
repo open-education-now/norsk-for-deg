@@ -1,3 +1,4 @@
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dailyProgress, localDay } from '../../src/domain/streak.ts';

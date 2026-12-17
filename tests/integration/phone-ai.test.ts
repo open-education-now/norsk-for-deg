@@ -2,15 +2,15 @@
  * AI tutor of the phone app with the person's own key (0.31.0). No real provider is called: a test double answers for the
  * model, and for the request format `fetch` is replaced. Real keys/providers were not tested.
  */
+import '../../src/course/use-norwegian.ts';
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AnthropicProvider, type AiProvider, type AiRequest } from '../../src/server/ai/provider.ts';
-import { AiUnavailableError } from '../../src/server/ai/provider.ts';
+import { AnthropicProvider, type AiProvider, type AiRequest } from '../../src/ai/provider.ts';
+import { AiUnavailableError } from '../../src/ai/provider.ts';
 import { LocalAi } from '../../src/client/local/ai.ts';
 import { createProvider, listModels, suggestModel } from '../../src/client/local/ai-provider.ts';
 import { cleanKey, maskKey } from '../../src/client/local/ai-settings.ts';
 import { emptyData, LocalBackend, validateBackup } from '../../src/client/local/backend.ts';
-import { phoneBackupSchema } from '../../src/server/services/phone-import.ts';
 
 class FakeModel implements AiProvider {
   readonly name = 'test double';
@@ -116,13 +116,12 @@ test('phone tutor: role play starts by itself, review at the end, unknown exerci
   assert.equal((await call<object[]>('GET', '/api/tutor/conversations')).length, 0);
 });
 
-test('phone AI: conversations survive a backup, the PC accepts such a backup, other routes stay local', async () => {
+test('phone AI: conversations survive a backup, other routes stay local', async () => {
   const { backend, call, ai } = setup([reply('Hei!')]);
   const { id } = await call<{ id: string }>('POST', '/api/tutor/conversations', {});
   await call('POST', `/api/tutor/conversations/${id}/messages`, { text: 'Hei' });
   const file = JSON.parse(JSON.stringify(backend.handle('GET', '/api/export', undefined).data));
   assert.equal(validateBackup(file).conversations?.[0]?.messages.length, 2);
-  assert.ok(phoneBackupSchema.safeParse(file).success);
   for (const p of ['/api/dashboard', '/api/vocabulary', '/api/reading/texts']) assert.equal(ai.handle('GET', p, undefined), null);
   // AI exercises and specialist vocabulary only exist on the PC – no route here
   assert.equal(ai.handle('POST', '/api/ai/exercises', {}), null);

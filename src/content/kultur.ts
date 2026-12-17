@@ -29,7 +29,7 @@ export interface CultureCard {
 }
 
 export interface Region {
-  id: 'nord' | 'trondelag' | 'vest' | 'ost' | 'sor';
+  id: 'nord' | 'trondelag' | 'vest' | 'ost' | 'sor' | 'west' | 'mitte' | 'sued';
   name: string;
   direction: string;
   text: string;
@@ -38,7 +38,7 @@ export interface Region {
   phrase: { no: string; de: string };
 }
 
-export type MomentIcon = 'snow' | 'sun-flag' | 'egg' | 'flag' | 'flame' | 'tent' | 'leaf' | 'gift';
+export type MomentIcon = 'snow' | 'sun-flag' | 'egg' | 'flag' | 'flame' | 'tent' | 'leaf' | 'gift' | 'mask';
 export interface YearMoment {
   id: string;
   when: string;

@@ -3,20 +3,30 @@
  * Speakers are recognised by the (Norwegian) first names in the content, voices by their known names
  * (iPhone: Nora/Henrik, Edge: Pernille/Iselin/Finn, Windows: Jon, Piper: male).
  */
+import { course } from '../course/current.ts';
+
 export type Gender = 'f' | 'm';
 
 const FEMALE_NAMES = new Set(
-  'kari ingrid sigrid astrid silje marit solveig nora emma ida sofie anne hanne liv ragnhild ane mari kristin berit hilde ingeborg tone lene camilla maja thea ella frida tuva eva lise aisha sara sofia nina heidi randi kjersti mette elin linn amalie julie vilde karin tove'.split(' '),
+  'kari ingrid sigrid astrid silje marit solveig nora emma ida sofie anne hanne liv ragnhild ane mari kristin berit hilde ingeborg tone lene camilla maja thea ella frida tuva eva lise aisha sara sofia nina heidi randi kjersti mette elin linn amalie julie vilde karin tove anna julia lena hannah mia lea laura sarah katharina sabine petra monika claudia susanne birgit andrea ursula renate helga gisela christina stefanie nicole melanie sandra franziska johanna clara klara greta frieda charlotte marie luise paula leonie lina amira fatma elif olga natalia maria eva jana nele antonia theresa lotte erna gerda ulrike frauke aylin samira hülya renate greta lucía jasmin theresa amira irmgard nadia elif katrin'.split(' '),
 );
 const MALE_NAMES = new Set(
-  'ola lars bjørn knut magnus håkon per erik jonas emil henrik ole arne nils jon tor sindre anders martin kristian even petter amir marco ahmed jan geir trond odd rune stian thomas espen morten kjetil fredrik sander'.split(' '),
+  'ola lars bjørn knut magnus håkon per erik jonas emil henrik ole arne nils jon tor sindre anders martin kristian even petter amir marco ahmed jan geir trond odd rune stian thomas espen morten kjetil fredrik sander paul lukas leon finn felix jakob max moritz tim tom niklas david simon florian sebastian michael stefan andreas markus matthias christian peter klaus wolfgang jürgen dieter hans heinz uwe frank ralf bernd günter günther karl kurt otto fritz emil anton theo mehmet ali yusuf karim pedro igor ivan luca marek ben daniel philipp tobias jens kai malik bilal kofi tariq moritz anton bernd john samuel emil marek rafael holger'.split(' '),
 );
+
+/** German roles and forms of address („Frau Berger“, „Kellnerin“, „Verkäufer“); a text without a person (announcement) stays open. */
+const FEMALE_ROLE = /^(frau|praxis|ansage)$|^(?!(?:kevin|martin|edwin|erwin|collin)$).{2,}(?:erin|orin|ärztin|ärtnerin|chefin|kollegin|sprecherin|autorin|nachbarin)$/;
+const MALE_ROLE = /^(herr|reporter|interviewer|moderator|zuhörer|verkäufer|kellner|vermieter|werkstatt|sprecher|nachbar|kollege|chef|arzt)$/;
 
 /** Gender of a speaker from the first name; roles like „Lege“ or „Kunde“ stay open. */
 export function speakerGender(speaker: string): Gender | null {
   const first = speaker.trim().split(/\s+/)[0]?.toLocaleLowerCase('nb-NO') ?? '';
   if (FEMALE_NAMES.has(first)) return 'f';
   if (MALE_NAMES.has(first)) return 'm';
+  if (course().id === 'de') {
+    if (FEMALE_ROLE.test(first)) return 'f';
+    if (MALE_ROLE.test(first)) return 'm';
+  }
   return null;
 }
 

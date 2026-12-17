@@ -1,4 +1,5 @@
 /** Dialogues in reading texts with speaker names (0.14.2). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseDialogue, speakerOrder, withoutSpeakers } from '../../src/domain/dialogue.ts';

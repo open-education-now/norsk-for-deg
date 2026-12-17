@@ -2,6 +2,7 @@
  * Listening (H-01): level-appropriate dialogues with speech output, speed, sentence repetition,
  * optional transcript/translation, comprehension questions and dictations.
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuCheck, LuEye, LuEyeOff, LuHeadphones, LuPlay, LuSquare, LuVolume2 } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
@@ -63,7 +64,7 @@ export function ListeningPage() {
                         <LuHeadphones className="mt-1 h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
                         <div className="min-w-0 flex-1">
                           <p className="text-xs text-forest-soft dark:text-night-muted">{t(i.topic)}</p>
-                          <p lang="nb" className="font-medium">{i.title}</p>
+                          <p lang={course().tag} className="font-medium">{i.title}</p>
                           <p className="truncate text-sm text-forest-soft dark:text-night-muted">{t(i.situation)}</p>
                         </div>
                         <Progress s={i.stats} />

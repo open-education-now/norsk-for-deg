@@ -3,11 +3,12 @@
  * By default only the current level is open; what the person opens or closes is remembered by the device
  * per page (localStorage). With a search/filter all sections with matches are opened (`forceOpen`).
  */
+import { course } from '../../course/current.ts';
 import { useState, type ReactNode } from 'react';
 import { LuChevronDown } from 'react-icons/lu';
 import { cx } from '../lib/format.ts';
 
-const KEY = 'norsk.sections';
+const KEY = `${course().storage.prefix}.sections`;
 
 function readStored(): Record<string, boolean> {
   try {

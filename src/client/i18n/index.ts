@@ -8,11 +8,13 @@
  *   `t()`; dictionary entries with `{…}` also match texts with inserted numbers/names.
  * - Language switch: the app re-renders (see App.tsx), `t()` reads the current language.
  */
-import { english, englishVersion } from './registry.ts';
+import { course } from '../../course/current.ts';
+import { isDual, loc } from '../../course/text.ts';
+import type { UiLang } from '../../course/types.ts';
+import { pack, packVersion, usePackOf } from './registry.ts';
 
-export type Lang = 'de' | 'en';
-export const LANGS: Lang[] = ['de', 'en'];
-export const LANG_LABELS: Record<Lang, string> = { de: 'Deutsch', en: 'English' };
+export type Lang = UiLang;
+export const LANG_LABELS: Record<Lang, string> = { de: 'Deutsch', en: 'English', no: 'Norsk' };
 
 /** Current language of this browser session (switcher at the top right). */
 export const SESSION_LANG_KEY = 'norsk.lang';
@@ -50,10 +52,11 @@ export function getLang(): Lang {
 }
 export function setLangValue(lang: Lang): void {
   current = lang;
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  usePackOf(lang);
+  if (typeof document !== 'undefined') document.documentElement.lang = lang === 'no' ? 'nb' : lang;
 }
-export const isLang = (v: unknown): v is Lang => v === 'de' || v === 'en';
-export const locale = (): string => (current === 'en' ? 'en-GB' : 'de-DE');
+export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (course().uiLangs as string[]).includes(v);
+export const locale = (): string => (current === 'en' ? 'en-GB' : current === 'no' ? 'nb-NO' : 'de-DE');
 
 const interpolate = (s: string, params?: Record<string, string | number>): string =>
   params ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m)) : s;
@@ -75,9 +78,9 @@ let patterns: Pattern[] | null = null;
 let patternsFor = -1;
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function getPatterns(): Pattern[] {
-  if (patterns && patternsFor === englishVersion()) return patterns;
-  patternsFor = englishVersion();
-  patterns = Object.entries(english().ui)
+  if (patterns && patternsFor === packVersion()) return patterns;
+  patternsFor = packVersion();
+  patterns = Object.entries(pack().ui)
     .filter(([de]) => /\{\w+\}/.test(de))
     .map(([de, en]) => {
       const names: string[] = [];
@@ -113,7 +116,7 @@ function appWording(s: string): string {
 }
 
 export function t(de: string, params?: Record<string, string | number>): string {
-  return appWording(tRaw(de, params));
+  return appWording(tRaw(isDual(de) ? loc(de, current) : de, params));
 }
 
 function tRaw(de: string, params?: Record<string, string | number>): string {
@@ -123,7 +126,7 @@ function tRaw(de: string, params?: Record<string, string | number>): string {
   const trail = /\s*$/.exec(de)?.[0] ?? '';
   const key = de.trim();
   // translations corrected by hand (review list) take precedence
-  const exact = english().fixes[key] ?? english().ui[key];
+  const exact = pack().fixes[key] ?? pack().ui[key];
   if (exact !== undefined) return lead + interpolate(exact, params) + trail;
   if (!params) {
     for (const p of getPatterns()) {
@@ -144,10 +147,11 @@ function tRaw(de: string, params?: Record<string, string | number>): string {
  * Translates a text composed of several sentences (e.g. notes from the server) sentence by sentence.
  * Sentences without a translation (such as learning content) stay unchanged.
  */
-export function tText(de: string): string {
+export function tText(raw: string): string {
+  const de = loc(raw, current);
   if (current === 'de' || !de) return de;
   // whole text only on an exact match – a pattern would otherwise match across sentence boundaries
-  if (english().ui[de.trim()] !== undefined) return t(de);
+  if (pack().ui[de.trim()] !== undefined) return t(de);
   return de
     .split(/(?<=[.!?)])\s+(?=[A-ZÄÖÜ„(0-9])/)
     .map((part) => t(part))
@@ -179,5 +183,5 @@ export function initialLang(accountDefault?: string | null): Lang {
   } catch {
     /* storage not available */
   }
-  return 'de';
+  return course().uiLangs[0]!;
 }

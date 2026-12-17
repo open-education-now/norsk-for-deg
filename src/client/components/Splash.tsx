@@ -11,15 +11,19 @@
  * distance covered (no sliding feet), get smaller when slowing down, and the arm reaches
  * exactly to the helmet with a two-joint calculation (shoulder/elbow).
  *
+ * German course („Deutsch für Dich“): the same scene with a felt hat on the „h“ of „Dich“ and a dachshund.
+ *
  * - only once per browser session (sessionStorage), not on every reload
  * - skipped with „reduce animations“ (system setting or app setting)
  * - click or key press skips it; the app loads in the background meanwhile
  */
+import { course } from '../../course/current.ts';
 import { isNightTime } from '../lib/daytime.ts';
+import { Dachshund } from './RhineScene.tsx';
 import { useEffect, useRef, useState } from 'react';
 
-export const PRODUCT_NAME = 'Norsk for Deg';
-const SEEN_KEY = 'norsk.splashShown';
+export const PRODUCT_NAME = course().product;
+const SEEN_KEY = `${course().storage.prefix}.splashShown`;
 /** Remembers the app setting „reduce animations“ for the next start. */
 export const REDUCED_MOTION_KEY = 'norsk.reducedMotion';
 const FADE_OUT_MS = 500;
@@ -46,6 +50,12 @@ const C = {
   hornFar: '#DCCCA6',
 };
 
+/** German course: a felt hat with a feather hangs on the „h“ of „Dich“, checked shirt, a dachshund comes along. */
+const DE = course().id === 'de';
+if (DE) Object.assign(C, { shirt: '#4F74B8', shirtFar: '#3E5F9C', pants: '#5B4434', pantsFar: '#473528', shoe: '#3A2A20' });
+/** Where the hat/helmet hangs: share of the letter width, height above the baseline. */
+const HANG = DE ? { x: 0.2, y: 73 } : { x: 0.5, y: 50 };
+
 // ───────────── Geometry (units: 1/100 of the font size, origin = top left corner of the „g“) ─────────────
 const THIGH = 36;
 const SHIN = 34;
@@ -58,7 +68,7 @@ const HELMET_ON_HEAD = { x: -1, y: -36 };
 const HELMET_GRIP = { x: 20, y: -4 };
 const LEG_SWING = 28;
 /** Knee bend when grabbing the helmet (degrees per thigh). */
-const CROUCH = 50;
+const CROUCH = DE ? 38 : 50;
 /** Dark background in the evening/at night (device time) – shared with the radio scene, see lib/daytime.ts. */
 export { isNightTime } from '../lib/daytime.ts';
 /** Distance the figure walks while fading in (about 3 font sizes). */
@@ -135,6 +145,21 @@ function shouldShow(): boolean {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
   if (safeGet(window.localStorage, REDUCED_MOTION_KEY) === '1') return false;
   return true;
+}
+
+/** Felt hat with cord and feather (origin: bottom edge centre, like the helmet). */
+function FeltHat() {
+  const stroke = { stroke: OUT, strokeWidth: SW, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+  return (
+    <>
+      <path d="M 14 -14 C 30 -24 42 -40 44 -58 C 30 -52 18 -38 10 -18 Z" fill="#F4EFE3" {...stroke} />
+      <path d="M 13 -16 C 24 -28 34 -42 42 -55" fill="none" stroke="#B5462F" strokeWidth={2.4} strokeLinecap="round" />
+      <path d="M -20 -6 C -23 -24 -18 -36 -9 -36 C -4 -36 -3 -31 2 -31 C 7 -31 8 -36 13 -35 C 22 -33 24 -20 22 -6 Z" fill="#6F8552" {...stroke} />
+      <path d="M -20.5 -13 Q 1 -7 22.5 -13 L 22.5 -5 Q 1 1 -20.5 -5 Z" fill="#3F4F30" {...stroke} strokeWidth={2.4} />
+      <path d="M -36 -5 Q 0 8 38 -6 Q 36 4 22 5 Q 0 9 -22 5 Q -35 3 -36 -5 Z" fill="#7E955F" {...stroke} />
+      <circle cx={14} cy={-11} r={4} fill="#E5B84B" {...stroke} strokeWidth={2} />
+    </>
+  );
 }
 
 export function Splash() {
@@ -215,7 +240,7 @@ export function Splash() {
       const headToScene = (p: Pt): Pt => torsoToScene(add(rot(p, tilt), { x: 0, y: NECK_Y }));
 
       // Helmet: lies on the „g“ (bottom edge on the top edge of the letter) until it is grabbed
-      const hangPos = { x: gW * 0.5, y: base - 50 };
+      const hangPos = { x: gW * HANG.x, y: base - HANG.y };
       const hangRot = (_t: number): number => -4;
       const headPose = { pos: headToScene(HELMET_ON_HEAD), rot: lean + tilt - 4 };
       const grabAt = walkMs + 650;
@@ -360,6 +385,19 @@ export function Splash() {
     <div className={`splash ${night ? 'splash-night' : 'splash-day'} ${phase === 'out' ? 'splash-out' : ''}`} onClick={() => setPhase('out')} aria-hidden="true" data-testid="splash">
       <div className="flex flex-col items-center gap-5">
         {/* Norwegian flag as the sign at the top (instead of the mountain logo; 22 : 16, cross 6-1-2-1-12 / 6-1-2-1-6) */}
+        {DE ? (
+          <svg viewBox="0 0 25 15" className="splash-flag" style={{ width: '5.5rem', height: 'auto', animationDelay: '0ms' }} aria-hidden>
+            <clipPath id="dfd-flag">
+              <rect width="25" height="15" rx="1.6" />
+            </clipPath>
+            <g clipPath="url(#dfd-flag)">
+              <rect width="25" height="5" fill="#1D1D1B" />
+              <rect y="5" width="25" height="5" fill="#DD0000" />
+              <rect y="10" width="25" height="5" fill="#FFCE00" />
+            </g>
+            <rect x="0.3" y="0.3" width="24.4" height="14.4" rx="1.3" fill="none" stroke={OUT} strokeWidth="0.6" />
+          </svg>
+        ) : (
         <svg viewBox="0 0 22 16" className="splash-flag" style={{ width: '5.5rem', height: 'auto', animationDelay: '0ms' }} aria-hidden>
           <defs>
             <clipPath id="nfd-flag">
@@ -375,8 +413,9 @@ export function Splash() {
           </g>
           <rect x="0.3" y="0.3" width="21.4" height="15.4" rx="1.3" fill="none" stroke={OUT} strokeWidth="0.6" />
         </svg>
+        )}
         {/* Room on the right for the figure so that everything is centred together */}
-        <div className="text-4xl sm:text-5xl lg:text-6xl" style={{ paddingRight: '0.9em' }}>
+        <div className="text-4xl sm:text-5xl lg:text-6xl" style={{ paddingRight: DE ? '1.6em' : '0.9em' }}>
           <div className="flex flex-col items-center">
             <p className="splash-title font-display leading-[1.15] font-semibold tracking-tight whitespace-nowrap">
               {letters.map((ch, i) => (
@@ -393,6 +432,7 @@ export function Splash() {
                         </defs>
                         {/* Figure (looking left) */}
                         <g ref={part('person')} transform="translate(100000 0)">
+                          {DE ? <Dachshund x={76} scale={1.35} flip className="splash-dog" /> : null}
                           <g ref={part('speed')} opacity={0}>
                             {[-118, -94, -66].map((y, i) => (
                               <path key={y} d={`M ${28 + i * 4} ${y} L ${52 + i * 6} ${y}`} stroke={OUT} strokeWidth={2.6} strokeLinecap="round" />
@@ -406,11 +446,17 @@ export function Splash() {
                               <path d="M -14 2 L -16 -36 Q -17 -55 -2 -57 L 4 -57 Q 17 -55 16 -38 L 15 2 Q 0 6 -14 2 Z" fill={C.shirt} />
                               <g clipPath="url(#nfd-torso)">
                                 {/* Norwegian sweater pattern */}
+                                {DE ? (
+                                  <path d="M -18 -50 H 18 M -18 -38 H 18 M -18 -26 H 18 M -18 -14 H 18 M -18 -2 H 18 M -12 -60 V 4 M 0 -60 V 4 M 12 -60 V 4" stroke="#FFFFFF" strokeWidth={2.2} opacity={0.5} />
+                                ) : (
+                                  <>
                                 <rect x={-18} y={-47} width={36} height={8} fill="#F7F6F2" />
                                 {[-12, -4, 4, 12].map((cx) => (
                                   <path key={cx} d={`M ${cx} -46 L ${cx + 3} -43 L ${cx} -40 L ${cx - 3} -43 Z`} fill="#B8434A" />
                                 ))}
                                 <rect x={-18} y={-6} width={36} height={4} fill="#F7F6F2" />
+                                  </>
+                                )}
                               </g>
                               <path d="M -14 2 L -16 -36 Q -17 -55 -2 -57 L 4 -57 Q 17 -55 16 -38 L 15 2 Q 0 6 -14 2 Z" fill="none" {...stroke} />
                               <rect x={-4.5} y={-64} width={9} height={10} rx={3} fill={C.skin} {...stroke} />
@@ -444,7 +490,9 @@ export function Splash() {
                         </g>
                         {/* Viking helmet in three-quarter view, looking left like the figure (origin: bottom edge centre) */}
                         <g ref={part('helmet')} opacity={0}>
-                          {/* the far horn peeks out behind the cap */}
+                          {DE ? <FeltHat /> : (
+                            <>
+                              {/* the far horn peeks out behind the cap */}
                           <path d="M -14 -20 C -24 -26 -31 -37 -29 -53 C -23 -42 -15 -35 -3 -30 Z" fill={C.hornFar} {...stroke} />
                           <path d="M -26 -2 C -26 -24 -13 -33 1 -33 C 15 -33 28 -23 28 -2 Z" fill={C.steel} {...stroke} />
                           <path d="M 13 -29 C 22 -24 25 -14 25 -5 L 18 -5 C 19 -14 17 -22 13 -29 Z" fill={C.steelShade} />
@@ -462,6 +510,8 @@ export function Splash() {
                           {/* the near horn grows out of the cap above the ear */}
                           <path d="M 11 -26 C 14 -40 26 -52 40 -58 C 32 -48 27 -37 27 -24 L 24 -11 Z" fill={C.horn} {...stroke} />
                           <ellipse cx={17.5} cy={-18.5} rx={4.2} ry={9.5} transform="rotate(-41 17.5 -18.5)" fill={C.bronze} {...stroke} strokeWidth={2.2} />
+                            </>
+                          )}
                         </g>
                         {/* sparkle */}
                         <g ref={part('sparkles')}>

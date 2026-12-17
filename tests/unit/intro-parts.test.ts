@@ -1,9 +1,10 @@
 /** 0.29.0: introductions in small parts with a quick question – checked for all lessons. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';
 import { introParts } from '../../src/domain/intro-parts.ts';
-import { displayLemma } from '../../src/server/services/content.ts';
+import { displayLemma } from '../../src/domain/display-lemma.ts';
 
 const c = loadContent();
 const vocab = new Map(c.vocabulary.map((v) => [v.id, v]));

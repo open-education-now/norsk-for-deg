@@ -1,5 +1,7 @@
 /** Learning content in English (0.15.0): central replacement in API responses. */
-import '../../src/client/i18n/en-pack.ts'; // 0.28.0: English is loaded on demand in the app
+import '../../src/course/use-norwegian.ts';
+import { EN_PACK } from '../../src/client/i18n/en-pack.ts';
+import { registerPack } from '../../src/client/i18n/registry.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { localizeContent, setContentName } from '../../src/client/i18n/content.ts';
@@ -13,7 +15,9 @@ import { JULEKALENDER } from '../../src/content/julekalender.ts';
 import { NORSKPROVE } from '../../src/content/norskprove.ts';
 import { STORIES } from '../../src/content/stories.ts';
 import { publicCulture } from '../../src/content/kultur.ts';
-import { germanLeftover, isNorwegianSegment, quotedSegments } from '../../scripts/norwegian-text.ts';
+import { germanLeftover, isNorwegianSegment, quotedSegments } from '../norwegian-text.ts';
+
+registerPack('en', EN_PACK);
 
 const [de, en] = Object.entries(EN_LEARNING).find(([k]) => !k.includes('Maxim')) ?? ['', ''];
 

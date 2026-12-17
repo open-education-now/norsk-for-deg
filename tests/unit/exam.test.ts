@@ -1,4 +1,5 @@
 /** 0.25.0: Norskprøve training and stories – no solutions before the answer, checking, consistent content. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { NORSKPROVE } from '../../src/content/norskprove.ts';

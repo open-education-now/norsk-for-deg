@@ -51,11 +51,9 @@ for (const m of layout.matchAll(/\{ to: '([^']+)'/g)) {
   if (!app.includes(`['${m[1]}',`)) problems.push(`Navigation: Route ${m[1]} fehlt in App.tsx`);
 }
 
-// .env must not be versioned, .env.example must exist
+// .env must not be versioned
 const gitignore = fs.existsSync(path.join(root, '.gitignore')) ? fs.readFileSync(path.join(root, '.gitignore'), 'utf8') : '';
 if (!/^\.env$/m.test(gitignore)) problems.push('.gitignore schließt .env nicht aus');
-if (!fs.existsSync(path.join(root, '.env.example'))) problems.push('.env.example fehlt');
-else if (/ANTHROPIC_API_KEY=\S+/.test(fs.readFileSync(path.join(root, '.env.example'), 'utf8'))) problems.push('.env.example enthält einen Schlüsselwert');
 
 if (problems.length) {
   process.stderr.write(`Lint: ${problems.length} Problem(e)\n- ${problems.join('\n- ')}\n`);

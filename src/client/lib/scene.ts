@@ -3,7 +3,8 @@
  * „Christmas“ is the star season of lib/season.ts: from the 1st Advent Sunday until 13 January („tjuendedag“).
  */
 import { useEffect, useState } from 'react';
-import { isWinter, starSeason, useSeason, winterDesignEnabled } from './season.ts';
+import { course } from '../../course/current.ts';
+import { germanFeast, isWinter, starSeason, useSeason, winterDesignEnabled, type Feast } from './season.ts';
 
 export type SceneTime = 'morning' | 'day' | 'evening' | 'night';
 export type SceneSeason = 'spring' | 'summer' | 'autumn' | 'winter' | 'christmas';
@@ -25,13 +26,20 @@ export function sceneSeason(d: Date = new Date(), winterDesign = winterDesignEna
   return m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn';
 }
 
+export interface Scene {
+  time: SceneTime;
+  season: SceneSeason;
+  /** feast of the year in the German landscape */
+  feast: Feast | null;
+}
+
 /** Current scene; looks again every minute and after the winter switch. */
-export function useScene(): { time: SceneTime; season: SceneSeason } {
+export function useScene(): Scene {
   useSeason(); // re-renders when the winter design is switched
   const [time, setTime] = useState(sceneTime);
   useEffect(() => {
     const id = window.setInterval(() => setTime(sceneTime()), 60_000);
     return () => window.clearInterval(id);
   }, []);
-  return { time, season: sceneSeason() };
+  return { time, season: sceneSeason(), feast: course().id === 'de' && winterDesignEnabled() ? germanFeast() : null };
 }

@@ -1,4 +1,5 @@
 /** Splash animation: background by device time (dark from 7 pm to 7 am). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isNightTime } from '../../src/client/components/Splash.tsx';

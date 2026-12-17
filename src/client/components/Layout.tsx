@@ -2,10 +2,11 @@
  * App frame with a permanent desktop sidebar (UX-02), collapsible on small screens.
  * In a study session, the placement test and the welcome flow: focus mode without sidebar.
  */
+import { course } from '../../course/current.ts';
 import { PrivacyLink } from '../pages/Privacy.tsx';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
-import { LuScrollText, LuGraduationCap,
+import { LuCastle, LuScrollText, LuGraduationCap,
   LuBookOpen,
   LuChartLine,
   LuChevronDown,
@@ -14,7 +15,6 @@ import { LuScrollText, LuGraduationCap,
   LuArrowLeft,
   LuHouse,
   LuLanguages,
-  LuLogOut,
   LuMenu,
   LuMic,
   LuMountain,
@@ -29,6 +29,8 @@ import { LuScrollText, LuGraduationCap,
 import { goBack, Link } from '../lib/router.tsx';
 import { cx } from '../lib/format.ts';
 import { useApp } from '../app-context.ts';
+import { BrandMark } from './BrandMark.tsx';
+import { CourseSwitch } from './CourseSwitch.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 import { useApi } from '../lib/hooks.ts';
@@ -80,7 +82,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Anwenden',
     items: [
       { to: '/tutor', label: 'KI-Tutor', icon: LuSparkles },
-      { to: '/norwegen', label: 'Norwegen', icon: LuMountain },
+      { to: '/norwegen', label: 'Norwegen', icon: course().id === 'de' ? LuCastle : LuMountain },
       // 0.26.0: history and culture, short and to the point
       { to: '/kultur', label: 'Kultur & Geschichte', short: 'Kultur', icon: LuScrollText },
       // 0.25.0: practice tests in the style of the official Norwegian test
@@ -226,19 +228,9 @@ function MobileTabBar({ path, counts, onMore }: { path: string; counts: Counts |
 function Brand() {
   return (
     <Link to="/" className="flex items-center gap-3 rounded-xl px-2 py-1">
-      <svg viewBox="0 0 64 64" className="h-9 w-9" aria-hidden>
-        <rect width="64" height="64" rx="14" fill="#283B34" />
-        <path d="M12 46 L26 24 L34 36 L40 28 L52 46 Z" fill="#DCE4DA" />
-        <circle cx="45" cy="18" r="5" fill="#C9A789" />
-        {/* Christmas season: nisse hat on the mountain top */}
-        <g className="brand-hat">
-          <path d="M17 27 Q21 8 35 12 Q40 14 41 20 Q35 18 36 26 Z" fill="#C0342B" />
-          <path d="M15 27 Q26 21 38 26" stroke="#FDFCFA" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <circle cx="41.5" cy="21.5" r="3.4" fill="#FDFCFA" />
-        </g>
-      </svg>
+      <BrandMark className="h-9 w-9" />
       <span className="leading-tight">
-        <span className="block font-display text-lg font-semibold whitespace-nowrap">{t("Norsk ")}<span className="font-normal text-forest-soft dark:text-night-muted">{t("for Deg")}</span>
+        <span className="block font-display text-lg font-semibold whitespace-nowrap">{course().brand[0]} <span className="font-normal text-forest-soft dark:text-night-muted">{course().brand[1]}</span>
         </span>
       </span>
     </Link>
@@ -306,7 +298,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
 }
 
 function MainLayout({ path, children }: { path: string; children: ReactNode }) {
-  const { me, logout } = useApp();
+  const { me } = useApp();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     setOpen(false);
@@ -334,19 +326,17 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
   const footer = (large?: boolean) => (
     <div className="space-y-3 border-t border-line pt-4 dark:border-night-line">
       <NavLink item={SETTINGS_ITEM} path={path} counts={counts} large={large} onNavigate={() => setOpen(false)} />
-      <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("Angemeldet als ")}<span className="font-medium text-forest dark:text-night-text">{me.profile?.displayName ?? me.user.username}</span>
+      <CourseSwitch />
+      {me.profile?.displayName && me.profile.displayName !== 'Du' ? (
+        <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("Angemeldet als ")}<span className="font-medium text-forest dark:text-night-text">{me.profile?.displayName ?? me.user.username}</span>
       </p>
+      ) : null}
       <p className="px-3">
         <PrivacyLink />
       </p>
-      {me.mode === 'local' ? (
-        <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}
+      <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}
           <Link to="/einstellungen/daten" className="underline">{t("Backup")}</Link>
         </p>
-      ) : (
-        <button type="button" onClick={() => void logout()} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-forest-soft hover:bg-sage-soft hover:text-forest dark:text-night-muted dark:hover:bg-night-line">
-          <LuLogOut className="h-[18px] w-[18px]" aria-hidden />{t(" Abmelden")}</button>
-      )}
     </div>
   );
 

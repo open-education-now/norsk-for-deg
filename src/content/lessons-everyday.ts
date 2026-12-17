@@ -3,7 +3,7 @@
  * cooking, hotel & travel, phone & internet, buying clothes (A2). These are the topics beginners expect first and
  * the path did not have yet. Appended at the end of their level like the other additional lessons; `order` only counts
  * within the level (content/index.ts numbers all lessons).
- * Created editorially, not proofread by a native speaker (docs/inhalte-pruefung.md).
+ * Created editorially, not proofread by a native speaker.
  */
 import { exercises, vocab as plainVocab } from './builders.ts';
 import { keepLexiconId } from './lexicon.ts';

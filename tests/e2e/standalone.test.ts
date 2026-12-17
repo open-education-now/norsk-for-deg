@@ -11,8 +11,8 @@ import { pathToFileURL } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { throughIntro, toOverview } from './flow.ts';
 
-const file = path.resolve('dist/norsk-sprakcoach.html');
-const url = pathToFileURL(file).href;
+const file = path.resolve('dist/vennskap.html');
+const url = pathToFileURL(file).href + '?kurs=no';
 const shots = path.resolve('test-results');
 let browser: Browser;
 let ctx: BrowserContext;

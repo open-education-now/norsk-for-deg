@@ -3,6 +3,7 @@
  * The status (open/resolved/dismissed/all) is already passed to the server when loading.
  * Pure functions – apply to the server and HTML versions alike.
  */
+import { course } from '../../course/current.ts';
 import { ERROR_GROUPS } from './format.ts';
 
 export type ErrorStatusFilter = 'open' | 'resolved' | 'dismissed' | 'all';
@@ -26,7 +27,7 @@ export function isFilterActive(f: ErrorFilter): boolean {
 const groupOf = (category: string): string => ERROR_GROUPS.find((g) => g.categories.includes(category))?.label ?? 'Sonstiges';
 
 /** Case-insensitive comparison; æ/ø/å stay letters of their own. */
-const norm = (s: string | null | undefined): string => (s ?? '').toLocaleLowerCase('nb').normalize('NFC');
+const norm = (s: string | null | undefined): string => (s ?? '').toLocaleLowerCase(course().tag).normalize('NFC');
 
 export function filterErrors<T extends { category: string; source: string; createdAt: string; original: string | null; correction: string | null; explanation: string | null; instruction?: string | null }>(
   items: T[],

@@ -17,7 +17,7 @@ export interface Settings {
   /** Daily goal in minutes (overview: daily goal and streak). */
   dailyGoalMinutes?: number;
   /** Default interface language (settings). */
-  uiLanguage?: 'de' | 'en';
+  uiLanguage?: 'de' | 'en' | 'no';
 }
 
 export interface Me {

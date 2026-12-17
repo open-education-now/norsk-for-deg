@@ -4,16 +4,14 @@
  * (components/settings/common.tsx); only profile, password and deletion have a button.
  */
 import type { IconType } from 'react-icons';
-import { LuBell, LuBookOpen, LuChevronRight, LuDatabase, LuInfo, LuPalette, LuSmartphone, LuSparkles, LuUser, LuUsers, LuVolume2 } from 'react-icons/lu';
+import { LuBell, LuBookOpen, LuChevronRight, LuDatabase, LuInfo, LuPalette, LuSparkles, LuUser, LuVolume2 } from 'react-icons/lu';
 import type { ReactElement } from 'react';
 import { useApp, type Me } from '../app-context.ts';
-import { PhoneAppCard } from '../components/PhoneAppCard.tsx';
 import { AiSection } from '../components/settings/AiSection.tsx';
 import { AboutSection, LearningSection, LookSection, ProfileSection } from '../components/settings/BasicSections.tsx';
 import { DataSection } from '../components/settings/DataSection.tsx';
 import { ReminderSection } from '../components/settings/ReminderSection.tsx';
 import { Card, PageHeader } from '../components/ui.tsx';
-import { UserAdmin } from '../components/UserAdmin.tsx';
 import { VoiceSettings } from '../components/VoiceSettings.tsx';
 import { useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { Link } from '../lib/router.tsx';
@@ -35,12 +33,10 @@ export const AREAS: Area[] = [
   { id: 'profil', label: 'Profil', hint: 'Name, Ziel, Beruf, Interessen', icon: LuUser, color: '#4A6858', render: () => <ProfileSection /> },
   { id: 'lernen', label: 'Lernen', hint: 'Tagesziel, Lernzeit, Karteikarten, Einstufung', icon: LuBookOpen, color: '#9B2D20', render: () => <LearningSection /> },
   { id: 'erinnerungen', label: 'Erinnerungen', hint: 'Zur Lernzeit erinnern lassen', icon: LuBell, color: '#7D5A3C', render: () => <ReminderSection /> },
-  { id: 'aussehen', label: 'Aussehen & Sprache', hint: 'Hell oder dunkel, Schrift, Winter, Deutsch/Englisch', icon: LuPalette, color: '#27407A', render: () => <LookSection /> },
+  { id: 'aussehen', label: 'Aussehen & Sprache', hint: 'Lernsprache, hell oder dunkel, Schrift, Jahreszeit', icon: LuPalette, color: '#27407A', render: () => <LookSection /> },
   { id: 'vorlesen', label: 'Vorlesen', hint: 'Stimmen und Aufnahmen', icon: LuVolume2, color: '#3D6A7D', render: () => <VoiceSettings /> },
   { id: 'ki', label: 'KI-Tutor', hint: 'Einrichten, Sprache, Korrekturen, Nutzung', icon: LuSparkles, color: '#5B4B8A', render: () => <AiSection /> },
-  { id: 'handy', label: 'Handy-App', hint: 'Norsk for Deg aufs Handy holen', icon: LuSmartphone, color: '#3F6B52', render: () => <PhoneAppCard />, shown: (me) => me.mode !== 'local' },
   { id: 'daten', label: 'Daten & Sicherung', hint: 'Backup, Wiederherstellen, Löschen', icon: LuDatabase, color: '#4B5A54', render: () => <DataSection /> },
-  { id: 'benutzer', label: 'Benutzerverwaltung', hint: 'Konten auf diesem PC', icon: LuUsers, color: '#6B4A3A', render: () => <UserAdmin />, shown: (me) => Boolean(me.user.isAdmin) && me.mode !== 'local' },
   { id: 'info', label: 'Über die App', hint: 'Tour, Version, Datenschutz', icon: LuInfo, color: '#283B34', render: () => <AboutSection /> },
 ];
 

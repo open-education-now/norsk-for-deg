@@ -3,7 +3,7 @@
  * corrections of earlier messages from the history or of mistakes from the learning context.
  * Only what can be found in the newest message is kept.
  */
-import { feminineEquivalent } from './feminine.ts';
+import { course } from '../course/current.ts';
 const norm = (s: string): string =>
   s
     .normalize('NFC')
@@ -29,7 +29,7 @@ export function correctionsForMessage<T extends { original: string; corrected?: 
     const key = norm(c.original);
     if (seen.has(key) || !belongsToMessage(c.original, message)) return false;
     // „en bok“ → „ei bok“ is not a correction: both forms are Bokmål
-    if (c.corrected !== undefined && feminineEquivalent(norm(c.corrected), norm(c.original))) return false;
+    if (c.corrected !== undefined && course().spelling.same(norm(c.corrected), norm(c.original))) return false;
     seen.add(key);
     return true;
   });

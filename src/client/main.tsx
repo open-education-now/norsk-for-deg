@@ -1,15 +1,45 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
-import { initialLang } from './i18n/index.ts';
-import { loadEnglish } from './i18n/registry.ts';
+/**
+ * Start of the app: first the course (language to learn), then everything else. Nothing here may import modules that read
+ * `course()` while loading – they come after `setCourse` by dynamic import.
+ */
+import { COURSE_KEY, isCourseId, setCourse } from '../course/current.ts';
+import type { CourseId } from '../course/types.ts';
+import { chooseCourse } from './course-choice.ts';
 
-const el = document.getElementById('root');
-// 0.28.0: English texts are a separate file – load them first if the app starts in English
-if (el) void (initialLang() === 'en' ? loadEnglish().catch(() => undefined) : Promise.resolve()).then(() => {
-  createRoot(el).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
+const read = (key: string): string | null => {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+/** Address (?kurs=de) → stored choice → people who already learn Norwegian with the earlier app. */
+function known(): CourseId | null {
+  const fromUrl = new URL(window.location.href).searchParams.get('kurs');
+  if (isCourseId(fromUrl)) {
+    try {
+      window.localStorage.setItem(COURSE_KEY, fromUrl);
+    } catch {
+      /* the address is enough */
+    }
+    return fromUrl;
+  }
+  const stored = read(COURSE_KEY);
+  if (isCourseId(stored)) return stored;
+  return read('norsk.langChosen') === '1' || read('norsk.defaultLang') ? 'no' : null;
+}
+
+async function start(): Promise<void> {
+  const root = document.getElementById('root');
+  if (!root) return;
+  const id = known() ?? (await chooseCourse(root));
+  document.documentElement.dataset.course = id;
+  setCourse(id === 'de' ? (await import('../course/german.ts')).german : (await import('../course/norwegian.ts')).norwegian);
+  await import('./main-local.tsx');
+}
+
+start().catch(() => {
+  const root = document.getElementById('root');
+  if (root) root.textContent = 'The app could not be loaded. Please check your connection and try again. · Appen kunne ikke lastes. Sjekk forbindelsen og prøv igjen. · Die App konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.';
 });

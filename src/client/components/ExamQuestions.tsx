@@ -2,6 +2,7 @@
  * Multiple-choice questions of the Norskprøve training and the stories (0.25.0). The solution comes from the API only
  * after handing in (POST /api/questions/:id/check) – like all exercises (rule 6).
  */
+import { course } from '../../course/current.ts';
 import { LuCheck, LuX } from 'react-icons/lu';
 import { post } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
@@ -36,7 +37,7 @@ export function ExamQuestions({ questions, answers, results, onAnswer }: { quest
         const r = results?.[q.id];
         return (
           <li key={q.id} data-testid={`question-${q.id}`}>
-            <p lang="nb" className="mb-2 font-medium">
+            <p lang={course().tag} className="mb-2 font-medium">
               {qi + 1}. {q.q}
             </p>
             <div className="grid gap-2" role="radiogroup" aria-label={q.q}>
@@ -61,7 +62,7 @@ export function ExamQuestions({ questions, answers, results, onAnswer }: { quest
                       results && !right && !wrong && 'border-line opacity-70 dark:border-night-line',
                     )}
                   >
-                    <span lang="nb" className="flex-1">{o}</span>
+                    <span lang={course().tag} className="flex-1">{o}</span>
                     {right ? <LuCheck className="h-4 w-4 text-success" aria-label={t('richtige Antwort')} /> : wrong ? <LuX className="h-4 w-4 text-danger" aria-label={t('deine Antwort – falsch')} /> : null}
                   </button>
                 );

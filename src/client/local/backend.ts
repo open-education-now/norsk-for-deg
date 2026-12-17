@@ -8,10 +8,11 @@
 import { chooseSwap } from '../../domain/swap-core.ts';
 import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
 import type { NoAudioCandidate } from '../../domain/no-audio.ts';
-import { publicCulture } from '../../content/kultur.ts';
-import { FORMS_PRACTICE, formsReady } from '../../content/form-drills.ts';
+import { course } from '../../course/current.ts';
+import { displayLemma } from '../../domain/display-lemma.ts';
+import type { UiLang } from '../../course/types.ts';
+import { FORMS_PRACTICE } from '../../domain/forms.ts';
 import { isOptionalExercise } from '../../content/lesson-audio.ts';
-import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../../content/index.ts';
 import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
 import type { Lesson, VocabItem } from '../../content/schema.ts';
@@ -28,12 +29,10 @@ import { checkQuestion, examOverview, publicExam, publicStories, publicStory, wr
 import { answerPlacement, buildPlacementSources, lessonsToPlace, placementView, startPlacement, type PlacementState } from '../../domain/placement.ts';
 import { LEARNER_NAME, personalize, sentenceName } from '../../domain/personalize.ts';
 import { checkDueAfterCompletion, checkDueAfterFail, checkOutcome, pickCheckExercises } from '../../domain/check.ts';
-import { solutionWithTranslation } from '../../content/solution-lookup.ts';
-import { exerciseForLang, meaningAnswers } from '../../content/english-answers.ts';
 import { getLang } from '../i18n/index.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
-import { languageForLevel } from '../../server/ai/prompts.ts';
-import type { Scenario } from '../../server/services/scenarios.ts';
+import { languageForLevel } from '../../ai/prompts.ts';
+import type { Scenario } from '../../ai/scenarios.ts';
 import { aiKeySettings, aiUsage } from './ai-settings.ts';
 
 // ───────────────────────── Data model ─────────────────────────
@@ -51,7 +50,7 @@ export interface Settings {
   ttsEnabled: boolean;
   dailyGoalMinutes?: number;
   /** Default interface language. */
-  uiLanguage?: 'de' | 'en';
+  uiLanguage?: 'de' | 'en' | 'no';
 }
 interface Profile {
   displayName: string;
@@ -159,7 +158,7 @@ export interface Conversation {
 }
 
 export interface LocalData {
-  format: 'norsk-local-backup';
+  format: string;
   version: 1;
   createdAt: string;
   profile: Profile;
@@ -183,10 +182,10 @@ export interface LocalData {
 
 export function emptyData(): LocalData {
   return {
-    format: 'norsk-local-backup',
+    format: BACKUP_FORMAT,
     version: 1,
     createdAt: new Date().toISOString(),
-    profile: { displayName: 'Du', targetLevel: 'B2', goal: 'Leben und Arbeiten in Norwegen', profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
+    profile: { displayName: 'Du', targetLevel: 'B2', goal: course().defaultGoal, profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
     settings: { aiMode: 'balanced', correctionMode: 'immediate', monthlyBudgetUsd: 0, defaultMinutes: 15, maxNewCards: 15, theme: 'light', fontScale: 1, reducedMotion: false, ttsEnabled: true },
     lessonProgress: {},
     userVocab: {},
@@ -214,7 +213,10 @@ function startOfDay(d: Date = new Date()): string {
   x.setHours(0, 0, 0, 0);
   return x.toISOString();
 }
-const content = loadContent();
+const { contentSource: CONTENT_SOURCE, contentVersion: CONTENT_VERSION, solution: solutionWithTranslation, exerciseForLang, meaningAnswers, culture: publicCulture } = course();
+const formsReady = course().forms.ready;
+const BACKUP_FORMAT = course().storage.backup;
+const content = course().loadContent();
 const lessons: Lesson[] = content.lessons;
 const lessonById = new Map(lessons.map((l) => [l.id, l]));
 const exerciseById = new Map(content.exercises.map((e) => [e.id, e]));
@@ -223,9 +225,6 @@ const seedVocab = new Map(content.vocabulary.map((v) => [v.id, v]));
 const skillTitle = new Map(content.skills.map((s) => [s.id, s]));
 const placementSrc = buildPlacementSources(content.exercises, content.lessons, content.listening);
 
-function displayLemma(v: { lemma: string; pos: string; forms: string[] }): string {
-  return v.pos === 'subst' && v.forms[0] ? v.forms[0] : v.lemma;
-}
 function vocabDto(v: VocabItem & { source?: string }) {
   return { id: v.id, lemma: v.lemma, pos: v.pos, gender: v.gender, meaningDe: v.meaningDe, forms: v.forms, examples: v.examples, topic: v.topic, level: v.level, lessonId: v.lessonId, note: v.note ?? null, source: v.source ?? 'seed', synonyms: v.synonyms ?? [], antonyms: v.antonyms ?? [] };
 }
@@ -501,9 +500,9 @@ export class LocalBackend {
       direction: c.direction,
       isNew: c.state === 'new',
       prompt: c.direction === 'no_de' ? displayLemma(v) : v.meaningDe,
-      promptLang: c.direction === 'no_de' ? 'nb' : 'de',
+      promptLang: c.direction === 'no_de' ? course().tag : getLang(),
       pos: v.pos,
-      hint: c.direction === 'de_no' && v.pos === 'subst' ? 'Mit Artikel (en/ei/et) antworten.' : null,
+      hint: c.direction === 'de_no' && v.pos === 'subst' ? course().nounHint : null,
     };
   }
   private cardBack(id: string, typed: string | null) {
@@ -514,7 +513,7 @@ export class LocalBackend {
     if (typed && typed.trim()) {
       const accepted =
         c.direction === 'de_no'
-          ? [...new Set([v.lemma, displayLemma(v), ...(v.forms[0] ?? '').split('/').map((x) => x.trim()).filter(Boolean), ...(v.lemma.startsWith('å ') ? [v.lemma.slice(2)] : [])])]
+          ? [...new Set([v.lemma, displayLemma(v), ...(v.forms[0] ?? '').split('/').map((x) => x.trim()).filter(Boolean), ...(course().lookup.prefix && v.lemma.startsWith(course().lookup.prefix) ? [v.lemma.slice(course().lookup.prefix.length)] : [])])]
           : meaningAnswers(v.meaningDe, getLang());
       const m = matchAgainst(typed, accepted, c.direction === 'no_de' ? 'de' : 'no');
       check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' ? 2 : 1 };
@@ -970,7 +969,7 @@ export class LocalBackend {
     // Account
     if (is('GET', 'auth', 'status')) return R({ hasUsers: true, registrationOpen: false });
     if (is('GET', 'me'))
-      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), welcomeDone: this.welcomeDone(), tourDone: this.tourDone() }, settings: { ...this.data.settings, tutorLanguageAuto: this.data.settings.tutorLanguage === 'auto' ? this.autoLanguage() : null, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? 'de' }, ai: { configured: aiKeySettings() !== null }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
+      return R({ user: { id: 'local', username: 'lokal' }, profile: { ...this.data.profile, onboarded: this.onboarded(), welcomeDone: this.welcomeDone(), tourDone: this.tourDone() }, settings: { ...this.data.settings, tutorLanguageAuto: this.data.settings.tutorLanguage === 'auto' ? this.autoLanguage() : null, dailyGoalMinutes: this.data.settings.dailyGoalMinutes ?? 10, uiLanguage: this.data.settings.uiLanguage ?? course().uiLangs[0]! }, ai: { configured: aiKeySettings() !== null }, content: { version: CONTENT_VERSION, source: CONTENT_SOURCE }, mode: 'local' });
     if (is('PUT', 'profile')) {
       const name = String(b.displayName ?? '').trim();
       if (!name) fail(400, 'Bitte einen Namen angeben.', 'validation');
@@ -992,7 +991,7 @@ export class LocalBackend {
         reducedMotion: Boolean(s.reducedMotion),
         ttsEnabled: Boolean(s.ttsEnabled),
         dailyGoalMinutes: s.dailyGoalMinutes === undefined ? (this.data.settings.dailyGoalMinutes ?? 10) : num(s.dailyGoalMinutes, 1, 240),
-        uiLanguage: s.uiLanguage === undefined ? (this.data.settings.uiLanguage ?? 'de') : s.uiLanguage === 'en' ? 'en' : 'de',
+        uiLanguage: s.uiLanguage === undefined ? (this.data.settings.uiLanguage ?? course().uiLangs[0]!) : course().uiLangs.includes(s.uiLanguage as UiLang) ? (s.uiLanguage as UiLang) : course().uiLangs[0]!,
       };
       return R({ ok: true }, true);
     }
@@ -1083,14 +1082,7 @@ export class LocalBackend {
           checkDue: !this.data.lessonProgress[l.id]?.checkPassedAt && Boolean(this.data.lessonProgress[l.id]?.checkDueAt && this.data.lessonProgress[l.id]!.checkDueAt! <= nowIso()),
           prerequisiteIds: l.prerequisiteIds,
         })),
-        levels: [
-          { level: 'A0', title: 'Einstieg', description: 'Alphabet, æ/ø/å, Laute, Begrüßung, Zahlen, erste Sätze', available: true },
-          { level: 'A1', title: 'Grundlagen', description: 'Vorstellung, Familie, Uhrzeit, Einkaufen, Alltag, Wetter, Präsens, Artikel, Satzstellung', available: true },
-          { level: 'A2', title: 'Alltag sicher meistern', description: 'Wohnen, Verkehr, Gesundheit, Freizeit, Bank, Vergangenheit, Modalverben, Nebensätze', available: true },
-          { level: 'B1', title: 'Selbstständig kommunizieren', description: 'Behörden, Arbeit, Nachrichten, soziale Kontakte, Gesundheitswesen, Schule, zusammenhängende Texte', available: true },
-          { level: 'B2', title: 'Beruflich handlungsfähig', description: 'Bewerbung, Meetings, Präsentation, Diskussion, Politik, Arbeitsrecht, komplexe Texte', available: true },
-          { level: 'C1', title: 'Nuancen (optional)', description: 'Nuancen, Idiomatik, Fachsprache, Debatte und Dialekte', available: true },
-        ].map((lv) => ({ ...lv, available: lessons.some((l) => l.level === lv.level) })),
+        levels: course().levels.map((lv) => ({ ...lv, available: lessons.some((l) => l.level === lv.level) })),
       });
     }
     // Listening, speaking, reading
@@ -1429,7 +1421,7 @@ export class LocalBackend {
       return R({ status: 'created', item: vocabDto(item) }, true);
     }
     if (is('POST', 'vocabulary', 'import')) {
-      const parsed = parseVocabularyCsv(String(b.csv ?? ''));
+      const parsed = parseVocabularyCsv(String(b.csv ?? ''), course().id);
       let created = 0;
       let existing = 0;
       for (const it of parsed.items) {
@@ -1564,7 +1556,7 @@ export class LocalBackend {
 /** Roughly checks a backup file for format and required fields. */
 export function validateBackup(x: unknown): LocalData {
   const d = x as Partial<LocalData>;
-  if (!d || d.format !== 'norsk-local-backup' || d.version !== 1) throw new ApiError(400, 'Das ist keine Sicherungsdatei der HTML-Version.', 'bad_backup');
+  if (!d || d.format !== BACKUP_FORMAT || d.version !== 1) throw new ApiError(400, 'Das ist keine Sicherungsdatei der HTML-Version.', 'bad_backup');
   for (const k of ['cards', 'reviews', 'sessions', 'attempts', 'errors', 'ownVocab'] as const) if (!Array.isArray(d[k])) throw new ApiError(400, `Sicherung unvollständig (${k}).`, 'bad_backup');
   return { ...emptyData(), ...d } as LocalData;
 }

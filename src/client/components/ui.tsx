@@ -2,6 +2,7 @@
  * Reusable UI components (inspired by shadcn/ui, without external dependency).
  * Calm, sufficient contrast, keyboard-operable.
  */
+import { course } from '../../course/current.ts';
 import { RichText } from './RichText.tsx';
 import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuLoaderCircle, LuRefreshCw, LuSquare, LuTriangleAlert, LuVolume2, LuVolumeX } from 'react-icons/lu';
@@ -186,7 +187,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
 export function SpecialChars({ onInsert }: { onInsert: (ch: string) => void }) {
   return (
     <div className="flex items-center gap-1.5" aria-label={t("Sonderzeichen einfügen")}>
-      {['æ', 'ø', 'å'].map((ch) => (
+      {course().specialChars.map((ch) => (
         <button
           key={ch}
           type="button"
@@ -272,7 +273,7 @@ export function Kbd({ children }: { children: ReactNode }) {
 /** Norwegian text with lang attribute (screen readers, hyphenation). */
 export function No({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span lang="nb" className={className}>
+    <span lang={course().tag} className={className}>
       {children}
     </span>
   );

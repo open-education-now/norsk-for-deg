@@ -14,7 +14,9 @@ import { ERROR_LABELS } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, Field, Input, insertAtCursor, No, PageHeader, Paragraphs, Select, SpeakButton, SpecialChars, Textarea } from '../components/ui.tsx';
 import { t as tr } from '../i18n/index.ts';
 import { localizeContent } from '../i18n/content.ts';
-import { WRITING_MODELS, writingModelFor, type WritingModel } from '../../content/writing.ts';
+import { course } from '../../course/current.ts';
+import { writingModelFor } from '../../course/find.ts';
+import type { WritingModel } from '../../content/writing.ts';
 
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -31,7 +33,7 @@ interface Result {
 }
 
 /** Tasks sorted by level; the first task text of every model is shown in the list. */
-const TASKS = [...WRITING_MODELS].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).map((m) => m.tasks[0] as string);
+const TASKS = [...course().writing].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).map((m) => m.tasks[0] as string);
 const SCORE_LABELS: Record<string, string> = { spelling: 'Rechtschreibung', grammar: 'Grammatik', vocabulary: 'Wortwahl', style: 'Stil', clarity: 'Verständlichkeit', naturalness: 'Natürlichkeit' };
 
 export function WritingPage() {
@@ -81,7 +83,7 @@ export function WritingPage() {
                 </Select>
               </Field>
               <Field label={tr("Dein Text (Norwegisch)")} htmlFor="text" hint={tr('{0} Wörter', { 0: wordCount(text) })}>
-                <Textarea id="text" ref={ref} lang="nb" value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
+                <Textarea id="text" ref={ref} lang={course().tag} value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
               </Field>
               <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
               <Button type="submit" icon={LuBookOpenCheck} disabled={text.trim().length < 3}>{tr("Mit Mustertext vergleichen")}</Button>
@@ -135,7 +137,7 @@ export function WritingPage() {
               </datalist>
             </Field>
             <Field label={tr("Dein Text (Norwegisch)")} htmlFor="text">
-              <Textarea id="text" ref={ref} lang="nb" value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
+              <Textarea id="text" ref={ref} lang={course().tag} value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
             </Field>
             <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
             {err ? <Alert tone="danger">{err}</Alert> : null}

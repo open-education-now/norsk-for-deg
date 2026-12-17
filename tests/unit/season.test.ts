@@ -1,4 +1,5 @@
 /** Winter design (0.19.0): season, Advent Sundays, Advent calendar and greetings by the device date. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { adventCandles, calendarDay, fourthAdvent, isWinter, seasonalGreeting, seasonState, starSeason } from '../../src/client/lib/season.ts';

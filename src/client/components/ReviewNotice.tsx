@@ -2,13 +2,14 @@
  * Notice „Heute ist Wiederholung dran“ (time to review today, 0.16.1): appears the first time the app is opened on a day with due words –
  * with a direct start of the review. Once per day and account (localStorage), then only again the next day.
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useState } from 'react';
 import { LuLayers, LuPlay, LuX } from 'react-icons/lu';
 import { t } from '../i18n/index.ts';
 import { Button } from './ui.tsx';
 import type { useStarter } from './StartSession.tsx';
 
-const KEY = 'norsk.reviewNotice';
+const KEY = `${course().storage.prefix}.reviewNotice`;
 
 /** Local date (not UTC) – the person's „day“. */
 export function localDay(d: Date = new Date()): string {

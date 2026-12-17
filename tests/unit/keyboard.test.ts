@@ -1,3 +1,4 @@
+import '../../src/course/use-norwegian.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -12,8 +13,8 @@ test('Keyboard (0.32.1): recognised by the smaller view, not by zooming or the a
 });
 
 test('No page may be translated by the browser – Norwegian sentences and answers would be changed too', () => {
-  const pages = [fs.readFileSync('public/index.html', 'utf8'), ...fs.readFileSync('scripts/build-lib.ts', 'utf8').split('<!doctype html>').slice(1)];
-  assert.equal(pages.length, 3);
+  const pages = fs.readFileSync('scripts/build-lib.ts', 'utf8').split('<!doctype html>').slice(1);
+  assert.equal(pages.length, 2); // single file and phone app
   for (const p of pages) {
     assert.match(p, /<html [^>]*translate="no"/);
     assert.match(p, /<meta name="google" content="notranslate" \/>/);

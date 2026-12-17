@@ -1,5 +1,5 @@
 /**
- * Recordings of the phone app outside Git (0.25.0): public/app-audio is not committed (every new voicing would add
+ * Recordings of the phone app outside Git (0.25.0): public/app-audio and public/app-audio-de are not committed (every new voicing would add
  * ~35 MB to the history for good). Instead the folder is packed and attached to a GitHub release; audio-release.json
  * (committed) says which package belongs to the code. The Pages workflow fetches it before the build.
  *
@@ -14,7 +14,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const audioDir = path.join(root, 'public/app-audio');
+/** Recordings of both courses. */
+const FOLDERS = ['app-audio', 'app-audio-de'];
+const audioDirs = FOLDERS.map((f) => path.join(root, 'public', f));
 const pkgFile = path.join(root, 'app-audio.tar.gz');
 const infoFile = path.join(root, 'audio-release.json');
 const REPO = process.env.AUDIO_REPO ?? 'open-education-now/norsk-for-deg';
@@ -36,13 +38,13 @@ const tar = (args: string[]): void => {
 };
 
 function pack(): void {
-  if (!fs.existsSync(path.join(audioDir, 'index.json'))) throw new Error('public/app-audio/index.json fehlt – zuerst npm run vertonen.');
-  const files = fs.readdirSync(audioDir).filter((f) => f.endsWith('.mp3'));
+  for (const d of audioDirs) if (!fs.existsSync(path.join(d, 'index.json'))) throw new Error(`${path.relative(root, d)}/index.json fehlt – zuerst npm run vertonen -- de|no.`);
+  const files = audioDirs.flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.mp3')));
   // the release tag follows the content: same recordings → same tag
-  const manifest = fs.readFileSync(path.join(audioDir, 'index.json'));
+  const manifest = Buffer.concat(audioDirs.map((d) => fs.readFileSync(path.join(d, 'index.json'))));
   const tag = `audio-${crypto.createHash('sha256').update(manifest).digest('hex').slice(0, 12)}`;
   fs.rmSync(pkgFile, { force: true });
-  tar(['-czf', ASSET, '--exclude=.release', '-C', 'public', 'app-audio']);
+  tar(['-czf', ASSET, '--exclude=.release', '-C', 'public', ...FOLDERS]);
   const info: AudioRelease = { tag, asset: ASSET, sha256: sha256(pkgFile), files: files.length, bytes: fs.statSync(pkgFile).size };
   fs.writeFileSync(infoFile, `${JSON.stringify(info, null, 2)}\n`);
   console.log(`Paket ${ASSET} (${(info.bytes / 1048576).toFixed(1)} MB, ${info.files} Aufnahmen), Release ${tag}. Jetzt: npm run audio:hochladen`);
@@ -97,7 +99,7 @@ async function upload(): Promise<void> {
 
 async function fetchAudio(): Promise<void> {
   const info = JSON.parse(fs.readFileSync(infoFile, 'utf8')) as AudioRelease;
-  const current = path.join(audioDir, '.release');
+  const current = path.join(audioDirs[0]!, '.release');
   if (fs.existsSync(current) && fs.readFileSync(current, 'utf8').trim() === info.sha256) {
     console.log(`Aufnahmen ${info.tag} sind schon da.`);
     return;
@@ -106,7 +108,7 @@ async function fetchAudio(): Promise<void> {
   if (!res.ok) throw new Error(`Aufnahmen nicht gefunden (${res.status}) – Release ${info.tag}.`);
   fs.writeFileSync(pkgFile, Buffer.from(await res.arrayBuffer()));
   if (sha256(pkgFile) !== info.sha256) throw new Error('Prüfsumme der Aufnahmen stimmt nicht – Download abgebrochen.');
-  fs.rmSync(audioDir, { recursive: true, force: true });
+  for (const d of audioDirs) fs.rmSync(d, { recursive: true, force: true });
   tar(['-xzf', ASSET, '-C', 'public']);
   fs.writeFileSync(current, info.sha256);
   fs.rmSync(pkgFile, { force: true });

@@ -1,4 +1,5 @@
 /** Settings areas „Profil“, „Lernen“, „Aussehen & Sprache“ and „Über die App“ (0.31.0, taken out of the long settings page). */
+import { course } from '../../../course/current.ts';
 import { useState, type FormEvent } from 'react';
 import { LuCompass, LuSave } from 'react-icons/lu';
 import { useApp } from '../../app-context.ts';
@@ -7,11 +8,12 @@ import { APP_VERSION } from '../../lib/app-update.ts';
 import { instantCheck, setInstantCheck } from '../../lib/exercise-prefs.ts';
 import { navigate } from '../../lib/router.tsx';
 import { setWinterDesign, winterDesignEnabled } from '../../lib/season.ts';
-import { LANG_LABELS, LANGS, t } from '../../i18n/index.ts';
+import { LANG_LABELS, t } from '../../i18n/index.ts';
 import { PrivacyLink, REPO_URL } from '../../pages/Privacy.tsx';
 import { useLang } from '../LanguageSwitch.tsx';
 import { PlacementSettings } from '../PlacementSettings.tsx';
 import { TOUR_RESTART_EVENT } from '../Tour.tsx';
+import { CourseGroup } from '../CourseSwitch.tsx';
 import { Button, Card, Field, Input, Select } from '../ui.tsx';
 import { Choice, Group, Saved, Segmented, Toggle, useSettings, type Message } from './common.tsx';
 
@@ -96,11 +98,12 @@ export function LookSection() {
   const [winter, setWinter] = useState(winterDesignEnabled);
   return (
     <>
+      <CourseGroup />
       <Group title={t('Sprache')}>
         <Segmented
           label={t('Standardsprache der Oberfläche')}
-          value={s.uiLanguage ?? 'de'}
-          options={LANGS.map((l) => [l, LANG_LABELS[l]] as const)}
+          value={course().uiLangs.includes(s.uiLanguage ?? 'en') ? (s.uiLanguage ?? 'en') : course().uiLangs[0]!}
+          options={course().uiLangs.map((l) => [l, LANG_LABELS[l]] as const)}
           onChange={(l) => {
             void change({ uiLanguage: l }).then((ok) => (ok ? setLang(l) : undefined));
           }}

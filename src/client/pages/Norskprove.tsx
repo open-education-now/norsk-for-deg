@@ -3,6 +3,7 @@
  * reading and listening (checked automatically), writing (word counter, checklist, model text) and speaking
  * (stopwatch, phrases). Results stay on this device (localStorage) – a practice test, no official result.
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowRight, LuClock, LuGraduationCap, LuHeadphones, LuMic, LuPenLine, LuPlay, LuRotateCcw, LuSquare } from 'react-icons/lu';
 import { errorMessage, post } from '../lib/api.ts';
@@ -42,7 +43,7 @@ interface StoredResult {
   /** 0.27.0: „Kann ich gerade nicht anhören“ – the listening texts were read instead */
   listeningAsText?: boolean;
 }
-const RESULTS_KEY = 'norsk.norskprove';
+const RESULTS_KEY = `${course().storage.prefix}.norskprove`;
 function loadResults(): StoredResult[] {
   try {
     const v = JSON.parse(window.localStorage.getItem(RESULTS_KEY) ?? '[]') as unknown;
@@ -68,7 +69,7 @@ function verdict(right: number, total: number): { label: string; tone: 'success'
 const words = (text: string): number => text.trim().split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 export function NorskproveOverviewPage() {
-  useDocumentTitle('Norskprøve');
+  useDocumentTitle(t('Norskprøve'));
   const { data, error, loading, reload } = useApi<Overview>('/api/norskprove');
   const results = loadResults();
   if (loading && !data) return <Spinner />;
@@ -179,7 +180,7 @@ function WritingTask({ task }: { task: Exam['writing'][number] }) {
     <Card className="space-y-3" data-testid={`writing-${task.id}`}>
       <No className="block font-medium">{task.task}</No>
       <p className="text-sm text-forest-soft dark:text-night-muted">{loc.hint}</p>
-      <Textarea lang="nb" rows={8} value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} aria-label={t('Dein Text')} spellCheck={false} />
+      <Textarea lang={course().tag} rows={8} value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} aria-label={t('Dein Text')} spellCheck={false} />
       <p className={cx('text-sm', inRange ? 'text-success' : 'text-forest-soft dark:text-night-muted')}>{t('{0} Wörter (Ziel: {1}–{2})', { 0: n, 1: task.minWords, 2: task.maxWords })}</p>
       <div>
         <p className="mb-1 text-sm font-medium">{t('Prüfe deinen Text:')}</p>
@@ -252,7 +253,7 @@ function SpeakingTask({ task }: { task: Exam['speaking'][number] }) {
       </div>
       <div className="space-y-2">
         <Textarea
-          lang="nb"
+          lang={course().tag}
           rows={5}
           value={said}
           onChange={(e: { target: { value: string } }) => setSaid(e.target.value)}
@@ -277,7 +278,7 @@ function SpeakingTask({ task }: { task: Exam['speaking'][number] }) {
 }
 
 export function NorskproveExamPage({ level }: { level: string }) {
-  useDocumentTitle(`Norskprøve ${level}`);
+  useDocumentTitle(`${t('Norskprøve')} ${level}`);
   const { data, error, loading, reload } = useApi<Exam>(`/api/norskprove/${level}`);
   const [part, setPart] = useState<Part>('reading');
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -367,7 +368,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
         {part === 'reading'
           ? data.reading.map((r) => (
               <Card key={r.id} className="space-y-4">
-                <h2 lang="nb" className="flex items-center gap-2 font-semibold">
+                <h2 lang={course().tag} className="flex items-center gap-2 font-semibold">
                   <Icon className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden /> {r.title}
                 </h2>
                 <No className="block whitespace-pre-line leading-relaxed">{r.text}</No>
@@ -390,7 +391,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
         {part === 'listening'
           ? data.listening.map((l) => (
               <Card key={l.id} className="space-y-4">
-                <h2 lang="nb" className="flex items-center gap-2 font-semibold">
+                <h2 lang={course().tag} className="flex items-center gap-2 font-semibold">
                   <Icon className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden /> {l.title}
                 </h2>
                 <No className="block text-sm italic">{l.situation}</No>

@@ -2,6 +2,7 @@
  * Learning path A0 → C1 (DID-01): fixed order, prerequisites visible.
  * 0.31.0: the lessons of a level are stations on a trail; the next one stands out and can be started directly.
  */
+import { course } from '../../course/current.ts';
 import { LuCheck, LuChevronRight, LuLock, LuMountainSnow } from 'react-icons/lu';
 import { useState } from 'react';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -50,7 +51,7 @@ function Station({ l, next }: { l: PathLesson; next: boolean }) {
       </span>
       <span className="min-w-0 flex-1">
         {next ? <span className="block text-xs font-bold tracking-wide text-barn uppercase dark:text-sand">{t('Hier geht es weiter')}</span> : null}
-        <span lang="nb" className="block font-display font-semibold break-words">{l.title}</span>
+        <span lang={course().tag} className="block font-display font-semibold break-words">{l.title}</span>
         <span className="block text-sm text-forest-soft dark:text-night-muted">{t(l.subtitle)}</span>
         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-forest-soft dark:text-night-muted">
           <span className="sr-only">{t('Lektion {0}', { 0: l.order })}, {t(STATUS_TEXT[l.status] ?? '')}</span>

@@ -1,4 +1,5 @@
 /** 0.25.0: reminder to download a backup (HTML version / phone app). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { backupDue, BACKUP_INTERVAL_DAYS, daysSince } from '../../src/client/lib/data-safety.ts';

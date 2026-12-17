@@ -1,4 +1,5 @@
 /** 0.23.2: flashcard Norwegian → German – notes in brackets with „/“ inside must not split the meaning. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { meaningAnswers } from '../../src/content/english-answers.ts';

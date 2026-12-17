@@ -1,4 +1,5 @@
 /** 0.23.0: recordings of the phone app – same keys and voice distribution in the script and in the app. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { audioKey, dialogueKeys, prerenderAssignment, prerenderGender, spokenText } from '../../src/domain/prerender.ts';

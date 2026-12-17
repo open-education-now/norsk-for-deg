@@ -1,4 +1,5 @@
 /** ei/en for feminine words (0.15.0, feedback „ei/en words are corrected wrongly“). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { feminineEquivalent, isFeminine } from '../../src/domain/feminine.ts';

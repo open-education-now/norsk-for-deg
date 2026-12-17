@@ -1,4 +1,5 @@
 /** Grammar academy (G-01, G-02): library with search, topic page with rule, contrast, mistakes and exercises. */
+import { course } from '../../course/current.ts';
 import { RichText } from '../components/RichText.tsx';
 import { useState } from 'react';
 import { LuBookOpen, LuLock, LuMessageCircleQuestion, LuPlay, LuSearch, LuSparkles, LuTriangleAlert } from 'react-icons/lu';
@@ -56,7 +57,7 @@ function GrammarTable({ text }: { text: string }) {
         <thead className="bg-sage-soft dark:bg-night-line">
           <tr>
             {(head ?? []).map((c, i) => (
-              <th key={i} scope="col" className="px-3 py-2 text-left font-semibold">
+              <th key={i} scope="col" className="px-2 py-2 text-left font-semibold sm:px-3">
                 <RichText text={c} />
               </th>
             ))}
@@ -66,7 +67,7 @@ function GrammarTable({ text }: { text: string }) {
           {body.map((r, ri) => (
             <tr key={ri} className="border-t border-line dark:border-night-line">
               {r.map((c, ci) => (
-                <td key={ci} className={ci === 0 ? 'px-3 py-2 font-medium' : 'px-3 py-2'}>
+                <td key={ci} className={ci === 0 ? 'px-2 py-2 font-medium sm:px-3' : 'px-2 py-2 sm:px-3'}>
                   <RichText text={c} />
                 </td>
               ))}
@@ -145,7 +146,7 @@ export function GrammarListPage() {
                         ) : null}
                       </div>
                       <p className="font-display font-semibold">{tr(t.title)}</p>
-                      <p className="mt-1 text-sm text-forest-soft dark:text-night-muted">{t.rule}</p>
+                      <p className="mt-1 text-sm text-forest-soft dark:text-night-muted"><RichText text={t.rule} /></p>
                     </Link>
                   </li>
                 ))}
@@ -192,7 +193,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
       <PageHeader
         eyebrow={`${t.level} · ${tr(t.category)}`}
         title={tr(t.title)}
-        subtitle={t.rule}
+        subtitle={<RichText text={t.rule} />}
         actions={
           t.unlocked ? (
             <Button icon={LuPlay} loading={starter.busy} onClick={practise}>{fullAi(me) ? tr('Üben (10 neue Aufgaben)') : <>{tr("Üben (")}{t.exerciseIds.length}{tr(" Übungen)")}</>}</Button>
@@ -277,7 +278,7 @@ export function GrammarTopicPage({ id }: { id: string }) {
                   <li key={l.id}>
                     <Link to={`/lektion/${l.id}`} className="inline-flex items-center gap-2 text-fjord-strong hover:underline dark:text-sage">
                       <Badge tone="outline">{l.level}</Badge>
-                      <span lang="nb">{l.title}</span>
+                      <span lang={course().tag}>{l.title}</span>
                     </Link>
                   </li>
                 ))}

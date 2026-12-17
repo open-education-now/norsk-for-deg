@@ -2,9 +2,11 @@
  * Norskprøve training and stories (0.25.0) – shared by the server and the HTML version / phone app: views without
  * solutions (rule 6) and checking an answer, plus a rough result per part („sicher“, „knapp“, „noch nicht“).
  */
-import { NORSKPROVE, type ExamLevel, type ExamQuestion, type ExamSet } from '../content/norskprove.ts';
-import { STORIES, type Story } from '../content/stories.ts';
-import { CULTURE_QUIZ } from '../content/kultur.ts';
+import { course } from '../course/current.ts';
+import type { ExamLevel, ExamQuestion, ExamSet } from '../content/norskprove.ts';
+import type { Story } from '../content/stories.ts';
+
+const { exams: NORSKPROVE, stories: STORIES, cultureQuiz: CULTURE_QUIZ } = course();
 
 export type PublicQuestion = Omit<ExamQuestion, 'correct'>;
 const strip = (q: ExamQuestion): PublicQuestion => ({ id: q.id, q: q.q, options: q.options });

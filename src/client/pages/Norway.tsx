@@ -3,6 +3,7 @@
  * phrases to read aloud, role plays for the AI tutor and writing tasks.
  * Factual information only as references to official sources.
  */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import type { IconType } from 'react-icons';
 import { LuBriefcase, LuCheck, LuExternalLink, LuHouse, LuLandmark, LuLock, LuMessageSquarePlus, LuPenLine, LuShoppingCart, LuSparkles, LuUsers } from 'react-icons/lu';
@@ -130,7 +131,7 @@ export function NorwayPage() {
                   <div className="flex items-center gap-3">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sage-soft text-xs font-semibold dark:bg-night-line">{l.level}</span>
                     <div className="min-w-0 flex-1">
-                      <p lang="nb" className="truncate font-medium">{l.title}</p>
+                      <p lang={course().tag} className="truncate font-medium">{l.title}</p>
                       <p className="truncate text-xs text-forest-soft dark:text-night-muted">{t(l.subtitle)}</p>
                     </div>
                     {l.status === 'completed' ? <LuCheck className="h-4 w-4 text-success" aria-hidden /> : locked ? <LuLock className="h-4 w-4 text-forest-soft" aria-hidden /> : null}
@@ -183,7 +184,7 @@ export function NorwayPage() {
             <h3 className="mb-1 font-semibold">{t("Rollenspiele mit dem KI-Tutor")}</h3>
             <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p>
             {!aiReady ? (
-              <Alert tone="info">{me.mode === 'local' ? t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.") : t("Für Rollenspiele wird die KI benötigt. Richte in .env ein lokales Sprachmodell (AI_PROVIDER=ollama) ein.")}</Alert>
+              <Alert tone="info">{t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.")}</Alert>
             ) : null}
             <ul className="space-y-2">
               {world.roleplays.map((r) => (

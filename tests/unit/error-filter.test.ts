@@ -1,4 +1,5 @@
 /** Filters in the error journal (0.14.3). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { categoriesOf, EMPTY_ERROR_FILTER, filterErrors, isFilterActive } from '../../src/client/lib/error-filter.ts';

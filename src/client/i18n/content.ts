@@ -7,11 +7,9 @@
  * works regardless of spelling, the inserted name is detected in the sentence itself (0.15.3).
  * Safe, because requests to the server only contain indices or text typed by the user.
  */
-import { english, englishVersion } from './registry.ts';
-import { LEXICON_EN } from '../../content/lexicon.ts';
-import { GRAMMAR_EN } from '../../content/grammar-more.ts';
-import '../../content/grammar-new.ts';
-import '../../content/solution-translations-more.ts';
+import { course } from '../../course/current.ts';
+import { locDeep } from '../../course/text.ts';
+import { pack, packVersion } from './registry.ts';
 import { getLang, t as tUi } from './index.ts';
 import { sentenceName } from '../../domain/personalize.ts';
 
@@ -25,9 +23,9 @@ let ALL: Record<string, string> = {};
 /** Texts with placeholder names as patterns: „Hallo! Ich heiße (Name).“ */
 let NAMED: { re: RegExp; en: string; first: string }[] = [];
 function maps(): void {
-  if (built === englishVersion()) return;
-  built = englishVersion();
-  ALL = { ...LEXICON_EN, ...english().learning, ...GRAMMAR_EN, ...english().fixes };
+  if (built === packVersion()) return;
+  built = packVersion();
+  ALL = { ...pack().learning, ...pack().fixes };
   NAMED = Object.entries(ALL)
     .filter(([de]) => de.includes(PLACEHOLDER))
     .map(([de, en]) => ({
@@ -105,7 +103,9 @@ function translateOne(s: string): string {
 
 /** Replaces German content texts in an API response with the English version (only with the English interface). */
 export function localizeContent<T>(data: T): T {
-  if (getLang() !== 'en') return data;
+  // German course: every text carries its languages (course/text.ts)
+  if (course().contentLang === null) return locDeep(data, getLang());
+  if (getLang() === course().contentLang) return data;
   return walk(data) as T;
 }
 
@@ -123,7 +123,7 @@ function walk(v: unknown): unknown {
   if (v && typeof v === 'object') {
     const out: Record<string, unknown> = {};
     for (const [k, x] of Object.entries(v)) {
-      const meaning = typeof x === 'string' && isMeaning(v as Record<string, unknown>, k) ? english().meanings[x.trim()] : undefined;
+      const meaning = typeof x === 'string' && isMeaning(v as Record<string, unknown>, k) ? pack().meanings[x.trim()] : undefined;
       out[k] = meaning ?? walk(x);
     }
     return out;

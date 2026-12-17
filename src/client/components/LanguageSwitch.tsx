@@ -1,5 +1,6 @@
 /** Language switcher at the top right: shows the flag of the current language, a click switches. */
 import { createContext, useContext, useId } from 'react';
+import { course } from '../../course/current.ts';
 import { cx } from '../lib/format.ts';
 import type { Lang } from '../i18n/index.ts';
 
@@ -45,14 +46,33 @@ function FlagGb() {
   );
 }
 
-export function FlagIcon({ lang, className }: { lang: Lang; className?: string }) {
-  return <span className={cx('inline-block overflow-hidden rounded-[3px] ring-1 ring-black/15', className)}>{lang === 'en' ? <FlagGb /> : <FlagDe />}</span>;
+/** Flag of Norway (22 : 16). */
+function FlagNo() {
+  return (
+    <svg viewBox="0 0 22 16" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <rect width="22" height="16" fill="#BA0C2F" />
+      <path d="M6 0h4v16H6zM0 6h22v4H0z" fill="#FFFFFF" />
+      <path d="M7 0h2v16H7zM0 7h22v2H0z" fill="#00205B" />
+    </svg>
+  );
 }
+
+export function FlagIcon({ lang, className }: { lang: Lang; className?: string }) {
+  return <span className={cx('inline-block overflow-hidden rounded-[3px] ring-1 ring-black/15', className)}>{lang === 'en' ? <FlagGb /> : lang === 'no' ? <FlagNo /> : <FlagDe />}</span>;
+}
+
+const LABEL: Record<Lang, string> = { de: 'Sprache: Deutsch – zu {0} wechseln', en: 'Language: English – switch to {0}', no: 'Språk: norsk – bytt til {0}' };
+const LABEL_OF: Record<Lang, Record<Lang, string>> = {
+  de: { de: 'Deutsch', en: 'Englisch', no: 'Norwegisch' },
+  en: { de: 'German', en: 'English', no: 'Norwegian' },
+  no: { de: 'tysk', en: 'engelsk', no: 'norsk' },
+};
 
 export function LanguageSwitch({ className }: { className?: string }) {
   const { lang, setLang } = useLang();
-  const next: Lang = lang === 'de' ? 'en' : 'de';
-  const label = lang === 'de' ? 'Sprache: Deutsch – zu Englisch wechseln' : 'Language: English – switch to German';
+  const langs = course().uiLangs;
+  const next: Lang = langs[(langs.indexOf(lang) + 1) % langs.length]!;
+  const label = LABEL[lang].replace('{0}', LABEL_OF[lang][next]);
   return (
     <button
       type="button"

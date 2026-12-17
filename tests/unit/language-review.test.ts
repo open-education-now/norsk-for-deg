@@ -2,6 +2,7 @@
  * Language review of all content (0.30.1): mistakes that were found when reading everything once must not come back –
  * Norwegian punctuation and grammar traps, wrong machine translations of „ei/sin“, code in the English texts.
  */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';
@@ -11,9 +12,9 @@ import { NORSKPROVE } from '../../src/content/norskprove.ts';
 import { WRITING_MODELS } from '../../src/content/writing.ts';
 import { GUIDED_DIALOGUES } from '../../src/content/dialogues.ts';
 import { EN_LEARNING } from '../../src/client/i18n/en-learning.ts';
-import { EN_FIXES, EN_MEANINGS } from '../../src/client/i18n/en-korrekturen.ts';
-import { EN } from '../../src/client/i18n/en.ts';
-import { registerEnglish } from '../../src/client/i18n/registry.ts';
+import { EN_FIXES } from '../../src/client/i18n/en-korrekturen.ts';
+import { EN_PACK } from '../../src/client/i18n/en-pack.ts';
+import { registerPack } from '../../src/client/i18n/registry.ts';
 import { getLang, setLangValue } from '../../src/client/i18n/index.ts';
 import { localizeContent } from '../../src/client/i18n/content.ts';
 
@@ -57,7 +58,7 @@ test('English: no code and no arrows written as code', () => {
 
 /** Everything the learner sees with the English interface goes through `localizeContent` – the same way as in the app. */
 function englishView<T>(data: T): T {
-  registerEnglish({ ui: EN, fixes: EN_FIXES, learning: EN_LEARNING, meanings: EN_MEANINGS });
+  registerPack('en', EN_PACK);
   const before = getLang();
   setLangValue('en');
   try {

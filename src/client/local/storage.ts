@@ -3,7 +3,9 @@
  * Every change is saved immediately; in addition the browser is asked for
  * persistent storage (navigator.storage.persist).
  */
-const DB_NAME = 'norsk-sprakcoach';
+import { course } from '../../course/current.ts';
+
+const DB_NAME = course().storage.db;
 const STORE = 'state';
 const KEY = 'data';
 

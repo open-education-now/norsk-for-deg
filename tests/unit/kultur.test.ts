@@ -1,4 +1,5 @@
 /** 0.26.0: „Norge kort fortalt“ – consistent content, no quiz solutions in the view, quiz checkable. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CULTURE, CULTURE_QUIZ, PEOPLE, publicCulture, REGIONS, TIMELINE, YEAR } from '../../src/content/kultur.ts';

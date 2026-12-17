@@ -9,7 +9,6 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
-import { startTestApp } from '../helpers.ts';
 import { toOverview } from './flow.ts';
 
 const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
@@ -37,17 +36,17 @@ test('Phone app: privacy notice, English on demand, chunks stored for offline us
     const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(`http://localhost:${port}/`);
+    await page.goto(`http://localhost:${port}/?kurs=no`);
     // privacy notice reachable before choosing a language
-    await page.getByRole('link', { name: 'Datenschutz' }).click();
+    await page.getByRole('link', { name: 'Privacy', exact: true }).click();
     await page.getByTestId('privacy').waitFor();
     assert.match(await page.getByTestId('privacy').innerText(), /GitHub Pages/);
-    await page.getByRole('button', { name: 'Zurück' }).click();
+    await page.getByRole('button', { name: 'Back' }).click();
     await page.getByTestId('choose-lang-en').waitFor();
     // (the service worker downloads every file for offline use – what counts is what the page itself loads)
     const pageLoaded = (): Promise<string[]> => page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name));
-    assert.ok(!(await pageLoaded()).some((r) => r.includes('/chunks/en-pack')), 'English not loaded for a German start');
-    // English is loaded on demand
+    // only what the chosen course needs: nothing of the German course
+    assert.ok(!(await pageLoaded()).some((r) => /\/chunks\/(german|no-pack|en-de-pack)/.test(r)), 'German course not loaded by a Norwegian start');
     await page.getByTestId('choose-lang-en').click();
     await page.getByRole('button', { name: 'Next' }).first().waitFor();
     assert.ok((await pageLoaded()).some((r) => r.includes('/chunks/en-pack')), 'English pack loaded by the page');
@@ -87,7 +86,7 @@ test('Phone app: a page file missing after an update → the new version is load
   const browser = await chromium.launch();
   try {
     const page = await (await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
-    await page.goto(url);
+    await page.goto(`${url}?kurs=no`);
     await page.getByTestId('choose-lang-de').click();
     for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
@@ -105,7 +104,7 @@ test('Phone app: a page file missing after an update → the new version is load
   }
 });
 
-test('0.29.0: phone – beginner without AI: short way into the first lesson, compact exercises, nothing that needs AI; backup arrives on the PC', async () => {
+test('0.29.0: phone – beginner without AI: short way into the first lesson, compact exercises, nothing that needs AI', async () => {
   const src = path.resolve('dist/public/app');
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
@@ -118,13 +117,12 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://localhost:${(server.address() as { port: number }).port}/`;
   const browser = await chromium.launch();
-  const pc = await startTestApp({ staticDir: path.resolve('dist/public') });
   try {
     const page = await (await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: true })).newPage();
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     const go = (hash: string): Promise<unknown> => page.evaluate(`location.hash = '#${hash}'`);
-    await page.goto(base);
+    await page.goto(`${base}?kurs=no`);
     await page.getByTestId('choose-lang-de').click();
     for (let i = 0; i < 3; i++) {
       assert.doesNotMatch(await page.locator('main').innerText(), /KI-Tutor|Was interessiert dich/, 'no questions that only matter with AI');
@@ -164,29 +162,9 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
     assert.ok(box && box.y < 420, `search at ${box?.y}`);
     assert.equal(await page.getByRole('button', { name: 'Wiederholen' }).count(), 0);
     assert.equal(await page.evaluate('document.documentElement.scrollWidth - window.innerWidth'), 0);
-    // backup → PC
-    await go('/einstellungen/daten');
-    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Backup herunterladen' }).click()]);
-    const file = await download.path();
-    const desk = await (await browser.newContext({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' })).newPage();
-    await desk.goto(pc.base);
-    await desk.getByTestId('choose-lang-de').click();
-    await desk.getByLabel('Anzeigename').fill('Kari');
-    await desk.getByLabel('Benutzername').fill('kari');
-    await desk.getByLabel('Passwort').fill('geheim123');
-    await desk.getByRole('button', { name: /Konto anlegen und starten/ }).click();
-    for (let i = 0; i < 3; i++) await desk.getByRole('button', { name: 'Weiter' }).click();
-    await desk.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
-    await toOverview(desk);
-    await desk.goto(`${pc.base}/einstellungen/daten`);
-    await desk.getByTestId('phone-import').locator('input[type=file]').setInputFiles(file);
-    await desk.getByText('Übernommen: 0 abgeschlossene Lektionen, 1 Antworten, 0 Wörter.').waitFor();
-    await desk.getByTestId('phone-import').locator('input[type=file]').setInputFiles(file);
-    await desk.getByText('Alles war schon übernommen').waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
     server.close();
-    await pc.close();
   }
 });

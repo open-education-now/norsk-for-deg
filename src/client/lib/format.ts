@@ -10,6 +10,7 @@ export const AREA_LABELS: Record<string, string> = translated({
 });
 
 export const ERROR_LABELS: Record<string, string> = translated({
+  case: 'Fälle: Nominativ, Akkusativ, Dativ, Genitiv',
   vocabulary: 'Wörter & Bedeutung',
   spelling: 'Rechtschreibung',
   special_letters: 'Sonderbuchstaben æ, ø, å',
@@ -35,7 +36,7 @@ export const ERROR_LABELS: Record<string, string> = translated({
 /** Error types grouped by topic (error journal). Order = display order. */
 export const ERROR_GROUPS: { label: string; categories: string[] }[] = [
   { label: 'Wörter & Schreibweise', categories: ['vocabulary', 'spelling', 'special_letters'] },
-  { label: 'Nomen & Eigenschaftswörter', categories: ['gender_article', 'definite_form', 'plural', 'adjective'] },
+  { label: 'Nomen & Eigenschaftswörter', categories: ['case', 'gender_article', 'definite_form', 'plural', 'adjective'] },
   { label: 'Verben', categories: ['verb_present', 'verb_past', 'modal_verb'] },
   { label: 'Satzbau', categories: ['word_order_v2', 'negation', 'question', 'subordinate_clause'] },
   { label: 'Pronomen & kleine Wörter', categories: ['pronoun', 'possessive', 'preposition'] },

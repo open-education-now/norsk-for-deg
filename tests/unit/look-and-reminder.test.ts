@@ -1,11 +1,11 @@
 /** 0.31.0: landscape by time and season, learning trail, series of correct answers, calendar reminder, settings areas. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sceneSeason, sceneTime } from '../../src/client/lib/scene.ts';
 import { countCombo, praise } from '../../src/client/lib/combo.ts';
 import { reminderCalendar } from '../../src/client/lib/reminder.ts';
 import { trailHeight } from '../../src/client/components/LearningTrail.tsx';
-import { securityHeaders } from '../../src/server/http.ts';
 
 test('landscape: Christmas from the 1st Advent Sunday to 13 January, then winter, off with the winter switch', () => {
   assert.equal(sceneSeason(new Date(2026, 10, 28), true), 'autumn');
@@ -56,12 +56,3 @@ test('calendar reminder: next chosen day, weekly repetition, alarm, valid line f
   assert.match(today, /DTSTART:20261215T213000/);
 });
 
-test('security policy: only the phone app may talk to the AI providers', () => {
-  const policy = (phone: boolean): string => {
-    const h: Record<string, string> = {};
-    securityHeaders({ setHeader: (k: string, v: string) => (h[k] = v) } as never, phone);
-    return /connect-src ([^;]+)/.exec(h['Content-Security-Policy'] ?? '')?.[1] ?? '';
-  };
-  assert.equal(policy(false), "'self'");
-  assert.match(policy(true), /^'self' https:\/\/api\.anthropic\.com /);
-});

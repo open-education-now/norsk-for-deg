@@ -5,6 +5,7 @@
  * 2. Installed app in Chrome/Edge (Android, PC): „periodic background sync“ – the browser wakes the app about once a day
  *    and the service worker shows a notice if nothing was practised yet. The browser decides on the exact time.
  */
+import { course } from '../../course/current.ts';
 import { saveReminderState } from '../local/storage.ts';
 
 export interface Reminder {
@@ -56,9 +57,9 @@ export function reminderCalendar(r: Reminder, text: { title: string; note: strin
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Norsk for Deg//Lernerinnerung//DE',
+    `PRODID:-//${course().product}//Lernerinnerung//DE`,
     'BEGIN:VEVENT',
-    'UID:lernerinnerung@norsk-for-deg',
+    `UID:lernerinnerung@${course().id === 'de' ? 'deutsch-fuer-dich' : 'norsk-for-deg'}`,
     `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`,
     `DTSTART:${stamp(first)}`,
     `DTEND:${stamp(end)}`,

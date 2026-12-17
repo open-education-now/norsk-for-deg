@@ -1,4 +1,5 @@
 /** Duplicate exercises (review 2026-12-09): neither in the content nor in a session. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';

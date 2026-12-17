@@ -3,7 +3,7 @@
  * All four providers allow requests from the browser (checked 2026-12-15 with preflight requests). Claude uses the same
  * adapter as the server; the others have the same chat format.
  */
-import { AiUnavailableError, AnthropicProvider, type AiProvider, type AiRequest, type AiResponse } from '../../server/ai/provider.ts';
+import { AiUnavailableError, AnthropicProvider, type AiProvider, type AiRequest, type AiResponse } from '../../ai/provider.ts';
 import { providerInfo, type AiKeySettings, type AiProviderId } from './ai-settings.ts';
 
 const TIMEOUT_MS = 90_000;
@@ -96,7 +96,7 @@ export async function listModels(provider: AiProviderId, key: string): Promise<s
 /** Suggested model: good Norwegian at a moderate price; the person can change it at any time. */
 export function suggestModel(provider: AiProviderId, models: string[]): string {
   const wishes: Record<AiProviderId, RegExp[]> = {
-    // same default as the PC version (.env.example)
+    // same default as the former PC version
     anthropic: [/^claude-sonnet-5-5$/, /^claude-sonnet/],
     openai: [/^gpt-[\d.]+$/, /^gpt-[\d.]+-mini$/],
     google: [/^gemini-flash-latest$/, /^gemini-[\d.]+-flash$/],

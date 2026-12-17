@@ -1,16 +1,9 @@
 node_modules
 dist
-data/*.db
-data/*.db-*
-data/backup-*.db
 .env
 *.log
 test-results
 tools/
-data/tts-cache/
-data/backups/
-# Local certificates (contain private keys)
-data/certs/
 
 # Private local notes for Claude Code (machine and personal details)
 CLAUDE.local.md
@@ -18,4 +11,5 @@ norsk-geschichte.bundle
 
 # Recordings of the phone app: GitHub release (audio-release.json), not in Git (0.25.0)
 public/app-audio/
+public/app-audio-de/
 app-audio.tar.gz

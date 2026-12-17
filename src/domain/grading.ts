@@ -29,8 +29,8 @@ import {
   wordOrderPayload,
   wordOrderSolution,
 } from './exercise-schema.ts';
-import { foldSpecialLetters, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
-import { feminineEquivalent } from './feminine.ts';
+import { course } from '../course/current.ts';
+import { levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
 
 export interface CellFeedback {
   label: string;
@@ -279,10 +279,10 @@ export function matchAgainst(given: string, accepted: string[], allowTypo: boole
   // 0.23.2: notes in brackets in a solution („Bitte sehr (beim Geben)“) do not have to be typed
   for (const a of accepted) if (/\(/.test(a) && normalizeAnswer(a.replace(/\([^)]*\)/g, ' ')) === g) return { kind: 'exact', best: a };
   // ei/en for feminine words: both variants are Bokmål (ei bok = en bok, boka = boken)
-  for (const a of accepted) if (feminineEquivalent(normalizeAnswer(a), g)) return { kind: 'exact', best: a };
+  for (const a of accepted) if (course().spelling.same(normalizeAnswer(a), g)) return { kind: 'exact', best: a };
   for (const a of accepted) {
     const n = normalizeAnswer(a);
-    if (foldSpecialLetters(n) === foldSpecialLetters(g) && /[æøå]/.test(n + g)) return { kind: 'special', best: a };
+    if (course().spelling.fold(n) === course().spelling.fold(g) && course().spelling.special.test(n + g)) return { kind: 'special', best: a };
   }
   if (tolerance === 'de') {
     for (const a of accepted) {
@@ -295,8 +295,8 @@ export function matchAgainst(given: string, accepted: string[], allowTypo: boole
       const n = normalizeAnswer(a);
       if (n.length >= 6 && levenshtein(n, g, 1) === 1) {
         // the deviation must not involve special letters and must not be a word ending
-        const diffInvolvesSpecial = /[æøå]/.test(diffChars(n, g));
-        if (!diffInvolvesSpecial && !endingChanged(n, g)) return { kind: 'typo', best: a };
+        const diffInvolvesSpecial = course().spelling.special.test(diffChars(n, g));
+        if (!diffInvolvesSpecial && !endingChanged(n, g) && !course().spelling.otherWord?.(n, g)) return { kind: 'typo', best: a };
       }
     }
   }
@@ -312,7 +312,7 @@ function withFeminineGap(parts: string[], blanks: string[][], gap: number, given
   if (!given.trim() || accepted.some((x) => normalizeAnswer(x) === normalizeAnswer(given))) return accepted;
   const fill = (value: string): string => normalizeAnswer(parts.map((p, i) => p + (i < blanks.length ? (i === gap ? value : (blanks[i]?.[0] ?? '')) : '')).join(''));
   const given1 = fill(given);
-  return accepted.some((x) => feminineEquivalent(fill(x), given1)) ? [...accepted, given] : accepted;
+  return accepted.some((x) => course().spelling.same(fill(x), given1)) ? [...accepted, given] : accepted;
 }
 
 function diffChars(a: string, b: string): string {
@@ -379,8 +379,14 @@ function gradeCells(ex: Exercise, given: string[], cells: { label: string; accep
   const result: GradeResult = score === 1 ? 'correct' : special > 0 && ok + special === cells.length ? 'almost' : 'incorrect';
   return build(result, score, ex, {
     details,
-    ...(special > 0 ? { note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', errorCategory: 'special_letters' as ErrorCategory } : {}),
+    ...(special > 0 ? { note: course().spelling.note, errorCategory: 'special_letters' as ErrorCategory } : {}),
   });
+}
+
+/** Right answer with a remark of the course on the spelling (German: nouns with a capital letter). */
+function spellingNote(expected: string, given: string): Partial<GradeFeedback> {
+  const note = course().spelling.remark?.(expected, given);
+  return note ? { note } : {};
 }
 
 /** Grades an answer. Throws ZodError for an invalid answer format. */
@@ -396,9 +402,9 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
       // 0.27.0: German answers (no → de) more tolerant than Norwegian ones
       const direction = translationPayload.safeParse(ex.payload).data?.direction;
       const m = matchAgainst(a.text, translationSolution.parse(ex.solution).accepted, direction === 'no_de' ? 'de' : 'no');
-      if (m.kind === 'exact') return build('correct', 1, ex);
+      if (m.kind === 'exact') return build('correct', 1, ex, direction === 'no_de' ? {} : spellingNote(m.best, a.text));
       if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Richtig – so schreibt man es: „${m.best}“.` });
-      if (m.kind === 'special') return build('almost', 0.5, ex, { note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', errorCategory: 'special_letters', reviewable: false });
+      if (m.kind === 'special') return build('almost', 0.5, ex, { note: course().spelling.note, errorCategory: 'special_letters', reviewable: false });
       // Open translation: other correct wordings are possible → can be re-graded
       return build('incorrect', 0, ex, { reviewable: normalizeAnswer(a.text).length > 0 });
     }
@@ -460,9 +466,9 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
     case 'dictation': {
       const a = answerSchemas.dictation.parse(rawAnswer);
       const m = matchAgainst(a.text, dictationSolution.parse(ex.solution).accepted, true);
-      if (m.kind === 'exact') return build('correct', 1, ex);
+      if (m.kind === 'exact') return build('correct', 1, ex, spellingNote(m.best, a.text));
       if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Fast perfekt – richtig geschrieben: „${m.best}“.` });
-      if (m.kind === 'special') return build('almost', 0.5, ex, { note: 'Achte auf æ, ø und å.', errorCategory: 'special_letters', reviewable: false });
+      if (m.kind === 'special') return build('almost', 0.5, ex, { note: course().spelling.note, errorCategory: 'special_letters', reviewable: false });
       return build('incorrect', 0, ex);
     }
     case 'speak': {
@@ -489,8 +495,10 @@ export type AnswerFor<T extends ExerciseType> = z.infer<(typeof answerSchemas)[T
  * Reading comprehension questions about a lesson text („Lies „…“. …“) – the reading text is shown in the exercise (0.15.0).
  * Only multiple-choice questions referring to the reading text; translations etc. (also area „reading“) are not included.
  */
-export function needsLessonReading(ex: { type: string; area: string; lessonId: string | null; payload: unknown }): boolean {
+export function needsLessonReading(ex: { type: string; area: string; lessonId: string | null; payload: unknown; instruction?: string }): boolean {
   if (ex.type !== 'multiple_choice' || ex.area !== 'reading' || !ex.lessonId) return false;
+  // German course: marked by the instruction, the question is in the language of the interface
+  if (ex.instruction?.startsWith('Leseverstehen')) return true;
   const q = (ex.payload as { question?: unknown }).question;
   return typeof q === 'string' && /^Lies\b/.test(q.trim());
 }

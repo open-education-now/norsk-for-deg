@@ -1,4 +1,5 @@
 /** Content check: all editorial exercises can be solved with their own solution; levels A0–C1 and Norway worlds complete. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';

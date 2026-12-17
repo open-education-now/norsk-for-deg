@@ -3,7 +3,8 @@
  * and the HTML version/phone app (device storage, local/backend.ts). Before, both had their own copy and drifted
  * apart (0.25.0/0.27.0 fixes had to be made twice). The storage side only answers the questions of `PlanPort`.
  */
-import { FORMS_LOCKED_MESSAGE, FORMS_PRACTICE, formDrillOpen, formsPracticeId } from '../content/form-drills.ts';
+import { course } from '../course/current.ts';
+import { FORMS_PRACTICE, formsPracticeId } from '../domain/forms.ts';
 import type { ErrorCategory } from './exercise-schema.ts';
 import { mistakeExercises, type MistakeAttempt } from './mistakes.ts';
 import type { CandidateExercise, LessonCandidate, PlannerInput } from './planner.ts';
@@ -102,8 +103,8 @@ export function assemblePlannerInput(port: PlanPort, req: PlanRequestCore, now: 
   let grammarPool: CandidateExercise[];
   if (practiceId === FORMS_PRACTICE) {
     // 0.27.1: form training only from completed lessons and only the form types the path has taught
-    grammarPool = completed.size ? port.candidates({ practiceIds: [...completed].map(formsPracticeId) }).filter((c) => formDrillOpen(c.skillId, completed)) : [];
-    if (grammarPool.length === 0) throw new PlanError(404, FORMS_LOCKED_MESSAGE, 'not_found');
+    grammarPool = completed.size ? port.candidates({ practiceIds: [...completed].map(formsPracticeId) }).filter((c) => course().forms.open(c.skillId, completed)) : [];
+    if (grammarPool.length === 0) throw new PlanError(404, course().forms.locked, 'not_found');
   } else if (practiceId) {
     if (!port.practiceExists(practiceId)) throw new PlanError(404, 'Dieses Übungsset gibt es nicht.', 'not_found');
     grammarPool = port.candidates({ practiceIds: [practiceId] });

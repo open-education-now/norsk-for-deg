@@ -1,4 +1,5 @@
 /** Reading text with optional translation and read-aloud (L-01 basic function); dialogues with highlighted speakers. */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuEye, LuEyeOff, LuSquare, LuUsers } from 'react-icons/lu';
 import { canSpeakLines, isPhoneApp, onVoicesChanged, speakLines, ttsSupported } from '../lib/tts.ts';
@@ -12,7 +13,7 @@ import { t } from '../i18n/index.ts';
 const SPEAKER_COLORS = ['text-fjord-strong dark:text-sage', 'text-sand-strong dark:text-sand'];
 
 /** Dialogue lines: name on the left (highlighted), text on the right; narration lines in italics across the full width. */
-function DialogueLines({ lines, clickable, lang }: { lines: ReadingLine[]; clickable: boolean; lang: 'nb' | 'de' }) {
+function DialogueLines({ lines, clickable, lang }: { lines: ReadingLine[]; clickable: boolean; lang: string }) {
   const order = speakerOrder(lines);
   return (
     <div className="space-y-1.5" lang={lang}>
@@ -36,13 +37,13 @@ function DialogueLines({ lines, clickable, lang }: { lines: ReadingLine[]; click
 /** Reading text without look-up (e.g. in the placement test): dialogue with speakers or normal text. */
 export function ReadingPlain({ text }: { text: string }) {
   const lines = parseDialogue(text);
-  return lines ? <DialogueLines lines={lines} clickable={false} lang="nb" /> : <No className="block leading-relaxed whitespace-pre-line">{text}</No>;
+  return lines ? <DialogueLines lines={lines} clickable={false} lang={course().tag} /> : <No className="block leading-relaxed whitespace-pre-line">{text}</No>;
 }
 
 /** Reading text body: dialogue with speakers or normal, clickable text (also for one's own texts). */
 export function ReadingBody({ text }: { text: string }) {
   const lines = parseDialogue(text);
-  return lines ? <DialogueLines lines={lines} clickable lang="nb" /> : <ClickableText text={text} />;
+  return lines ? <DialogueLines lines={lines} clickable lang={course().tag} /> : <ClickableText text={text} />;
 }
 
 /**

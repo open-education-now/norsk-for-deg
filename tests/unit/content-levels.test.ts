@@ -1,6 +1,7 @@
 /**
  * Scope per lesson according to public level standards (src/content/standards.ts, docs/NIVEAUSTANDARDS.md).
  */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';

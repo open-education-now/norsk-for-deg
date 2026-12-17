@@ -4,9 +4,10 @@
  * vocabulary (POST /api/vocabulary, works in all versions). Opened doors are remembered on the device.
  * 0.19.1: the calendar can be folded to a slim bar and an open door can be closed (remembered per device).
  */
+import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuBookmarkPlus, LuCheck, LuChevronDown, LuGift, LuLock, LuX } from 'react-icons/lu';
-import { JULEKALENDER, type CalendarDoor } from '../../content/julekalender.ts';
+import type { CalendarDoor } from '../../content/julekalender.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
 import { localizeContent } from '../i18n/content.ts';
@@ -14,8 +15,8 @@ import { t } from '../i18n/index.ts';
 import { RichText } from './RichText.tsx';
 import { Button, Card, No, SpeakButton } from './ui.tsx';
 
-const storeKey = (year: number): string => `norsk.julekalender.${year}`;
-const hiddenKey = (year: number): string => `norsk.julekalender.${year}.zu`;
+const storeKey = (year: number): string => `${course().storage.prefix}.julekalender.${year}`;
+const hiddenKey = (year: number): string => `${course().storage.prefix}.julekalender.${year}.zu`;
 
 /** Calendar folded on this device (0.20.0: used to balance the overview columns). */
 export function calendarFolded(now = new Date()): boolean {
@@ -70,7 +71,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
       store(storeKey(year), JSON.stringify(next));
     }
   };
-  const door = selected ? JULEKALENDER.find((x) => x.day === selected) : null;
+  const door = selected ? course().calendar.find((x) => x.day === selected) : null;
   if (folded) {
     const waiting = !opened.includes(day);
     return (
@@ -78,7 +79,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
         <div className="flex items-center gap-2">
           <LuGift className="h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
           <h2 className="min-w-0 flex-1 font-semibold">
-            <span lang="nb">Norsk julekalender</span>
+            <span lang={course().tag}>{course().id === 'de' ? 'Adventskalender' : 'Norsk julekalender'}</span>
             {waiting ? <span className="block text-sm font-normal text-forest-soft dark:text-night-muted">{t('Türchen {0} wartet auf dich.', { 0: day })}</span> : null}
           </h2>
           <Button size="sm" variant="ghost" icon={LuChevronDown} onClick={() => fold(false)}>
@@ -93,7 +94,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
       <div className="mb-1 flex items-center gap-2">
         <LuGift className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
         <h2 className="flex-1 font-semibold">
-          <span lang="nb">Norsk julekalender</span>
+          <span lang={course().tag}>{course().id === 'de' ? 'Adventskalender' : 'Norsk julekalender'}</span>
         </h2>
         <button
           type="button"
@@ -107,7 +108,7 @@ export function AdventCalendar({ day, now = new Date() }: { /** highest door tha
       </div>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Jeden Tag im Dezember ein Wort rund um Weihnachten und Winter in Norwegen.')}</p>
       <ol className="grid grid-cols-6 gap-1.5 sm:gap-2" aria-label={t('Türchen des Adventskalenders')}>
-        {JULEKALENDER.map((d) => {
+        {course().calendar.map((d) => {
           const locked = d.day > day;
           const isOpen = opened.includes(d.day);
           const today = d.day === day && !isOpen;
@@ -147,7 +148,7 @@ function DoorContent({ door, onClose }: { door: CalendarDoor; onClose: () => voi
   const save = async (): Promise<void> => {
     setState('saving');
     try {
-      const body = { lemma: door.word, pos: door.pos, gender: door.gender, meaningDe: door.meaning, example: { no: door.example[0], de: door.example[1] }, note: 'Norsk julekalender' };
+      const body = { lemma: door.word, pos: door.pos, gender: door.gender, meaningDe: door.meaning, example: { no: door.example[0], de: door.example[1] }, note: course().id === 'de' ? 'Adventskalender' : 'Norsk julekalender' };
       const r = await post<{ status: string }>('/api/vocabulary', body);
       // a word with the same spelling but another meaning: save it anyway (the calendar meaning is the intended one)
       if (r.status === 'possible_duplicate') await post('/api/vocabulary', { ...body, force: true });

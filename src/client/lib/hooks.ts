@@ -1,3 +1,4 @@
+import { course } from '../../course/current.ts';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ApiError, get } from './api.ts';
 import { getLang, t } from '../i18n/index.ts';
@@ -63,6 +64,6 @@ export function useWideScreen(): boolean {
 export function useDocumentTitle(title: string): void {
   const lang = getLang();
   useEffect(() => {
-    document.title = title ? `${t(title)} · Norsk for Deg` : 'Norsk for Deg';
+    document.title = title ? `${t(title)} · ${course().product}` : course().product;
   }, [title, lang]);
 }

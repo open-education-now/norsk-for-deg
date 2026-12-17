@@ -52,6 +52,7 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
 
 /** Error categories for the error journal (KI-03) and the planner. */
 export const ERROR_CATEGORIES = [
+  'case',
   'vocabulary',
   'spelling',
   'special_letters',
@@ -76,6 +77,7 @@ export const ERROR_CATEGORIES = [
 export const errorCategorySchema = z.enum(ERROR_CATEGORIES);
 export type ErrorCategory = z.infer<typeof errorCategorySchema>;
 export const ERROR_CATEGORY_LABELS: Record<ErrorCategory, string> = {
+  case: 'Fälle: Nominativ, Akkusativ, Dativ, Genitiv',
   vocabulary: 'Wörter & Bedeutung',
   spelling: 'Rechtschreibung',
   special_letters: 'Sonderbuchstaben æ, ø, å',

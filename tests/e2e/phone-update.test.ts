@@ -19,7 +19,8 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'norsk-update-'));
   for (const v of ['v1', 'v2']) {
     const dir = path.join(tmp, v);
-    fs.cpSync(src, dir, { recursive: true });
+    // without the recordings (thousands of files that do not matter here)
+    fs.cpSync(src, dir, { recursive: true, filter: (f) => !/[\\/]audio(-de)?$/.test(f) });
     fs.appendFileSync(path.join(dir, 'app.js'), `\n/*MARK-${v}*/\n`);
     const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8').replace(/const CACHE = '([^']+)'/, `const CACHE = '$1-${v}'`);
     fs.writeFileSync(path.join(dir, 'sw.js'), sw);
@@ -43,7 +44,7 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
     const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
     const running = (): Promise<string> =>
       page.evaluate(() => fetch('./app.js').then((r) => r.text()).then((t) => (t.includes('MARK-v2') ? 'v2' : t.includes('MARK-v1') ? 'v1' : '?')));
-    await page.goto(`http://localhost:${port}/`);
+    await page.goto(`http://localhost:${port}/?kurs=no`);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
     await page.reload();
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);

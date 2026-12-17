@@ -6,10 +6,12 @@
  *
  * Requests to the provider run outside the queue of the local data (they take seconds); only saving goes through it.
  */
+import { loc } from '../../course/text.ts';
+import { course } from '../../course/current.ts';
 import type { ZodTypeAny, output } from 'zod';
 import { correctionsForMessage } from '../../domain/correction-filter.ts';
-import { extractJson, AiUnavailableError, type AiMessage, type AiProvider } from '../../server/ai/provider.ts';
-import { ASKS_FOR_TASK, composeScenarioReply, explanationCheck, falseCompletionClaim, noTasksYet, ownTextOnly, POINTS_TO_START, scenarioLanguageCheck, tutorLanguageCheck } from '../../server/ai/checks.ts';
+import { extractJson, AiUnavailableError, type AiMessage, type AiProvider } from '../../ai/provider.ts';
+import { ASKS_FOR_TASK, composeScenarioReply, explanationCheck, falseCompletionClaim, noTasksYet, ownTextOnly, POINTS_TO_START, scenarioLanguageCheck, tutorLanguageCheck } from '../../ai/checks.ts';
 import {
   conversationReviewSystem,
   languageForLevel,
@@ -25,9 +27,9 @@ import {
   writingSystem,
   type ExplainLang,
   type TutorLanguage,
-} from '../../server/ai/prompts.ts';
-import { conversationReviewSchema, readingAnalysisSchema, recommendationSchema, scenarioReplySchema, tutorReplySchema, wordExplainSchema, writingFeedbackSchema, type Correction } from '../../server/ai/schemas.ts';
-import { findScenario, type Scenario } from '../../server/services/scenarios.ts';
+} from '../../ai/prompts.ts';
+import { conversationReviewSchema, readingAnalysisSchema, recommendationSchema, scenarioReplySchema, tutorReplySchema, wordExplainSchema, writingFeedbackSchema, type Correction } from '../../ai/schemas.ts';
+import { findScenario, type Scenario } from '../../ai/scenarios.ts';
 import { ApiError } from '../lib/api.ts';
 import { createProvider } from './ai-provider.ts';
 import { aiKeySettings, countUsage } from './ai-settings.ts';
@@ -145,7 +147,7 @@ export class LocalAi {
   }
   private goalLine(): string {
     const p = this.backend.data.profile;
-    return `Ziel: ${p.goal || 'Leben und Arbeiten in Norwegen'}; Zielniveau: ${p.targetLevel}${p.profession ? `; Beruf: ${p.profession}` : ''}`;
+    return `Ziel: ${p.goal || loc(course().defaultGoal, 'en')}; Zielniveau: ${p.targetLevel}${p.profession ? `; Beruf: ${p.profession}` : ''}`;
   }
   private context(): string {
     const x = this.backend.learner();

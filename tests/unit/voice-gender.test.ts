@@ -1,4 +1,5 @@
 /** Distribute voices by gender (0.15.2, feedback „the male counterpart is missing“). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assignVoices, speakerGender, voiceGender, voicePitch } from '../../src/domain/voice-gender.ts';

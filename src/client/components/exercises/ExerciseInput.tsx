@@ -2,6 +2,7 @@
  * Input components for all P0 exercise types (UE-01). All interactions work with the
  * keyboard; word order and word pairs use click/Enter instead of drag and drop.
  */
+import { course } from '../../../course/current.ts';
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { LuCheck, LuInfo, LuRotateCcw, LuX } from 'react-icons/lu';
 import { cx } from '../../lib/format.ts';
@@ -171,7 +172,7 @@ function Translation({ ex, disabled, onSubmit }: Props) {
     >
       <div className="flex items-center gap-2 rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
         {v.direction === 'no_de' ? <SpeakButton text={v.source} auto={!disabled} /> : null}
-        <p className="text-lg font-medium" lang={v.direction === 'no_de' ? 'nb' : getLang()}>
+        <p className="text-lg font-medium" lang={v.direction === 'no_de' ? course().tag : getLang()}>
           {v.source}
         </p>
       </div>
@@ -179,7 +180,7 @@ function Translation({ ex, disabled, onSubmit }: Props) {
       <Textarea
         id={`t-${ex.id}`}
         ref={ref}
-        lang={v.direction === 'de_no' ? 'nb' : getLang()}
+        lang={v.direction === 'de_no' ? course().tag : getLang()}
         value={text}
         disabled={disabled}
         onChange={(e: { target: { value: string } }) => setText(e.target.value)}
@@ -215,7 +216,7 @@ function Cloze({ ex, disabled, onSubmit }: Props) {
         onSubmit({ blanks: vals });
       }}
     >
-      <p lang="nb" className="text-lg leading-[2.6]">
+      <p lang={course().tag} className="text-lg leading-[2.6]">
         {v.parts.map((part, i) => (
           <span key={i}>
             {part}
@@ -474,7 +475,7 @@ function Cells({ ex, disabled, onSubmit }: Props) {
               ref={(el: HTMLInputElement | null) => {
                 refs.current[i] = el;
               }}
-              lang="nb"
+              lang={course().tag}
               value={vals[i]}
               disabled={disabled}
               autoFocus={i === 0}
@@ -507,7 +508,7 @@ function Dictation({ ex, disabled, onSubmit }: Props) {
     >
       <ListenControl text={v.listen} label={tr("Satz anhören")} auto={!disabled} />
       <label htmlFor={`d-${ex.id}`} className="block text-sm font-medium">{tr("Was hast du gehört?")}</label>
-      <Input id={`d-${ex.id}`} ref={ref} lang="nb" autoComplete="off" spellCheck={false} value={text} disabled={disabled} onChange={(e: { target: { value: string } }) => setText(e.target.value)} placeholder={tr("Schreibe den Satz auf Norwegisch")} />
+      <Input id={`d-${ex.id}`} ref={ref} lang={course().tag} autoComplete="off" spellCheck={false} value={text} disabled={disabled} onChange={(e: { target: { value: string } }) => setText(e.target.value)} placeholder={tr("Schreibe den Satz auf Norwegisch")} />
       {disabled ? null : <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />}
       <SubmitRow disabled={disabled} canSubmit={text.trim().length > 0} />
     </form>
@@ -539,7 +540,7 @@ function Speak({ ex, disabled, onSubmit }: Props) {
           </div>
         </div>
         <label htmlFor={`s-${ex.id}`} className="block text-sm font-medium">{tr("Sprich den Satz mit der Diktierfunktion deiner Tastatur")}</label>
-        <Input id={`s-${ex.id}`} lang="nb" autoComplete="off" value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={tr("Hier erscheint, was du sagst")} />
+        <Input id={`s-${ex.id}`} lang={course().tag} autoComplete="off" value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={tr("Hier erscheint, was du sagst")} />
         {disabled ? null : <DictationHint onUseApp={() => setDictation('app')} />}
         <SubmitRow disabled={disabled} canSubmit={heard.trim().length > 0} />
       </form>
@@ -579,7 +580,7 @@ function Speak({ ex, disabled, onSubmit }: Props) {
           }}
         >
           <label htmlFor={`s-${ex.id}`} className="block text-sm font-medium">{tr("Ohne Mikrofon: Sprich den Satz laut und tippe ihn dann aus dem Gedächtnis")}</label>
-          <Input id={`s-${ex.id}`} lang="nb" value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} />
+          <Input id={`s-${ex.id}`} lang={course().tag} value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} />
           <SubmitRow disabled={disabled} canSubmit={heard.trim().length > 0} />
         </form>
       ) : (

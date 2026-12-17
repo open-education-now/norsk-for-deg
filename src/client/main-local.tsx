@@ -5,8 +5,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
-import { getLang, initialLang } from './i18n/index.ts';
-import { loadEnglish } from './i18n/registry.ts';
+import { getLang, initialLang, setLangValue } from './i18n/index.ts';
+import { loadPack } from './i18n/registry.ts';
 import { ApiError, setLocalHandler } from './lib/api.ts';
 import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
 import { loadState, requestPersistence, saveState } from './local/storage.ts';
@@ -84,7 +84,8 @@ async function boot(): Promise<void> {
   });
 
   // 0.28.0: English texts are a separate file – load them first if the app starts in English
-  if (initialLang() === 'en') await loadEnglish().catch(() => undefined);
+  setLangValue(initialLang());
+  await loadPack(initialLang()).catch(() => undefined);
   createRoot(el).render(
     <StrictMode>
       <App />
@@ -99,10 +100,13 @@ void boot();
 if (document.documentElement.dataset.app === 'mobile') void loadPrerender();
 
 if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
+  const register = (): void => {
     navigator.serviceWorker
       .register('./sw.js')
       .then((reg) => watchForUpdates(reg))
       .catch(() => undefined);
-  });
+  };
+  // this file comes after the choice of the course (main.tsx) – the page is usually loaded by then
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register);
 }

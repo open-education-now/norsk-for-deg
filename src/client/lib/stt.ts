@@ -5,6 +5,7 @@
  * the consent applies per browser and can be withdrawn at any time.
  * Nothing is recorded or stored – only the recognised text is used.
  */
+import { course } from '../../course/current.ts';
 import { getLang, t } from '../i18n/index.ts';
 
 interface RecognitionResultList {
@@ -73,7 +74,7 @@ const ERRORS: Record<string, string> = {
 /** „de“ stands for one's own language (= interface language: German or English), „no“ for Norwegian. */
 export type MicLanguage = 'de' | 'no';
 const MIC_LANG_KEY = 'norsk.micLang';
-const langCode = (l: MicLanguage): string => (l === 'no' ? 'nb-NO' : getLang() === 'en' ? 'en-GB' : 'de-DE');
+const langCode = (l: MicLanguage): string => (l === 'no' ? course().speechLang : getLang() === 'en' ? 'en-GB' : getLang() === 'no' ? 'nb-NO' : 'de-DE');
 
 /** Language you speak in the tutor (default German). Exercises always recognise Norwegian. */
 export function micLanguage(): MicLanguage {

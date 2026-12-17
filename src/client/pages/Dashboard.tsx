@@ -2,6 +2,7 @@
  * Overview (UX-03): next lesson, due reviews, time choice, recommendation, real progress.
  * 0.20.0: the cards can be arranged and hidden („Übersicht anpassen“, lib/dashboard-layout.ts, per device).
  */
+import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
@@ -46,6 +47,8 @@ interface Dashboard {
 
 function greeting(): string {
   const h = new Date().getHours();
+  // the greeting is always in the language being learned
+  if (course().id === 'de') return h < 10 ? 'Guten Morgen' : h < 17 ? 'Hallo' : 'Guten Abend';
   if (h < 10) return t("God morgen");
   if (h < 17) return 'Hei';
   return t("God kveld");
@@ -101,9 +104,9 @@ function cardLabel(id: DashboardCardId): string {
     case 'daily':
       return t('Tagesziel');
     case 'calendar':
-      return 'Norsk julekalender';
+      return course().id === 'de' ? 'Adventskalender' : 'Norsk julekalender';
     case 'radio':
-      return t('Norwegisches Radio');
+      return t(course().radio.title);
     case 'recommendation':
       return t('Lernempfehlung');
     case 'progress':
@@ -186,7 +189,7 @@ function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout
             <li key={id} data-testid={`arrange-${id}`} className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${hidden ? 'border-dashed border-line text-forest-soft dark:border-night-line dark:text-night-muted' : 'border-line bg-snow dark:border-night-line dark:bg-night-line/40'}`}>
               <span className="w-6 text-right text-sm tabular-nums text-forest-soft dark:text-night-muted">{i + 1}.</span>
               <span className="min-w-0 flex-1 text-sm font-medium break-words">
-                <span lang={id === 'calendar' ? 'nb' : undefined}>{label}</span>
+                <span lang={id === 'calendar' ? course().tag : undefined}>{label}</span>
                 {hidden ? <span className="block text-xs font-normal">{t('(ausgeblendet)')}</span> : null}
               </span>
               <button type="button" className="arrange-btn" disabled={i === 0} onClick={() => onChange(moveCard(layout, id, -1, available))} aria-label={t('„{0}“ nach oben', { 0: label })} title={t('Nach oben')}>
@@ -285,7 +288,7 @@ export function DashboardPage() {
             <div>
               <Badge tone="green">{data.nextLesson.level}</Badge>{' '}
               {data.nextLesson.started ? <Badge tone="sand">{t("begonnen")}</Badge> : null}
-              <p lang="nb" className="mt-2 font-display text-lg font-semibold">
+              <p lang={course().tag} className="mt-2 font-display text-lg font-semibold">
                 {data.nextLesson.title}
               </p>
               <p className="text-sm text-forest-soft dark:text-night-muted">{t(data.nextLesson.subtitle)}</p>

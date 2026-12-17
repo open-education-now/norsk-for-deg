@@ -3,6 +3,7 @@
  * via lemma, stored forms and simple endings.
  * Pure and deterministic – used by the server and the HTML version.
  */
+import { course } from '../course/current.ts';
 import { normalizeAnswer } from './text.ts';
 
 export interface LookupEntry {
@@ -12,7 +13,7 @@ export interface LookupEntry {
 }
 
 // 0.27.0: also comparison (billigere, viktigste) – longest endings first
-const ENDINGS = ['este', 'ere', 'ene', 'ane', 'ste', 'est', 'en', 'et', 'er', 'te', 'de', 'a', 'e', 'r', 't', 's'];
+// (per language: course().lookup)
 
 /** Normalises a single word: lower case, without punctuation/quotes. */
 export function cleanWord(raw: string): string {
@@ -23,7 +24,10 @@ function keys(e: LookupEntry): { exact: Set<string>; phrase: boolean } {
   const exact = new Set<string>();
   const lemma = normalizeAnswer(e.lemma);
   exact.add(lemma);
-  if (lemma.startsWith('å ')) exact.add(lemma.slice(2));
+  // German verbs: the stem (arbeit-est, geh-st)
+  if (course().id === 'de' && e.forms.length === 4) exact.add(lemma.replace(/e?n$/, ''));
+  const prefix = course().lookup.prefix;
+  if (prefix && lemma.startsWith(prefix)) exact.add(lemma.slice(prefix.length));
   for (const f of e.forms) {
     // 0.27.0: notes in brackets („hvilken (en/ei)“, „mi (ei-Wörter)“) are no forms
     for (const part of f.replace(/\([^)]*\)/g, ' ').split('/')) {
@@ -35,7 +39,7 @@ function keys(e: LookupEntry): { exact: Set<string>; phrase: boolean } {
       if (words.length === 2) exact.add(words[1]!);
     }
   }
-  return { exact, phrase: lemma.replace(/^å /, '').includes(' ') };
+  return { exact, phrase: (prefix && lemma.startsWith(prefix) ? lemma.slice(prefix.length) : lemma).includes(' ') };
 }
 
 /** Returns matching entries, best first (exact form before stem before phrase). */
@@ -48,7 +52,7 @@ export function lookupWord<T extends LookupEntry>(raw: string, entries: T[], lim
     let score = 0;
     if (k.exact.has(w)) score = 3;
     else {
-      for (const end of ENDINGS) {
+      for (const end of course().lookup.endings) {
         // genitive -s also after short words (års → år)
         if (w.length > end.length + (end === 's' ? 1 : 2) && w.endsWith(end) && k.exact.has(w.slice(0, -end.length))) {
           score = 2;

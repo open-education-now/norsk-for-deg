@@ -4,7 +4,7 @@ As of 2026-12-15. Goal of the owner: check all content at native-speaker level.
 
 **What this review is – and is not.** Every text was read completely once by the AI assistant that also helps to build the app, with a
 native speaker's standard in mind. **No native speaker was involved.** The review finds mistakes and unidiomatic wording, but it cannot
-replace the judgement of a Norwegian. The material for that is ready: `docs/inhalte-pruefung.md/.csv` (`npm run content:review`).
+replace the judgement of a Norwegian.
 
 ## Scope
 

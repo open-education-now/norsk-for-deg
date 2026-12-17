@@ -2,6 +2,7 @@
  * Tests of the browser backend of the HTML version (runs in Node here, without IndexedDB):
  * the same flows as the server API – session, lesson completion, FSRS, correction, backup.
  */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyData, LocalBackend, validateBackup } from '../../src/client/local/backend.ts';

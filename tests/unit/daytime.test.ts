@@ -1,4 +1,5 @@
 /** Common evening trigger (0.17.2): splash on a dark background and the evening radio scene from 19:00 to 7:00. */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isNightTime, NIGHT_FROM, NIGHT_UNTIL } from '../../src/client/lib/daytime.ts';

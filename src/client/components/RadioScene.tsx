@@ -7,6 +7,8 @@
  * northern lights (they dance while the radio plays), dusky kitchen with a pendant lamp and a flickering candle.
  */
 import { useId } from 'react';
+import { course } from '../../course/current.ts';
+import { Castle, Dachshund, TimberHouse } from './RhineScene.tsx';
 import { t } from '../i18n/index.ts';
 
 const OUT = '#1f2a26';
@@ -121,6 +123,60 @@ function NightWindow({ id, playing }: { id: string; playing: boolean }) {
   );
 }
 
+/** German course: view over the river to castle and half-timbered houses. */
+function RiverWindow({ night, snowy }: { night: boolean; snowy: boolean }) {
+  return (
+    <>
+      <rect x={150} y={8} width={142} height={78} fill={night ? '#1B2A50' : '#CBE0F5'} />
+      {night ? STARS.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={N.star} opacity={0.85} />) : <path d="M 176 24 q 4 -6 10 -2 q 6 -5 11 1 q 5 0 4 5 l -25 0 q -4 -3 0 -4 z" fill={C.snow} opacity={0.9} />}
+      <circle cx={170} cy={19} r={6.5} fill={night ? N.moon : C.sun} />
+      <path d="M 150 60 Q 176 44 204 56 T 258 50 T 292 56 V 86 H 150 Z" fill={night ? '#2B3D6B' : '#9DB3D3'} />
+      <path d="M 196 72 Q 226 44 262 46 Q 282 48 292 60 V 86 H 196 Z" fill={snowy ? (night ? '#8394BC' : '#E4EBF4') : night ? '#1F3050' : '#7EA06A'} />
+      <Castle x={240} y={50} scale={0.36} lit={night} color={night ? '#B4AFBC' : '#EDE4D2'} roof={night ? '#6C3A3A' : '#A6452F'} />
+      <rect x={150} y={70} width={142} height={16} fill={night ? '#20315B' : '#8FB2DA'} />
+      <path d="M 162 78 H 178 M 196 82 H 210 M 232 77 H 246" stroke="#FFFFFF" strokeOpacity={0.5} strokeWidth={1} strokeLinecap="round" />
+      <path d="M 150 80 Q 172 73 198 82 L 206 86 H 150 Z M 292 78 Q 272 74 254 86 H 292 Z" fill={snowy ? '#F4F8FA' : night ? '#1B2A3C' : '#76A05A'} />
+      <TimberHouse x={153} y={82} scale={0.44} lit={night} snowy={snowy} />
+      <TimberHouse x={174} y={83} scale={0.36} lit={night} snowy={snowy} wall="#EBD9A8" roof="#8F3B2A" />
+    </>
+  );
+}
+
+/** Cuckoo clock on the wall; the bird looks out while the radio plays. */
+function CuckooClock({ playing }: { playing: boolean }) {
+  return (
+    <g transform="translate(34 22)" data-testid="radio-cuckoo">
+      <path d="M -3 22 V 44 M 4 22 V 50" stroke={OUT} strokeWidth={1.2} />
+      <path d="M -5 43 h 4 l 1 8 h -6 Z M 2 49 h 4 l 1 8 h -6 Z" fill="#7A5A34" {...stroke} strokeWidth={1.2} />
+      <path d="M -13 2 V 21 H 13 V 2 Z" fill={C.wood} {...stroke} strokeWidth={1.8} />
+      <path d="M -18 4 L 0 -13 L 18 4 L 13 6 L 0 -6 L -13 6 Z" fill={C.woodDark} {...stroke} strokeWidth={1.8} />
+      <rect x={-4} y={-3} width={8} height={7} rx={1} fill={OUT} />
+      {playing ? <path d="M -2 3 Q -3 -2 1 -2 Q 4 -2 4 1 L 8 2 L 4 3 Z" fill="#E5B84B" {...stroke} strokeWidth={0.9} /> : null}
+      <circle cx={0} cy={13} r={6} fill={C.sheet} {...stroke} strokeWidth={1.4} />
+      <path d="M 0 13 V 9 M 0 13 L 3 15" stroke={OUT} strokeWidth={1.2} strokeLinecap="round" />
+      <circle cx={0} cy={26} r={2.4} fill={C.bronze} {...stroke} strokeWidth={1.1} />
+    </g>
+  );
+}
+
+/** Pretzel and geraniums on the window sill. */
+function SillGerman({ snowy }: { snowy: boolean }) {
+  return (
+    <g>
+      <path d="M 158 85 C 152 80 157 73 163 77 C 167 80 163 84 160 79 C 158 84 170 88 172 79 C 168 84 164 80 168 77 C 174 73 179 80 173 85" fill="none" stroke={OUT} strokeWidth={4.8} strokeLinecap="round" />
+      <path d="M 158 85 C 152 80 157 73 163 77 C 167 80 163 84 160 79 C 158 84 170 88 172 79 C 168 84 164 80 168 77 C 174 73 179 80 173 85" fill="none" stroke="#B0703A" strokeWidth={2.8} strokeLinecap="round" />
+      {snowy ? null : (
+        <g>
+          <path d="M 190 80 H 212 L 210 87 H 192 Z" fill="#B5462F" {...stroke} strokeWidth={1.4} />
+          {[192, 197, 202, 207, 211].map((x, i) => (
+            <circle key={x} cx={x} cy={76 - (i % 2) * 3} r={3.4} fill={i % 2 ? '#D2403A' : '#4F8547'} {...stroke} strokeWidth={0.9} />
+          ))}
+        </g>
+      )}
+    </g>
+  );
+}
+
 /** Evening kitchen behind everything: dusky wall, warm light of the pendant lamp, lighter floor. */
 function NightRoom({ id }: { id: string }) {
   return (
@@ -169,6 +225,7 @@ function Candle() {
     </g>
   );
 }
+if (course().id === 'de') Object.assign(C, { shirt: '#4F74B8', shirtDark: '#3E5F9C', red: '#B5462F' });
 const stroke = { stroke: OUT, strokeWidth: 2, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 
 function Note({ x, y, delay, double = false, color = OUT }: { x: number; y: number; delay: number; double?: boolean; /** light in the evening (dark sky) */ color?: string }) {
@@ -356,7 +413,12 @@ function Skis() {
 
 export function RadioScene({ playing, night = false, season = NO_SEASON }: { playing: boolean; /** evening scene (19:00–7:00) */ night?: boolean; /** winter design */ season?: SceneSeason }) {
   const id = `rs${useId().replace(/:/g, '')}`;
-  const label = night
+  const de = course().id === 'de';
+  const label = de
+    ? playing
+      ? t('Figur sitzt am Küchentisch, hört Radio und schaut auf Fluss und Burg')
+      : t('Figur sitzt am Küchentisch und schaut auf Fluss und Burg, das Radio ist aus')
+    : night
     ? playing
       ? t('Figur sitzt abends am Küchentisch, hört Radio und schaut auf die Nordlichter')
       : t('Figur sitzt abends am Küchentisch und schaut auf die Nordlichter, das Radio ist aus')
@@ -371,7 +433,7 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
         <rect x={150} y={8} width={142} height={78} rx={4} />
       </clipPath>
       <g clipPath={`url(#${id}-window)`}>
-        {night ? <NightWindow id={id} playing={playing} /> : <DayWindow />}
+        {de ? <RiverWindow night={night} snowy={season.winter} /> : night ? <NightWindow id={id} playing={playing} /> : <DayWindow />}
         {season.winter ? <WinterWindow night={night} /> : null}
       </g>
       <rect x={150} y={8} width={142} height={78} rx={4} fill="none" {...stroke} />
@@ -381,16 +443,20 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
       {/* window sill with Viking helmet */}
       <path d="M 144 88 L 298 88" {...stroke} strokeWidth={4} />
       {season.winter ? <path d="M 146 86.5 Q 149 82.8 156 83.6 L 286 83.6 Q 295 83 296.5 86.5 Z" fill="#FFFFFF" {...stroke} strokeWidth={1.1} /> : null}
+      {de ? <SillGerman snowy={season.winter} /> : (
       <g transform="translate(166 87) scale(0.36)">
         <path d="M -26 -2 C -26 -24 -13 -33 1 -33 C 15 -33 28 -23 28 -2 Z" fill={C.steel} {...stroke} strokeWidth={4.5} />
         <path d="M -29.5 -8 Q 0 -2 30 -10 L 30 -1 Q 0 7 -29.5 1 Z" fill={C.bronze} {...stroke} strokeWidth={4.5} />
         <path d="M 11 -26 C 14 -40 26 -52 40 -58 C 32 -48 27 -37 27 -24 L 24 -11 Z" fill={C.horn} {...stroke} strokeWidth={4.5} />
         <path d="M -11 -26 C -14 -40 -26 -52 -40 -58 C -32 -48 -27 -37 -27 -24 L -24 -11 Z" fill={C.horn} {...stroke} strokeWidth={4.5} />
       </g>
+      )}
+      {de ? <CuckooClock playing={playing} /> : null}
 
       {/* floor */}
       <path d="M 4 133 L 316 133" {...stroke} strokeWidth={1.6} opacity={night ? 0.6 : 0.35} />
-      {season.winter ? <Skis /> : null}
+      {season.winter && !de ? <Skis /> : null}
+      {de ? <Dachshund x={212} y={133} scale={0.78} flip /> : null}
 
       {/*
         Chair in side view (0.17.1): backrest slightly tilted backwards directly behind the back, seat under the
@@ -413,8 +479,8 @@ export function RadioScene({ playing, night = false, season = NO_SEASON }: { pla
           <path d="M 78 103 L 77 80 Q 77 66 93 66 Q 108 66 109 80 L 110 103 Z" />
         </clipPath>
         <g clipPath={`url(#${id}-torso)`}>
-          <rect x={74} y={74} width={40} height={6} fill={C.sheet} />
-          {[82, 90, 98, 106].map((x) => (
+          {de ? <path d="M 74 72 H 114 M 74 82 H 114 M 74 92 H 114 M 82 64 V 106 M 92 64 V 106 M 102 64 V 106" stroke="#FFFFFF" strokeWidth={1.6} opacity={0.5} /> : <rect x={74} y={74} width={40} height={6} fill={C.sheet} />}
+          {(de ? [] : [82, 90, 98, 106]).map((x) => (
             <path key={x} d={`M ${x} 74.5 L ${x + 2.5} 77 L ${x} 79.5 L ${x - 2.5} 77 Z`} fill={C.red} />
           ))}
         </g>

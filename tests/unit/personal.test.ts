@@ -2,11 +2,12 @@
  * Requests from 2026-12-03: informal „du“, display name in example sentences, writing feedback only on the own text,
  * robust AI exercises, error journal by topic.
  */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { explanationCheck, formalAddress, ownTextOnly, revealsSolution, tidyGenerated } from '../../src/server/ai/features.ts';
-import { tutorBase, conversationReviewSystem } from '../../src/server/ai/prompts.ts';
-import { personalize } from '../../src/server/services/content.ts';
+import { explanationCheck, formalAddress, ownTextOnly, revealsSolution } from '../../src/ai/checks.ts';
+import { tutorBase, conversationReviewSystem } from '../../src/ai/prompts.ts';
+import { personalize } from '../../src/domain/personalize.ts';
 import { groupByErrorGroup } from '../../src/client/lib/format.ts';
 import { ERROR_CATEGORIES } from '../../src/domain/exercise-schema.ts';
 
@@ -39,14 +40,6 @@ test('Writing feedback: only changes that really are in the own text', () => {
   assert.equal(off.corrected_text, 'Hallo');
 });
 
-test('AI exercises: gaps unified, translation in brackets without a gap as a hint, sentence split into words', () => {
-  const base = { instruction: 'x', hints: [] as string[], explanation: 'x', difficulty: 1, error_category: 'pronoun' as const };
-  const c = tidyGenerated({ ...base, type: 'cloze', payload: { text: 'Hun snakker til _____. (Sie spricht zu _____.)' }, solution: { blanks: [['meg']] } });
-  assert.equal(c.payload.text, 'Hun snakker til ___.');
-  assert.deepEqual(c.hints, ['Sie spricht zu ….']);
-  const e = tidyGenerated({ ...base, type: 'error_detection', payload: { tokens: ['Hun snakker til jeg.'] }, solution: { errorIndex: 3, correction: 'meg' } });
-  assert.deepEqual(e.payload.tokens, ['Hun', 'snakker', 'til', 'jeg']);
-});
 
 test('Error journal: every error type belongs to exactly one topic group', () => {
   const groups = groupByErrorGroup(ERROR_CATEGORIES.map((category, i) => ({ category, id: i })));
@@ -58,7 +51,7 @@ test('Error journal: every error type belongs to exactly one topic group', () =>
 });
 
 test('AI learning recommendation: unknown or too many focus areas and odd minutes do not make the answer invalid', async () => {
-  const { recommendationSchema } = await import('../../src/server/ai/schemas.ts');
+  const { recommendationSchema } = await import('../../src/ai/schemas.ts');
   const r = recommendationSchema.parse({ recommendation: 'Übe zuerst deine fälligen Karten.', focus_categories: ['verb_past', 'gibt-es-nicht', 'plural', 'negation', 'question'], suggested_minutes: '20' });
   assert.deepEqual(r.focus_categories, ['verb_past', 'plural', 'negation']);
   assert.equal(r.suggested_minutes, 15);
@@ -75,7 +68,7 @@ test('Tutor in the session: a revealed solution is detected, short words and par
 });
 
 test('AI learning recommendation: completion claim for an open lesson is detected (0.15.0)', async () => {
-  const { falseCompletionClaim } = await import('../../src/server/ai/features.ts');
+  const { falseCompletionClaim } = await import('../../src/ai/checks.ts');
   assert.ok(falseCompletionClaim('Da du die Lektion „Familien“ abgeschlossen hast, solltest du jetzt …', ['Familien']));
   assert.ok(falseCompletionClaim('Super, Familien ist fertig! Weiter mit …', ['Familien']));
   assert.equal(falseCompletionClaim('Beginne als Nächstes die Lektion „Familien“.', ['Familien']), null);
@@ -91,7 +84,7 @@ test('third person („die Lernende“) is detected and repaired (0.15.4)', () =
 });
 
 test('Tutor: a sentence mixing German and Norwegian is repaired (0.15.6)', async () => {
-  const { tutorLanguageCheck } = await import('../../src/server/ai/features.ts');
+  const { tutorLanguageCheck } = await import('../../src/ai/checks.ts');
   const base = { corrections: [], exercise_suggestion: null };
   const bad = tutorLanguageCheck('de', { ...base, reply: 'Wie würdest du auf Norwegisch antworten, wenn du ihm sagst: "Ja, ich kann hjelpe deg. Her er et verktøy."?' });
   assert.match(bad ?? '', /mischt Deutsch und Norwegisch/);

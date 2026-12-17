@@ -3,6 +3,7 @@
  * adding to the dictionary, read-aloud, translation and (with AI) sentence-by-sentence translation,
  * summary and comprehension questions. Imported texts count as data, not as instructions.
  */
+import { course } from '../../course/current.ts';
 import { localizeContent } from '../i18n/content.ts';
 import { useState, type FormEvent } from 'react';
 import { LuChevronDown, LuFileText, LuLock, LuPlus, LuSparkles, LuTrash2 } from 'react-icons/lu';
@@ -62,7 +63,7 @@ function ImportForm({ onDone }: { onDone: (id: string) => void }) {
         <Input id="rt-title" value={title} maxLength={120} onChange={(e: { target: { value: string } }) => setTitle(e.target.value)} />
       </Field>
       <Field label={tr("Norwegischer Text")} htmlFor="rt-body" hint={tr(`Zum Beispiel ein Artikel, eine Mail oder Liedzeilen, die du selbst verstehen willst. ${body.length}/6000 Zeichen.`)}>
-        <Textarea id="rt-body" lang="nb" className="min-h-40" value={body} maxLength={6000} onChange={(e: { target: { value: string } }) => setBody(e.target.value)} />
+        <Textarea id="rt-body" lang={course().tag} className="min-h-40" value={body} maxLength={6000} onChange={(e: { target: { value: string } }) => setBody(e.target.value)} />
       </Field>
       {err ? <Alert tone="danger">{err}</Alert> : null}
       <Button type="submit" icon={LuPlus} loading={busy} disabled={!body.trim()}>{tr("Text speichern und lesen")}</Button>
@@ -84,7 +85,7 @@ function StoriesCard() {
             <Link to={`/lesen/geschichte/${s.id}`} className="flex items-start gap-3 rounded-xl border border-line p-3 hover:bg-sage-soft/50 dark:border-night-line dark:hover:bg-night-line">
               <Badge tone="outline">{s.level}</Badge>
               <span className="min-w-0 flex-1">
-                <span lang="nb" className="block font-medium">{s.title}</span>
+                <span lang={course().tag} className="block font-medium">{s.title}</span>
                 <span className="block text-xs text-forest-soft dark:text-night-muted">{localizeContent({ teaser: s.teaser }).teaser}</span>
               </span>
             </Link>
@@ -127,7 +128,7 @@ export function ReadingPage() {
                             <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 hover:bg-sage-soft/50 dark:hover:bg-night-line/50 [&::-webkit-details-marker]:hidden">
                               <LuFileText className="h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
                               <span className="min-w-0 flex-1">
-                                <span lang="nb" className="block font-medium">{t.reading!.title}</span>
+                                <span lang={course().tag} className="block font-medium">{t.reading!.title}</span>
                                 <span className="block text-xs text-forest-soft dark:text-night-muted">{tr("aus Lektion")} {t.lessonTitle}</span>
                               </span>
                               <LuChevronDown className="h-5 w-5 shrink-0 text-forest-soft transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
@@ -162,7 +163,7 @@ export function ReadingPage() {
                 <li key={t.id}>
                   <Link to={`/lesen/text/${t.id}`} className="block rounded-xl border border-line p-3 hover:bg-sage-soft/50 dark:border-night-line dark:hover:bg-night-line">
                     <p className="font-medium">{t.title}</p>
-                    <p lang="nb" className="truncate text-xs text-forest-soft dark:text-night-muted">{t.preview}</p>
+                    <p lang={course().tag} className="truncate text-xs text-forest-soft dark:text-night-muted">{t.preview}</p>
                   </Link>
                 </li>
               ))}
@@ -225,7 +226,7 @@ export function OwnTextPage({ id }: { id: string }) {
         <div className="space-y-4">
           <Card>
             <h2 className="mb-2 font-semibold">{tr("KI-Hilfe")}</h2>
-            {!aiReady ? <Alert tone="info">{me.mode === 'local' ? tr("Dafür brauchst du den KI-Tutor (Einstellungen → KI-Tutor).") : tr("Für Übersetzung und Fragen wird die KI benötigt.")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
+            {!aiReady ? <Alert tone="info">{tr("Dafür brauchst du den KI-Tutor (Einstellungen → KI-Tutor).")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
             {aiReady && !a ? (
               <Button icon={LuSparkles} loading={busy === 'analyze'} onClick={() => void analyze()}>{tr("Übersetzen & Fragen erstellen")}</Button>
             ) : null}

@@ -1,7 +1,8 @@
 /**
  * Importing words from a CSV file (V-03, 0.14.0) – pure functions for the server and the HTML version.
  * Understands the own export format (lemma;wortart;genus;bedeutung;formen;notiz), Excel lists with a header row
- * (e.g. „Norwegisch;Deutsch“) and lists without a header (1st column Norwegian, 2nd column German).
+ * (e.g. „Norwegisch;Deutsch“) and lists without a header (1st column: language learned, 2nd column: meaning).
+ * In the German course „deutsch“ is the word itself and der/die/das give noun and gender.
  * Separator semicolon, comma or tab; quotes as in Excel.
  */
 export const IMPORT_MAX_ROWS = 500;
@@ -77,6 +78,15 @@ const HEADERS: Record<string, keyof Omit<ImportItem, 'line' | 'example'> | 'exam
   'beispiel deutsch': 'exampleDe', 'beispiel_de': 'exampleDe', 'example german': 'exampleDe',
 };
 
+/** Same columns seen from the German course: German is the language learned, English or Norwegian the meaning. */
+const HEADERS_DE: typeof HEADERS = {
+  ...HEADERS,
+  deutsch: 'lemma', german: 'lemma', tysk: 'lemma', ord: 'lemma',
+  norwegisch: 'meaningDe', norsk: 'meaningDe', bokmål: 'meaningDe', norwegian: 'meaningDe',
+  englisch: 'meaningDe', english: 'meaningDe', engelsk: 'meaningDe', translation: 'meaningDe', betydning: 'meaningDe', oversettelse: 'meaningDe',
+  'beispiel deutsch': 'exampleNo', 'example german': 'exampleNo', 'beispiel übersetzung': 'exampleDe', 'example translation': 'exampleDe',
+};
+
 const POS_ALIASES: Record<string, Pos> = {
   subst: 'subst', substantiv: 'subst', nomen: 'subst', noun: 'subst',
   verb: 'verb', adj: 'adj', adjektiv: 'adj', adjective: 'adj', adv: 'adv', adverb: 'adv',
@@ -86,24 +96,33 @@ const POS_ALIASES: Record<string, Pos> = {
 };
 
 const GENDER_ALIASES: Record<string, Gender> = {
+  der: 'm', die: 'f', das: 'n',
   m: 'm', maskulin: 'm', männlich: 'm', en: 'm', f: 'f', feminin: 'f', weiblich: 'f', ei: 'f', n: 'n', neutrum: 'n', sächlich: 'n', et: 'n', pl: 'pl', plural: 'pl',
 };
 
 /** Guess part of speech and gender from the form of the word if the file does not give them. */
-function guess(lemma: string): { lemma: string; pos: Pos; gender: Gender } {
+function guess(lemma: string, learned: 'no' | 'de'): { lemma: string; pos: Pos; gender: Gender } {
+  if (learned === 'de') {
+    // „das Haus“, „die Erste Hilfe“ – but not a sentence („Das ist gut“)
+    const noun = /^(der|die|das)\s+((?:\p{Lu}\S*\s+)?\p{Lu}[^\s.!?]*)$/iu.exec(lemma);
+    if (noun && /^\p{Lu}/u.test(noun[2]!)) return { lemma: noun[2]!, pos: 'subst', gender: GENDER_ALIASES[noun[1]!.toLowerCase()] ?? null };
+    // „gestern“ and „neben“ end like verbs – only „sich freuen“ is certain
+    if (/^sich\s+\S+n$/.test(lemma)) return { lemma, pos: 'verb', gender: null };
+    return { lemma, pos: 'phrase', gender: null };
+  }
   const art = /^(en|ei|et)\s+(.+)$/i.exec(lemma);
   if (art) return { lemma: art[2]!.trim(), pos: 'subst', gender: GENDER_ALIASES[art[1]!.toLowerCase()] ?? null };
   if (/^å\s+\S/i.test(lemma)) return { lemma, pos: 'verb', gender: null };
   return { lemma, pos: 'phrase', gender: null };
 }
 
-export function parseVocabularyCsv(raw: string): ImportResult {
+export function parseVocabularyCsv(raw: string, learned: 'no' | 'de' = 'no'): ImportResult {
   const errors: ImportResult['errors'] = [];
   const text = raw.replace(/^﻿/, '').slice(0, IMPORT_MAX_CHARS);
   const firstLine = text.split(/\r?\n/, 1)[0] ?? '';
   const rows = parseCsv(text, detectDelimiter(firstLine));
   const header = (rows[0] ?? []).map((h) => h.trim().toLowerCase());
-  const mapped = header.map((h) => HEADERS[h]);
+  const mapped = header.map((h) => (learned === 'de' ? HEADERS_DE : HEADERS)[h]);
   const hasHeader = mapped.includes('lemma') && mapped.includes('meaningDe');
   const cols = hasHeader ? mapped : ['lemma', 'meaningDe', undefined, undefined, undefined, undefined];
   const items: ImportItem[] = [];
@@ -124,7 +143,7 @@ export function parseVocabularyCsv(raw: string): ImportResult {
       errors.push({ line, reason: 'Wort oder Bedeutung fehlt.' });
       return;
     }
-    const guessed = guess(lemmaRaw);
+    const guessed = guess(lemmaRaw, learned);
     const posRaw = get('pos').toLowerCase();
     const genderRaw = get('gender').toLowerCase();
     const pos = POS_ALIASES[posRaw] ?? guessed.pos;
@@ -136,9 +155,11 @@ export function parseVocabularyCsv(raw: string): ImportResult {
       .slice(0, 6);
     const exNo = get('exampleNo').slice(0, 200);
     const exDe = get('exampleDe').slice(0, 200);
+    // German nouns are shown with their article (first form)
+    if (learned === 'de' && pos === 'subst' && !forms.length && gender && gender !== 'pl') forms.push(`${{ m: 'der', f: 'die', n: 'das' }[gender]} ${posRaw ? lemmaRaw.replace(/^(der|die|das)\s+/i, '') : guessed.lemma}`);
     items.push({
       line,
-      lemma: posRaw ? lemmaRaw : guessed.lemma,
+      lemma: posRaw && !(learned === 'de' && guessed.pos === 'subst') ? lemmaRaw : guessed.lemma,
       pos,
       gender,
       meaningDe,

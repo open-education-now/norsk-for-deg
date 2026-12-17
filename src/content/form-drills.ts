@@ -11,6 +11,7 @@
  * lessons (since 0.27.1 not the current one) and only the form types the path has taught (`FORM_UNLOCK`). IDs are stable (`form.<vocabulary id in ASCII>`), so progress stays valid.
  */
 import type { Exercise } from '../domain/exercise-schema.ts';
+import { formsPracticeId } from '../domain/forms.ts';
 import type { VocabItem } from './schema.ts';
 
 /**
@@ -39,9 +40,6 @@ export function formsReady(completed: ReadonlySet<string>): boolean {
 export const FORMS_LOCKED_MESSAGE =
   'Das Formentraining startet nach der Lektion „Substantiv“ (A1) – dort lernst du die Formen der Substantive und Adjektive. Die Verbformen kommen mit „Flyttedagen“ (A2) dazu.';
 
-/** Practice id the client asks for; resolved to the per-lesson sets on the server/in the HTML version. */
-export const FORMS_PRACTICE = 'forms';
-export const formsPracticeId = (lessonId: string): string => `${FORMS_PRACTICE}.${lessonId}`;
 
 const NOUN_LABELS = ['unbestimmt Singular', 'bestimmt Singular', 'unbestimmt Plural', 'bestimmt Plural'];
 const VERB_LABELS = ['Infinitiv', 'Präsens', 'Präteritum', 'Perfekt'];

@@ -7,10 +7,11 @@
  * e.g. the female voice „Nora“ on the iPhone. The choice is stored in the browser (localStorage) because every
  * device has different voices.
  */
+import { course } from '../../course/current.ts';
 import { assignVoices, voiceFamily, voiceGender, voicePitch, type Gender } from '../../domain/voice-gender.ts';
 import { audioKey, DEFAULT_PRERENDER_VOICE, dialogueKeys, type PrerenderManifest } from '../../domain/prerender.ts';
 
-const VOICE_KEY = 'norsk.deviceVoice';
+const VOICE_KEY = `${course().storage.prefix}.deviceVoice`;
 const AUTO_KEY = 'norsk.autoRead';
 
 /**
@@ -55,7 +56,7 @@ export function setPreferredDeviceVoice(voiceURI: string | null): void {
   for (const l of listeners) l();
 }
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
-const NB = /^(nb|no|nn)(-|_|$)/i;
+const NB = course().voiceLang;
 
 /**
  * Quality of a device voice (0.21.0): downloaded high-quality voices first. On the iPhone e.g. „Nora (Erweitert)“ /
@@ -315,7 +316,7 @@ function playServer(items: { text: string; voice: number }[], rate: number, opts
 let prerender: { manifest: PrerenderManifest; files: Set<string>; base: string } | null = null;
 
 /** Loads the list of recordings (phone app: ./audio/index.json). Without it the device voice reads as before. */
-export async function loadPrerender(base = './audio/'): Promise<void> {
+export async function loadPrerender(base = course().audioBase): Promise<void> {
   try {
     const r = await fetch(`${base}index.json`);
     if (!r.ok) return;
@@ -374,7 +375,7 @@ function playFiles(keys: string[], rate: number, opts: { onLine?: (i: number) =>
     if (!key) return finish();
     el.onended = () => playAt(i + 1);
     el.onerror = () => finish();
-    el.src = `${prerender?.base ?? './audio/'}${key}.mp3`;
+    el.src = `${prerender?.base ?? course().audioBase}${key}.mp3`;
     el.defaultPlaybackRate = speed;
     el.playbackRate = speed;
     opts.onLine?.(i);

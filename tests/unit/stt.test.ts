@@ -4,6 +4,7 @@
  * Workaround (0.16.5): on the iPhone a spoken cue before every further recognition and never cutting a recognition.
  * Test doubles imitate the browser recognition and speech output; the real iPhone is not tested here.
  */
+import '../../src/course/use-norwegian.ts';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 

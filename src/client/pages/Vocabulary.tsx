@@ -1,8 +1,9 @@
 /** Vocabulary & personal dictionary (V-02, V-03): search, topics, notes, own words, CSV export. */
+import { course } from '../../course/current.ts';
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useState, type FormEvent } from 'react';
 import { LuBriefcase, LuDownload, LuEllipsis, LuLanguages, LuLayers, LuPlus, LuSearch, LuSlidersHorizontal, LuTrash2, LuUpload } from 'react-icons/lu';
-import { FORMS_PRACTICE } from '../../content/form-drills.ts';
+import { FORMS_PRACTICE } from '../../domain/forms.ts';
 import { fullAi, useApp } from '../app-context.ts';
 import { del, downloadFile, errorMessage, post, put } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
@@ -50,7 +51,7 @@ function nextDue(i: Item): number {
 function sortItems(items: Item[], sort: VocabSort): Item[] {
   if (sort === 'default') return items;
   const out = [...items];
-  const nb = (a: string, b: string): number => a.localeCompare(b, 'nb');
+  const nb = (a: string, b: string): number => a.localeCompare(b, course().tag);
   if (sort === 'no') out.sort((a, b) => nb(a.lemma, b.lemma));
   else if (sort === 'de') out.sort((a, b) => a.meaningDe.localeCompare(b.meaningDe, 'de'));
   else if (sort === 'due') out.sort((a, b) => nextDue(a) - nextDue(b) || nb(a.lemma, b.lemma));
@@ -119,7 +120,7 @@ function AddWord({ onAdded }: { onAdded: () => void }) {
         }}
       >
         <Field label={tr("Norwegisch (Grundform)")} htmlFor="w-lemma">
-          <Input id="w-lemma" lang="nb" value={f.lemma} onChange={set('lemma')} required maxLength={80} />
+          <Input id="w-lemma" lang={course().tag} value={f.lemma} onChange={set('lemma')} required maxLength={80} />
         </Field>
         <Field label={tr("Bedeutung (Deutsch)")} htmlFor="w-mean">
           <Input id="w-mean" value={f.meaningDe} onChange={set('meaningDe')} required maxLength={160} />
@@ -147,11 +148,11 @@ function AddWord({ onAdded }: { onAdded: () => void }) {
           <div />
         )}
         <Field label={tr("Formen (kommagetrennt, optional)")} htmlFor="w-forms" hint={tr("z. B. et hus, huset, hus, husene")}>
-          <Input id="w-forms" lang="nb" value={f.forms} onChange={set('forms')} />
+          <Input id="w-forms" lang={course().tag} value={f.forms} onChange={set('forms')} />
         </Field>
         <Field label={tr("Beispielsatz (optional)")} htmlFor="w-ex">
           <div className="flex gap-2">
-            <Input id="w-ex" lang="nb" value={f.exNo} onChange={set('exNo')} placeholder="Norwegisch" />
+            <Input id="w-ex" lang={course().tag} value={f.exNo} onChange={set('exNo')} placeholder={course().id === 'de' ? 'Deutsch' : 'Norwegisch'} />
             <Input value={f.exDe} onChange={set('exDe')} placeholder={tr("Deutsch")} aria-label={tr("Beispielsatz Deutsch")} />
           </div>
         </Field>
@@ -254,7 +255,7 @@ export function VocabularyPage() {
             <Button variant="secondary" size="sm" icon={LuBriefcase} onClick={() => setShowProfession(!showProfession)} aria-expanded={showProfession}>{tr("Fachwortschatz")}</Button>
           ) : null}
           <Button variant="secondary" size="sm" icon={LuUpload} onClick={() => setShowImport(!showImport)} aria-expanded={showImport}>{tr("CSV-Import")}</Button>
-          <Button variant="secondary" size="sm" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', 'norsk-wortschatz.csv', 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
+          <Button variant="secondary" size="sm" icon={LuDownload} onClick={() => void downloadFile('/api/vocabulary/export.csv', `${course().storage.prefix}-wortschatz.csv`, 'text/csv;charset=utf-8')}>{tr("CSV-Export")}</Button>
         </div>
       ) : null}
       {starter.error ? <Alert tone="danger" className="mb-4">{starter.error}</Alert> : null}

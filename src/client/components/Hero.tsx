@@ -1,7 +1,7 @@
-/** Greeting on the overview in front of the Norwegian landscape (0.31.0); at Christmas with fairy lights and knitted band. */
+/** Greeting on the overview in front of the landscape of the course (0.31.0); at Christmas with fairy lights and knitted band. */
 import { useWideScreen } from '../lib/hooks.ts';
 import { useScene } from '../lib/scene.ts';
-import { FjordScene } from './FjordScene.tsx';
+import { Landscape } from './Landscape.tsx';
 
 const BULBS = Array.from({ length: 17 }, (_, i) => {
   const x = 12 + i * 48.5;
@@ -30,7 +30,7 @@ export function Hero({ date, title, note }: { date: string; title: string; note:
   const dark = time === 'night' || time === 'evening';
   return (
     <header className={dark ? 'hero is-dark' : 'hero'} data-testid="hero">
-      <FjordScene time={time} season={season} narrow={!wide} className="hero-scene" />
+      <Landscape scene={{ ...scene, time }} narrow={!wide} className="hero-scene" />
       {season === 'christmas' ? <FairyLights /> : null}
       <div className="hero-text">
         <p className="hero-date">{date}</p>

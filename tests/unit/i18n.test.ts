@@ -2,69 +2,23 @@
  * Interface language: every fixed text in t()/tr()/useDocumentTitle() has an English translation,
  * placeholders and server messages are translated, learning content stays unchanged.
  */
-import '../../src/client/i18n/en-pack.ts'; // 0.28.0: English is loaded on demand in the app
+import '../../src/course/use-norwegian.ts';
+import { EN_PACK } from '../../src/client/i18n/en-pack.ts';
+import { registerPack } from '../../src/client/i18n/registry.ts';
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import ts from 'typescript';
+import { usedKeys } from '../ui-keys.ts';
+import { norwegian } from '../../src/course/norwegian.ts';
 import { EN } from '../../src/client/i18n/en.ts';
 import { loadContent } from '../../src/content/index.ts';
 import { initialLang, setLangValue, t, tText, translated } from '../../src/client/i18n/index.ts';
 
-const CLIENT = path.resolve(import.meta.dirname, '../../src/client');
-
-function clientFiles(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) return e.name === 'local' || e.name === 'i18n' ? [] : clientFiles(p);
-    return /\.tsx?$/.test(e.name) ? [p] : [];
-  });
-}
-
-/** Key of an argument: text or template with {0}, {1} … at the places of the expressions. */
-function keyOf(n: ts.Node): string | null {
-  if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) return n.text;
-  if (ts.isTemplateExpression(n)) {
-    let s = n.head.text;
-    n.templateSpans.forEach((sp, i) => (s += `{${i}}${sp.literal.text}`));
-    return s;
-  }
-  return null;
-}
-
-function usedKeys(): Map<string, string> {
-  const keys = new Map<string, string>();
-  for (const file of clientFiles(CLIENT)) {
-    const src = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-    const visit = (n: ts.Node): void => {
-      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
-        const name = n.expression.text;
-        const arg = n.arguments[0];
-        const add = (a: ts.Node): void => {
-          const k = keyOf(a)?.trim();
-          if (k && /[A-Za-zÄÖÜäöüß]/.test(k)) keys.set(k, path.relative(CLIENT, file));
-        };
-        if (arg && (name === 't' || name === 'tr' || name === 'useDocumentTitle')) {
-          add(arg);
-          if (ts.isConditionalExpression(arg)) [arg.whenTrue, arg.whenFalse].forEach(add);
-          if (ts.isBinaryExpression(arg) && arg.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) add(arg.right);
-        }
-        if (arg && name === 'translated' && ts.isObjectLiteralExpression(arg)) {
-          for (const p of arg.properties) if (ts.isPropertyAssignment(p)) add(p.initializer);
-        }
-      }
-      ts.forEachChild(n, visit);
-    };
-    visit(src);
-  }
-  return keys;
-}
+registerPack('en', EN_PACK);
 
 after(() => setLangValue('de'));
 
 test('every fixed interface text has an English translation', () => {
-  const keys = usedKeys();
+  const keys = usedKeys('no');
   assert.ok(keys.size > 500, `nur ${keys.size} Schlüssel gefunden – Suche defekt?`);
   const missing = [...keys].filter(([k]) => EN[k] === undefined).map(([k, f]) => `${f}: ${k}`);
   assert.deepEqual(missing, []);
@@ -72,9 +26,7 @@ test('every fixed interface text has an English translation', () => {
 
 test('Headings of every lesson, every level and every listening text have an English translation', () => {
   const content = loadContent();
-  const levels = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/server/routes.ts'), 'utf8');
-  const levelTexts = [...levels.matchAll(/\{ level: '[ABC]\d', title: '([^']+)', description: '([^']+)'/g)].flatMap((m) => [m[1]!, m[2]!]);
-  assert.equal(levelTexts.length, 12, 'Niveau-Liste in routes.ts nicht gefunden');
+  const levelTexts = norwegian.levels.flatMap((l) => [l.title, l.description]);
   const texts = [
     ...levelTexts,
     ...content.lessons.flatMap((l) => [l.topic, l.subtitle, ...l.objectives]),
@@ -149,9 +101,9 @@ test('label lists are translated when read', () => {
   assert.equal(labels.vocabulary, 'Vocabulary');
 });
 
-test('Start language: account default, otherwise German', () => {
+test('Start language: account default, otherwise English (first language of the course)', () => {
   // without a browser (no window) only the account default and the fallback apply
   assert.equal(initialLang('en'), 'en');
-  assert.equal(initialLang(null), 'de');
-  assert.equal(initialLang('fr'), 'de');
+  assert.equal(initialLang(null), 'en');
+  assert.equal(initialLang('fr'), 'en');
 });

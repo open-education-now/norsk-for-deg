@@ -1,4 +1,5 @@
 /** Whole solution sentence with translation (0.15.4). */
+import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../src/content/index.ts';
