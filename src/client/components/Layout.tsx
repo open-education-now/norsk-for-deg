@@ -32,6 +32,7 @@ import { useApp } from '../app-context.ts';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 import { useApi } from '../lib/hooks.ts';
+import { useKeyboardOpen } from '../lib/keyboard.ts';
 import { t } from '../i18n/index.ts';
 import { FULL_MENU_FROM, inShortMenu, isBeginner, lastCounts, menuOpened, rememberCounts, setMenuOpened, type Counts } from '../lib/menu.ts';
 
@@ -192,9 +193,11 @@ function NavList({ path, counts, large, onNavigate }: { path: string; counts: Co
 /** Bar at the bottom on phones: four main destinations and „Mehr“ (more, opens the whole menu). */
 function MobileTabBar({ path, counts, onMore }: { path: string; counts: Counts | null; onMore: () => void }) {
   const { me } = useApp();
+  // 0.32.1: no bar while typing – it stuck out half cut off above the keyboard
+  const typing = useKeyboardOpen();
   const tab = 'flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium';
   return (
-    <nav aria-label={t('Schnellzugriff')} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-paper/95 safe-bottom backdrop-blur lg:hidden dark:border-night-line dark:bg-night-card/95">
+    <nav aria-label={t('Schnellzugriff')} className={cx('tab-bar fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-paper/95 safe-bottom backdrop-blur lg:hidden dark:border-night-line dark:bg-night-card/95', typing && 'is-typing')}>
       {(me.ai.configured ? MOBILE_TABS : TABS_WITHOUT_AI).map((item) => {
         const active = isActive(item, path);
         const Icon = item.icon;

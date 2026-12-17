@@ -375,6 +375,10 @@ a.path-item:hover { background: var(--color-sage-soft); }
   .dark .action-bar { background: var(--color-night); border-color: var(--color-night-line); }
 }
 
+/* Bar at the bottom while typing on the phone (0.32.1) */
+.tab-bar.is-typing { display: none; }
+body:has(.tab-bar.is-typing) .chat-form { bottom: 0; }
+
 /* Chat with the tutor: the input stays above the bar at the bottom on phones */
 .chat-form { position: sticky; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 20; display: grid; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem 0 0.5rem; background: var(--color-snow); }
 .dark .chat-form { background: var(--color-night); }

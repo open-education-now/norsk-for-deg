@@ -276,6 +276,7 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   hidden for beginners unless listed there; E2E: click `menu-all` first). Tour steps with `later` only after the first lessons. Touch sizes in
   styles.css (`@media (pointer: coarse)`, `:where` = own heights win; `.tap-link` for text links, `.action-bar` for a fixed „Weiter“). zod 4: always
   `import * as z from 'zod'`, error texts via `domain/zod-messages.ts`. The Pages workflow runs all tests before publishing.
+- 0.32.1: pages are never translated by the browser (`translate="no"` in all three HTML templates); `useKeyboardOpen` (`lib/keyboard.ts`) hides the bottom bar while typing.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

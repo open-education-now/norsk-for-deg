@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.1 – 2026-12-17
+
+First test on a virtual Android phone (Android 16, Chrome 133) with 0.32.0: 23 screens without anything sticking out, installation, offline use, time picker and keyboard work. Two findings fixed:
+
+- **No browser translation** (`translate="no"`, `notranslate`): on a phone with another language Chrome offered to translate the app. That would also change Norwegian sentences and answers; English is available in the app itself.
+- **No bar at the bottom while typing** (`lib/keyboard.ts`): it stuck out half cut off above the keyboard.
+- Tested: typecheck, lint, 372 unit/integration tests, build, 38 e2e; on the virtual phone with a cross-check (translation offered on 4 of 6 pages before, 0 of 6 now; bar gone while typing, back afterwards). Not tested: chat field of the tutor with an open keyboard, real Android phone, iPhone.
+
 ## 0.32.0 – 2026-12-17
 
 From the assessment of the app (ergonomics, user experience, design, code), points 1–4:

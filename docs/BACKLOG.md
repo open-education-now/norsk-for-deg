@@ -124,7 +124,7 @@ The IDs refer to the original requirements catalogue (German, not part of this r
 installation of the phone app on iPhone/Android, formal WCAG audit, native-speaker review of the content.
 
 History: 2026-12-01 sandbox 78 tests/14 E2E · 0.13.0 169/18 · 0.14.0 187/20 · 0.15.0 208/21 · 0.16.1 235/21.
-0.32.0: 370 tests/38 E2E (2026-12-17). Details per version: `CHANGELOG.md`.
+0.32.1: 372 tests/38 E2E (2026-12-17), additionally looked at on a virtual Android phone. Details per version: `CHANGELOG.md`.
 
 ## Variants
 

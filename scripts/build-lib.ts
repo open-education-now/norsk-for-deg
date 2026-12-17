@@ -119,11 +119,12 @@ export async function buildStandalone(): Promise<string> {
   const css = (await compileCss()).replace(/<\/style/gi, '<\\/style');
   const icon = fs.readFileSync(path.join(root, 'public/favicon.svg'), 'utf8').trim();
   const html = `<!doctype html>
-<html lang="de">
+<html lang="de" translate="no">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
+<meta name="google" content="notranslate" />
 <title>Norsk for Deg</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}" />
 <style>${css}</style>
@@ -302,11 +303,12 @@ self.addEventListener('fetch', (e) => {
 `,
   );
   const html = `<!doctype html>
-<html lang="de" data-app="mobile">
+<html lang="de" translate="no" data-app="mobile">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="google" content="notranslate" />
 <meta name="theme-color" content="#283B34" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
