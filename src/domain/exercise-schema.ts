@@ -2,7 +2,8 @@
  * Universal exercise schema (UE-01, UE-03). Used for seed data and for
  * AI-generated exercises – invalid content is never published.
  */
-import { z } from 'zod';
+import './zod-messages.ts';
+import * as z from 'zod';
 
 export const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export const levelSchema = z.enum(LEVELS);
@@ -163,8 +164,8 @@ export const exerciseSchema = z
     area: areaSchema,
     objective: nonEmpty,
     instruction: nonEmpty,
-    payload: z.record(z.unknown()),
-    solution: z.record(z.unknown()),
+    payload: z.record(z.string(), z.unknown()),
+    solution: z.record(z.string(), z.unknown()),
     hints: z.array(nonEmpty).default([]),
     explanation: nonEmpty,
     difficulty: z.number().int().min(1).max(5),

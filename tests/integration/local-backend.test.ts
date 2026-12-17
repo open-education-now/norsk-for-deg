@@ -21,7 +21,7 @@ test('HTML version: first start without invented data, only the first lesson fre
   assert.equal(d.isFirstUse, true);
   assert.equal(d.dueCards, 0);
   assert.equal(d.accuracy30d, null);
-  assert.deepEqual(call('GET', '/api/nav-counts'), { dueCards: 0, openErrors: 0 });
+  assert.deepEqual(call('GET', '/api/nav-counts'), { dueCards: 0, openErrors: 0, lessonsDone: 0 });
   assert.equal(call('GET', '/api/me').ai.configured, false);
   const path = call('GET', '/api/path');
   assert.equal(path.lessons[0].status, 'available');

@@ -4,7 +4,7 @@
  */
 import { formsReady } from '../content/form-drills.ts';
 import { publicCulture } from '../content/kultur.ts';
-import { z } from 'zod';
+import * as z from 'zod';
 import { ERROR_CATEGORIES, errorCategorySchema } from '../domain/exercise-schema.ts';
 import { MINUTE_OPTIONS } from '../domain/planner.ts';
 import { POS } from '../content/schema.ts';
@@ -708,6 +708,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   r.get('/api/nav-counts', ({ user }) => ({
     dueCards: dueCardIds(db, user.id, new Date()).length,
     openErrors: db.get<{ n: number }>("SELECT COUNT(*) AS n FROM error_events WHERE user_id = ? AND status = 'open'", user.id)?.n ?? 0,
+    // 0.32.0: short menu for beginners
+    lessonsDone: completedLessonIds(db, user.id).size,
   }));
   r.get('/api/errors', ({ user, query }) => {
     const status = query.get('status') ?? 'open';
@@ -754,7 +756,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   // 0.29.0: take over the progress of the phone app (adds, never replaces)
   r.post('/api/import/phone', async ({ user, body }) => importPhoneBackup(db, user.id, await body(phoneBackupSchema, PHONE_BACKUP_MAX_BYTES)));
   r.post('/api/account/delete', async (ctx) => {
-    const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: z.literal('LÖSCHEN', { errorMap: () => ({ message: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }) }));
+    const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
     if (b.scope === 'account' && ctx.user.isAdmin) {
       const others = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE id != ?', ctx.user.id)?.n ?? 0;
       const admins = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1')?.n ?? 0;
@@ -787,7 +789,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   });
   r.post('/api/admin/users/:id/delete', async ({ user, params, body }) => {
     requireAdmin(user);
-    await body(z.object({ confirm: z.literal('LÖSCHEN', { errorMap: () => ({ message: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }) }));
+    await body(z.object({ confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
     const u = deleteUser(db, params.id as string, user.id);
     return { ok: true, username: u.username };
   });

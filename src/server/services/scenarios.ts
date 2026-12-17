@@ -4,7 +4,7 @@
  * is created and stored with the conversation – it is then in the system prompt for every
  * answer instead of only being the first chat message in the history.
  */
-import { z } from 'zod';
+import * as z from 'zod';
 import { levelSchema } from '../../domain/exercise-schema.ts';
 import { loadContent } from '../../content/index.ts';
 

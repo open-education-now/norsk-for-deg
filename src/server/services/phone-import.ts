@@ -5,7 +5,7 @@
  * The file comes from outside – everything is validated and only known content (lessons, exercises, words) is accepted.
  */
 import { createHash } from 'node:crypto';
-import { z } from 'zod';
+import * as z from 'zod';
 import { sameWord } from '../../domain/csv-import.ts';
 import { errorCategorySchema } from '../../domain/exercise-schema.ts';
 import { POS } from '../../content/schema.ts';
@@ -22,7 +22,7 @@ const text = (n: number) => z.string().max(n);
 const count = z.number().int().min(0).max(1_000_000);
 
 export const phoneBackupSchema = z.object({
-  format: z.literal('norsk-local-backup', { errorMap: () => ({ message: 'Das ist keine Sicherung der Handy-App.' }) }),
+  format: z.literal('norsk-local-backup', { error: 'Das ist keine Sicherung der Handy-App.' }),
   version: z.literal(1),
   lessonProgress: z.record(
     id,
@@ -82,7 +82,7 @@ export const phoneBackupSchema = z.object({
         answer: z.unknown(),
         result: z.enum(['correct', 'correct_with_typo', 'almost', 'incorrect', 'revealed']),
         score: z.number().min(0).max(1),
-        feedback: z.record(z.unknown()),
+        feedback: z.record(z.string(), z.unknown()),
         gradedBy: z.enum(['rules', 'ai', 'user']),
         overridden: z.boolean(),
         durationMs: z.number().min(0).max(3_600_000),

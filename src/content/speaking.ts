@@ -3,7 +3,7 @@
  * and speaking scenarios for the AI tutor (guided, free, exam simulation).
  * No pronunciation scoring: only what the speech recognition understood is assessed.
  */
-import { z } from 'zod';
+import * as z from 'zod';
 import { levelSchema, type Level } from '../domain/exercise-schema.ts';
 import { exercises } from './builders.ts';
 

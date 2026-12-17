@@ -1,5 +1,5 @@
 /** Schemas for editorial learning content (DID-01, DID-04, V-02, G-01). */
-import { z } from 'zod';
+import * as z from 'zod';
 import { areaSchema, exerciseSchema, levelSchema } from '../domain/exercise-schema.ts';
 
 const t = z.string().trim().min(1);

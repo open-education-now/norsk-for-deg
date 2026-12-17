@@ -116,6 +116,7 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
+  await p.getByTestId('menu-all').click();
   await p.getByRole('link', { name: 'Norskprøve' }).first().click();
   await p.getByTestId('exam-level-A2').getByRole('button', { name: 'Übungsprüfung starten' }).click();
   // reading: answer every question with the first option, hand in → solutions shown
@@ -165,6 +166,7 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
+  await p.getByTestId('menu-all').click();
   await p.getByRole('link', { name: 'Kultur & Geschichte' }).first().click();
   // 0.26.1: seven drop-down chapters, all closed at first
   await p.getByTestId('chapter-zeit').waitFor();
@@ -264,6 +266,7 @@ test('HTML version: study, reload, continue at the same place (AC-02)', async ()
 test('HTML version: navigation via hash routes incl. reload', async () => {
   await page.getByRole('link', { name: 'Zur Übersicht' }).click();
   await page.getByText('Heute lernen').waitFor();
+  await page.getByTestId('menu-all').click();
   for (const [label, heading] of [
     ['Lernpfad', 'Lernpfad'],
     ['Grammatik', 'Grammatik'],

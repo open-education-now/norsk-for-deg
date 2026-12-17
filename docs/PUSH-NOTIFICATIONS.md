@@ -30,6 +30,7 @@ Decision of the owner – nothing of this was set up.
 
 ## Tested / not tested
 
-Tested: calendar file (format, next day, weekly repetition, alarm), the service worker's notice in Chromium with a triggered
-background sync (switched off, switched on, only once a day, not after practising).
+Tested: calendar file (format, next day, weekly repetition, alarm), the service worker's check in Chromium (switched off,
+switched on, quiet at night, only once a day, not after practising, started by the background sync; the notice itself is recorded,
+the test browser does not show any). The notice really appeared once in Edge on the PC (2026-12-17).
 Not tested: real iPhone and Android phones, adding the file to a real calendar, how often Android really wakes the app.

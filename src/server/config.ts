@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { z } from 'zod';
+import * as z from 'zod';
 
 function loadDotEnv(file: string): void {
   if (!fs.existsSync(file)) return;

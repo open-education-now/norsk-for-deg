@@ -1063,7 +1063,7 @@ export class LocalBackend {
 
     // Overview & learning path
     if (is('GET', 'dashboard')) return R(this.dashboard(), true);
-    if (is('GET', 'nav-counts')) return R({ dueCards: this.dueCardIds(new Date()).length, openErrors: this.data.errors.filter((e) => e.status === 'open').length }, true);
+    if (is('GET', 'nav-counts')) return R({ dueCards: this.dueCardIds(new Date()).length, openErrors: this.data.errors.filter((e) => e.status === 'open').length, lessonsDone: Object.values(this.data.lessonProgress).filter((x) => x.status === 'completed').length }, true);
     if (is('GET', 'path')) {
       const completed = this.completed();
       return R({

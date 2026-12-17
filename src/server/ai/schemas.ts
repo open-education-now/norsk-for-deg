@@ -1,5 +1,5 @@
 /** Structured AI output (KI-05) – every answer is checked against these schemas on the server. */
-import { z } from 'zod';
+import * as z from 'zod';
 import { ERROR_CATEGORIES } from '../../domain/exercise-schema.ts';
 import { POS } from '../../content/schema.ts';
 
@@ -68,8 +68,8 @@ export const generatedExercisesSchema = z.object({
       z.object({
         type: z.enum(['multiple_choice', 'translation', 'cloze', 'word_order', 'error_detection']),
         instruction: s(200).min(1),
-        payload: z.record(z.unknown()),
-        solution: z.record(z.unknown()),
+        payload: z.record(z.string(), z.unknown()),
+        solution: z.record(z.string(), z.unknown()),
         // Lenient hints: a single text, null or more than three entries are no reason to reject
         hints: z.preprocess((v) => (typeof v === 'string' ? [v] : (v ?? [])), z.array(z.string().trim().min(1).transform((x) => x.slice(0, 200)))).transform((a) => a.slice(0, 3)).catch([]),
         explanation: s(800).min(1),

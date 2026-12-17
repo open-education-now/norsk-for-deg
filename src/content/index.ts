@@ -6,7 +6,7 @@ import { withMore } from './grammar-more.ts';
 import { grammarTopicsNew } from './grammar-new.ts';
 import { lexiconVocabulary } from './lexicon.ts';
 import { buildFormDrills } from './form-drills.ts';
-import { z } from 'zod';
+import * as z from 'zod';
 import { grammarTopics } from './grammar.ts';
 import { grammarTopicsPlus } from './grammar-plus.ts';
 import { lessonsA0, vocabA0 } from './lessons-a0.ts';

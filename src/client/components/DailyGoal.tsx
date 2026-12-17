@@ -31,7 +31,7 @@ export function DailyGoalCard({ daily }: { daily: DailyProgress }) {
           <LuTarget className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
           <h2 className="font-semibold">{t("Tagesziel")}</h2>
         </div>
-        <Link to="/einstellungen/lernen" className="text-xs text-forest-soft hover:underline dark:text-night-muted">{t("ändern")}</Link>
+        <Link to="/einstellungen/lernen" className="tap-link px-2 text-xs text-forest-soft hover:underline dark:text-night-muted">{t("ändern")}</Link>
       </div>
       <p className="text-sm">
         <span className="font-display text-2xl font-semibold">{today}</span> / {goal}{t(" Min. heute")}{daily.goalReached ? (

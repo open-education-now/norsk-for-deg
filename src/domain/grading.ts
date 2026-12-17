@@ -2,7 +2,7 @@
  * Deterministic grading of closed exercises (UE-02) and the public
  * exercise view without solutions (UE-03).
  */
-import type { z } from 'zod';
+import type * as z from 'zod';
 import {
   answerSchemas,
   type ErrorCategory,

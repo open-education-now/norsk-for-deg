@@ -358,6 +358,23 @@ a.path-item:hover { background: var(--color-sage-soft); }
 .time-input { -webkit-appearance: none; appearance: none; display: block; width: 9rem; min-width: 0; max-width: 100%; min-height: 2.9rem; }
 .time-input::-webkit-date-and-time-value { min-height: 1.5em; margin: 0; text-align: left; }
 
+/* Finger-sized buttons on touch screens (0.32.0): at least 44 px. Words in running text stay as they are, otherwise the lines
+   would be torn apart; switches draw their own size and get a larger invisible tap area. */
+@media (pointer: coarse) {
+  /* :where = no weight: own classes and elements with their own min-h-* (bar at the bottom) keep their height */
+  :where(button:not(.word-tap, .switch, [class*='min-h-']), select, summary, nav a:not([class*='min-h-']), label:has(> input[type='checkbox'])) { min-height: 2.75rem; }
+  :where(button:not(.word-tap, .switch)) { min-width: 2.75rem; }
+  .tap-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .back-button { margin-top: -0.6rem; margin-bottom: 0.4rem; padding-right: 0.9rem; }
+  .focus-header { padding-block: 0.2rem; }
+  .switch::before { content: ''; position: absolute; inset: -0.55rem -0.3rem; }
+}
+/* „Weiter“ of the introduction always visible on phones (0.32.0) */
+@media (max-width: 1023px) {
+  .action-bar { position: sticky; bottom: 0; z-index: 20; margin-inline: -1rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: var(--color-snow); border-top: 1px solid var(--color-line); }
+  .dark .action-bar { background: var(--color-night); border-color: var(--color-night-line); }
+}
+
 /* Chat with the tutor: the input stays above the bar at the bottom on phones */
 .chat-form { position: sticky; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 20; display: grid; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem 0 0.5rem; background: var(--color-snow); }
 .dark .chat-form { background: var(--color-night); }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.32.0 – 2026-12-17
+
+From the assessment of the app (ergonomics, user experience, design, code), points 1–4:
+
+- **Finger-sized buttons on phones:** at least 44 px high (before: „Zurück“ 24, flag 30, light/dark 36). Only for touch screens; words in running text stay as they are. „Weiter“ of the introduction is always visible at the bottom.
+- **Short menu for beginners** (`lib/menu.ts`): six areas and the settings until five lessons are completed, the other eight via „Alle Bereiche anzeigen“ (remembered). Nothing is locked or removed. App tour for beginners 7 instead of 10 steps. Mistake journal without entries: no filters.
+- **Tests before publishing:** the GitHub workflow runs type check, lint, all tests and the browser tests; if one fails, nothing is published.
+- **zod 4.6.7** (before 3.25.76) because of GHSA-mrhx-c7xc-m3w5. `import * as z` keeps the bundle small; `domain/zod-messages.ts` registers the error texts that the bundler would otherwise drop (the AI repair round needs them).
+- **Corrected test statement:** the browser test of the app notice (0.31.0) only passed between 22:00 and 8:00, because the headless test browser never allows notices. It is now independent of the time; the notice itself was shown once in Edge on the PC.
+- Tested: see `docs/BACKLOG.md`. Not tested: real iPhone/Android, the new workflow on GitHub itself (only a fresh copy on the PC).
+
 ## 0.31.1 – 2026-12-16
 
 - **Fixed (iPhone):** the time field under Settings → „Erinnerungen“ stuck out of its card. It now has a fixed width and no longer the iPhone's own minimum width.

@@ -3,7 +3,7 @@
  * exercise generation, writing feedback, learning recommendation.
  * Context is assembled specifically and sparingly (KI-01) – no complete history.
  */
-import { z } from 'zod';
+import * as z from 'zod';
 import { partialJsonString } from '../../domain/partial-json.ts';
 import { exerciseSchema, ERROR_CATEGORY_LABELS, type ErrorCategory } from '../../domain/exercise-schema.ts';
 import { solutionDisplay } from '../../domain/grading.ts';

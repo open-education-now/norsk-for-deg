@@ -177,7 +177,7 @@ const STATUS_OPTIONS: { value: ErrorStatusFilter; label: string }[] = [
 ];
 
 /** Filter bar (0.14.3): status, topic/error type, source, period, search. */
-function ErrorFilterBar({ status, setStatus, filter, setFilter, shown, total }: { status: ErrorStatusFilter; setStatus: (s: ErrorStatusFilter) => void; filter: ErrorFilter; setFilter: (f: ErrorFilter) => void; shown: number; total: number }) {
+function ErrorFilterBar({ status, setStatus, filter, setFilter, shown, total, empty }: { empty: boolean; status: ErrorStatusFilter; setStatus: (s: ErrorStatusFilter) => void; filter: ErrorFilter; setFilter: (f: ErrorFilter) => void; shown: number; total: number }) {
   const set = <K extends keyof ErrorFilter>(k: K, v: ErrorFilter[K]): void => setFilter({ ...filter, [k]: v });
   return (
     <Card className="space-y-3 p-4">
@@ -189,11 +189,13 @@ function ErrorFilterBar({ status, setStatus, filter, setFilter, shown, total }: 
             </button>
           ))}
         </div>
-        <div className="relative min-w-48 flex-1">
+        {empty ? null : <div className="relative min-w-48 flex-1">
           <LuSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-forest-soft" aria-hidden />
           <Input value={filter.query} onChange={(e: { target: { value: string } }) => set('query', e.target.value)} placeholder={tr("Suchen (Wort, Korrektur, Erklärung) …")} aria-label={tr("Fehler durchsuchen")} className="pl-9" />
-        </div>
+        </div>}
       </div>
+      {/* 0.32.0: nothing to filter without entries */}
+      {empty ? null : <>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <Select value={filter.group} onChange={(e: { target: { value: string } }) => setFilter({ ...filter, group: e.target.value, category: '' })} aria-label={tr("Thema")}>
           <option value="">{tr("Alle Themen")}</option>
@@ -226,6 +228,7 @@ function ErrorFilterBar({ status, setStatus, filter, setFilter, shown, total }: 
           <Button variant="ghost" size="sm" icon={LuFilterX} onClick={() => setFilter(EMPTY_ERROR_FILTER)}>{tr("Filter zurücksetzen")}</Button>
         ) : null}
       </div>
+      </>}
     </Card>
   );
 }
@@ -251,7 +254,7 @@ function ErrorsTab() {
   const cats = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c).slice(0, 3);
   return (
     <div className="space-y-4">
-      <ErrorFilterBar status={status} setStatus={setStatus} filter={filter} setFilter={setFilter} shown={shown.length} total={data?.length ?? 0} />
+      <ErrorFilterBar status={status} setStatus={setStatus} filter={filter} setFilter={setFilter} shown={shown.length} total={data?.length ?? 0} empty={data?.length === 0} />
       {cats.length ? (
         <div className="flex justify-end">
           {/* 0.25.0: without a filter the exact exercises answered wrongly come back (mistake repetition); with a

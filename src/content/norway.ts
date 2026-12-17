@@ -4,7 +4,7 @@
  * and writing tasks. Factual information (taxes, residence, administration) is deliberately
  * not given here – only references to the responsible official bodies (NO-04).
  */
-import { z } from 'zod';
+import * as z from 'zod';
 import { levelSchema } from '../domain/exercise-schema.ts';
 
 const t = z.string().trim().min(1);

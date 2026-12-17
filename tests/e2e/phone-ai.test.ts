@@ -199,24 +199,31 @@ test('phone app: the service worker reminds once a day – only if switched on a
         }),
       [key, value] as const,
     );
-  const fire = async (): Promise<number> => {
-    await cdp.send('ServiceWorker.dispatchPeriodicSyncEvent', { origin: new URL(url).origin, registrationId, tag: 'norsk-erinnerung' });
-    await page.waitForTimeout(900);
-    return page.evaluate(async () => {
-      const list = await (await navigator.serviceWorker.ready).getNotifications();
-      list.forEach((n) => n.close());
-      return list.length;
-    });
-  };
+  // 0.32.0: the headless test browser never allows notices, and the app stays quiet at night. So the notice itself is recorded
+  // instead of shown and the time is given – before, the test only worked at night.
+  const sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
+  await sw.evaluate(() => {
+    const g = globalThis as unknown as { shown: number; registration: { showNotification: () => Promise<void> } };
+    g.shown = 0;
+    g.registration.showNotification = () => Promise.resolve(void g.shown++);
+  });
+  const fire = (hour = 12): Promise<number> =>
+    sw.evaluate(async (h) => {
+      const g = globalThis as unknown as { shown: number; remind: (now: Date) => Promise<void> };
+      g.shown = 0;
+      const now = new Date();
+      now.setHours(h, 0, 0, 0);
+      await g.remind(now);
+      return g.shown;
+    }, hour);
   const reminder = { on: true, title: 'Zeit für ein bisschen Norwegisch?', body: 'Fünf Minuten reichen.' };
-  // at night the app stays quiet – the expected number depends on the time of the test run
-  const h = new Date().getHours();
-  const byDay = h >= 8 && h < 22 ? 1 : 0;
   assert.equal(await fire(), 0, 'never switched on');
   await set('reminder', { ...reminder, on: false });
   assert.equal(await fire(), 0, 'switched off');
   await set('reminder', reminder);
-  assert.equal(await fire(), byDay, 'switched on, nothing practised');
+  assert.equal(await fire(7), 0, 'quiet before 8');
+  assert.equal(await fire(22), 0, 'quiet from 22');
+  assert.equal(await fire(), 1, 'switched on, nothing practised');
   assert.equal(await fire(), 0, 'only once a day');
   // practised today → no reminder
   await set('reminder', reminder);
@@ -235,5 +242,14 @@ test('phone app: the service worker reminds once a day – only if switched on a
       }),
   );
   assert.equal(await fire(), 0, 'already practised today');
+  // the wake-up call of the browser really starts the check
+  await sw.evaluate(() => {
+    const g = globalThis as unknown as { woken: boolean; remind: () => Promise<void> };
+    g.woken = false;
+    g.remind = () => Promise.resolve(void (g.woken = true));
+  });
+  await cdp.send('ServiceWorker.dispatchPeriodicSyncEvent', { origin: new URL(url).origin, registrationId, tag: 'norsk-erinnerung' });
+  for (let i = 0; i < 30 && !(await sw.evaluate(() => (globalThis as unknown as { woken: boolean }).woken)); i++) await page.waitForTimeout(100);
+  assert.equal(await sw.evaluate(() => (globalThis as unknown as { woken: boolean }).woken), true, 'event starts the check');
   assert.deepEqual(errors, []);
 });

@@ -3,7 +3,7 @@
  * Played back via the Norwegian speech output of the browser/operating system.
  * Created editorially; a review by a Norwegian teacher is recommended.
  */
-import { z } from 'zod';
+import * as z from 'zod';
 import { levelSchema, type Level } from '../domain/exercise-schema.ts';
 import { exercises } from './builders.ts';
 

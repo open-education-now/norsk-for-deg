@@ -1,6 +1,7 @@
 # Phone app on GitHub Pages (0.17.3): builds the installable phone app (dist/public/app) on every push to main and
 # publishes it as a static website – https://<owner>.github.io/<repository>/ . The app needs no server: learning
 # progress stays on the phone (IndexedDB), no AI tutor, recorded voices (release package, see audio-release.json). Free for public repositories.
+# 0.32.0: type check, lint, all tests and the browser tests run first – if one fails, nothing is published.
 # Requires once: repository Settings → Pages → Source: „GitHub Actions“.
 name: Phone app on GitHub Pages
 
@@ -21,24 +22,37 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # same time zone as on the PC (tests with evening/night)
+      TZ: Europe/Berlin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install packages (without test browsers)
+      - name: Install packages
         run: npm ci
-        env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
       # 0.25.0: the recordings are a release package (audio-release.json), not part of the repository
       - name: Fetch recordings
         run: npm run audio:holen
+      - name: Type check
+        run: npm run typecheck
+      - name: Project and security rules
+        run: npm run lint
+      - name: Tests
+        run: npm test
       - name: Build
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/public/app
+      # „deploy“ only starts when this job is completely green
+      - name: Browser tests
+        run: npm run test:e2e
 
   deploy:
     needs: build

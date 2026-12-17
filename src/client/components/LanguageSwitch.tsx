@@ -57,7 +57,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => setLang(next)}
-      className={cx('inline-flex items-center rounded-lg p-1.5 hover:bg-sage-soft focus-visible:outline-3 dark:hover:bg-night-line', className)}
+      className={cx('inline-flex items-center justify-center rounded-lg p-1.5 hover:bg-sage-soft focus-visible:outline-3 dark:hover:bg-night-line', className)}
       aria-label={label}
       title={label}
       data-testid="language-switch"

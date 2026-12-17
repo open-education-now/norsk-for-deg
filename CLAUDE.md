@@ -272,6 +272,10 @@ meets the relevant acceptance criteria and is tested. Update the status in `docs
   `save`), `local/ai-provider.ts`, shared rules `server/ai/checks.ts`; `fullAi(me)` = functions only the PC has. New AI routes: server **and**
   `LocalAi.handle` (or hide them with `fullAi`). New provider hosts: `AI_HOSTS` in `server/http.ts`. Claude API: no `temperature`, effort
   instead. Reminders `lib/reminder.ts` + `remind()` in the service worker (`build-lib.ts`), findings `docs/PUSH-NOTIFICATIONS.md`.
+- 0.32.0: short menu for beginners (`lib/menu.ts`: `BASIC_AREAS`, `FULL_MENU_FROM`, counter `lessonsDone` in `/api/nav-counts`; new menu entries are
+  hidden for beginners unless listed there; E2E: click `menu-all` first). Tour steps with `later` only after the first lessons. Touch sizes in
+  styles.css (`@media (pointer: coarse)`, `:where` = own heights win; `.tap-link` for text links, `.action-bar` for a fixed „Weiter“). zod 4: always
+  `import * as z from 'zod'`, error texts via `domain/zod-messages.ts`. The Pages workflow runs all tests before publishing.
 - 0.18.2: update notice of the phone app (`lib/app-update.ts`: `watchForUpdates` on `controllerchange`, check on
   `visibilitychange` and hourly; `components/UpdateNotice.tsx`), app version via build define `__APP_VERSION__`
   (`APP_VERSION`, shown in the settings).

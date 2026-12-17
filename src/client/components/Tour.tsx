@@ -10,6 +10,7 @@ import { useApp } from '../app-context.ts';
 import { post } from '../lib/api.ts';
 import { hrefFor } from '../lib/router.tsx';
 import { t } from '../i18n/index.ts';
+import { isBeginner, lastCounts } from '../lib/menu.ts';
 import { Button } from './ui.tsx';
 
 interface Step {
@@ -19,6 +20,8 @@ interface Step {
   targets: string[];
   /** only with AI (the HTML version and the phone app have no AI tutor) */
   needsAi?: boolean;
+  /** 0.32.0: not for beginners – shown when the tour is started again after the first lessons */
+  later?: boolean;
 }
 
 /** The settings start the tour again with this event (App.tsx listens). */
@@ -50,7 +53,7 @@ export const TOUR_STEPS: Step[] = [
   },
   {
     title: 'Üben',
-    text: 'Grammatik, Lesen, Hören, Sprechen und Schreiben: Hier trainierst du gezielt einzelne Fähigkeiten. Auf dem Handy findest du sie unter „Mehr“.',
+    text: 'Grammatik, Lesen, Hören, Sprechen und Schreiben: Hier trainierst du gezielt einzelne Fähigkeiten. Auf dem Handy findest du sie unter „Mehr“. Am Anfang zeigt das Menü nur das Wichtigste – „Alle Bereiche anzeigen“ öffnet den Rest.',
     targets: ['[data-tour="group-Üben"]', MORE],
   },
   {
@@ -63,16 +66,19 @@ export const TOUR_STEPS: Step[] = [
     title: 'Kultur & Geschichte',
     text: 'Norwegens Geschichte und Kultur kurz erklärt – mit Zeitstrahl, Karten zum Umdrehen und einem kleinen Quiz.',
     targets: [link('/kultur'), MORE],
+    later: true,
   },
   {
     title: 'Norskprøve',
     text: 'Übungsprüfungen für A2, B1 und B2 im Stil der offiziellen Norwegischprüfung – Lesen, Hören, Schreiben und Sprechen.',
     targets: [link('/norskprove'), MORE],
+    later: true,
   },
   {
     title: 'Fortschritt',
     text: 'Hier siehst du, was du schon kannst – und im Fehlerjournal, woran du noch arbeiten solltest.',
     targets: [link('/fortschritt'), MORE],
+    later: true,
   },
   {
     title: 'Sprache, Design und Einstellungen',
@@ -86,9 +92,9 @@ export const TOUR_STEPS: Step[] = [
   },
 ];
 
-/** Steps for this device: without AI no tutor step. */
-export function tourSteps(aiConfigured: boolean): Step[] {
-  return TOUR_STEPS.filter((s) => !s.needsAi || aiConfigured);
+/** Steps for this device: without AI no tutor step, for beginners only the essentials. */
+export function tourSteps(aiConfigured: boolean, beginner: boolean): Step[] {
+  return TOUR_STEPS.filter((s) => (!s.needsAi || aiConfigured) && (!s.later || !beginner));
 }
 
 function visibleTarget(selectors: string[]): HTMLElement | null {
@@ -106,7 +112,9 @@ const GAP = 12;
 
 export function Tour({ onClose }: { onClose: () => void }) {
   const { me } = useApp();
-  const steps = tourSteps(Boolean(me.ai?.configured));
+  // fixed for the whole tour, so that no step disappears in between
+  const [beginner] = useState(() => lastCounts() === null || isBeginner(lastCounts()));
+  const steps = tourSteps(Boolean(me.ai?.configured), beginner);
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [view, setView] = useState({ w: window.innerWidth, h: window.innerHeight });

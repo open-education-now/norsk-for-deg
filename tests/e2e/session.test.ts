@@ -188,6 +188,13 @@ test('Learning path, grammar, vocabulary and settings are reachable (no dead nav
   assert.equal(await page.getByRole('navigation', { name: 'Hauptnavigation' }).count(), 0);
   await page.getByRole('link', { name: 'Zur Übersicht' }).click();
   await page.getByText('Heute lernen').waitFor();
+  // 0.32.0: a beginner sees the short menu first, the rest is one click away
+  const menu = page.getByRole('navigation', { name: 'Hauptnavigation' });
+  await menu.getByTestId('menu-all').waitFor();
+  assert.equal(await menu.getByRole('link', { name: /^Grammatik/ }).count(), 0);
+  assert.equal(await menu.getByRole('link').count(), 6);
+  await menu.getByTestId('menu-all').click();
+  assert.equal(await menu.getByRole('link').count(), 14);
   for (const [label, heading] of [
     ['Lernpfad', 'Lernpfad'],
     ['Grammatik', 'Grammatik'],

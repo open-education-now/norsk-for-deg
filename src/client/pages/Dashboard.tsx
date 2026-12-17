@@ -290,7 +290,7 @@ export function DashboardPage() {
               </p>
               <p className="text-sm text-forest-soft dark:text-night-muted">{t(data.nextLesson.subtitle)}</p>
             </div>
-            <Link to={`/lektion/${data.nextLesson.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Lektion ansehen ")}<LuArrowRight className="h-4 w-4" aria-hidden />
+            <Link to={`/lektion/${data.nextLesson.id}`} className="tap-link inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Lektion ansehen ")}<LuArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         ) : (
@@ -356,7 +356,7 @@ export function DashboardPage() {
             hint={data.openErrors ? t("fließen in die Planung ein") : undefined}
           />
         </div>
-        <Link to="/fortschritt" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Alle Statistiken ")}<LuArrowRight className="h-4 w-4" aria-hidden />
+        <Link to="/fortschritt" className="tap-link mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">{t("Alle Statistiken ")}<LuArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </Card>
     ),

@@ -232,7 +232,7 @@ test('Generated exercises: format mistakes are fixed, invalid ones repaired once
   const r = await c.post('/api/ai/exercises', { grammarTopicId: 'g-pronomen', count: 2 });
   assert.equal(r.status, 200, JSON.stringify(r.data));
   assert.equal(mock.calls.length - before, 2, 'eine Nachbesserungsrunde');
-  assert.match(mock.calls.at(-1)!.messages.at(-1)!.content, /tokens Array must contain at least 2/);
+  assert.match(mock.calls.at(-1)!.messages.at(-1)!.content, /tokens Too small: expected array to have >=2 items/);
   assert.equal(r.data.published.length, 2);
   assert.equal(r.data.rejected.length, 0);
   const cloze = app.db.get<{ payload: string; hints: string }>('SELECT payload, hints FROM exercises WHERE id = ?', r.data.published[0]);

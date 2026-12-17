@@ -8,6 +8,8 @@ import type { IconType } from 'react-icons';
 import { LuScrollText, LuGraduationCap,
   LuBookOpen,
   LuChartLine,
+  LuChevronDown,
+  LuChevronUp,
   LuHeadphones,
   LuArrowLeft,
   LuHouse,
@@ -31,6 +33,7 @@ import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 import { useApi } from '../lib/hooks.ts';
 import { t } from '../i18n/index.ts';
+import { FULL_MENU_FROM, inShortMenu, isBeginner, lastCounts, menuOpened, rememberCounts, setMenuOpened, type Counts } from '../lib/menu.ts';
 
 interface NavItem {
   to: string;
@@ -102,8 +105,6 @@ const MOBILE_TABS: NavItem[] = [NAV[0]!, NAV[1]!, NAV_GROUPS[2]!.items[0]!, NAV_
 /** Without AI: quick access to „Hören“ (listening) instead of „KI-Tutor“ (0.16.0) */
 const TABS_WITHOUT_AI: NavItem[] = [NAV[0]!, NAV[1]!, NAV.find((i) => i.to === '/hoeren') ?? NAV_GROUPS[1]!.items[0]!, NAV_GROUPS[1]!.items[0]!];
 
-type Counts = { dueCards: number; openErrors: number };
-
 const isActive = (item: NavItem, path: string): boolean => (item.match ? item.match(path) : path.startsWith(item.to));
 
 function CountBadge({ item, counts }: { item: NavItem; counts: Counts | null }) {
@@ -147,9 +148,19 @@ function NavLink({ item, path, counts, large, onNavigate }: { item: NavItem; pat
 }
 
 function NavList({ path, counts, large, onNavigate }: { path: string; counts: Counts | null; large?: boolean; onNavigate?: () => void }) {
+  const { me } = useApp();
+  const [all, setAll] = useState(menuOpened);
+  const beginner = isBeginner(counts);
+  const short = beginner && !all;
+  const groups = NAV_GROUPS.map((g) => ({ ...g, items: short ? g.items.filter((i) => inShortMenu(i.to, { active: isActive(i, path), aiConfigured: me.ai.configured })) : g.items })).filter((g) => g.items.length > 0);
+  const hidden = NAV_GROUPS.flatMap((g) => g.items).length - groups.flatMap((g) => g.items).length;
+  const toggle = (): void => {
+    setMenuOpened(!all);
+    setAll(!all);
+  };
   return (
     <nav aria-label={t("Hauptnavigation")} className="space-y-5">
-      {NAV_GROUPS.map((g) => (
+      {groups.map((g) => (
         <div key={g.label} data-tour={`group-${g.label}`}>
           {/* Group heading emphasised (0.14.2): bold, accent colour, divider; as a heading for screen readers */}
           <h2 className="season-accent mb-1.5 flex items-center gap-2 px-3 text-xs font-bold tracking-widest text-fjord-strong uppercase dark:text-sage">
@@ -165,6 +176,15 @@ function NavList({ path, counts, large, onNavigate }: { path: string; counts: Co
           </ul>
         </div>
       ))}
+      {beginner ? (
+        <div className="space-y-1">
+          <button type="button" onClick={toggle} aria-expanded={all} data-testid="menu-all" className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-fjord-strong hover:bg-sage-soft dark:text-sage dark:hover:bg-night-line">
+            {all ? <LuChevronUp className="h-[18px] w-[18px] shrink-0" aria-hidden /> : <LuChevronDown className="h-[18px] w-[18px] shrink-0" aria-hidden />}
+            {all ? t('Weniger anzeigen') : t('Alle Bereiche anzeigen ({0})', { 0: hidden })}
+          </button>
+          {all ? null : <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t('Für den Anfang reicht das. Nach {0} Lektionen siehst du alles.', { 0: FULL_MENU_FROM })}</p>}
+        </div>
+      ) : null}
     </nav>
   );
 }
@@ -233,7 +253,7 @@ function FocusLayout({ path, children }: { path: string; children: ReactNode }) 
     <div className="min-h-screen">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-3 focus:py-2">{t("Zum Inhalt springen")}</a>
       <header className="sticky top-0 z-30 border-b border-line bg-snow/90 safe-top backdrop-blur dark:border-night-line dark:bg-night/90">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2.5">
+        <div className="focus-header mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2.5">
           <Brand />
           <div className="flex items-center gap-1">
             {onboarding ? null : (
@@ -268,7 +288,7 @@ function BackButton({ path }: { path: string }) {
     <button
       type="button"
       onClick={() => goBack(parentOf(path))}
-      className="mb-4 inline-flex items-center gap-1 rounded-lg px-1 py-0.5 text-sm text-forest-soft hover:text-forest focus-visible:outline-2 dark:text-night-muted dark:hover:text-night-text"
+      className="back-button mb-4 inline-flex items-center gap-1 rounded-lg px-1 py-0.5 text-sm text-forest-soft hover:text-forest focus-visible:outline-2 dark:text-night-muted dark:hover:text-night-text"
       data-testid="back-button"
     >
       <LuArrowLeft className="h-4 w-4" aria-hidden />
@@ -302,7 +322,11 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
   useEffect(() => {
     reloadCounts();
   }, [path, reloadCounts]);
-  const counts = countsApi.data;
+  const loaded = countsApi.data;
+  useEffect(() => {
+    if (loaded) rememberCounts(loaded);
+  }, [loaded]);
+  const counts = loaded ?? lastCounts();
 
   const footer = (large?: boolean) => (
     <div className="space-y-3 border-t border-line pt-4 dark:border-night-line">

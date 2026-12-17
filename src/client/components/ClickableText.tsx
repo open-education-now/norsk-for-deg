@@ -184,7 +184,7 @@ export function ClickableText({ text, className }: { text: string; className?: s
               key={i}
               type="button"
               onClick={() => setSel({ word: t.text, offset: t.offset })}
-              className={cx('rounded-sm hover:bg-sage-soft focus-visible:bg-sage-soft dark:hover:bg-night-line', sel?.offset === t.offset ? 'bg-sage text-forest dark:bg-fjord/50 dark:text-night-text' : '')}
+              className={cx('word-tap rounded-sm hover:bg-sage-soft focus-visible:bg-sage-soft dark:hover:bg-night-line', sel?.offset === t.offset ? 'bg-sage text-forest dark:bg-fjord/50 dark:text-night-text' : '')}
               aria-label={tr('Wort „{0}“ nachschlagen', { 0: t.text })}
             >
               {t.text}

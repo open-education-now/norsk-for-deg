@@ -195,7 +195,7 @@ export function IntroStep({ lesson: l, sessionId, onNext, busy, whole = false }:
           <ReadingText reading={l.reading} />
         </div>
       ) : null}
-      <div className="flex justify-between gap-2">
+      <div className="action-bar flex justify-between gap-2" data-testid="intro-actions">
         {part > 0 ? (
           <Button variant="ghost" icon={LuArrowLeft} onClick={() => go(part - 1)}>
             {t('Zurück')}
