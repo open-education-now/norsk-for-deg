@@ -141,6 +141,25 @@ test('switching the course: own progress for each, the choice is remembered', as
   await ctx.close();
 });
 
+test('1.2.0: the second course takes over the name of the first one – nothing else', async () => {
+  const { ctx, page, errors } = await phone();
+  await page.goto(app.url);
+  await page.getByTestId('choose-course-de').click();
+  await page.getByTestId('choose-lang-en').click();
+  await page.locator('#ob-name').fill('Ingrid');
+  const fresh = page.getByRole('button', { name: /complete beginner/ });
+  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await fresh.click();
+  await page.getByTestId('intro-part').waitFor();
+  await go(page, '/einstellungen/aussehen');
+  await page.getByTestId('course-no').click();
+  await page.getByTestId('choose-lang-en').click();
+  // the welcome flow of the Norwegian course asks again – with the name already filled in
+  assert.equal(await page.locator('#ob-name').inputValue(), 'Ingrid');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('people who already learn Norwegian are not asked and keep their progress', async () => {
   const { ctx, page } = await phone();
   await page.addInitScript(() => window.localStorage.setItem('norsk.langChosen', '1'));

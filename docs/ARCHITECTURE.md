@@ -36,8 +36,8 @@ The engine reads the course once at its start, so the PC version runs **one proc
 ```
 start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
   front door on PORT (and HTTPS_PORT in the network, own certificate, /zertifikat.crt)
-  ├─ child process --kurs=no → course-server.ts → data/norsk.db    (accounts of „Norsk for Deg“, cookie nsc_session)
-  └─ child process --kurs=de → course-server.ts → data/deutsch.db  (accounts of „Deutsch für Dich“, cookie vsk_de_session)
+  ├─ child process --kurs=no → course-server.ts → data/norsk.db    (learning data of „Norsk for Deg“ + the shared accounts)
+  └─ child process --kurs=de → course-server.ts → data/deutsch.db  (learning data of „Deutsch für Dich“; signs in against data/norsk.db)
 ```
 
 - The front door passes every request on to the course named by the cookie `vennskap_course` (set by `main.tsx` before the first request;
@@ -46,6 +46,11 @@ start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
 - Each course server is the server of 0.32.1 with `course()` instead of the Norwegian content: seed, culture, forms, solutions, meanings,
   CSV import, backups of the phone app (`storage.backup`), Piper voices of the language (`de_…` / `no_…`, none for German yet), default
   interface language (`defaultUiLang()`: German for the Norwegian course as before, English for the German course).
+- 1.2.0 one account for both courses (`accounts.ts`): users and sign-ins (cookie `nsc_session`) live in data/norsk.db. The German
+  course server opens that database too, checks sign-ins there and creates the person's entry in data/deutsch.db on the first visit
+  (`joinCourse`, same id; password there `!shared`); the display name is kept the same in both. At its start (`syncAccounts`) it takes
+  over German accounts from 1.1.0 once (name taken → „name-de“) and afterwards removes people whose account no longer exists. The
+  front door starts the Norwegian course first (it migrates the shared database).
 - Migration 13 allows `no` as interface language (table copied once; tried on a copy of real data).
 - The PC page (`public/index.html`) loads the same client; `main-server.tsx` uses the API instead of the local backend and the recordings of
   the phone app under `/app/audio…/`.

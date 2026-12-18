@@ -85,7 +85,7 @@ export const lessonA1_09 = {
     translation: 'Es ist Samstag, und Ingrid und Ali sitzen in einem kleinen Café in Trondheim. Draußen ist es kalt, aber hier ist es warm und gemütlich. Die Kellnerin kommt mit der Speisekarte. „Hallo! Was möchtet ihr haben?“, fragt sie. „Könnte ich eine Tasse Kaffee und ein süßes Hefebrötchen bekommen?“, sagt Ingrid. Ali trinkt keinen Kaffee. Er möchte gern Tee mit Milch und eine Waffel mit Marmelade. „Sonst noch etwas?“, fragt die Kellnerin. „Nein danke, das ist alles“, antwortet Ali. Die Waffel schmeckt sehr gut. Ingrid bezahlt mit Karte. „Nächstes Mal bezahle ich“, sagt Ali.',
   },
   vocabularyIds: vocabA1_09.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-modalverb'],
   exercises: [
     e9.pairs([['kopp', 'Tasse'], ['glass', 'Glas'], ['kake', 'Kuchen'], ['meny', 'Speisekarte'], ['sukker', 'Zucker']], { why: 'Die wichtigsten Wörter im Café.' }),
     e9.mc('Wie bestellst du am höflichsten einen Tee?', ['Kunne jeg få en kopp te?', 'Gi meg te!', 'Jeg har te.', 'Hvor er te?'], 0, { why: '„Kunne jeg få …?“ heißt „Könnte ich … bekommen?“' }),
@@ -163,7 +163,7 @@ export const lessonA1_10 = {
     translation: 'Emil wohnt in Stavanger und hat drei gute Freunde. Sara singt gern und spielt Gitarre. Abends hören sie oft bei ihr zu Hause Musik. Jonas spielt Fußball in einer Mannschaft. Er trainiert dienstags und donnerstags, und am Samstag hat die Mannschaft ein Spiel. Emil schaut ab und zu zu, aber er findet Fußball ein bisschen langweilig. Mina zeichnet schöne Bilder und strickt Mützen für alle. Und Emil? Er mag Spiele. Freitags spielen die vier Freunde immer zusammen ein Spiel. Das macht Spaß, und Mina gewinnt fast immer!',
   },
   vocabularyIds: vocabA1_10.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-infinitiv-imperativ'],
   exercises: [
     e10.pairs([['å synge', 'singen'], ['å tegne', 'zeichnen'], ['å danse', 'tanzen'], ['å strikke', 'stricken'], ['å spille', 'spielen']], { why: 'Fünf Verben für die Freizeit.' }),
     e10.cloze('Jeg liker ___ danse.', [['å']], { why: 'Nach „liker“ steht „å“ und die Grundform.', cat: 'verb_present' }, ['å', 'og', 'på']),
@@ -243,7 +243,7 @@ export const lessonA1_11 = {
     translation: 'Heute ist der zweite Juni, und Nora hat Geburtstag. Sie wird sieben Jahre alt. Um sieben Uhr kommen Mama und Papa in ihr Zimmer und singen. „Herzlichen Glückwunsch zum Geburtstag!“, sagen sie. Auf dem Tisch liegen drei Geschenke: ein Buch, ein Fußball und eine rote Mütze von Oma. Um vier Uhr kommen die Gäste. Sie essen Kuchen und spielen im Garten. Das Wetter ist schön, und im Fenster hängen kleine Flaggen. Am Abend ist Nora müde und froh. „Wann habe ich wieder Geburtstag?“, fragt sie. „Im Juni nächstes Jahr“, antwortet Papa.',
   },
   vocabularyIds: vocabA1_11.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-preposisjoner'],
   exercises: [
     e11.pairs([['januar', 'Januar'], ['mars', 'März'], ['mai', 'Mai'], ['oktober', 'Oktober'], ['desember', 'Dezember']], { why: 'Die Monate schreibt man im Norwegischen klein.' }),
     e11.mc('Wie schreibt man „März“ auf Norwegisch richtig?', ['Mars', 'mars', 'Märs', 'march'], 1, { why: 'Monate schreibt man klein: mars.', cat: 'spelling' }),
@@ -399,7 +399,7 @@ export const lessonA2_08 = {
     translation: 'Am Samstag lud Maria drei Freunde zum Abendessen ein. Sie wollte Lachs machen, denn der ist einfach und lecker. Zuerst las sie das Rezept genau und kaufte alle Zutaten.\n\nUm fünf Uhr fing sie an zu kochen. Sie wusch die Kartoffeln und kochte sie zwanzig Minuten. Dann schnitt sie Karotten und Zwiebeln in kleine Stücke und briet sie in einem großen Topf. Zum Schluss briet sie den Lachs in Öl mit etwas Salz und Pfeffer. Sie mischte auch einen Salat.\n\nUm sechs Uhr kamen die Freunde. Tom deckte den Tisch mit Tellern, Messern und Gabeln. Aber dann sagte Aisha: „Tut mir leid, Maria, ich habe vergessen zu sagen, dass ich Vegetarierin bin.“ Maria lachte. „Das macht nichts! Wir haben viele Kartoffeln und Gemüse, und ich kann dir ein Ei braten.“\n\nDas Essen schmeckte großartig, und danach spülten alle zusammen ab. „Nächstes Mal frage ich, bevor ich koche“, sagte Maria.',
   },
   vocabularyIds: vocabA2_08.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-infinitiv-imperativ'],
   exercises: [
     e208.pairs([['kniv', 'Messer'], ['gaffel', 'Gabel'], ['tallerken', 'Teller'], ['gryte', 'Topf'], ['stekepanne', 'Bratpfanne']], { why: 'Das brauchst du in der Küche und auf dem Tisch.' }),
     e208.mc('Wie forderst du jemanden auf, die Kartoffeln zu kochen?', ['Kok potetene!', 'Koker potetene!', 'Å koke potetene!', 'Kokte potetene!'], 0, { why: 'Imperativ: Grundform ohne „å“ und ohne -e → Kok!', cat: 'other' }),

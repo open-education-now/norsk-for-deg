@@ -6,11 +6,9 @@ import crypto from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import type { Db } from './db/database.ts';
 import { HttpError, parseCookies, type AuthUser } from './http.ts';
-import { course } from '../course/current.ts';
 
-/** Sign-in cookie per course (1.1.0): both courses run under the same address with their own accounts. Norwegian keeps
- * the name from before, so nobody is signed out by the update. */
-export const cookieName = (): string => (course().id === 'de' ? 'vsk_de_session' : 'nsc_session');
+/** Sign-in cookie (1.2.0: one account for both courses – the same cookie as before 1.1.0, so nobody is signed out). */
+export const cookieName = (): string => 'nsc_session';
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16);

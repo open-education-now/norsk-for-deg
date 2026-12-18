@@ -1,4 +1,4 @@
-﻿# Vennskap: Benutzer verwalten (auch ohne Anmeldung, z. B. bei vergessenem Passwort) - jeder Kurs hat eigene Konten
+﻿# Vennskap: Benutzer verwalten (auch ohne Anmeldung, z. B. bei vergessenem Passwort) - ein Konto gilt fuer beide Kurse
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $root = Split-Path -Parent $PSScriptRoot
@@ -7,12 +7,8 @@ if (-not (Test-Path (Join-Path $root 'node_modules\.bin\tsx.cmd'))) { & npm.cmd 
 $tsx = Join-Path $root 'node_modules\.bin\tsx.cmd'
 $env:NODE_OPTIONS = '--disable-warning=ExperimentalWarning'
 # Note: do not name it "Cli" - that is a built-in PowerShell alias for Clear-Item
-function Invoke-Norsk { & $tsx 'src\server\db\cli.ts' @args $script:kurs }
+function Invoke-Norsk { & $tsx 'src\server\db\cli.ts' @args }
 
-Write-Host "`n== Welcher Kurs?" -ForegroundColor Cyan
-Write-Host '  1  Norsk for Deg (Norwegisch lernen)'
-Write-Host '  2  Deutsch fuer Dich (Deutsch lernen)'
-$script:kurs = if ((Read-Host "`nAuswahl") -eq '2') { '--kurs=de' } else { '--kurs=no' }
 
 while ($true) {
   Write-Host "`n== Benutzer" -ForegroundColor Cyan

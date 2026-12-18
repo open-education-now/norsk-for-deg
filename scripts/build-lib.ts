@@ -220,7 +220,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('norsk-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// 0.23.0: recordings – own cache that survives app updates (file names = content hash, never change)
+// 0.23.0: recordings – own cache that survives app updates (file name = text and voice; made again → „?r=…“, 1.2.0)
 const AUDIO = 'norsk-audio-1';
 const AUDIO_PATHS = ['./audio/', './audio-de/'].map((p) => new URL(p, self.location).pathname);
 /** Part of a file for range requests – Safari (iPhone) loads audio in pieces and expects 206 responses. */
@@ -249,12 +249,22 @@ async function audio(req, url) {
       return (await cache.match(plain)) || Response.error();
     }
   }
-  let hit = await cache.match(plain);
+  const r = url.searchParams.get('r');
+  const file = r ? new Request(url.origin + url.pathname + '?r=' + encodeURIComponent(r)) : plain;
+  let hit = await cache.match(file);
   if (!hit) {
-    const res = await fetch(plain);
-    if (!res.ok) return res;
-    await cache.put(plain, res.clone());
-    hit = res;
+    let res;
+    try { res = await fetch(file); } catch { res = Response.error(); }
+    if (res.ok) {
+      // only the newest recording of a text stays stored
+      await cache.delete(plain, { ignoreSearch: true });
+      await cache.put(file, res.clone());
+      hit = res;
+    } else {
+      // offline: rather the older recording than none
+      hit = await cache.match(plain, { ignoreSearch: true });
+      if (!hit) return res;
+    }
   }
   return ranged(req, hit);
 }

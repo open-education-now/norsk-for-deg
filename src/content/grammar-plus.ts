@@ -141,7 +141,10 @@ export const grammarTopicsPlus: RawTopic[] = [
         { no: 'Det kommer til å bli travelt.', de: 'Es wird stressig werden.' },
         { no: 'Vi ses i morgen.', de: 'Wir sehen uns morgen.' },
       ],
-      commonErrors: [{ wrong: 'Det vil regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Im Alltag nimmt man für Vorhersagen „kommer til å“; „vil“ heißt meist „wollen“ und klingt hier förmlich.' }],
+      commonErrors: [
+        { wrong: 'Det vil regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Im Alltag nimmt man für Vorhersagen „kommer til å“; „vil“ heißt meist „wollen“ und klingt hier förmlich.' },
+        { wrong: 'I morgen jeg skal reise.', right: 'I morgen skal jeg reise.', note: 'Auch in der Zukunft: Das Verb steht an zweiter Stelle.' },
+      ],
     },
     (x) => [
       x.cloze('Det ___ til å regne i kveld.', [['kommer']], { why: 'Vorhersage: kommer til å.', cat: 'verb_present' }, ['skal', 'kommer', 'vil']),
@@ -204,7 +207,10 @@ export const grammarTopicsPlus: RawTopic[] = [
         { no: 'Toget ble innstilt på grunn av snø.', de: 'Der Zug wurde wegen Schnee gestrichen.' },
         { no: 'Huset ble bygget i 1950.', de: 'Das Haus wurde 1950 gebaut.' },
       ],
-      commonErrors: [{ wrong: 'Skjemaet må bli fylle ut.', right: 'Skjemaet må fylles ut.', note: 'Nach Modalverb: s-Passiv.' }],
+      commonErrors: [
+        { wrong: 'Skjemaet må bli fylle ut.', right: 'Skjemaet må fylles ut.', note: 'Nach Modalverb: s-Passiv.' },
+        { wrong: 'Bilen blir reparere i dag.', right: 'Bilen blir reparert i dag.', note: '„bli“ + Partizip (reparert), nicht der Infinitiv.' },
+      ],
     },
     (x) => [
       x.cloze('Skjemaet må ___ ut.', [['fylles']], { why: 'Nach Modalverb s-Passiv: fylle → fylles.', cat: 'other' }, ['fylle', 'fylles', 'fylt']),
@@ -267,7 +273,10 @@ export const grammarTopicsPlus: RawTopic[] = [
         { no: 'Det hadde vært fint om du kunne sende rapporten i dag.', de: 'Es wäre schön, wenn du den Bericht heute schicken könntest.' },
         { no: 'Hvis vi hadde hatt mer tid, kunne vi testet mer.', de: 'Wenn wir mehr Zeit gehabt hätten, hätten wir mehr testen können.' },
       ],
-      commonErrors: [{ wrong: 'Hvis jeg har tid, ville jeg komme.', right: 'Hvis jeg hadde tid, ville jeg komme.', note: 'Hypothetisch: Präteritum im hvis-Satz.' }],
+      commonErrors: [
+        { wrong: 'Hvis jeg har tid, ville jeg komme.', right: 'Hvis jeg hadde tid, ville jeg komme.', note: 'Hypothetisch: Präteritum im hvis-Satz.' },
+        { wrong: 'Hvis jeg var rik, jeg ville reise.', right: 'Hvis jeg var rik, ville jeg reise.', note: 'Nach dem hvis-Satz kommt zuerst das Verb (V2).' },
+      ],
     },
     (x) => [
       x.cloze('Hvis jeg ___ mer penger, ville jeg kjøpt en hytte.', [['hadde']], { why: 'Hypothetisch → Präteritum im hvis-Satz.', cat: 'verb_past' }, ['har', 'hadde', 'ville']),

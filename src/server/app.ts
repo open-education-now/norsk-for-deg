@@ -8,6 +8,7 @@ import { Db, migrate } from './db/database.ts';
 import { seedContent } from './db/seed.ts';
 import { securityHeaders, Router } from './http.ts';
 import { userFromRequest } from './auth.ts';
+import { joinCourse, syncAccounts, type Accounts } from './accounts.ts';
 import { registerRoutes } from './routes.ts';
 import { TtsService } from './tts.ts';
 import { AiService } from './ai/service.ts';
@@ -28,6 +29,8 @@ const MIME: Record<string, string> = {
 export interface AppOptions {
   config: Config;
   db?: Db;
+  /** 1.2.0: shared accounts of both courses (data/norsk.db); without it the accounts are in `db` */
+  accounts?: Db;
   /** For tests: own (mock) provider. null = AI disabled. */
   aiProvider?: AiProvider | null;
   staticDir?: string;
@@ -48,9 +51,15 @@ export function createApp(opts: AppOptions) {
   seedContent(db);
   const provider = opts.aiProvider !== undefined ? opts.aiProvider : createProvider(opts.config);
   const ai = new AiService(db, opts.config, provider);
-  const router = new Router((req) => userFromRequest(db, req));
+  const accounts: Accounts = { db: opts.accounts ?? db, shared: Boolean(opts.accounts && opts.accounts !== db) };
+  const sync = syncAccounts(db, accounts);
+  const router = new Router((req) => {
+    const user = userFromRequest(accounts.db, req);
+    if (user) joinCourse(db, accounts, user);
+    return user;
+  });
   const tts = new TtsService(opts.config);
-  registerRoutes(router, db, opts.config, ai, tts);
+  registerRoutes(router, db, opts.config, ai, tts, accounts);
   const staticDir = opts.staticDir ?? path.resolve(opts.config.root, 'dist/public');
 
   const handler = (req: http.IncomingMessage, res: http.ServerResponse): void => {
@@ -60,7 +69,7 @@ export function createApp(opts: AppOptions) {
     })();
   };
   const server = http.createServer(handler);
-  return { server, handler, db, ai, tts };
+  return { server, handler, db, ai, tts, accounts, sync };
 }
 
 function serveStatic(dir: string, req: http.IncomingMessage, res: http.ServerResponse): void {

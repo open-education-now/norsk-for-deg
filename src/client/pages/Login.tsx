@@ -1,4 +1,4 @@
-/** Sign-in of the PC version. 1.1.0: every course has its own accounts – the page names the course and offers the other. */
+/** Sign-in of the PC version: the page names the course and offers the other; since 1.2.0 one account for both courses. */
 import { useEffect, useState, type FormEvent } from 'react';
 import { course } from '../../course/current.ts';
 import { BrandMark } from '../components/BrandMark.tsx';
@@ -94,7 +94,7 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
             </Button>
           </form>
           <div className="mt-6 space-y-2 border-t border-line pt-4 text-sm dark:border-night-line">
-            <p className="text-forest-soft dark:text-night-muted">{t('Jeder Kurs hat eigene Konten.')}</p>
+            <p className="text-forest-soft dark:text-night-muted">{t('Ein Konto für beide Kurse.')}</p>
             <CourseSwitch />
           </div>
           <p className="mt-4 text-center">

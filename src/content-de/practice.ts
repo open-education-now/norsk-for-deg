@@ -251,6 +251,7 @@ Fischers Fritz fischt frische Fische. = {Fischer’s Fritz is fishing for fresh 
 Blaukraut bleibt Blaukraut und Brautkleid bleibt Brautkleid. = {Red cabbage stays red cabbage and a wedding dress stays a wedding dress.|Rødkål forblir rødkål, og brudekjole forblir brudekjole.}
 Zehn zahme Ziegen zogen zehn Zentner Zucker zum Zoo. = {Ten tame goats pulled ten hundredweight of sugar to the zoo.|Ti tamme geiter dro ti sentner sukker til dyrehagen.}
 In Ulm und um Ulm und um Ulm herum. = {In Ulm and around Ulm and all around Ulm.|I Ulm og rundt Ulm og rundt omkring Ulm.}
+Der Cottbuser Postkutscher putzt den Cottbuser Postkutschkasten. = {The Cottbus mail-coach driver polishes the Cottbus mail-coach box.|Postkusken fra Cottbus pusser postvognkassen fra Cottbus.}
 `;
 const speaking = SPEAKING.split(/^@ /m).slice(1).map((block, n) => {
   const [head, ...body] = rows(block);

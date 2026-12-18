@@ -139,6 +139,7 @@ err: Gestern *schreibte* sie einen Brief = schrieb
 > Bevor wir essen, waschen wir uns die Hände. = {Before we eat, we wash our hands.|Før vi spiser, vasker vi hendene.}
 > Sobald er zu Hause ist, ruft er an. = {As soon as he is home, he’ll call.|Så snart han er hjemme, ringer han.}
 x Nachdem er aß, ging er. → Nachdem er gegessen hatte, ging er. : {Earlier action → past perfect.|Tidligere handling → pluskvamperfektum.}
+x Bevor ich esse, ich wasche die Hände. → Bevor ich esse, wasche ich die Hände. : {After the clause comes the verb of the main clause.|Etter leddsetningen kommer verbet i hovedsetningen.}
 gap: Nachdem sie ___ hatte, fühlte sie sich besser. (schlafen) = geschlafen
 gap: Der Bus ___ schon abgefahren, als ich kam. = war & war, hatte, ist
 gap: ___ du gehst, mach bitte das Licht aus. = Bevor & Bevor, Nachdem, Während
@@ -186,6 +187,7 @@ err: Trotz *dem* Wetters kamen alle = des
 > Ich habe mit einem Polizisten gesprochen. = {I spoke to a policeman.|Jeg snakket med en politimann.}
 > Jeder Mensch braucht Freunde. = {Every human being needs friends.|Alle mennesker trenger venner.}
 x Ich sehe den Junge. → Ich sehe den Jungen. : {Accusative → -n.|Akkusativ → -n.}
+x Ich spreche mit dem Kunde. → Ich spreche mit dem Kunden. : {Dative → -n as well.|Dativ → også -n.}
 gap: Fragen Sie bitte Herrn Weber oder seinen ___. (Kollege) = Kollegen
 gap: Der ___ heißt Tim. (Junge) = Junge :: {Nominative – no extra ending.|Nominativ – ingen ekstra endelse.}
 gap: Wir helfen dem ___. (Kunde) = Kunden
@@ -211,6 +213,7 @@ err: Ich habe dem *Nachbar* geholfen = Nachbarn
 > Wenn ich du wäre, würde ich gehen. = {If I were you, I would go.|Hvis jeg var deg, ville jeg gå.}
 > Würden Sie bitte das Fenster schließen? = {Would you please close the window?|Kunne du lukke vinduet, er du snill?}
 x Wenn ich würde Zeit haben … → Wenn ich Zeit hätte … : {haben/sein directly.|haben/sein direkte.}
+x Wenn ich reich bin, würde ich reisen. → Wenn ich reich wäre, würde ich reisen. : {Unreal → both parts in the subjunctive.|Uvirkelig → begge delene i konjunktiv.}
 gap: Wenn das Wetter besser ___, gingen wir raus. (sein) = wäre
 gap: ___ Sie mir bitte helfen? (können, höflich) = Könnten
 gap: Ich ___ an deiner Stelle warten. = würde & würde, wäre, hätte
@@ -233,6 +236,7 @@ err: Wenn ich reich *war* würde ich reisen = wäre
 > Sie wird wohl schon schlafen. = {She’s probably asleep already.|Hun sover nok allerede.}
 > Nächstes Jahr werden wir umziehen. = {Next year we’re going to move.|Neste år kommer vi til å flytte.}
 x Ich will morgen arbeiten. (Zukunft) → Ich arbeite morgen. : {„will“ = want to.|„will“ = har lyst til.}
+x Morgen ich werde arbeiten. → Morgen werde ich arbeiten. : {„werden“ is the verb in second position.|„werden“ er verbet på andreplass.}
 gap: Es ___ morgen schneien. = wird & wird, will, ist
 gap: Ich ___ dich nie vergessen. = werde & werde, wird, bin
 gap: Wo ist Tom? – Er ___ wohl noch im Büro sein. = wird & wird, hat, war
@@ -253,6 +257,7 @@ de: {It will rain.|Det kommer til å regne.} = Es wird regnen.
 > Sprich leiser, damit das Baby nicht aufwacht. = {Speak more quietly so that the baby doesn’t wake up.|Snakk lavere så babyen ikke våkner.}
 > Sie fuhr los, ohne zu bezahlen. = {She drove off without paying.|Hun kjørte av sted uten å betale.}
 x Ich lerne für besser sprechen. → Ich lerne, um besser zu sprechen. : {Purpose with „um … zu“.|Hensikt med „um … zu“.}
+x Ich spare, damit ein Auto zu kaufen. → Ich spare, um ein Auto zu kaufen. : {With „zu“ it is „um“; „damit“ needs its own subject.|Med „zu“ heter det „um“; „damit“ trenger eget subjekt.}
 gap: Er rennt, ___ den Bus zu bekommen. = um & um, damit, für
 gap: Ich rufe dich an, ___ du nicht wartest. = damit & um, damit, dass
 gap: Er ging vorbei, ___ mich zu grüßen. (nicht gegrüßt) = ohne & ohne, um, damit
@@ -299,6 +304,7 @@ mc: {What is correct?|Hva er riktig?} = Er kam zu spät, denn der Bus hatte Vers
 > Sie hat zwei ältere Brüder. = {She has two older brothers.|Hun har to eldre brødre.}
 > Bei schlechtem Wetter bleiben wir hier. = {In bad weather we stay here.|I dårlig vær blir vi her.}
 x mit frisches Brot → mit frischem Brot : {Dative → -em.|Dativ → -em.}
+x Ich trinke gern kalte Kaffee. → Ich trinke gern kalten Kaffee. : {der Kaffee, accusative → -en.|der Kaffee, akkusativ → -en.}
 gap: Ich esse gern ___ Brot. (frisch) = frisches
 gap: ___ Tee schmeckt mir besser. (grün) = Grüner
 gap: Bei ___ Regen fällt das Fest aus. (stark) = starkem
@@ -324,6 +330,7 @@ err: Er trinkt nur *kalter* Wasser = kaltes
 > Entweder heute oder nie! = {Either today or never!|Enten i dag eller aldri!}
 > Je mehr ich lerne, desto mehr Fragen habe ich. = {The more I learn, the more questions I have.|Jo mer jeg lærer, desto flere spørsmål har jeg.}
 x Ich habe nicht weder Zeit noch Geld. → Ich habe weder Zeit noch Geld. : {No double negative.|Ingen dobbel nekting.}
+x Je mehr ich lerne, desto ich verstehe mehr. → Je mehr ich lerne, desto mehr verstehe ich. : {„desto“ + comparative, then the verb.|„desto“ + komparativ, så verbet.}
 gap: Er isst ___ Fleisch noch Fisch. = weder & weder, entweder, sowohl
 gap: Sie ist nicht nur Ärztin, ___ auch Musikerin. = sondern & sondern, aber, oder
 gap: ___ du entschuldigst dich, oder ich gehe. = Entweder & Entweder, Weder, Sowohl
@@ -372,6 +379,7 @@ de: {I would have helped you.|Jeg ville ha hjulpet deg.} = Ich hätte dir geholf
 > Das Wasser ist trinkbar. = {The water is drinkable.|Vannet er drikkelig.}
 > Der Text ist schwer zu verstehen. = {The text is hard to understand.|Teksten er vanskelig å forstå.}
 x Das lässt öffnen sich. → Das lässt sich öffnen. : {„sich“ right after the verb.|„sich“ rett etter verbet.}
+x Die Rechnung ist bis Freitag bezahlen. → Die Rechnung ist bis Freitag zu bezahlen. : {„sein“ + „zu“ + infinitive – the „zu“ is needed.|„sein“ + „zu“ + infinitiv – „zu“ må være med.}
 gap: Der Fehler ___ sich schnell finden. = lässt & lässt, kann, ist
 gap: Seine Schrift ist nicht ___. (lesen) = lesbar
 gap: Das ist kaum zu ___. (glauben) = glauben
@@ -400,6 +408,7 @@ err: Das Problem ist leicht *lösen* = lösbar
 > Bitte nehmen Sie Rücksicht auf die Nachbarn. = {Please be considerate of the neighbours.|Ta hensyn til naboene.}
 > Geben Sie mir bitte bis Freitag Bescheid. = {Please let me know by Friday.|Gi meg beskjed innen fredag.}
 x eine Entscheidung machen → eine Entscheidung treffen : {Fixed verb.|Fast verb.}
+x eine Frage machen → eine Frage stellen : {Questions are „gestellt“.|Spørsmål blir „gestellt“.}
 gap: Das Geld ___ keine Rolle. = spielt & spielt, macht, hat
 gap: Wir müssen Rücksicht auf die Kinder ___. = nehmen & nehmen, geben, machen
 gap: Ich stehe Ihnen gern zur ___. = Verfügung & Verfügung, Frage, Hilfe
@@ -424,6 +433,7 @@ err: Sie haben einen Antrag *gemacht* = gestellt
 > Sie erklärte, das sei nicht möglich. = {She explained that this was not possible.|Hun forklarte at det ikke var mulig.}
 > Man hört, er wolle kündigen. = {One hears that he wants to resign.|Man hører at han vil si opp.}
 x Er sagt, er war krank gewesen sei. → Er sagt, er sei krank gewesen. : {Only one finite verb: „sei“.|Bare ett bøyd verb: „sei“.}
+x Er sagte, er seie krank. → Er sagte, er sei krank. : {„sein“ → „sei“, without -e.|„sein“ → „sei“, uten -e.}
 gap: Er sagt, er ___ kein Geld. (haben) = habe
 gap: Sie meint, das ___ kein Problem. (sein) = sei
 gap: Der Minister erklärte, man ___ nichts tun. (können) = könne
@@ -446,6 +456,7 @@ err: Sie sagte sie *habt* keine Zeit = habe
 > Wir suchen das verlorene Handy. = {We’re looking for the lost phone.|Vi leter etter den tapte mobilen.}
 > Die folgende Seite ist leer. = {The following page is empty.|Den følgende siden er tom.}
 x das schlafen Kind → das schlafende Kind : {-d + ending.|-d + endelse.}
+x das gelesen Buch → das gelesene Buch : {Before a noun the participle takes an ending like an adjective.|Foran et substantiv får partisippet endelse som et adjektiv.}
 gap: Das ___ Baby hat Hunger. (weinen) = weinende
 gap: Die ___ Tür war schwer. (schließen, fertig) = geschlossene
 gap: Er rettete das Kind aus dem ___ Haus. (brennen) = brennenden
@@ -521,6 +532,7 @@ mc: {„Das weißt du ja.“ Why „ja“?|„Das weißt du ja.“ Hvorfor „ja
 > Sie hatte keine Zeit. Stattdessen schickte sie ihren Bruder. = {She had no time. Instead she sent her brother.|Hun hadde ikke tid. I stedet sendte hun broren sin.}
 > Darüber hinaus bieten wir Kurse an. = {Beyond that we offer courses.|I tillegg tilbyr vi kurs.}
 x Dennoch er kam. → Dennoch kam er. : {Position 1 + verb.|Førsteplass + verb.}
+x Es regnet, folglich wir bleiben zu Hause. → Es regnet, folglich bleiben wir zu Hause. : {Adverb in position one → the verb comes next.|Adverb på førsteplass → verbet kommer rett etter.}
 gap: Der Vertrag fehlt, ___ können wir nicht beginnen. = folglich & folglich, dennoch, zudem
 gap: Bitte zahlen Sie pünktlich, ___ entstehen Gebühren. = andernfalls & andernfalls, zudem, dennoch
 gap: Das Zimmer war klein, ___ war es laut. (auch noch) = zudem & zudem, folglich, stattdessen
@@ -547,6 +559,7 @@ mc: {What is correct?|Hva er riktig?} = Dennoch kam er pünktlich. ; Dennoch er 
 > Nach dem Abitur ging sie ins Ausland. = {After her Abitur she went abroad.|Etter Abitur dro hun til utlandet.}
 > Trotz aller Warnungen fuhr er los. = {In spite of all warnings he set off.|Til tross for alle advarsler kjørte han.}
 x trotz es regnet → trotz des Regens / obwohl es regnet : {„trotz“ + noun, „obwohl“ + sentence.|„trotz“ + substantiv, „obwohl“ + setning.}
+x zur Vermeidung Unfälle → zur Vermeidung von Unfällen : {After a noun of action: genitive or „von“.|Etter et handlingssubstantiv: genitiv eller „von“.}
 gap: weil er krank ist → ___ seiner Krankheit = wegen / aufgrund & wegen, trotz, bei
 gap: wenn es brennt → ___ Feuer = bei & bei, nach, zu
 gap: obwohl es stürmte → ___ des Sturms = trotz & trotz, wegen, während
@@ -570,6 +583,7 @@ err: Nach *der* Essen gehen wir = dem
 > So klein die Stadt auch ist, sie hat ein Theater. = {Small as the town is, it has a theatre.|Så liten byen enn er, har den et teater.}
 > Wie auch immer du dich entscheidest, ich bin dabei. = {Whatever you decide, I’m in.|Hva du enn bestemmer deg for, er jeg med.}
 x Zwar er ist jung, aber klug. → Zwar ist er jung, aber klug. : {„zwar“ in first position → verb second.|„zwar“ på førsteplass → verbet på andre.}
+x Obwohl es regnet, aber wir gehen raus. → Obwohl es regnet, gehen wir raus. : {„obwohl“ needs no „aber“.|„obwohl“ trenger ikke „aber“.}
 gap: ___ wenn ich Zeit hätte, käme ich nicht. = Selbst / Auch & Selbst, Obwohl, Zwar
 gap: Er ist ___ jung, aber sehr erfahren. = zwar & zwar, obwohl, selbst
 gap: ___ er jung ist, hat er viel Erfahrung. (Tatsache) = Obwohl & Obwohl, Zwar, Trotz
@@ -596,7 +610,8 @@ err: Das ist *obwohl* schwer aber möglich = zwar
 > In Wien kauft man Erdäpfel. = {In Vienna people buy „Erdäpfel“ (potatoes).|I Wien kjøper man „Erdäpfel“ (poteter).}
 > Die Anna kommt auch. = {Anna is coming too. (south)|Anna kommer også. (sør)}
 > Wir treffen uns um drei viertel acht. = {We’re meeting at a quarter to eight. (east, south)|Vi møtes kvart på åtte. (øst, sør)}
-x Ich fahre mit dem Velo. (im Aufsatz in Köln) → Ich fahre mit dem Fahrrad. : {Correct in Zurich, unusual in Cologne – don’t mix the standards.|Riktig i Zürich, uvanlig i Köln – ikke bland standardene.}
+x Ich fahre mit dem Velo. (im Aufsatz in Köln) → Ich fahre mit dem Fahrrad. : {Correct in Zürich, unusual in Köln – don’t mix the standards.|Riktig i Zürich, uvanlig i Köln – ikke bland standardene.}
+x Ich bin lange gestanden. (Aufsatz in Hamburg) → Ich habe lange gestanden. : {„bin gestanden“ is southern; in the north and in exams „habe“.|„bin gestanden“ er sørtysk; i nord og på prøver „habe“.}
 gap: In der Schweiz schreibt man „Gro___e“ ohne ß. = ss
 gap: In Österreich heißt der erste Monat ___. = Jänner & Jänner, Januar, Feber
 gap: Ein Krankenhaus heißt in Zürich ___. = Spital & Spital, Spittel, Klinikum
@@ -618,6 +633,7 @@ mc: {„Die Anna ist da.“ The article before the name is …|„Die Anna ist d
 > Das ist ein ernst zu nehmendes Problem. = {That is a problem to be taken seriously.|Det er et problem som må tas alvorlig.}
 > Der von allen geliebte Lehrer geht in Rente. = {The teacher loved by everyone is retiring.|Læreren som alle elsker, går av med pensjon.}
 x der gestern kaufende Wein → der gestern gekaufte Wein : {The wine doesn’t buy – it was bought → participle II.|Vinen kjøper ikke – den ble kjøpt → partisipp II.}
+x Die seit Jahren leer stehenden Fabrik wird ein Museum. → Die seit Jahren leer stehende Fabrik wird ein Museum. : {The ending follows the article: die … -e.|Endelsen følger artikkelen: die … -e.}
 gap: die Frau, die laut lacht → die laut ___ Frau = lachende
 gap: der Brief, der gestern angekommen ist → der gestern ___ Brief = angekommene
 gap: die Aufgaben, die zu erledigen sind → die zu ___ Aufgaben = erledigenden

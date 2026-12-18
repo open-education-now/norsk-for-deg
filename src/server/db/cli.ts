@@ -4,6 +4,8 @@
  * The new password comes from the environment variable NORSK_NEW_PASSWORD (not as an argument,
  * so that it does not show up in the process list). Convenient by double-click: benutzer.bat.
  * 1.1.0: `--kurs=de` works on the database of the German course (data/deutsch.db), without it on the Norwegian one.
+ * 1.2.0: the accounts are shared by both courses (in data/norsk.db) – the user commands always work there; deleting an account
+ * also removes its learning data of the German course.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,11 +52,12 @@ if (cmd === 'backup') {
 }
 
 if (cmd === 'users' || cmd?.startsWith('user-')) {
-  if (!fs.existsSync(file)) {
+  const accountsFile = path.resolve(config.root, config.DATABASE_PATH);
+  if (!fs.existsSync(accountsFile)) {
     out('Keine Datenbank gefunden – die App wurde noch nie gestartet.');
     process.exit(1);
   }
-  const udb = new Db(file);
+  const udb = new Db(accountsFile);
   migrate(udb);
   const name = process.argv.slice(3).find((a) => !a.startsWith('--')) ?? '';
   try {
@@ -81,6 +84,12 @@ if (cmd === 'users' || cmd?.startsWith('user-')) {
         process.exitCode = 1;
       } else {
         const u = deleteUser(udb, name, null);
+        const germanFile = path.resolve(config.root, config.DATABASE_PATH_DE);
+        if (fs.existsSync(germanFile)) {
+          const gdb = new Db(germanFile);
+          gdb.run('DELETE FROM users WHERE id = ?', u.id); // with its learning data of the German course
+          gdb.close();
+        }
         out(`Konto „${u.username}“ und alle zugehörigen Daten wurden gelöscht.`);
       }
     } else {

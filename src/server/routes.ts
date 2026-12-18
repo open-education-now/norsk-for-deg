@@ -13,6 +13,7 @@ import type { UiLang } from '../course/types.ts';
 import type { Config } from './config.ts';
 import { lanAddresses } from './certs.ts';
 import { type Db, json } from './db/database.ts';
+import { createSharedAccount, shareDisplayName, type Accounts } from './accounts.ts';
 import { clearCookie, clientAddress, createAuthSession, destroyAuthSession, hashPassword, RateLimiter, sessionCookie, verifyPassword } from './auth.ts';
 import { HttpError, type Router } from './http.ts';
 import { newId, nowIso } from './util.ts';
@@ -70,7 +71,9 @@ function uiLang(v: unknown): UiLang {
   return course().uiLangs.includes(v as UiLang) ? (v as UiLang) : defaultUiLang();
 }
 
-export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService, tts?: TtsService): void {
+export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService, tts?: TtsService, accounts: Accounts = { db, shared: false }): void {
+  // 1.2.0: accounts and sign-ins are shared by both courses (src/server/accounts.ts); learning data stays in `db`
+  const adb = accounts.db;
   const loginLimiter = new RateLimiter(10, 10 * 60_000);
   const maxNew = (userId: string): number => db.get<{ max_new_cards: number }>('SELECT max_new_cards FROM user_settings WHERE user_id = ?', userId)?.max_new_cards ?? 15;
   /** Language in which the AI explains: current interface language (header), otherwise the account default. */
@@ -84,12 +87,12 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
 
   // ───────────── Auth ─────────────
   r.public('GET', '/api/auth/status', () => ({
-    hasUsers: (db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0,
+    hasUsers: (adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0,
     registrationOpen: config.ALLOW_REGISTRATION,
   }));
 
   r.public('POST', '/api/auth/register', async (ctx) => {
-    const hasUsers = (db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0;
+    const hasUsers = (adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0;
     if (!config.ALLOW_REGISTRATION && hasUsers) throw new HttpError(403, 'Die Registrierung ist deaktiviert.', 'registration_closed');
     loginLimiter.check(`reg:${clientAddress(ctx.req)}`);
     const body = await ctx.body(
@@ -101,16 +104,18 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
         uiLanguage: z.enum(['de', 'en', 'no']).optional(),
       }),
     );
-    if (db.get('SELECT id FROM users WHERE username = ?', body.username)) throw new HttpError(409, 'Dieser Benutzername ist bereits vergeben.', 'username_taken');
+    if (adb.get('SELECT id FROM users WHERE username = ?', body.username)) throw new HttpError(409, 'Dieser Benutzername ist bereits vergeben.', 'username_taken');
     const id = newId();
     const now = nowIso();
+    // German course: the account goes into the shared accounts, this course gets its entry right away
+    if (accounts.shared) createSharedAccount(adb, id, body.username, hashPassword(body.password), !hasUsers, body.displayName, body.uiLanguage);
     db.tx(() => {
       // The first account becomes admin (user management)
-      db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, body.username, hashPassword(body.password), now, hasUsers ? 0 : 1);
+      db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, body.username, accounts.shared ? '!shared' : hashPassword(body.password), now, hasUsers ? 0 : 1);
       db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, ?, ?, ?)", id, body.displayName, course().defaultGoal, now, now);
       db.run('INSERT INTO user_settings (user_id, updated_at, ui_language) VALUES (?, ?, ?)', id, now, uiLang(body.uiLanguage));
     });
-    const s = createAuthSession(db, id, config.SESSION_TTL_DAYS);
+    const s = createAuthSession(adb, id, config.SESSION_TTL_DAYS);
     ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));
     return { user: { id, username: body.username } };
   });
@@ -118,15 +123,15 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   r.public('POST', '/api/auth/login', async (ctx) => {
     const body = await ctx.body(z.object({ username: z.string().max(40), password: z.string().max(200) }));
     loginLimiter.check(`login:${clientAddress(ctx.req)}:${body.username.toLowerCase()}`, 'Zu viele Anmeldeversuche. Bitte warte einige Minuten.');
-    const u = db.get<{ id: string; username: string; password_hash: string }>('SELECT id, username, password_hash FROM users WHERE username = ?', body.username);
+    const u = adb.get<{ id: string; username: string; password_hash: string }>('SELECT id, username, password_hash FROM users WHERE username = ?', body.username);
     if (!u || !verifyPassword(body.password, u.password_hash)) throw new HttpError(401, 'Benutzername oder Passwort ist falsch.', 'bad_credentials');
-    const s = createAuthSession(db, u.id, config.SESSION_TTL_DAYS);
+    const s = createAuthSession(adb, u.id, config.SESSION_TTL_DAYS);
     ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));
     return { user: { id: u.id, username: u.username } };
   });
 
   r.public('POST', '/api/auth/logout', (ctx) => {
-    destroyAuthSession(db, ctx.req);
+    destroyAuthSession(adb, ctx.req);
     ctx.setCookie(clearCookie(config.COOKIE_SECURE));
     return { ok: true };
   });
@@ -193,6 +198,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       }),
     );
     db.run('UPDATE profiles SET display_name = ?, target_level = ?, goal = ?, profession = ?, interests = ?, updated_at = ? WHERE user_id = ?', b.displayName, b.targetLevel, b.goal, b.profession, json.str(b.interests), nowIso(), user.id);
+    shareDisplayName(accounts, user.id, b.displayName);
     return { ok: true };
   });
 
@@ -269,9 +275,9 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
 
   r.post('/api/account/change-password', async ({ user, body }) => {
     const b = await body(z.object({ current: z.string().max(200), next: z.string().min(8).max(200) }));
-    const u = db.get<{ password_hash: string }>('SELECT password_hash FROM users WHERE id = ?', user.id);
+    const u = adb.get<{ password_hash: string }>('SELECT password_hash FROM users WHERE id = ?', user.id);
     if (!u || !verifyPassword(b.current, u.password_hash)) throw new HttpError(400, 'Das aktuelle Passwort stimmt nicht.');
-    db.run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(b.next), user.id);
+    adb.run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(b.next), user.id);
     return { ok: true };
   });
 
@@ -765,11 +771,13 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   r.post('/api/account/delete', async (ctx) => {
     const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
     if (b.scope === 'account' && ctx.user.isAdmin) {
-      const others = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE id != ?', ctx.user.id)?.n ?? 0;
-      const admins = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1')?.n ?? 0;
+      const others = adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE id != ?', ctx.user.id)?.n ?? 0;
+      const admins = adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1')?.n ?? 0;
       if (others > 0 && admins <= 1) throw new HttpError(400, 'Du bist der einzige Admin. Gib zuerst einem anderen Konto Admin-Rechte (Einstellungen → Benutzerverwaltung).', 'last_admin');
     }
     deleteData(db, ctx.user.id, b.scope);
+    // the account itself (and with it the learning data of the other course) – the German course removes its data at its next start
+    if (b.scope === 'account' && accounts.shared) deleteData(adb, ctx.user.id, 'account');
     if (b.scope === 'account') ctx.setCookie(clearCookie(config.COOKIE_SECURE));
     return { ok: true };
   });
@@ -780,24 +788,25 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   };
   r.get('/api/admin/users', ({ user }) => {
     requireAdmin(user);
-    return listUsers(db).map((u) => ({ ...u, isSelf: u.id === user.id }));
+    return listUsers(adb).map((u) => ({ ...u, isSelf: u.id === user.id }));
   });
   r.post('/api/admin/users/:id/password', async ({ user, params, body }) => {
     requireAdmin(user);
     const b = await body(z.object({ password: z.string().min(MIN_PASSWORD, `Mindestens ${MIN_PASSWORD} Zeichen`).max(200) }));
-    const u = resetPassword(db, params.id as string, b.password);
+    const u = resetPassword(adb, params.id as string, b.password);
     return { ok: true, username: u.username };
   });
   r.post('/api/admin/users/:id/admin', async ({ user, params, body }) => {
     requireAdmin(user);
     const b = await body(z.object({ isAdmin: z.boolean() }));
-    const u = setAdmin(db, params.id as string, b.isAdmin);
+    const u = setAdmin(adb, params.id as string, b.isAdmin);
     return { ok: true, username: u.username, isAdmin: u.isAdmin };
   });
   r.post('/api/admin/users/:id/delete', async ({ user, params, body }) => {
     requireAdmin(user);
     await body(z.object({ confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
-    const u = deleteUser(db, params.id as string, user.id);
+    const u = deleteUser(adb, params.id as string, user.id);
+    if (accounts.shared) deleteData(db, u.id, 'account');
     return { ok: true, username: u.username };
   });
 

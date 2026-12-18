@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.1.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** version 1.2.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
@@ -74,7 +74,8 @@ chosen provider and is not part of backups. No key = no AI, everything else work
 **👉 [https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 
 1. Open the link above **on your phone** – on the iPhone in **Safari**, on Android in **Chrome**.
-2. Choose the course (Deutsch für Dich or Norsk for Deg) and your language, then tap through the short welcome.
+2. Choose the course (Deutsch für Dich or Norsk for Deg) and your language, then tap through the short welcome. When you start the
+   second course later, it already knows your name.
 3. Add it to your home screen:
    - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.
    - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“).
@@ -116,10 +117,10 @@ npm run build                 # PC version, phone app (dist/public/app) and HTML
 npm start                     # http://127.0.0.1:3000
 ```
 
-On the first start of a device you choose the course and the language, then create a local account (the first account is admin). **Each
-course has its own accounts and its own database** (`data/norsk.db`, `data/deutsch.db`) – someone who learns both creates an account in
-each. Accounts of „Norsk for Deg“ from before keep working unchanged. Database, migrations and learning content are set up automatically
-at start.
+On the first start of a device you choose the course and the language, then create a local account (the first account is admin). **One
+account for both courses:** you sign in once and can switch between the courses; the learning progress of each course is kept apart (in
+`data/norsk.db` and `data/deutsch.db`; the accounts themselves are in `data/norsk.db`). Accounts of „Norsk for Deg“ from before keep
+working unchanged. Database, migrations and learning content are set up automatically at start.
 
 The Windows helpers in the project folder:
 
@@ -127,7 +128,7 @@ The Windows helpers in the project folder:
 | --- | --- |
 | `start.bat` | installs, builds, starts and opens the browser |
 | `netzwerk.bat` | shares the app in your Wi-Fi/hotspot (firewall only for the local network) or stops sharing |
-| `benutzer.bat` | manages accounts without signing in (forgotten password, admin rights, delete) – asks for the course first |
+| `benutzer.bat` | manages accounts without signing in (forgotten password, admin rights, delete) – one list for both courses |
 | `setup-ki.bat` | installs the free local AI (Ollama + Gemma 3) |
 
 ### Configuration
@@ -190,9 +191,9 @@ Without AI (or on an outage/timeout), lessons, reviews and the rule-based plan w
 ### Managing users
 
 - **In the app (admins):** Settings → *User management*: see accounts, reset passwords, grant admin rights, delete accounts.
-- **Without signing in** (e.g. forgotten password): double-click `benutzer.bat` and choose the course, or use `npm run users -- --kurs=de`,
-  `npm run user:admin -- <name> --kurs=de`, `npm run user:delete -- <name> --yes` (without `--kurs=de` the Norwegian course); a new password
-  via the environment variable `NORSK_NEW_PASSWORD` and `npm run user:password -- <name>`.
+- **Without signing in** (e.g. forgotten password): double-click `benutzer.bat`, or use `npm run users`, `npm run user:admin -- <name>`,
+  `npm run user:delete -- <name> --yes` (deletes the account with its learning data of both courses); a new password via the environment
+  variable `NORSK_NEW_PASSWORD` and `npm run user:password -- <name>`.
 - Passwords are only stored as scrypt hashes.
 
 ### Other devices in the same network (Wi-Fi, phone hotspot)
@@ -201,7 +202,7 @@ On Windows double-click `netzwerk.bat` (asks for administrator rights) and choos
 the port in the Windows Firewall **only for the local subnet** and shows the addresses (e.g. `http://192.168.1.20:3000`). Then restart the
 app. „2“ undoes everything.
 
-- Every device signs in with its own account.
+- Every person signs in with their own account – the same for both courses.
 - Browsers only allow the microphone over an encrypted connection. In network mode the app therefore additionally offers **https on its own
   port (3443)**; port 3000 stays plain http.
 - **Phone app from your PC:** open `https://<PC address>:3443/app/` on the phone (shown in the start window and under Settings → „Phone
@@ -272,7 +273,7 @@ tests/         unit/, integration/, e2e/
 ## Security & privacy
 
 - Learning data is stored locally (PC: SQLite file, by default only reachable on `127.0.0.1`; phone: in the browser storage of the device).
-- Passwords hashed with scrypt; sessions as HttpOnly/SameSite=Strict cookie, one per course; origin check against CSRF.
+- Passwords hashed with scrypt; sessions as HttpOnly/SameSite=Strict cookie; origin check against CSRF.
 - Every request checks ownership; other users' data cannot be retrieved (tested).
 - The API key of the server is never delivered to the browser (tested); an own key in the phone app stays on the device and out of backups
   (tested); AI output is never rendered as HTML.

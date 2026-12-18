@@ -5,6 +5,7 @@
  * Persistence: IndexedDB (see storage.ts). AI only with the person's own key (0.31.0, local/ai.ts, loaded on demand);
  * without a key the AI routes answer „not set up“.
  */
+import { DEFAULT_NAME, rememberName, sharedName } from './shared-name.ts';
 import { chooseSwap } from '../../domain/swap-core.ts';
 import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
 import type { NoAudioCandidate } from '../../domain/no-audio.ts';
@@ -185,7 +186,8 @@ export function emptyData(): LocalData {
     format: BACKUP_FORMAT,
     version: 1,
     createdAt: new Date().toISOString(),
-    profile: { displayName: 'Du', targetLevel: 'B2', goal: course().defaultGoal, profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
+    // 1.2.0: the name from the other course of this device, if there is one
+    profile: { displayName: sharedName() ?? DEFAULT_NAME, targetLevel: 'B2', goal: course().defaultGoal, profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
     settings: { aiMode: 'balanced', correctionMode: 'immediate', monthlyBudgetUsd: 0, defaultMinutes: 15, maxNewCards: 15, theme: 'light', fontScale: 1, reducedMotion: false, ttsEnabled: true },
     lessonProgress: {},
     userVocab: {},
@@ -973,6 +975,7 @@ export class LocalBackend {
     if (is('PUT', 'profile')) {
       const name = String(b.displayName ?? '').trim();
       if (!name) fail(400, 'Bitte einen Namen angeben.', 'validation');
+      rememberName(name);
       this.data.profile = { displayName: name.slice(0, 60), targetLevel: String(b.targetLevel ?? 'B2'), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as string[]).slice(0, 12) : [], ...(this.data.profile.onboardedAt ? { onboardedAt: this.data.profile.onboardedAt } : {}), ...('tourDoneAt' in this.data.profile ? { tourDoneAt: this.data.profile.tourDoneAt ?? null } : {}), ...('welcomeDoneAt' in this.data.profile ? { welcomeDoneAt: this.data.profile.welcomeDoneAt ?? null } : {}) };
       return R({ ok: true }, true);
     }
@@ -999,6 +1002,7 @@ export class LocalBackend {
       if (b.skip !== true) {
         const name = String(b.displayName ?? '').trim();
         if (!name || !['A2', 'B1', 'B2', 'C1'].includes(String(b.targetLevel))) fail(400, 'Ungültige Eingabe.', 'validation');
+        rememberName(name);
         this.data.profile = { ...this.data.profile, displayName: name.slice(0, 60), targetLevel: String(b.targetLevel), goal: String(b.goal ?? '').slice(0, 300), profession: String(b.profession ?? '').slice(0, 120), interests: Array.isArray(b.interests) ? (b.interests as unknown[]).map(String).slice(0, 12) : [], welcomeDoneAt: nowIso() };
         this.data.settings = { ...this.data.settings, dailyGoalMinutes: num(b.dailyGoalMinutes, 1, 240) };
       }

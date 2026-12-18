@@ -9,6 +9,7 @@
  *
  * CosyVoice 3 on the graphics card (scripts/cosy_render.py, setup and licences: docs/VERTONUNG.md), MP3 with lamejs.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -120,6 +121,14 @@ const existing = new Set(fs.existsSync(outDir) ? fs.readdirSync(outDir).filter((
 const missing = all.filter((i) => !existing.has(i.key));
 const todo = missing.slice(0, limit);
 console.log(`${all.length} Texte (${chars} Zeichen, ca. ${Math.round(chars / 14 / 60)} Min. Ton, ca. ${Math.round((chars / 14) * (KBPS / 8) / 1024)} MB), davon ${missing.length} neu zu vertonen${todo.length < missing.length ? ` (jetzt ${todo.length})` : ''}.`);
+// --liste: every text with its file (tools/vertonen-<lang>-liste.json) – for checking the recordings
+if (process.argv.includes('--liste')) {
+  const out = path.join(root, 'tools', `vertonen-${lang}-liste.json`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(all.map((i) => ({ key: i.key, voice: voices[i.voice]!.id, text: i.text }))));
+  console.log(`Liste: ${out}`);
+  process.exit(0);
+}
 if (dryRun) process.exit(0);
 // --hoerprobe: two sentences of every voice in one file to listen to (tools/hoerprobe-<lang>.mp3, not part of the app)
 if (process.argv.includes('--hoerprobe')) {
@@ -145,6 +154,11 @@ if (process.argv.includes('--check')) {
   const RATE: Record<string, number> = { 'cosy-de-frau-a': 13.0, 'cosy-de-frau-b': 12.3, 'cosy-de-frau-c': 10.2, 'cosy-de-mann-a': 12.3, 'cosy-de-mann-b': 14.8, 'cosy-de-mann-c': 12.7 };
   const fits = (sec: number, i: (typeof all)[number]): boolean => {
     const text = de ? germanSpeech(i.text) : i.text;
+    // 1.2.0: single words (dictionary) – calm and complete, see is_word/word_plausible in cosy_render.py
+    if (de && !/[.!?…:;]/.test(text) && text.split(/\s+/).length <= 4) {
+      const n = [...text].filter((ch) => /\p{L}/u.test(ch)).length;
+      return sec >= Math.max(0.45, n / 16 + 0.2) - 0.05 && sec <= n / 6 + 1.1;
+    }
     const rate = RATE[voices[i.voice]!.id];
     if (!rate || text.length < 12) return plausible(sec, text.length);
     const q = sec / (text.length / rate + 0.24 + 0.22 * (text.match(/[.!?:;,–…]\s/g) ?? []).length);
@@ -230,6 +244,22 @@ const keep = new Set(all.map((i) => i.key));
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.mp3') && !keep.has(f.slice(0, -4))) fs.rmSync(path.join(outDir, f));
 const files = fs.readdirSync(outDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
 const bytes = files.reduce((n, f) => n + fs.statSync(path.join(outDir, `${f}.mp3`)).size, 0);
-const manifest: PrerenderManifest = { version: 1, voices, files, bytes, credits: CREDITS };
-fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(manifest));
+// 1.2.0: a text voiced again keeps its file name – its revision makes the devices replace the stored file
+const manifestFile = path.join(outDir, 'index.json');
+const before = fs.existsSync(manifestFile) ? (JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as PrerenderManifest) : null;
+const fileHash = (dir: string, key: string): string => crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, `${key}.mp3`))).digest('hex').slice(0, 8);
+const published = new Set(before?.files ?? []);
+const revisions: Record<string, string> = {};
+// --stand <folder>: compare with the recordings published before (otherwise: what this run has voiced again)
+const standAt = process.argv.indexOf('--stand');
+const stand = standAt > 0 ? process.argv[standAt + 1] : undefined;
+const again = new Set(todo.map((i) => i.key).filter((x) => published.has(x)));
+for (const f of files) {
+  if (stand) {
+    if (fs.existsSync(path.join(stand, `${f}.mp3`)) && fileHash(stand, f) !== fileHash(outDir, f)) revisions[f] = fileHash(outDir, f);
+  } else if (again.has(f)) revisions[f] = fileHash(outDir, f);
+  else if (before?.revisions?.[f]) revisions[f] = before.revisions[f];
+}
+const manifest: PrerenderManifest = { version: 1, voices, files, ...(Object.keys(revisions).length ? { revisions } : {}), bytes, credits: CREDITS };
+fs.writeFileSync(manifestFile, JSON.stringify(manifest));
 console.log(`Fertig: ${files.length} Tondateien (${(bytes / 1024 / 1024).toFixed(1)} MB) in ${path.relative(root, outDir)}${failed ? `, ${failed} Fehler` : ''}.`);

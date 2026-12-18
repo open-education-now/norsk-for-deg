@@ -70,7 +70,7 @@ export const lessonA1_08 = {
     translation: 'Hallo, Ola! Wie ist das Wetter heute in Bergen? Hier in Tromsø ist es kalt. Es sind minus zehn Grad, und es schneit. Ich trage Mütze, Schal, Fäustlinge und gute Stiefel. Gestern war es neblig, und morgen wird es sehr windig, sagt der Wetterbericht. Im Winter ist es hier dunkel, aber ich mag den Schnee. Im Sommer ist es die ganze Nacht hell. Bei dir regnet es vielleicht? Denk an den Regenschirm und eine warme Jacke! Gruß, Kari',
   },
   vocabularyIds: vocabA1_08.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-det-formell', 'g-adjektiv'],
   exercises: [
     ea1.pairs(
       [
@@ -351,7 +351,7 @@ export const lessonB2_05 = {
     translation: 'In Norwegen wird alle zwei Jahre gewählt. Alle vier Jahre wählen wir Abgeordnete ins Storting, und zwei Jahre danach finden die Kommunal- und Regionalwahlen statt, bei denen die Einwohner darüber abstimmen, wer die Kommune und die Provinz regieren soll. Alle norwegischen Staatsbürger, die im Laufe des Wahljahres 18 werden, haben bei der Parlamentswahl das Wahlrecht. Bei den Kommunalwahlen können auch ausländische Staatsbürger wählen, wenn sie in den letzten drei Jahren vor der Wahl in Norwegen gemeldet waren.\n\nDas Storting hat 169 Abgeordnete. Sie werden aus 19 Wahlkreisen gewählt, und die Zahl der Sitze pro Partei hängt davon ab, wie viele Stimmen die Partei bekommt. Weil viele Parteien vertreten sind, bekommt selten eine Partei allein die Mehrheit. Deshalb arbeiten die Parteien oft in einer Koalition zusammen, oder es wird eine Minderheitsregierung gebildet, die sich im Storting von Fall zu Fall Unterstützung suchen muss. Die Parteien, die nicht in der Regierung sitzen, bilden die Opposition. Das Storting kann nicht vor dem Ende der Periode aufgelöst werden; es gibt also keine Neuwahlen mitten in einer Periode.\n\nVor einer Wahl ist Wahlkampf. Die Parteien stellen ihre Parteiprogramme vor, die Kandidaten nehmen an Fernsehdebatten teil, und auf dem Marktplatz stehen Wahlstände, an denen die Wähler Fragen stellen können. Die Meinungsumfragen werden genau verfolgt, aber sie zeigen nur eine Momentaufnahme. Viele Wähler entscheiden sich erst in den letzten Tagen.\n\nDie Wahlbeteiligung in Norwegen ist relativ hoch, aber sie unterscheidet sich zwischen Gruppen. Junge Wähler und Einwohner mit Migrationshintergrund wählen seltener als der Durchschnitt. Viele Kommunen versuchen deshalb, besser zu informieren, zum Beispiel mit Informationen in mehreren Sprachen und Schulwahlen an weiterführenden Schulen. Außerdem kann man mehrere Wochen vor dem Wahltag vorab wählen, zum Beispiel in der Bibliothek oder im Rathaus. Das macht es leichter für alle, die viel arbeiten oder auf Reisen sind.\n\nDie Demokratie beruht auf mehr als Wahlen. Meinungsfreiheit, freie Medien und eine aktive Zivilgesellschaft sind genauso wichtig. Der norwegische Wohlfahrtsstaat mit kostenloser Schule, einem öffentlichen Gesundheitswesen und Gleichstellung als Ziel ist das Ergebnis von Gesetzen, die das Storting über viele Jahrzehnte beschlossen hat – oft nach langen Debatten und Kompromissen zwischen Mehrheit und Minderheit.',
   },
   vocabularyIds: vocabB2_05.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-indirekte-tale'],
   exercises: [
     eb2.pairs(
       [

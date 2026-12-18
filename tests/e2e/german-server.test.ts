@@ -67,5 +67,5 @@ test('PC version, German course: accounts and phone app in the settings, sign-ou
   await page.screenshot({ path: path.join(shots, 'pc-de-03-overview.png') });
   await page.locator('aside').getByRole('button', { name: /Logg ut/ }).click();
   await page.getByRole('heading', { name: 'Logg inn' }).waitFor();
-  await page.getByText('Hvert kurs har egne kontoer.').waitFor();
+  await page.getByText('Én konto for begge kursene.').waitFor();
 });

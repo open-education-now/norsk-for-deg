@@ -9,7 +9,7 @@
  */
 import { course } from '../../course/current.ts';
 import { assignVoices, voiceFamily, voiceGender, voicePitch, type Gender } from '../../domain/voice-gender.ts';
-import { audioKey, DEFAULT_PRERENDER_VOICE, dialogueKeys, type PrerenderManifest } from '../../domain/prerender.ts';
+import { audioFile, audioKey, DEFAULT_PRERENDER_VOICE, dialogueKeys, type PrerenderManifest } from '../../domain/prerender.ts';
 
 const VOICE_KEY = `${course().storage.prefix}.deviceVoice`;
 const AUTO_KEY = 'norsk.autoRead';
@@ -330,9 +330,9 @@ export async function loadPrerender(base = course().audioBase): Promise<void> {
   }
 }
 
-/** Recordings of the app (for „offline laden“ in the settings); null = none. */
+/** Recordings of the app (for „offline laden“ in the settings; files = names as requested); null = none. */
 export function prerenderInfo(): { base: string; files: string[]; bytes: number | null; credits: string | null } | null {
-  return prerender ? { base: prerender.base, files: [...prerender.files], bytes: prerender.manifest.bytes ?? null, credits: prerender.manifest.credits ?? null } : null;
+  return prerender ? { base: prerender.base, files: [...prerender.files].map((k) => audioFile(k, prerender!.manifest.revisions)), bytes: prerender.manifest.bytes ?? null, credits: prerender.manifest.credits ?? null } : null;
 }
 
 /** Cache of the recordings in the service worker (scripts/build-lib.ts, sw.js). */
@@ -375,7 +375,7 @@ function playFiles(keys: string[], rate: number, opts: { onLine?: (i: number) =>
     if (!key) return finish();
     el.onended = () => playAt(i + 1);
     el.onerror = () => finish();
-    el.src = `${prerender?.base ?? course().audioBase}${key}.mp3`;
+    el.src = `${prerender?.base ?? course().audioBase}${audioFile(key, prerender?.manifest.revisions)}`;
     el.defaultPlaybackRate = speed;
     el.playbackRate = speed;
     opts.onLine?.(i);

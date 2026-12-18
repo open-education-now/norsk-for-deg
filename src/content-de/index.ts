@@ -26,7 +26,7 @@ import { listeningExercises, listeningItems, speakingExercises, speakingScenario
 import { RELATIONS } from './relations.ts';
 
 /** Increase on content changes – the app then updates the stored data. */
-export const CONTENT_VERSION = 1;
+export const CONTENT_VERSION = 2;
 export const CONTENT_SOURCE = T('Written editorially with Claude (Anthropic), December 2026; a review by a teacher of German is recommended.', 'Redaksjonelt laget med Claude (Anthropic), desember 2026; gjennomgang av en tysklærer anbefales.');
 
 /** Grammar and practice skills: id | level | area | title | needs */

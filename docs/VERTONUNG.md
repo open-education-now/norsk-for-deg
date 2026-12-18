@@ -15,6 +15,11 @@ Thorsten-Voice, CC0) read five test sentences; the speech recogniser of Windows 
 (chosen voices 0.87–0.94, others down to 0.30). Speakers: Frau A 8325, Frau B 4739, Frau C 7120, Mann A 3797, Mann B 8743, Mann C 6880.
 Numbers, times, dates and abbreviations are written out before (`scripts/german-speech.ts`). The voices were not judged by a native listener yet.
 
+Single words (1.2.0, `is_word` in `scripts/cosy_render.py`): with the long reference sentence the model cut many words off after 0.1–0.3 s.
+They are rendered with the voice only (cross-lingual), checked strictly for their length and slowed down to about 8.5 letters per second
+(`calm`, WSOLA, same pitch). For 1.2.0 several takes were made of unclear words and the one the Windows speech recogniser understood was kept; 94
+words that a Windows voice gets across were still not recognised (`tools/hoerprobe-woerter.mp3`, not in Git).
+
 The folder of CosyVoice is taken from `COSY_ROOT`, `tools/cosyvoice` or the Norwegian project next door.
 
 ## Norwegian voices
@@ -68,6 +73,9 @@ with the transcript):
 second of speech on an RTX 5070 Ti), the script converts to MP3 (48 kbit/s, lamejs) and writes `index.json`.
 A recording whose length does not fit the text is rendered again up to three times and reported as „AUFFAELLIG“.
 
+A text voiced again keeps its file name; `index.json` then gets a revision for it, so phones replace their stored file (1.2.0). If
+recordings were exchanged by hand: `npm run vertonen -- de --stand <folder with the published recordings>`.
+
 ## Recordings outside Git (since 0.25.0)
 
 Both recording folders are not in Git (`.gitignore`) – the recordings would make every content change grow the history
@@ -76,6 +84,7 @@ by megabytes. Instead they live in a GitHub release (prerelease, tag `audio-<has
 ```bash
 npm run vertonen -- de      # render new/changed texts (or: no)
 npm run vertonen -- de --check # all lengths plausible?
+npm run vertonen -- de --liste # texts with their files: tools/vertonen-de-liste.json
 npm run vertonen -- de --hoerprobe # two sentences of every voice: tools/hoerprobe-de.mp3
 npm run audio:paket         # app-audio.tar.gz + audio-release.json (tag, SHA-256, size) – commit audio-release.json
 npm run audio:hochladen     # creates the release and uploads the package (GitHub login via Git Credential Manager)

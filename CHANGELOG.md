@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.2.0 – 2026-12-18
+
+- **One account for both courses (PC version):** sign in once and switch between German and Norwegian without a second sign-in. Name,
+  password and admin rights are the same everywhere; the learning progress stays separate per course. The accounts are those of „Norsk for
+  Deg“ (nobody has to register again); accounts made in the German course in 1.1.0 are taken over at the first start (name taken →
+  „name-de“). `benutzer.bat` shows one list for both courses; deleting an account removes its data of both courses.
+- **Phone app:** the second course takes over the name from the first one – only the name, everything else it asks itself.
+- **Content check of both courses:**
+  - German course: German names of places in the English explanations (Hessen, Bayern, Sachsen, Köln, München, Nürnberg, Bodensee,
+    Schwarzwald, Wien, Zürich – with the English name in brackets where helpful); a second typical mistake for 19 grammar topics; a fifth
+    tongue twister.
+  - Norwegian course: a second typical mistake for 3 grammar topics; dictations in „Substantiv“ and „Spørsmål“ (one more example each);
+    seven theme lessons linked to their grammar topic; English: „past tense“, „present perfect“, „s-passive“, „hvis clause“ instead of
+    „Preterite“, „s-Passiv“ and the like (47 texts).
+  - Checked automatically: every lesson has introduction, examples, reading text with translation, words, dictation, speaking and summary;
+    every grammar topic rule, explanation, examples, two typical mistakes, at least 14 exercises; explanations in both languages without
+    mixed-up languages.
+- **German words recorded again** (owner's feedback: some words silent or far too fast). 410 of 2,080 word recordings were cut off or much too
+  short – the old length check did not look at short texts. All single words are new: voice only instead of the long reference sentence,
+  the take the speech recogniser understands, and a calm pace (median 8.5 letters per second instead of about 12; Norwegian: 7.9).
+  The Windows speech recogniser now understands 1,931 of the 2,080 words (before: 940; a Windows voice as a control: 1,990).
+- **Phones replace stored recordings:** recordings made again carry a revision in `index.json` (`revisions`, requested as `…mp3?r=…`). Before,
+  a phone would have kept the old file for ever. Without internet the stored one is played. The settings count only recordings of the
+  current course that are up to date.
+- Recordings: German 3,079, Norwegian 2,912 (two new), all within the expected length.
+
 ## 1.1.0 – 2026-12-18
 
 **The PC version is back** – for both courses, everything in one folder „Vennskap“. In 1.0.0 the PC server of „Norsk for Deg“ had been left

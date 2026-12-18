@@ -24,7 +24,15 @@ try {
   backup = `fehlgeschlagen: ${e instanceof Error ? e.message : String(e)}`;
 }
 
-const { handler, db, tts } = createApp({ config, db: database });
+// 1.2.0: one account for both courses – the German course checks sign-ins in the database of the Norwegian course, which the
+// front door has started (and migrated) before it
+const accounts = course().id === 'de' ? new Db(path.resolve(config.root, config.DATABASE_PATH)) : undefined;
+const { handler, db, tts, sync } = createApp({ config, db: database, ...(accounts ? { accounts } : {}) });
+const accountInfo = [
+  sync.adopted.length ? `übernommen: ${sync.adopted.join(', ')}` : '',
+  sync.renamed.length ? `umbenannt (Name schon vergeben): ${sync.renamed.join(', ')}` : '',
+  sync.removed.length ? `gelöscht (Konto gibt es nicht mehr): ${sync.removed.join(', ')}` : '',
+].filter(Boolean).join(' · ');
 const server = http.createServer(handler);
 
 server.listen(config.INTERNAL_PORT ?? 0, '127.0.0.1', () => {
@@ -35,6 +43,7 @@ server.listen(config.INTERNAL_PORT ?? 0, '127.0.0.1', () => {
     port,
     database: path.relative(config.root, dbFile),
     backup,
+    accounts: accountInfo,
     tts: tts.available ? `Piper (lokal) – ${tts.voices.map((v) => v.label).join(', ')}` : course().id === 'de' ? 'Aufnahmen und Stimmen des Geräts' : 'Stimmen des Browsers',
   };
   if (process.send) process.send(info);
@@ -49,6 +58,7 @@ server.on('error', (err: NodeJS.ErrnoException) => {
 const shutdown = (): void => {
   server.close(() => {
     db.close();
+    accounts?.close();
     process.exit(0);
   });
   setTimeout(() => process.exit(0), 2000).unref();

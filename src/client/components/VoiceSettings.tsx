@@ -46,8 +46,8 @@ function PrerenderOffline() {
   const [error, setError] = useState(false);
   const count = async (): Promise<void> => {
     if (!info || !('caches' in window)) return;
-    const keys = await (await caches.open(AUDIO_CACHE)).keys();
-    setStored(keys.filter((r) => r.url.endsWith('.mp3')).length);
+    const have = new Set((await (await caches.open(AUDIO_CACHE)).keys()).map((r) => r.url));
+    setStored(info.files.filter((f) => have.has(new URL(`${info.base}${f}`, window.location.href).href)).length);
   };
   useEffect(() => {
     void count();
@@ -60,7 +60,7 @@ function PrerenderOffline() {
     setError(false);
     const cache = await caches.open(AUDIO_CACHE);
     const have = new Set((await cache.keys()).map((r) => r.url));
-    const todo = info.files.map((k) => new URL(`${info.base}${k}.mp3`, window.location.href).href).filter((u) => !have.has(u));
+    const todo = info.files.map((k) => new URL(`${info.base}${k}`, window.location.href).href).filter((u) => !have.has(u));
     let failed = false;
     // four at a time; the service worker stores every file
     await Promise.all(

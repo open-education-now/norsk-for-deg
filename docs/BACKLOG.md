@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.1.0 (2026-12-18)
+## Status of 1.2.0 (2026-12-18)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -29,6 +29,5 @@ and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser 
 ## Open ideas
 
 - German Piper voices for the PC version (e.g. „thorsten“, CC0) – would need a download; the recordings cover the course texts
-- one account for both courses on the PC (today one per course)
 - more lessons B1–C1, more listening texts, genitive and adjective drills in sentences from the lessons
 - further courses: a new file in `src/course/` with its content is enough

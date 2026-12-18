@@ -13,6 +13,7 @@ import { loadState, requestPersistence, saveState } from './local/storage.ts';
 import { watchForUpdates } from './lib/app-update.ts';
 import { loadPrerender } from './lib/tts.ts';
 import { aiKeySettings } from './local/ai-settings.ts';
+import { rememberName } from './local/shared-name.ts';
 import type { LocalAi } from './local/ai.ts';
 
 async function boot(): Promise<void> {
@@ -26,6 +27,8 @@ async function boot(): Promise<void> {
     return;
   }
   const backend = new LocalBackend(stored ? validateBackup(stored) : emptyData());
+  // 1.2.0: learners from before have their name only in their learning data – from now on the other course knows it too
+  rememberName(backend.data.profile.displayName);
   if (!stored) await saveState(backend.data);
   void requestPersistence();
 

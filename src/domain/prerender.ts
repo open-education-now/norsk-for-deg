@@ -21,6 +21,8 @@ export interface PrerenderManifest {
   voices: PrerenderVoice[];
   /** keys of all existing files (`audio/<key>.mp3`) */
   files: string[];
+  /** recordings made again under the same key (1.2.0): key → revision; devices then replace their stored file */
+  revisions?: Record<string, string>;
   /** total size of the files in bytes (for „offline speichern“) */
   bytes?: number;
   /** origin and licences of the voices (shown in the settings, 0.24.0) */
@@ -42,6 +44,12 @@ function fnv(s: string, seed: number): string {
 export function audioKey(voiceId: string, text: string): string {
   const s = `${voiceId}|${spokenText(text)}`;
   return fnv(s, 2166136261) + fnv(s, 0x9e3779b9);
+}
+
+/** File name of a recording as it is requested – a new recording of the same text has a revision, so no stored old file is played. */
+export function audioFile(key: string, revisions?: Record<string, string>): string {
+  const r = revisions?.[key];
+  return r ? `${key}.mp3?r=${r}` : `${key}.mp3`;
 }
 
 /** Gender of a recording voice from its label („Frau 1 (Nvcc)“ / „Mann 2 (Nvcc)“), unknown counts as male like on the server. */

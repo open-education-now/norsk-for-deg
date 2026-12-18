@@ -670,6 +670,7 @@ de: {We’re meeting at eight.|Vi møtes klokka åtte.} = Wir treffen uns um ach
 > Er hat heute im Büro gegessen. = {He ate at the office today.|Han spiste på kontoret i dag.}
 > Ich gehe abends gern im Park spazieren. = {I like walking in the park in the evening.|Jeg liker å gå tur i parken om kvelden.}
 x Ich fahre nach Wien morgen. → Ich fahre morgen nach Wien. : {Time before place.|Tid før sted.}
+x Ich habe gestern ihm geholfen. → Ich habe ihm gestern geholfen. : {Short pronouns come early, right after the verb.|Korte pronomen kommer tidlig, rett etter verbet.}
 ord: Ich fahre morgen mit dem Auto nach Hamburg = {I’m driving to Hamburg tomorrow.|Jeg kjører til Hamburg i morgen.} ; Morgen fahre ich mit dem Auto nach Hamburg ; Mit dem Auto fahre ich morgen nach Hamburg ; Nach Hamburg fahre ich morgen mit dem Auto
 ord: Wir essen sonntags immer bei Oma = {We always eat at Grandma’s on Sundays.|Vi spiser alltid hos bestemor på søndager.} ; Sonntags essen wir immer bei Oma ; Wir essen immer sonntags bei Oma ; Bei Oma essen wir sonntags immer
 mc: {Which order is best?|Hvilken rekkefølge er best?} = Sie geht jeden Tag zu Fuß zur Arbeit. ; Sie geht zur Arbeit zu Fuß jeden Tag. ; Sie geht zu Fuß zur Arbeit jeden Tag. ; Sie jeden Tag geht zu Fuß zur Arbeit.
@@ -789,6 +790,7 @@ de: {Anna is older than Ben.|Anna er eldre enn Ben.} = Anna ist älter als Ben.
 > Welches Hemd nimmst du? = {Which shirt are you taking?|Hvilken skjorte tar du?}
 > Jeden Morgen trinkt er Tee. = {Every morning he drinks tea.|Hver morgen drikker han te.}
 x jede Tag → jeden Tag : {Time without a preposition → accusative.|Tid uten preposisjon → akkusativ.}
+x Welches Bus fährt zum Zoo? → Welcher Bus fährt zum Zoo? : {„der Bus“ → welcher, with the ending of „der“.|„der Bus“ → welcher, med endelsen til „der“.}
 gap: ___ Buch liest du? (welch-) = Welches
 gap: Ich kenne ___ Mann nicht. (dies-) = diesen
 gap: In ___ Straße wohne ich. (dies-) = dieser
@@ -814,6 +816,7 @@ err: Ich fahre *jede* Jahr nach Italien = jedes
 > Ich wollte dich anrufen, aber ich hatte keine Zeit. = {I wanted to call you, but I had no time.|Jeg ville ringe deg, men jeg hadde ikke tid.}
 > Wir durften lange aufbleiben. = {We were allowed to stay up late.|Vi fikk være lenge oppe.}
 x Ich müsste gestern arbeiten. → Ich musste gestern arbeiten. : {Past without umlaut.|Fortid uten omlyd.}
+x Wir waren keine Zeit. → Wir hatten keine Zeit. : {„Zeit haben“ → hatte, not war.|„Zeit haben“ → hatte, ikke war.}
 gap: Gestern ___ ich krank. (sein) = war
 gap: Wir ___ kein Geld. (haben) = hatten
 gap: Er ___ nicht kommen. (können) = konnte

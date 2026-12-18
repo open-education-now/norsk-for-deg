@@ -1505,7 +1505,6 @@ export const NO: Record<string, string> = {
   "Benutzername": "Brukernavn",
   "Mindestens 8 Zeichen.": "Minst 8 tegn.",
   "Konto anlegen und starten": "Opprett konto og start",
-  "Jeder Kurs hat eigene Konten.": "Hvert kurs har egne kontoer.",
   "Neues Konto anlegen": "Opprett ny konto",
   "Ich habe bereits ein Konto": "Jeg har allerede en konto",
   "Dein Lernstand liegt auf dem PC, auf dem die App läuft – nicht bei uns und nicht in einer Cloud.": "Fremgangen din ligger på PC-en der appen kjører – ikke hos oss og ikke i en sky.",
@@ -1519,4 +1518,5 @@ export const NO: Record<string, string> = {
   "Konten auf diesem PC": "Kontoer på denne PC-en",
   "Du lernst als": "Du lærer som",
   "PC-Adresse": "PC-adresse",
+  "Ein Konto für beide Kurse.": "Én konto for begge kursene.",
 };

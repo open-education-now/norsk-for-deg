@@ -1,5 +1,5 @@
 /**
- * The real PC version (dist/server.mjs, 1.1.0): one address, both courses with their own accounts. Started with temporary
+ * The real PC version (dist/server.mjs): one address, both courses, one account for both (1.2.0). Started with temporary
  * databases – never with the learning data in data/. Prerequisite: `npm run build`.
  */
 import { test, before, after } from 'node:test';
@@ -71,7 +71,7 @@ after(async () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-test('PC version: one address, two courses with their own accounts; switching keeps both signed in', async () => {
+test('PC version: one address, two courses, one account; switching keeps the sign-in', async () => {
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -89,17 +89,12 @@ test('PC version: one address, two courses with their own accounts; switching ke
   await page.getByRole('heading', { name: 'Schön, dass du da bist' }).waitFor();
   assert.deepEqual([(await me()).course, (await me()).user.username], ['no', 'kari']);
 
-  // to the German course: own sign-in, the Norwegian account is not there
+  // to the German course (1.2.0): the same account – no second sign-in, the name is already there
   await page.goto(`${base}/?kurs=de`);
   await page.getByTestId('choose-lang-en').click();
-  await page.getByRole('heading', { name: 'Create account' }).waitFor();
-  await page.getByText('Each course has its own accounts.').waitFor();
-  await page.getByLabel('Display name').fill('Ola');
-  await page.getByLabel('Username').fill('ola');
-  await page.getByLabel('Password').fill('geheim123');
-  await page.getByRole('button', { name: /Create account and start/ }).click();
-  await page.getByRole('heading', { name: 'Great to have you here' }).first().waitFor();
-  assert.deepEqual([(await me()).course, (await me()).user.username], ['de', 'ola']);
+  await page.getByRole('heading', { name: 'Great to have you here' }).waitFor();
+  assert.equal(await page.locator('#ob-name').inputValue(), 'Kari');
+  assert.deepEqual([(await me()).course, (await me()).user.username], ['de', 'kari']);
 
   // back to Norwegian: still signed in as kari (each course has its own cookie)
   await page.goto(`${base}/?kurs=no`);

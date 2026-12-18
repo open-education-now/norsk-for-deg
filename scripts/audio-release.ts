@@ -8,6 +8,7 @@
  *   npx tsx scripts/audio-release.ts fetch    # download the package of audio-release.json into public/app-audio
  */
 import fs from 'node:fs';
+import https from 'node:https';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -69,10 +70,24 @@ async function upload(): Promise<void> {
   if (!fs.existsSync(pkgFile) || sha256(pkgFile) !== info.sha256) throw new Error('Paket passt nicht zu audio-release.json – zuerst npm run audio:paket.');
   const token = githubToken();
   const existing = await api(`https://api.github.com/repos/${REPO}/releases/tags/${info.tag}`, { token });
-  if (existing.ok) {
+  let release = existing.ok ? ((await existing.json()) as Release) : null;
+  if (release?.assets?.some((a) => a.name === ASSET && a.state === 'uploaded' && a.size === info.bytes)) {
     console.log(`Release ${info.tag} gibt es schon – nichts zu tun.`);
     return;
   }
+  // 1.2.0: an upload that broke off leaves a release without its package – it is completed
+  release ??= await createRelease(info, token);
+  await sendPackage(release.id, token);
+  console.log(`Release mit Paket: ${release.html_url}`);
+}
+
+interface Release {
+  id: number;
+  html_url: string;
+  assets?: { name: string; state: string; size: number }[];
+}
+
+async function createRelease(info: AudioRelease, token: string): Promise<Release> {
   const created = await api(`https://api.github.com/repos/${REPO}/releases`, {
     token,
     method: 'POST',
@@ -86,15 +101,24 @@ async function upload(): Promise<void> {
     }),
   });
   if (!created.ok) throw new Error(`Release anlegen fehlgeschlagen: ${created.status} ${await created.text()}`);
-  const release = (await created.json()) as { id: number; html_url: string };
-  const up = await api(`https://uploads.github.com/repos/${REPO}/releases/${release.id}/assets?name=${ASSET}`, {
-    token,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/gzip' },
-    body: fs.readFileSync(pkgFile),
+  return (await created.json()) as Release;
+}
+
+/** Sends the package with node:https – fetch gives up after five minutes, too short for 100 MB on a slow line. */
+function sendPackage(releaseId: number, token: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      `https://uploads.github.com/repos/${REPO}/releases/${releaseId}/assets?name=${ASSET}`,
+      { method: 'POST', headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': 'vennskap-audio', 'Content-Type': 'application/gzip', 'Content-Length': fs.statSync(pkgFile).size } },
+      (res) => {
+        let text = '';
+        res.on('data', (d: Buffer) => (text += d.toString()));
+        res.on('end', () => (res.statusCode === 201 ? resolve() : reject(new Error(`Hochladen fehlgeschlagen: ${res.statusCode} ${text.slice(0, 500)}`))));
+      },
+    );
+    req.on('error', reject);
+    fs.createReadStream(pkgFile).on('error', reject).pipe(req);
   });
-  if (!up.ok) throw new Error(`Hochladen fehlgeschlagen: ${up.status} ${await up.text()}`);
-  console.log(`Release angelegt: ${release.html_url}`);
 }
 
 async function fetchAudio(): Promise<void> {

@@ -75,6 +75,78 @@ def fit(seconds, text, voice):
     return seconds / (len(text) / RATE.get(voice, 13.5) + 0.24 + 0.22 * pauses)
 
 
+# 1.2.0: single words and short phrases (dictionary, word lists). With the long reference sentence the model often cuts them
+# off after 0.1–0.3 s; with the voice only („cross-lingual“), a full stop and a little slower they come out whole and calm.
+WORD_SPEED = 0.8
+
+
+def is_word(text):
+    return LANG == 'de' and not re.search(r'[.!?…:;]', text) and len(text.split()) <= 4
+
+
+def letters(text):
+    return sum(ch.isalpha() for ch in text)
+
+
+def word_fit(seconds, text):
+    """1 = as long as a calmly spoken word of this length"""
+    return seconds / (letters(text) / 11 + 0.35)
+
+
+def word_plausible(seconds, text):
+    n = letters(text)
+    return max(0.45, n / 16 + 0.2) <= seconds <= n / 6 + 1.0
+
+
+# letters per second of a calmly spoken single word (Norwegian recordings: median 7.9, German before: 11)
+WORD_PACE = 8.5
+
+
+def speech_span(x, sr):
+    """Seconds from the first to the last audible 10 ms."""
+    w = int(0.01 * sr)
+    e = np.array([np.sqrt((x[i:i + w] ** 2).mean()) for i in range(0, len(x) - w, w)])
+    if not len(e):
+        return 0.0
+    loud = np.where(e > max(0.004, e.max() * 0.03))[0]
+    return (loud[-1] - loud[0] + 1) * 0.01 if len(loud) else 0.0
+
+
+def stretch(x, sr, factor):
+    """Longer by this factor at the same pitch (WSOLA: overlapping pieces, each shifted to where it fits best)."""
+    win = int(0.03 * sr) // 2 * 2
+    hop, seek = win // 2, int(0.008 * sr)
+    n = int(len(x) * factor)
+    pad = np.concatenate([np.zeros(win), x, np.zeros(2 * win + 2 * seek)])
+    out, norm = np.zeros(n + 2 * win), np.zeros(n + 2 * win)
+    window = np.hanning(win)
+    prev = win
+    for k, o in enumerate(range(0, n, hop)):
+        pos = win + int(o / factor)
+        if k:
+            want = pad[prev + hop:prev + hop + win]
+            lo = max(0, pos - seek)
+            area = pad[lo:pos + seek + win]
+            if len(want) < win or len(area) < win:
+                break
+            score = np.correlate(area, want, 'valid')
+            power = np.convolve(area ** 2, np.ones(win), 'valid')
+            pos = lo + int(np.argmax(score / np.sqrt(power + 1e-6)))
+        out[o:o + win] += pad[pos:pos + win] * window
+        norm[o:o + win] += window
+        prev = pos
+    return (out / np.maximum(norm, 0.1))[:n]
+
+
+def calm(x, sr, text, most=1.4):
+    """Single words that are spoken too fast are slowed down to WORD_PACE (by 40 % at most)."""
+    span = speech_span(x, sr)
+    if not span:
+        return x
+    factor = min(most, letters(text) / span / WORD_PACE)
+    return stretch(x, sr, factor) if factor > 1.05 else x
+
+
 def plausible(seconds, text, voice=''):
     """Rough check: about 11–16 characters per second at this speed; short texts are not checked strictly."""
     n = len(text)
@@ -110,11 +182,25 @@ def main():
         best_off = 0.0
         failed = False
         # three tries with the reference sentence, then three with the voice only (cross-lingual)
-        for attempt in range(6):
+        word = is_word(job['text'])
+        for attempt in range(8 if word else 6):
             random.seed(attempt * 7919 + i)
             np.random.seed(attempt * 7919 + i)
             torch.manual_seed(attempt * 7919 + i)
             try:
+                if word:
+                    chunks = [o['tts_speech'] for o in cosy.inference_cross_lingual(PREFIX + job['text'] + '.', ref, stream=False, speed=WORD_SPEED)]
+                    audio = trim_silence(torch.cat(chunks, dim=1).squeeze(0).cpu().numpy().astype(np.float64), cosy.sample_rate)
+                    if len(audio) == 0:
+                        continue
+                    sec = len(audio) / cosy.sample_rate
+                    off = abs(np.log(word_fit(sec, job['text'])))
+                    if best is None or off < best_off:
+                        best, best_off = audio, off
+                    if word_plausible(sec, job['text']):
+                        best = audio
+                        break
+                    continue
                 try:
                     if attempt >= 3:
                         raise RuntimeError('cross-lingual')
@@ -144,6 +230,8 @@ def main():
             print(f'AUFFAELLIG: {job["key"]} ({len(best) / cosy.sample_rate:.1f} s) {job["text"][:60]}', flush=True) if best is not None else None
         if failed or best is None:
             continue
+        if word:
+            best = calm(best, cosy.sample_rate, job['text'])
         sf.write(os.path.join(out_dir, job['key'] + '.wav'), np.clip(normalize(best), -1, 1), cosy.sample_rate, subtype='PCM_16')
         if i % 25 == 0 or i == len(todo):
             el = time.time() - start

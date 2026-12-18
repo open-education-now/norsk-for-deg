@@ -27,7 +27,7 @@ test('German course: registration with its own cookie, Norwegian as interface la
   const reg = await c.post('/api/auth/register', { username: 'ola', password: 'geheim123', displayName: 'Ola', uiLanguage: 'no' });
   assert.equal(reg.status, 200, JSON.stringify(reg.data));
   userId = reg.data.user.id;
-  assert.match(c.cookie, /^vsk_de_session=/, 'the Norwegian course keeps nsc_session – both run under one address');
+  assert.match(c.cookie, /^nsc_session=/, 'one account and one sign-in for both courses (1.2.0)');
   const me = (await c.get('/api/me')).data;
   assert.equal(me.course, 'de');
   assert.equal(me.settings.uiLanguage, 'no');

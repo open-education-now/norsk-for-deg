@@ -2,7 +2,7 @@
 import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { audioKey, dialogueKeys, prerenderAssignment, prerenderGender, spokenText } from '../../src/domain/prerender.ts';
+import { audioFile, audioKey, dialogueKeys, prerenderAssignment, prerenderGender, spokenText } from '../../src/domain/prerender.ts';
 import { dialogueSpeech } from '../../src/domain/dialogue.ts';
 
 const voices = [
@@ -38,4 +38,10 @@ test('A dialogue is played from recordings only if every line exists', () => {
   const missing = [...all].slice(1);
   assert.equal(dialogueKeys(lines, voices, (k) => missing.includes(k)), null);
   assert.equal(dialogueKeys(lines, [], () => true), null);
+});
+
+test('1.2.0: a recording made again is requested with its revision, all others as before', () => {
+  assert.equal(audioFile('abc'), 'abc.mp3');
+  assert.equal(audioFile('abc', { xyz: '1' }), 'abc.mp3');
+  assert.equal(audioFile('abc', { abc: '1a2b3c4d' }), 'abc.mp3?r=1a2b3c4d');
 });

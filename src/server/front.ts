@@ -33,6 +33,7 @@ interface Ready {
   database: string;
   backup: string;
   tts: string;
+  accounts: string;
 }
 const ports = new Map<CourseId, number>();
 const children = new Map<CourseId, ChildProcess>();
@@ -151,11 +152,13 @@ process.on('SIGINT', () => stop());
 process.on('SIGTERM', () => stop());
 
 try {
-  const ready = await Promise.all(COURSES.map(startCourse));
+  // one after the other: the Norwegian course migrates the database with the shared accounts before the German one uses it
+  const ready: Ready[] = [];
+  for (const id of COURSES) ready.push(await startCourse(id));
   server.listen(config.PORT, config.HOST, () => {
     const url = `http://${config.HOST === '0.0.0.0' ? 'localhost' : config.HOST}:${config.PORT}`;
     process.stdout.write(`\n  Vennskap – Learn together läuft auf ${url}\n`);
-    process.stdout.write('  Kurse: Norsk for Deg (Norwegisch lernen) und Deutsch für Dich (Deutsch lernen) – Wahl beim ersten Öffnen\n');
+    process.stdout.write('  Kurse: Norsk for Deg (Norwegisch lernen) und Deutsch für Dich (Deutsch lernen) – ein Konto für beide\n');
     if (lanMode) {
       // Sharing in the local network: show addresses for phones/other devices
       const lan = lanAddresses().filter((ip) => !ip.startsWith('127.'));
@@ -174,6 +177,7 @@ try {
     for (const r of ready) {
       process.stdout.write(`  ${NAMES[r.course]}: Datenbank ${r.database} · Sicherung ${r.backup}\n`);
       process.stdout.write(`    Sprachausgabe: ${r.tts}\n`);
+      if (r.accounts) process.stdout.write(`    Konten: ${r.accounts}\n`);
     }
     const ai = config.ai;
     const label = ai.provider === 'ollama' ? 'Ollama (lokal, kostenlos)' : ai.provider === 'openai_compatible' ? `lokaler Modellserver ${ai.baseUrl}` : 'Claude API';

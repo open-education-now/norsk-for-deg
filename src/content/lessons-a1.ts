@@ -241,6 +241,7 @@ export const lessonA1_03 = {
     { no: 'ei jente – jenta – jenter – jentene', de: 'ein Mädchen – das Mädchen – Mädchen – die Mädchen' },
     { no: 'Jeg bor i et lite hus.', de: 'Ich wohne in einem kleinen Haus.' },
     { no: 'Bilen er ny.', de: 'Das Auto ist neu.' },
+    { no: 'Huset er stort og gammelt.', de: 'Das Haus ist groß und alt.' },
   ],
   reading: {
     title: 'Leiligheten min',
@@ -332,7 +333,7 @@ export const lessonA1_04 = {
     translation: 'Mehmet arbeitet in einem Hotel in Oslo. Montags, dienstags und mittwochs arbeitet er von sieben bis drei Uhr. Donnerstags fängt er um zwei an und arbeitet bis halb elf am Abend. Freitag ist sein freier Tag. Dann trainiert er und kauft Lebensmittel ein. An den Wochenenden arbeitet er auch, aber nur vier Stunden. Am Sonntagabend ruft er seine Familie in der Türkei an. Er spricht lange mit seiner Mutter.',
   },
   vocabularyIds: vocabA1_04.map((v) => v.id),
-  grammarTopicIds: [],
+  grammarTopicIds: ['g-preposisjoner', 'g-negasjon'],
   exercises: [
     e4.pairs(
       [
@@ -586,6 +587,7 @@ export const lessonA1_07 = {
     { no: 'Har du ikke tid? – Jo!', de: 'Hast du keine Zeit? – Doch!' },
     { no: 'Hvorfor lærer du norsk?', de: 'Warum lernst du Norwegisch?' },
     { no: 'Fordi jeg vil jobbe i Norge.', de: 'Weil ich in Norwegen arbeiten will.' },
+    { no: 'Hvor kommer du fra?', de: 'Woher kommst du?' },
   ],
   reading: {
     title: 'Et intervju på norskkurset',
