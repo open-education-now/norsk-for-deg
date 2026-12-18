@@ -488,20 +488,11 @@ body:has(.tab-bar.is-typing) .chat-form { bottom: 0; }
   .region-mitte { grid-area: mitte; }
   .region-sued { grid-area: sued; }
 }
-/* first start: which language do you want to learn? (client/course-choice.ts) */
-.course-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; min-height: 100vh; padding: 1.5rem; text-align: center; }
-.course-choice h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; }
-.course-choice p { font-size: 0.9rem; color: var(--color-forest-soft); }
-.dark .course-choice p, .dark .course-choice small { color: var(--color-night-muted); }
-.course-choice ul { display: grid; gap: 0.9rem; width: 100%; max-width: 26rem; margin: 1.25rem 0; list-style: none; }
-.course-choice button { display: flex; align-items: center; gap: 1.1rem; width: 100%; min-height: 6rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-line-strong); border-radius: 1.25rem; background: var(--color-paper); text-align: left; transition: border-color 150ms ease, transform 150ms ease; }
-.course-choice button:hover { border-color: #34508F; transform: translateY(-2px); }
-.course-choice button:focus-visible { outline: 3px solid #34508F; outline-offset: 2px; }
-.dark .course-choice button { background: var(--color-night-card); border-color: var(--color-night-line-strong); }
-.course-choice strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
-.course-choice small { font-size: 0.875rem; color: var(--color-forest-soft); }
-.course-flag { flex: none; width: 4rem; height: 2.75rem; overflow: hidden; border-radius: 0.4rem; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
-.course-flag svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* start page (client/pages/Start.tsx) */
+.start-card { transition: border-color 150ms ease, transform 150ms ease; }
+.start-card:hover { border-color: #34508F; transform: translateY(-2px); }
+.start-card:focus-visible, .start-page button:focus-visible { outline: 3px solid #34508F; outline-offset: 2px; }
+.dark .start-card:focus-visible, .dark .start-page button:focus-visible { outline-color: #B9C8EA; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero *, .arrival *, .trail * { animation: none !important; }

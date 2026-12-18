@@ -33,6 +33,13 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
   window.scrollTo({ top: 0 });
 }
 
+/** Calls back on every change of the page (also outside React, client/main.tsx). */
+export function onPathChange(update: () => void): void {
+  listeners.add(update);
+  window.addEventListener('popstate', update);
+  window.addEventListener('hashchange', update);
+}
+
 export function usePath(): string {
   const [path, setPath] = useState(currentPath());
   useEffect(() => {

@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.2.1 (2026-12-18)
+## Status of 1.3.0 (2026-12-18)
 
 | Area | German | Norwegian |
 | --- | --- | --- |

@@ -77,10 +77,10 @@ test('PC version: one address, two courses, one account; switching keeps the sig
   page.on('pageerror', (e) => errors.push(e.message));
   const me = async (): Promise<{ course: string; user: { username: string } }> => (await (await page.request.get(`${base}/api/me`)).json()) as never;
 
-  // first start: the course question, then Norwegian with German explanations
+  // first start: start page, Norwegian with German explanations – one page, no second question
   await page.goto(base);
-  await page.getByRole('button', { name: /Learn Norwegian/ }).click();
-  await page.getByTestId('choose-lang-de').click();
+  await page.getByTestId('start-lang-de').click();
+  await page.getByTestId('choose-course-no').click();
   await page.getByRole('heading', { name: 'Konto anlegen' }).waitFor();
   await page.getByLabel('Anzeigename').fill('Kari');
   await page.getByLabel('Benutzername').fill('kari');

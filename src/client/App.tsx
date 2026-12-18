@@ -1,5 +1,5 @@
 import { PrivacyPage, PrivacyRoutePage } from './pages/Privacy.tsx';
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement, lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactElement, lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { configureServerTts } from './lib/tts.ts';
 import { ApiError, get, onUnauthorized, post, put } from './lib/api.ts';
 import { matchPath, navigate, usePath } from './lib/router.tsx';
@@ -22,6 +22,7 @@ import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { useScene } from './lib/scene.ts';
+import { startLang } from './lib/start-choice.ts';
 
 function applySettings(me: Me | null): void {
   const s = me?.settings;
@@ -149,7 +150,8 @@ export function App() {
   const [chosen, setChosen] = useState(langChosen);
   // 0.21.0: as long as the welcome flow is not completed (skipping does not count), the language page comes again
   // on every start of the app – once per start, followed by the welcome flow
-  const [askedThisStart, setAskedThisStart] = useState(false);
+  // 1.3.0: the start page has just asked for the language
+  const [askedThisStart, setAskedThisStart] = useState(() => startLang() !== null);
   // 0.22.1: the phone keeps the app in the background – opening it again is a start for the person, but the page
   // is not reloaded. After at least 10 seconds in the background the language page counts as not asked yet.
   useEffect(() => {
@@ -173,6 +175,15 @@ export function App() {
     },
     [setLang, me],
   );
+  // 1.3.0: the language chosen on the start page also becomes the default of the learning data (phone app, HTML version)
+  const applied = useRef(false);
+  useEffect(() => {
+    const spoken = startLang();
+    if (!spoken || applied.current || !me) return;
+    applied.current = true;
+    markLangChosen(spoken);
+    if (me.mode === 'local' && me.settings && me.settings.uiLanguage !== spoken) void put('/api/settings', { ...me.settings, uiLanguage: spoken }).catch(() => undefined);
+  }, [me]);
   // App tour after the welcome flow (0.17.0) – once, on the overview; the settings can start it again
   const [tourClosed, setTourClosed] = useState(false);
   useEffect(() => {

@@ -10,7 +10,7 @@ non-commercial.
 | **Deutsch für Dich** | German | English or Norwegian |
 | **Norsk for Deg** | Norwegian | English or German |
 
-At the first start you choose the course and the language of the interface. You can switch at any time (menu or Settings → Appearance &
+The start page asks which language you speak (the one of your device is preselected) and shows the courses explained in it – one tap starts. You can switch at any time (menu or Settings → Appearance &
 language); each course keeps its own progress.
 
 There are three ways to use it:
@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.2.1. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** version 1.3.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ There are three ways to use it:
 | practice tests | A2, B1, B2 in the style of the usual German certificates | A2, B1, B2 in the style of the Norskprøve |
 | picture on the overview | Rhine with castle and half-timbered houses; carnival, Easter, harvest, St Martin, Christmas market | fjord with cabins; winter and Norwegian Christmas |
 | radio | Deutschlandfunk, Kultur, Nova | NRK |
-| recordings | 3,078 with six voices | 2,910 with six voices |
+| recordings | 3,153 with six voices | 2,972 with six voices |
 
 ## What you can do with it
 
@@ -74,7 +74,7 @@ chosen provider and is not part of backups. No key = no AI, everything else work
 **👉 [https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 
 1. Open the link above **on your phone** – on the iPhone in **Safari**, on Android in **Chrome**.
-2. Choose the course (Deutsch für Dich or Norsk for Deg) and your language, then tap through the short welcome. When you start the
+2. Check „I speak“, tap the language you want to learn and go through the short welcome. When you start the
    second course later, it already knows your name.
 3. Add it to your home screen:
    - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.

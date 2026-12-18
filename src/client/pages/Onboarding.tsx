@@ -96,7 +96,7 @@ export function OnboardingPage() {
         {step === 0 ? (
           <Card className="p-7">
             <p lang={course().tag} className="mb-1 text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">
-              Velkommen!
+              {course().id === 'de' ? 'Willkommen!' : 'Velkommen!'}
             </p>
             <h1 className="mb-2 text-3xl font-semibold">{t("Schön, dass du da bist")}</h1>
             <p className="mb-5 text-sm leading-relaxed text-forest-soft dark:text-night-muted">{withAi ? t("Drei kurze Fragen, dann geht es los. Der Lernplan und der KI-Tutor richten sich nach deinen Angaben – du kannst alles später in den Einstellungen ändern.") : t("Ein paar kurze Fragen, dann beginnt deine erste Lektion. Du kannst alles später in den Einstellungen ändern.")}</p>

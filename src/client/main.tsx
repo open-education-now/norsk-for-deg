@@ -2,10 +2,10 @@
  * Start of the app: first the course (language to learn), then everything else. Nothing here may import modules that read
  * `course()` while loading – they come after `setCourse` by dynamic import.
  */
-import { COURSE_KEY, isCourseId, setCourse } from '../course/current.ts';
-import type { CourseId } from '../course/types.ts';
-import { chooseCourse } from './course-choice.ts';
+import { course, COURSE_KEY, isCourseId, setCourse } from '../course/current.ts';
+import type { CourseId, UiLang } from '../course/types.ts';
 import { watchFromStart } from './lib/app-update.ts';
+import { COURSES_IN, setStartLang, startLang } from './lib/start-choice.ts';
 
 const read = (key: string): string | null => {
   try {
@@ -31,13 +31,68 @@ function known(): CourseId | null {
   return read('norsk.langChosen') === '1' || read('norsk.defaultLang') ? 'no' : null;
 }
 
+/** Language shown on the start page – kept while the privacy notice is open. */
+const START_LANG = 'fordeg.startLang';
+const PRIVACY = '/datenschutz';
+/** Language of this browser session (SESSION_LANG_KEY in i18n/index.ts, which needs a course). */
+const SESSION_LANG = 'norsk.lang';
+
+/** First start: the start page asks for the language spoken and the course (1.3.0). */
+async function ask(root: HTMLElement): Promise<CourseId> {
+  let last: string | null = null;
+  try {
+    last = window.sessionStorage.getItem(START_LANG);
+  } catch {
+    /* then the language of the device */
+  }
+  const lang = last === 'en' || last === 'no' || last === 'de' ? last : null;
+  const { currentPath, navigate, onPathChange } = await import('./lib/router.tsx');
+  if (currentPath() === PRIVACY) {
+    // the privacy notice can be read before choosing; nothing is stored, and the way back leads to the start page
+    onPathChange(() => {
+      if (currentPath() !== PRIVACY) window.location.reload();
+    });
+    return COURSES_IN[lang ?? 'en'][0]!;
+  }
+  const { askStart } = await import('./pages/Start.tsx');
+  const privacy = (now: UiLang): void => {
+    try {
+      window.sessionStorage.setItem(START_LANG, now);
+      window.sessionStorage.setItem(SESSION_LANG, now);
+    } catch {
+      /* the notice then starts in English */
+    }
+    navigate(PRIVACY);
+    window.location.reload();
+  };
+  const choice = await askStart(root, lang, privacy);
+  try {
+    window.localStorage.setItem(COURSE_KEY, choice.id);
+  } catch {
+    /* then the question comes again next time */
+  }
+  setStartLang(choice.lang);
+  return choice.id;
+}
+
 async function start(): Promise<void> {
   if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) watchFromStart();
   const root = document.getElementById('root');
   if (!root) return;
-  const id = known() ?? (await chooseCourse(root));
+  const id = known() ?? (await ask(root));
   document.documentElement.dataset.course = id;
   setCourse(id === 'de' ? (await import('../course/german.ts')).german : (await import('../course/norwegian.ts')).norwegian);
+  const spoken = startLang();
+  if (spoken) {
+    // the same as a choice on the language page (i18n/index.ts, markLangChosen)
+    try {
+      window.sessionStorage.setItem(SESSION_LANG, spoken);
+      window.localStorage.setItem(`${course().storage.prefix}.langChosen`, '1');
+      window.localStorage.setItem(`${course().storage.prefix}.defaultLang`, spoken);
+    } catch {
+      /* then the language page comes */
+    }
+  }
   // 1.1.0: the PC version passes requests on to the course this cookie names (src/server/front.ts) – set before the first request
   document.cookie = `vennskap_course=${id}; Path=/; Max-Age=31536000; SameSite=Lax`;
   if (document.documentElement.dataset.app === 'server') await import('./main-server.tsx');

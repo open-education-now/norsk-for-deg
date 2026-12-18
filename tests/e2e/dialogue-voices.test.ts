@@ -15,11 +15,10 @@ test('German dialogues: every person has their own voice, also sentence by sente
   const app = await serveApp(src);
   const browser = await chromium.launch();
   try {
-    const page = await (await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
+    const page = await (await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'en-GB' })).newPage();
     await page.addInitScript(`window.played = []; HTMLMediaElement.prototype.play = function () { window.played.push(this.src.split('/').pop()); return Promise.resolve(); };`);
     await page.goto(app.url);
     await page.getByTestId('choose-course-de').click();
-    await page.getByTestId('choose-lang-en').click();
     const fresh = page.getByRole('button', { name: /complete beginner/ });
     for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: /^Next$/ }).first().click();
     await fresh.click();

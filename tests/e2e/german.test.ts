@@ -25,7 +25,7 @@ after(async () => {
 });
 
 async function phone(): Promise<{ ctx: BrowserContext; page: Page; errors: string[] }> {
-  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'en-GB' });
   const page = await ctx.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -38,8 +38,8 @@ const main = (page: Page): Promise<string> => page.locator('main').first().inner
 async function begin(page: Page, lang: 'en' | 'no', until: 'lesson' | 'overview' = 'overview'): Promise<void> {
   const W = { en: { next: 'Next', fresh: /complete beginner/, skip: 'Skip', today: 'Learn today' }, no: { next: 'Neste|Fortsett|Videre', fresh: /helt nybegynner/, skip: 'Hopp over', today: 'Lær i dag' } }[lang];
   await page.goto(app.url);
+  await page.getByTestId(`start-lang-${lang}`).click();
   await page.getByTestId('choose-course-de').click();
-  await page.getByTestId(`choose-lang-${lang}`).click();
   const fresh = page.getByRole('button', { name: W.fresh });
   for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: new RegExp(`^(${W.next})$`) }).first().click();
   await fresh.click();
@@ -53,8 +53,8 @@ async function begin(page: Page, lang: 'en' | 'no', until: 'lesson' | 'overview'
 test('first start: choose German, learn in English; greeting, colours and landscape of the German course', async () => {
   const { ctx, page, errors } = await phone();
   await page.goto(app.url);
-  assert.match(await main(page), /Which language do you want to learn\?/);
-  assert.match(await main(page), /Lær tysk/);
+  assert.match(await main(page), /Learn German or Norwegian/);
+  assert.equal(await page.getByTestId('start-lang-en').getAttribute('aria-pressed'), 'true');
   await begin(page, 'en');
   assert.equal(await page.evaluate('document.documentElement.dataset.course'), 'de');
   assert.match(await page.title(), /Deutsch für Dich/);
@@ -145,7 +145,6 @@ test('1.2.0: the second course takes over the name of the first one – nothing 
   const { ctx, page, errors } = await phone();
   await page.goto(app.url);
   await page.getByTestId('choose-course-de').click();
-  await page.getByTestId('choose-lang-en').click();
   await page.locator('#ob-name').fill('Ingrid');
   const fresh = page.getByRole('button', { name: /complete beginner/ });
   for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: 'Next', exact: true }).click();

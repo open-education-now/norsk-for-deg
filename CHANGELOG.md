@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 – 2026-12-18
+
+**New start page: choose what to learn with one tap.**
+
+- One page instead of two: „Vennskap – Learn together“ with a sentence about the app, „I speak“ (English, Norsk, Deutsch – the language of
+  the device is preselected) and the courses as picture cards with the landscape of the season. Everything is in one language now.
+- Only fitting courses: Norwegian → German, German → Norwegian, English → both. Whoever wants to improve the language they speak finds
+  a link to the courses in English.
+- The privacy notice can be read from there before anything is chosen or stored.
+- People who already learn see no difference; the separate language page remains for switching the course.
+- The welcome flow of the German course greets with „Willkommen!“ (before: „Velkommen!“).
+
 ## 1.2.1 – 2026-12-18
 
 **Every person in a dialogue has their own voice** (owner's feedback: voices in German dialogues do not always alternate).
