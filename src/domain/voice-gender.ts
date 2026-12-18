@@ -8,15 +8,15 @@ import { course } from '../course/current.ts';
 export type Gender = 'f' | 'm';
 
 const FEMALE_NAMES = new Set(
-  'kari ingrid sigrid astrid silje marit solveig nora emma ida sofie anne hanne liv ragnhild ane mari kristin berit hilde ingeborg tone lene camilla maja thea ella frida tuva eva lise aisha sara sofia nina heidi randi kjersti mette elin linn amalie julie vilde karin tove anna julia lena hannah mia lea laura sarah katharina sabine petra monika claudia susanne birgit andrea ursula renate helga gisela christina stefanie nicole melanie sandra franziska johanna clara klara greta frieda charlotte marie luise paula leonie lina amira fatma elif olga natalia maria eva jana nele antonia theresa lotte erna gerda ulrike frauke aylin samira hülya renate greta lucía jasmin theresa amira irmgard nadia elif katrin'.split(' '),
+  'kari ingrid sigrid astrid silje marit solveig nora emma ida sofie anne hanne liv ragnhild ane mari kristin berit hilde ingeborg tone lene camilla maja thea ella frida tuva eva lise aisha sara sofia nina heidi randi kjersti mette elin linn amalie julie vilde karin tove anna julia lena hannah mia lea laura sarah katharina sabine petra monika claudia susanne birgit andrea ursula renate helga gisela christina stefanie nicole melanie sandra franziska johanna clara klara greta frieda charlotte marie luise paula leonie lina amira fatma elif olga natalia maria eva jana nele antonia theresa lotte erna gerda ulrike frauke aylin samira hülya renate greta lucía jasmin theresa amira irmgard nadia elif katrin hanna ellen rieger'.split(' '),
 );
 const MALE_NAMES = new Set(
-  'ola lars bjørn knut magnus håkon per erik jonas emil henrik ole arne nils jon tor sindre anders martin kristian even petter amir marco ahmed jan geir trond odd rune stian thomas espen morten kjetil fredrik sander paul lukas leon finn felix jakob max moritz tim tom niklas david simon florian sebastian michael stefan andreas markus matthias christian peter klaus wolfgang jürgen dieter hans heinz uwe frank ralf bernd günter günther karl kurt otto fritz emil anton theo mehmet ali yusuf karim pedro igor ivan luca marek ben daniel philipp tobias jens kai malik bilal kofi tariq moritz anton bernd john samuel emil marek rafael holger'.split(' '),
+  'ola lars bjørn knut magnus håkon per erik jonas emil henrik ole arne nils jon tor sindre anders martin kristian even petter amir marco ahmed jan geir trond odd rune stian thomas espen morten kjetil fredrik sander paul lukas leon finn felix jakob max moritz tim tom niklas david simon florian sebastian michael stefan andreas markus matthias christian peter klaus wolfgang jürgen dieter hans heinz uwe frank ralf bernd günter günther karl kurt otto fritz emil anton theo mehmet ali yusuf karim pedro igor ivan luca marek ben daniel philipp tobias jens kai malik bilal kofi tariq moritz anton bernd john samuel emil marek rafael holger jörg hamdan'.split(' '),
 );
 
 /** German roles and forms of address („Frau Berger“, „Kellnerin“, „Verkäufer“); a text without a person (announcement) stays open. */
-const FEMALE_ROLE = /^(frau|praxis|ansage)$|^(?!(?:kevin|martin|edwin|erwin|collin)$).{2,}(?:erin|orin|ärztin|ärtnerin|chefin|kollegin|sprecherin|autorin|nachbarin)$/;
-const MALE_ROLE = /^(herr|reporter|interviewer|moderator|zuhörer|verkäufer|kellner|vermieter|werkstatt|sprecher|nachbar|kollege|chef|arzt)$/;
+const FEMALE_ROLE = /^(frau|ansage|computerstimme|ärztin|kollegin|chefin|nachbarin|touristin)$|^(?!(?:kevin|martin|edwin|erwin|collin)$).{2,}(?:erin|orin|ärztin|ärtnerin|chefin|kollegin|sprecherin|autorin|nachbarin)$/;
+const MALE_ROLE = /^(herr|praxis|reporter|interviewer|moderator|zuhörer|verkäufer|kellner|vermieter|werkstatt|sprecher|nachbar|kollege|chef|arzt)$/;
 
 /** Gender of a speaker from the first name; roles like „Lege“ or „Kunde“ stay open. */
 export function speakerGender(speaker: string): Gender | null {
@@ -51,10 +51,13 @@ export function assignVoices(speakers: string[], voices: { gender: Gender | null
   // 0.22.0: „shared“ counts earlier speakers of the same gender on this voice – a woman after a man on „Nora“
   // keeps the natural pitch (the man already sounds lower)
   const sameGenderUses = voices.map(() => ({ f: 0, m: 0 }));
+  const people = [...new Set(speakers)];
   let last: Gender | null = null;
   for (const sp of speakers) {
     if (out.has(sp)) continue;
-    const wanted: Gender = speakerGender(sp) ?? (last === 'f' ? 'm' : last === 'm' ? 'f' : 'f');
+    // 1.2.1: two people, only one of them known → the role gets the other gender, whoever speaks first
+    const other = people.length === 2 ? speakerGender(people.find((p) => p !== sp)!) : null;
+    const wanted: Gender = speakerGender(sp) ?? (other ? (other === 'f' ? 'm' : 'f') : last === 'f' ? 'm' : last === 'm' ? 'f' : 'f');
     // 0.15.7: every name gets „its“ voice (computed from the name) – Kari always sounds the same, Silje different.
     // Precedence: matching gender, still free in the dialogue; among several candidates the name decides.
     const order = voices

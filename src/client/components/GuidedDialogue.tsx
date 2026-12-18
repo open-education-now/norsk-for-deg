@@ -7,6 +7,7 @@ import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuArrowRight, LuEye, LuRotateCcw, LuX } from 'react-icons/lu';
 import type { GuidedDialogue } from '../../content/dialogues.ts';
+import { guidedCast, LEARNER } from '../../domain/dialogue.ts';
 import { localizeContent } from '../i18n/content.ts';
 import { t } from '../i18n/index.ts';
 import { DictationHint, MicButton, useDictation } from './Speech.tsx';
@@ -19,6 +20,7 @@ export function GuidedDialogueView({ dialogue, title, onClose }: { dialogue: Gui
   const [revealed, setRevealed] = useState(false);
   const [given, setGiven] = useState<string[]>([]);
   const [dictation, setDictation] = useDictation();
+  const cast = guidedCast(dialogue.partner);
   const done = index >= dialogue.turns.length;
   const turn = dialogue.turns[index];
   const turnL = d.turns[index];
@@ -75,7 +77,7 @@ export function GuidedDialogueView({ dialogue, title, onClose }: { dialogue: Gui
         <div className="space-y-4">
           <div className="rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
             <div className="flex items-center gap-2">
-              <SpeakButton text={turn.partner[0]} />
+              <SpeakButton text={turn.partner[0]} role={{ speaker: dialogue.partner, cast }} />
               <p>
                 <span className="font-medium text-fjord-strong dark:text-sage">{dialogue.partner}: </span>
                 <No className="text-lg">{turn.partner[0]}</No>
@@ -99,7 +101,7 @@ export function GuidedDialogueView({ dialogue, title, onClose }: { dialogue: Gui
               <ul className="space-y-2">
                 {turn.answers.map(([no], i) => (
                   <li key={no} className="flex items-start gap-2 text-sm">
-                    <SpeakButton text={no} />
+                    <SpeakButton text={no} role={{ speaker: LEARNER, cast }} />
                     <span>
                       <No className="font-medium">{no}</No>
                       <span className="block text-forest-soft dark:text-night-muted">{turnL.answers[i]?.[1]}</span>

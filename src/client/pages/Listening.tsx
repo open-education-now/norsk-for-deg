@@ -8,7 +8,7 @@ import { LuCheck, LuEye, LuEyeOff, LuHeadphones, LuPlay, LuSquare, LuVolume2 } f
 import { cx } from '../lib/format.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { Link } from '../lib/router.tsx';
-import { DEFAULT_RATE, speak, speakLines, stopSpeaking } from '../lib/tts.ts';
+import { DEFAULT_RATE, speakLines, stopSpeaking } from '../lib/tts.ts';
 import { Badge, Button, Card, EmptyState, ErrorBlock, No, PageHeader, Spinner } from '../components/ui.tsx';
 import { RatePicker, useVoice, VoiceHint } from '../components/Speech.tsx';
 import { currentLevel, LevelSection } from '../components/LevelSection.tsx';
@@ -154,7 +154,8 @@ export function ListeningItemPage({ id }: { id: string }) {
                   onClick={() => {
                     stopRef.current?.();
                     setCurrent(i);
-                    speak(l.no, rate, { onEnd: () => setCurrent(null) });
+                    // 1.2.1: the voice of this person, not always the same one
+                    stopRef.current = speakLines([{ text: l.no, speaker: l.speaker }], { rate, cast: item.lines.map((x) => x.speaker), onEnd: () => setCurrent(null) });
                   }}
                   className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full text-fjord-strong hover:bg-sage-soft disabled:opacity-40 dark:text-sage dark:hover:bg-night-line"
                   aria-label={t(`Satz ${i + 1} von ${l.speaker} wiederholen`)}

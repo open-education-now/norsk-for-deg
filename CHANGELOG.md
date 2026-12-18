@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.1 – 2026-12-18
+
+**Every person in a dialogue has their own voice** (owner's feedback: voices in German dialogues do not always alternate).
+
+- Listening: the button next to a single sentence uses the voice of that person – before, it was always the same woman (both courses).
+- Speaking dialogues: the other person and the learner's suggested answers have two voices; in the phone app the suggested answers can be
+  heard for the first time (both courses).
+- Exercises: „Frau Dr. Kern: …“ is recognised as a dialogue (before, one voice read everything with the names); „read aloud
+  automatically“ also distributes the voices; „Kommst du nicht mit? – Doch!“ is read by two people.
+- Voices that did not fit: Hanna, Claudia Rieger (had a man's voice), Bilal Hamdan (had a woman's voice). With two people, a role without
+  a name („Praxis“, „Leder“) now sounds different from the other person.
+- A test checks every speaker of all German dialogues, so new content cannot bring the error back.
+
 ## 1.2.0 – 2026-12-18
 
 - **One account for both courses (PC version):** sign in once and switch between German and Norwegian without a second sign-in. Name,

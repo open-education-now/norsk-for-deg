@@ -20,7 +20,7 @@ import { german } from '../src/course/german.ts';
 import { norwegian } from '../src/course/norwegian.ts';
 import { germanSpeech } from './german-speech.ts';
 import { displayLemma } from '../src/domain/display-lemma.ts';
-import { dialogueSpeech, parseDialogue, readingSpeech, withoutSpeakers } from '../src/domain/dialogue.ts';
+import { dialogueSpeech, guidedCast, LEARNER, parseDialogue, readingSpeech, withoutSpeakers } from '../src/domain/dialogue.ts';
 import { LEARNER_NAME } from '../src/domain/personalize.ts';
 import { audioKey, DEFAULT_PRERENDER_VOICE, prerenderAssignment, spokenText, type PrerenderManifest, type PrerenderVoice } from '../src/domain/prerender.ts';
 
@@ -51,40 +51,44 @@ const items = new Map<string, Item>();
 const personal = (t: string): boolean => t.includes(LEARNER_NAME); // personalised at runtime → would not match
 const single = (text: unknown): void => {
   if (typeof text !== 'string' || !spokenText(text) || personal(text)) return;
+  const several = dialogueSpeech(text); // like speakText() in the app
+  if (several) return dialogue(several);
   const voice = voices[DEFAULT_PRERENDER_VOICE]!;
   const key = audioKey(voice.id, text);
   items.set(key, { key, voice: DEFAULT_PRERENDER_VOICE, text: spokenText(text) });
 };
-const dialogue = (lines: { text: string; speaker: string }[]): void => {
+const dialogue = (lines: { text: string; speaker: string }[], cast = lines.map((l) => l.speaker)): void => {
   if (lines.some((l) => personal(l.text))) return;
-  const assignment = prerenderAssignment(lines.map((l) => l.speaker), voices);
+  const assignment = prerenderAssignment(cast, voices);
   for (const l of lines) {
     const vi = assignment.get(l.speaker) ?? DEFAULT_PRERENDER_VOICE;
     const key = audioKey(voices[vi]!.id, l.text);
     if (spokenText(l.text)) items.set(key, { key, voice: vi, text: spokenText(l.text) });
   }
 };
-/** every string field „no“ (examples, phrases, …) and the first element of „partner“ (guided dialogues) */
+/** every string field „no“ (examples, phrases, …) */
 const walk = (v: unknown): void => {
   if (Array.isArray(v)) return v.forEach(walk);
   if (!v || typeof v !== 'object') return;
   for (const [k, x] of Object.entries(v)) {
     if (k === 'no' && typeof x === 'string') single(x);
-    else if (k === 'partner' && Array.isArray(x)) single(x[0]);
     else walk(x);
   }
 };
 
 const c = course().loadContent();
 const k = course().culture();
-walk([c.lessons, c.grammar, c.norway, c.speaking, course().dialogues]);
+walk([c.lessons, c.grammar, c.norway, c.speaking]);
+// 1.2.1: guided dialogues – the other person and the learner's possible answers in two voices
+for (const d of course().dialogues)
+  for (const turn of d.turns) for (const [speaker, text] of [[d.partner, turn.partner[0]], ...turn.answers.map((a) => [LEARNER, a[0]])] as [string, string][]) dialogue([{ speaker, text }], guidedCast(d.partner));
 for (const v of c.vocabulary) {
   single(displayLemma(v));
   single(v.forms[0] ?? v.lemma);
   for (const ex of v.examples ?? []) single(ex.no);
 }
 for (const set of c.listening) {
-  for (const l of set.lines) single(l.no);
+  for (const l of set.lines) single(l.no); // also read as a single sentence (solutions, dictation)
   dialogue(set.lines.map((l) => ({ text: l.no, speaker: l.speaker })));
 }
 for (const l of c.lessons) {

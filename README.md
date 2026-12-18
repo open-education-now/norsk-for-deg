@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.2.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** version 1.2.1. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |

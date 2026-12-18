@@ -77,3 +77,9 @@ test('0.22.0: with only one female voice a woman keeps the natural pitch after a
   const men = assignVoices(['Knut', 'Ola'], [{ gender: 'f' as const }]);
   assert.notEqual(voicePitch('m', 'f', men.get('Knut')!.shared), voicePitch('m', 'f', men.get('Ola')!.shared));
 });
+
+test('two people, one of them a role: the role gets the other gender, also when it speaks first (1.2.1)', () => {
+  const a = assignVoices(['Leder', 'Astrid'], [{ gender: 'f' }, { gender: 'm' }, { gender: 'f' }]);
+  assert.equal(a.get('Leder')!.gender, 'm');
+  assert.equal(a.get('Leder')!.voice, 1);
+});

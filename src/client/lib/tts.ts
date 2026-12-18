@@ -8,6 +8,7 @@
  * device has different voices.
  */
 import { course } from '../../course/current.ts';
+import { dialogueSpeech } from '../../domain/dialogue.ts';
 import { assignVoices, voiceFamily, voiceGender, voicePitch, type Gender } from '../../domain/voice-gender.ts';
 import { audioFile, audioKey, DEFAULT_PRERENDER_VOICE, dialogueKeys, type PrerenderManifest } from '../../domain/prerender.ts';
 
@@ -200,9 +201,24 @@ export function canSpeak(text: string): boolean {
 }
 
 /** Can this dialogue be read aloud? Phone app: only if every line is recorded (0.23.1). */
-export function canSpeakLines(lines: { text: string; speaker: string }[]): boolean {
+export function canSpeakLines(lines: { text: string; speaker: string }[], cast?: string[]): boolean {
   if (!isPhoneApp()) return hasNorwegianVoice();
-  return usePrerender() && dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k)) !== null;
+  return usePrerender() && dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k), cast) !== null;
+}
+
+/** Like canSpeak, but a text with several speakers needs the recordings of all of them (1.2.1). */
+export function canSpeakText(text: string): boolean {
+  const lines = dialogueSpeech(text);
+  return lines ? canSpeakLines(lines) : canSpeak(text);
+}
+
+/** Reads any text: with several speakers in distributed voices, otherwise in one voice (1.2.1). */
+export function speakText(text: string, rate = getRate(), opts: { onEnd?: () => void } = {}): boolean {
+  const lines = dialogueSpeech(text);
+  if (!lines) return speak(text, rate, opts);
+  if (!canSpeakLines(lines)) return false;
+  speakLines(lines, { rate, onEnd: opts.onEnd });
+  return true;
 }
 
 export function onVoicesChanged(cb: () => void): () => void {
@@ -455,11 +471,12 @@ export function speak(text: string, rate = getRate(), opts: { voice?: SpeechSynt
 /**
  * Plays dialogue lines one after another (feedback 2026-12-07): women get a female voice, men a male voice,
  * as far as available – also mixed from device voices and Piper. If a suitable voice is missing, the pitch is changed.
+ * cast = all speakers of the dialogue if only a part is played, so that everyone keeps their voice (1.2.1).
  * Returns a stop function.
  */
-export function speakLines(lines: { text: string; speaker: string }[], opts: { rate?: number; onLine?: (i: number) => void; onEnd?: () => void } = {}): () => void {
+export function speakLines(lines: { text: string; speaker: string }[], opts: { rate?: number; cast?: string[]; onLine?: (i: number) => void; onEnd?: () => void } = {}): () => void {
   // 0.23.0: recordings with female and male voices – only if every line of the dialogue is recorded
-  const keys = usePrerender() ? dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k)) : null;
+  const keys = usePrerender() ? dialogueKeys(lines, prerender!.manifest.voices, (k) => prerender!.files.has(k), opts.cast) : null;
   if (keys) {
     stopSpeaking();
     const token = ++dialogToken;
@@ -478,7 +495,7 @@ export function speakLines(lines: { text: string; speaker: string }[], opts: { r
   }
   const voices = dialogueVoices();
   if (!voices.length || !lines.length) return () => undefined;
-  const assigned = assignVoices([...new Set(lines.map((l) => l.speaker))], voices);
+  const assigned = assignVoices([...new Set(opts.cast ?? lines.map((l) => l.speaker))], voices);
   const rate = opts.rate ?? getRate();
   let stopped = false;
   let ended = false;

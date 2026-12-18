@@ -63,10 +63,10 @@ export function prerenderAssignment(speakers: string[], voices: PrerenderVoice[]
   return new Map([...assigned].map(([sp, a]) => [sp, a.voice]));
 }
 
-/** Keys of the lines of a dialogue (null if a line is not voiced – then the device voice reads the whole dialogue). */
-export function dialogueKeys(lines: { text: string; speaker: string }[], voices: PrerenderVoice[], has: (key: string) => boolean): string[] | null {
+/** Keys of the lines of a dialogue; cast = all speakers if only a part of it is played (null if a line is not voiced – then the device voice reads the whole dialogue). */
+export function dialogueKeys(lines: { text: string; speaker: string }[], voices: PrerenderVoice[], has: (key: string) => boolean, cast: string[] = lines.map((l) => l.speaker)): string[] | null {
   if (!voices.length) return null;
-  const assignment = prerenderAssignment(lines.map((l) => l.speaker), voices);
+  const assignment = prerenderAssignment(cast, voices);
   const keys: string[] = [];
   for (const l of lines) {
     const v = voices[assignment.get(l.speaker) ?? DEFAULT_PRERENDER_VOICE];

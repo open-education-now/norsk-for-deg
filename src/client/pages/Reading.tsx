@@ -11,10 +11,9 @@ import { useApp } from '../app-context.ts';
 import { del, errorMessage, post } from '../lib/api.ts';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { Link, navigate } from '../lib/router.tsx';
-import { Alert, Badge, Button, Card, EmptyState, ErrorBlock, Field, Input, No, PageHeader, SpeakButton, Spinner, Textarea } from '../components/ui.tsx';
-import { ReadingBody, ReadingText } from '../components/ReadingText.tsx';
+import { Alert, Badge, Button, Card, EmptyState, ErrorBlock, Field, Input, No, PageHeader, Spinner, Textarea } from '../components/ui.tsx';
+import { ReadAloud, ReadingBody, ReadingText } from '../components/ReadingText.tsx';
 import { LevelSection } from '../components/LevelSection.tsx';
-import { withoutSpeakers } from '../../domain/dialogue.ts';
 import { t as tr } from '../i18n/index.ts';
 
 interface Overview {
@@ -219,7 +218,7 @@ export function OwnTextPage({ id }: { id: string }) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Card>
           <div className="mb-3 flex justify-end">
-            <SpeakButton text={withoutSpeakers(data.body)} />
+            <ReadAloud text={data.body} />
           </div>
           <ReadingBody text={data.body} />
         </Card>

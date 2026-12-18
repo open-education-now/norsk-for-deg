@@ -8,7 +8,7 @@ import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode, type Re
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuLoaderCircle, LuRefreshCw, LuSquare, LuTriangleAlert, LuVolume2, LuVolumeX } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { cx } from '../lib/format.ts';
-import { autoReadEnabled, canSpeak, isPhoneApp, onVoicesChanged, speak, stopSpeaking, ttsSupported } from '../lib/tts.ts';
+import { autoReadEnabled, canSpeakLines, canSpeakText, isPhoneApp, onVoicesChanged, speakLines, speakText, stopSpeaking, ttsSupported } from '../lib/tts.ts';
 import type { ApiError } from '../lib/api.ts';
 import { t } from '../i18n/index.ts';
 
@@ -225,7 +225,7 @@ export function insertAtCursor(el: HTMLInputElement | HTMLTextAreaElement | null
 export function useAutoRead(text: string, enabled: boolean): void {
   useEffect(() => {
     if (!enabled || !text || !autoReadEnabled() || !ttsSupported()) return;
-    const id = setTimeout(() => speak(text), 250);
+    const id = setTimeout(() => speakText(text), 250);
     return () => {
       clearTimeout(id);
       stopSpeaking();
@@ -233,10 +233,11 @@ export function useAutoRead(text: string, enabled: boolean): void {
   }, [text, enabled]);
 }
 
-export function SpeakButton({ text, className, auto = false }: { text: string; className?: string; /** with „read aloud automatically“: play when it appears */ auto?: boolean }) {
+export function SpeakButton({ text, className, auto = false, role }: { text: string; className?: string; /** one line of a dialogue: who says it, and everyone in it (1.2.1) */ role?: { speaker: string; cast: string[] }; /** with „read aloud automatically“: play when it appears */ auto?: boolean }) {
   const [, setTick] = useState(0);
   useEffect(() => onVoicesChanged(() => setTick((n) => n + 1)), []);
-  const available = canSpeak(text);
+  const line = role ? [{ text, speaker: role.speaker }] : null;
+  const available = line ? canSpeakLines(line, role!.cast) : canSpeakText(text);
   useAutoRead(text, auto && available);
   // 0.15.6: a second click stops (before, reading started again from the beginning)
   const [playing, setPlaying] = useState(false);
@@ -249,7 +250,9 @@ export function SpeakButton({ text, className, auto = false }: { text: string; c
       return;
     }
     setPlaying(true);
-    if (!speak(text, undefined, { onEnd: () => setPlaying(false) })) setPlaying(false);
+    const onEnd = (): void => setPlaying(false);
+    if (line) speakLines(line, { cast: role!.cast, onEnd });
+    else if (!speakText(text, undefined, { onEnd })) setPlaying(false);
   };
   return (
     <button
