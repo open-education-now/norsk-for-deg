@@ -7,10 +7,11 @@ import { exams, stories } from '../content-de/exam.ts';
 import { formDrillOpen, FORMS_LOCKED, formsReady } from '../content-de/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../content-de/index.ts';
 import { guidedDialogues, writingModels } from '../content-de/practice.ts';
+import { DLF_HOSTS } from '../domain/radio.ts';
 import { loc, locDeep, T } from './text.ts';
 import type { Course } from './types.ts';
 
-const RADIO = 'https://st01.sslstream.dlf.de';
+const dlf = (n: 1 | 2 | 3): string => `https://${DLF_HOSTS[n - 1]}/dlf/0${n}/128/mp3/stream.mp3`;
 
 /** ä/ö/ü/ß can also be written ae/oe/ue/ss (keyboard without umlauts, Switzerland) – that is no mistake. */
 const plain = (s: string): string => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
@@ -112,9 +113,9 @@ export const german: Course = {
   radio: {
     title: T('German radio', 'Tysk radio'),
     stations: [
-      { id: 'dlf', name: 'Deutschlandfunk', hint: T('News, background, interviews – clear pronunciation.', 'Nyheter, bakgrunn, intervjuer – tydelig uttale.'), url: `${RADIO}/dlf/01/128/mp3/stream.mp3` },
-      { id: 'kultur', name: 'Deutschlandfunk Kultur', hint: T('Culture, radio plays and conversations.', 'Kultur, hørespill og samtaler.'), url: 'https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3' },
-      { id: 'nova', name: 'Deutschlandfunk Nova', hint: T('Young programme: science, everyday life, casual language.', 'Ungt program: vitenskap, hverdag, uformelt språk.'), url: 'https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3' },
+      { id: 'dlf', name: 'Deutschlandfunk', hint: T('News, background, interviews – clear pronunciation.', 'Nyheter, bakgrunn, intervjuer – tydelig uttale.'), url: dlf(1) },
+      { id: 'kultur', name: 'Deutschlandfunk Kultur', hint: T('Culture, radio plays and conversations.', 'Kultur, hørespill og samtaler.'), url: dlf(2) },
+      { id: 'nova', name: 'Deutschlandfunk Nova', hint: T('Young programme: science, everyday life, casual language.', 'Ungt program: vitenskap, hverdag, uformelt språk.'), url: dlf(3) },
     ],
   },
 };

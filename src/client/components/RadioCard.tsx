@@ -3,7 +3,7 @@
  * - Only on click (design rule „audio never automatic“), `preload="none"` – no connection to NRK before that.
  * - The browser loads the stream directly from NRK; the app stores and forwards nothing.
  *   With `Referrer-Policy: same-origin` NRK does not learn from which page it is being listened to.
- * - The allowed source is in the CSP (`media-src`, `server/http.ts` → `RADIO_HOST`).
+ * - The allowed source is in the CSP (`media-src`, `server/http.ts` → `RADIO_SOURCES` in domain/radio.ts).
  * Addresses checked on 2026-12-07 (official NRK streaming server, audio/mpeg).
  */
 import { course } from '../../course/current.ts';

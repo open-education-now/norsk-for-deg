@@ -4,7 +4,7 @@
  */
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { ZodError, type ZodTypeAny, type output } from 'zod';
-import { RADIO_HOST } from '../domain/radio.ts';
+import { RADIO_SOURCES } from '../domain/radio.ts';
 
 export class HttpError extends Error {
   constructor(
@@ -78,7 +78,7 @@ export function securityHeaders(res: ServerResponse, phoneApp = false): void {
   res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
   res.setHeader(
     'Content-Security-Policy',
-    `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'${phoneApp ? AI_HOSTS.map((h) => ` https://${h}`).join('') : ''}; media-src 'self' https://${RADIO_HOST}; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
+    `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'${phoneApp ? AI_HOSTS.map((h) => ` https://${h}`).join('') : ''}; media-src 'self' ${RADIO_SOURCES.join(' ')}; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
   );
 }
 

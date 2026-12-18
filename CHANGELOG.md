@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 – 2026-12-18
+
+- German radio works in the PC version (owner's feedback): the security rules of the PC server only allowed the address of NRK. Now also the
+  three of Deutschlandfunk and its distributor, to which it passes every listener on. The phone app was not affected.
+
 ## 1.4.0 – 2026-12-18
 
 - **Opening of „Vennskap“ at every start** (owner's wish, `src/client/opening.ts`): fjord and castle glide together and become the app icon,
