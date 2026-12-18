@@ -4,9 +4,10 @@
  */
 import { LuArrowLeftRight, LuCheck } from 'react-icons/lu';
 import { course, COURSE_KEY } from '../../course/current.ts';
-import type { CourseId } from '../../course/types.ts';
+import type { CourseId, UiLang } from '../../course/types.ts';
 import { t } from '../i18n/index.ts';
 import { cx } from '../lib/format.ts';
+import { passOn } from '../lib/start-choice.ts';
 import { FlagIcon } from './LanguageSwitch.tsx';
 import { Group } from './settings/common.tsx';
 
@@ -15,7 +16,9 @@ export const COURSES: { id: CourseId; name: string; hint: string }[] = [
   { id: 'no', name: 'Norsk for Deg', hint: 'Norwegisch lernen' },
 ];
 
-export function switchCourse(id: CourseId): void {
+/** lang: also chosen already (start page); otherwise only the language is asked after the restart. */
+export function switchCourse(id: CourseId, lang?: UiLang): void {
+  passOn(lang ?? 'course');
   try {
     window.localStorage.setItem(COURSE_KEY, id);
   } catch {

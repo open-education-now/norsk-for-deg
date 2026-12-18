@@ -65,6 +65,40 @@ test('privacy notice before choosing: nothing is stored, the way back leads to t
   assert.deepEqual(errors, []);
 });
 
+test('1.3.1: welcome skipped → the start page comes again, also to change the course; done → never again', async () => {
+  const { page, errors } = await open('en-GB');
+  await page.getByTestId('choose-course-de').click();
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await page.getByText('Learn today').first().waitFor();
+  await page.reload();
+  await page.getByTestId('start-page').waitFor();
+  assert.equal(await page.locator('[data-testid^="choose-lang-"]').count(), 0, 'not the old language page');
+  // privacy and back
+  await page.getByRole('button', { name: 'Privacy' }).click();
+  await page.getByTestId('privacy').waitFor();
+  await page.getByRole('button', { name: 'Back' }).click();
+  // the other course this time, in German – one tap, no further question
+  await page.getByTestId('start-lang-de').click();
+  await page.getByTestId('choose-course-no').click();
+  await page.getByRole('heading', { name: 'Schön, dass du da bist' }).waitFor();
+  assert.equal(await page.evaluate('document.documentElement.dataset.course'), 'no');
+  const fresh = page.getByRole('button', { name: /Ich fange ganz neu an/ });
+  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: 'Weiter', exact: true }).click();
+  await fresh.click();
+  await page.getByTestId('intro-part').waitFor();
+  await page.reload();
+  await page.getByTestId('intro-part').waitFor();
+  assert.equal(await page.getByTestId('start-page').count(), 0);
+  assert.deepEqual(errors, []);
+});
+
+test('1.3.1: a new version arriving on the start page shows at once', async () => {
+  const { page } = await open('en-GB');
+  await page.evaluate(`window.before = true; window.dispatchEvent(new Event('norsk:update-ready'))`);
+  await page.waitForFunction('!window.before');
+  await page.getByTestId('start-page').waitFor();
+});
+
 test('fits on a phone without scrolling sideways, light and dark', async () => {
   for (const scheme of ['light', 'dark'] as const) {
     const { page } = await open('en-GB', scheme);

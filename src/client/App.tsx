@@ -8,7 +8,7 @@ import { Layout } from './components/Layout.tsx';
 import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
 import { LangContext } from './components/LanguageSwitch.tsx';
 import { loadPack, packLoaded } from './i18n/registry.ts';
-import { defaultLangKey, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
+import { defaultLangKey, getLang, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
 import { setContentName } from './i18n/content.ts';
 import { Spinner, ErrorBlock } from './components/ui.tsx';
 import { LoginPage } from './pages/Login.tsx';
@@ -22,7 +22,10 @@ import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { useScene } from './lib/scene.ts';
-import { startLang } from './lib/start-choice.ts';
+import { isCourseGiven, startLang } from './lib/start-choice.ts';
+import { course } from '../course/current.ts';
+import { switchCourse } from './components/CourseSwitch.tsx';
+import { StartPage } from './pages/Start.tsx';
 
 function applySettings(me: Me | null): void {
   const s = me?.settings;
@@ -276,7 +279,20 @@ export function App() {
     // HTML version/phone app: no sign-in – the language page comes before the welcome flow
     if (!chosen && me?.mode === 'local' && needsOnboarding) return <LanguageChoicePage onChoose={chooseLang} />;
     // 0.21.0: welcome flow not completed (skipped or left) – language page again at the start, then the welcome flow
-    if (me?.profile?.welcomeDone === false && !askedThisStart) return <LanguageChoicePage onChoose={chooseLang} />;
+    // 1.3.1: with the start page (language and course) – the language page only if the course is already decided (menu, address)
+    if (me?.profile?.welcomeDone === false && !askedThisStart) {
+      if (isCourseGiven()) return <LanguageChoicePage onChoose={chooseLang} />;
+      return (
+        <StartPage
+          first={getLang()}
+          onChoose={(id, l) => (id === course().id ? chooseLang(l) : switchCourse(id, l))}
+          onPrivacy={(l) => {
+            setLang(l);
+            navigate('/datenschutz');
+          }}
+        />
+      );
+    }
     let page: ReactElement = <NotFoundPage />;
     for (const [pattern, render] of ROUTES) {
       const params = matchPath(pattern, path);

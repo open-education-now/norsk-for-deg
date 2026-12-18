@@ -90,7 +90,7 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-function StartPage({ first, onChoose, onPrivacy }: { first: UiLang; onChoose: (id: CourseId, lang: UiLang) => void; onPrivacy: (lang: UiLang) => void }) {
+export function StartPage({ first, onChoose, onPrivacy }: { first: UiLang; onChoose: (id: CourseId, lang: UiLang) => void; onPrivacy: (lang: UiLang) => void }) {
   const [lang, setLang] = useState(first);
   const x = TEXTS[lang];
   const courses = COURSES_IN[lang];

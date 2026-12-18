@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 – 2026-12-18
+
+- The new start page also comes for people who skipped the welcome flow (owner's feedback: not shown on the phone) – before, they still
+  got the old language page at every start. The course can be changed there with one tap, too.
+- A new version that arrives while the start page is open is shown at once (before: only at the next start).
+
 ## 1.3.0 – 2026-12-18
 
 **New start page: choose what to learn with one tap.**
