@@ -92,6 +92,69 @@ test('1.3.1: welcome skipped → the start page comes again, also to change the 
   assert.deepEqual(errors, []);
 });
 
+test('1.3.2: the animation plays after every choice on the start page, for both courses, not before', async () => {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, locale: 'en-GB', reducedMotion: 'no-preference', serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  const splash = page.getByTestId('splash');
+  const opening = page.getByTestId('opening');
+  const skipOpening = async (): Promise<void> => {
+    await opening.waitFor();
+    await opening.click();
+    await opening.waitFor({ state: 'detached' });
+  };
+  const choose = async (id: 'de' | 'no', name: RegExp): Promise<void> => {
+    await page.getByTestId(`choose-course-${id}`).click();
+    await splash.waitFor();
+    assert.equal(await opening.count(), 0, 'no opening between choice and course');
+    assert.match((await splash.textContent()) ?? '', name);
+    await splash.click(); // skips the rest
+    await splash.waitFor({ state: 'detached' });
+    await page.locator('#ob-name').waitFor();
+  };
+  const again = async (): Promise<void> => {
+    await page.reload();
+    await skipOpening();
+    await page.getByTestId('start-page').waitFor();
+    assert.equal(await splash.count(), 0, 'start page first');
+  };
+  await page.goto(app.url);
+  await skipOpening();
+  await choose('de', /Dich/);
+  await again();
+  await choose('de', /Dich/); // the course that is already running – was missing
+  await again();
+  await choose('no', /Deg/);
+  await again();
+  await choose('no', /Deg/);
+  await again();
+  await choose('de', /Dich/);
+  await ctx.close();
+});
+
+test('1.4.0: opening of „Vennskap“ at every start – both languages, name, ends by itself; off with reduced motion', async () => {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, locale: 'en-GB', reducedMotion: 'no-preference', serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  const opening = page.getByTestId('opening');
+  await page.goto(app.url);
+  await opening.waitFor();
+  assert.match((await opening.textContent()) ?? '', /Hei![\s\S]*Hallo![\s\S]*Vennskap[\s\S]*Freundschaft/);
+  await page.getByTestId('start-page').waitFor(); // loads underneath
+  await opening.waitFor({ state: 'detached', timeout: 8000 });
+  // somebody who already learns: opening again, then the overview – without the animation of the course
+  await page.evaluate(`localStorage.setItem('fordeg.course', 'de')`);
+  await page.reload();
+  await opening.waitFor();
+  assert.equal(await page.getByTestId('splash').count(), 0);
+  await page.keyboard.press('Escape');
+  await opening.waitFor({ state: 'detached' });
+  await page.getByTestId('start-page').waitFor();
+  await page.evaluate(`localStorage.setItem('norsk.reducedMotion', '1')`);
+  await page.reload();
+  await page.getByTestId('start-page').waitFor();
+  assert.equal(await opening.count(), 0);
+  await ctx.close();
+});
+
 test('1.3.1: a new version arriving on the start page shows at once', async () => {
   const { page } = await open('en-GB');
   await page.evaluate(`window.before = true; window.dispatchEvent(new Event('norsk:update-ready'))`);

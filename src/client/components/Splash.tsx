@@ -13,17 +13,17 @@
  *
  * German course („Deutsch für Dich“): the same scene with a felt hat on the „h“ of „Dich“ and a dachshund.
  *
- * - only once per browser session (sessionStorage), not on every reload
+ * - after choosing a course on the start page or in the menu; opening the app has its own animation (client/opening.ts)
  * - skipped with „reduce animations“ (system setting or app setting)
  * - click or key press skips it; the app loads in the background meanwhile
  */
 import { course } from '../../course/current.ts';
 import { isNightTime } from '../lib/daytime.ts';
+import { isSwitched, startLang } from '../lib/start-choice.ts';
 import { Dachshund } from './RhineScene.tsx';
 import { useEffect, useRef, useState } from 'react';
 
 export const PRODUCT_NAME = course().product;
-const SEEN_KEY = `${course().storage.prefix}.splashShown`;
 /** Remembers the app setting „reduce animations“ for the next start. */
 export const REDUCED_MOTION_KEY = 'norsk.reducedMotion';
 const FADE_OUT_MS = 500;
@@ -141,10 +141,10 @@ function safeGet(store: Storage | undefined, key: string): string | null {
 
 function shouldShow(): boolean {
   if (typeof window === 'undefined') return false;
-  if (safeGet(window.sessionStorage, SEEN_KEY)) return false;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
   if (safeGet(window.localStorage, REDUCED_MOTION_KEY) === '1') return false;
-  return true;
+  // 1.4.0: the animation of the course comes after it was chosen (start page, menu); opening the app has its own one (opening.ts)
+  return startLang() !== null || isSwitched();
 }
 
 /** Felt hat with cord and feather (origin: bottom edge centre, like the helmet). */
@@ -175,11 +175,6 @@ export function Splash() {
 
   useEffect(() => {
     if (phase === 'done') return;
-    try {
-      window.sessionStorage.setItem(SEEN_KEY, '1');
-    } catch {
-      /* private mode – then simply every time */
-    }
     const skip = (): void => setPhase((p) => (p === 'show' ? 'out' : p));
     const safety = window.setTimeout(skip, MAX_MS);
     window.addEventListener('keydown', skip, { once: true });

@@ -59,6 +59,45 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ── opening of „Vennskap“ at every start (client/opening.ts; length: OPENING_MS there) ───────────────────────── */
+.opening { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; overflow: hidden; cursor: pointer; user-select: none; transition: opacity 400ms ease; }
+.opening-day { background: radial-gradient(120% 80% at 50% 38%, #FFFDF6 0%, #FAF6EC 45%, #E9EEFA 100%); color: #24365C; }
+.opening-night { background: radial-gradient(120% 80% at 50% 38%, #2B3F6B 0%, #18254A 50%, #0E1630 100%); color: #F4F0E6; }
+.opening-out { opacity: 0; pointer-events: none; }
+.opening-stage { display: flex; flex-direction: column; align-items: center; }
+.opening-top { position: relative; padding-top: 4.25rem; }
+.opening-icon { display: block; width: clamp(9rem, 40vw, 12rem); height: auto; filter: drop-shadow(0 18px 34px rgb(20 32 64 / 0.28)); animation: opening-icon 700ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.opening-night .opening-icon { filter: drop-shadow(0 0 1px #8FA6CE) drop-shadow(0 18px 34px rgb(0 0 0 / 0.45)); }
+.opening-fjord { animation: opening-from-left 1000ms cubic-bezier(0.35, 0.7, 0.2, 1) 250ms both; }
+.opening-castle { animation: opening-from-right 1000ms cubic-bezier(0.35, 0.7, 0.2, 1) 250ms both; }
+.opening-sun { animation: opening-sun 900ms cubic-bezier(0.2, 0.8, 0.3, 1) 700ms both; }
+.opening-wave { stroke-dasharray: 1 1.2; animation: opening-wave 700ms ease-out 750ms both; }
+.opening-wave-2 { animation-delay: 950ms; }
+.opening-hello { position: absolute; top: 0; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 1.1rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #fff; }
+.opening-hello svg { width: 1.45rem; height: 1rem; border-radius: 0.2rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45); }
+.opening-hello::after { content: ""; position: absolute; bottom: -0.45rem; border: 0.5rem solid transparent; border-bottom-width: 0; }
+.opening-hei { right: calc(50% + 0.35rem); background: #A63325; transform-origin: 80% 120%; animation: opening-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) 1150ms both, opening-nod 500ms ease-in-out 1950ms 1; }
+.opening-hei::after { right: 1.6rem; border-top-color: #A63325; }
+.opening-hallo { left: calc(50% + 0.35rem); background: #34508F; transform-origin: 20% 120%; animation: opening-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) 1500ms both, opening-nod 500ms ease-in-out 2100ms 1 reverse; }
+.opening-hallo::after { left: 1.6rem; border-top-color: #34508F; }
+.opening-night .opening-hallo { background: #4A6BB5; }
+.opening-night .opening-hallo::after { border-top-color: #4A6BB5; }
+.opening-name { margin-top: 1.5rem; font-family: var(--font-display); font-size: clamp(2.6rem, 12vw, 3.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.opening-name span { display: inline-block; animation: opening-letter 480ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(1500ms + var(--i) * 45ms) both; }
+.opening-lines { display: grid; margin-top: 0.4rem; font-size: 1.3rem; text-align: center; opacity: 0.85; }
+.opening-lines span { grid-area: 1 / 1; }
+.opening-de { animation: opening-line 1400ms ease 1950ms both; }
+.opening-en { animation: opening-letter 420ms ease-out 3200ms both; }
+@keyframes opening-icon { from { opacity: 0; transform: scale(0.72); } }
+@keyframes opening-from-left { from { transform: translateX(-52px); } }
+@keyframes opening-from-right { from { transform: translateX(46px); } }
+@keyframes opening-sun { from { transform: translateY(30px); } }
+@keyframes opening-wave { from { stroke-dashoffset: 1.1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes opening-pop { from { opacity: 0; transform: scale(0.3) translateY(14px); } }
+@keyframes opening-nod { 50% { transform: rotate(5deg); } }
+@keyframes opening-letter { from { opacity: 0; transform: translateY(0.45em); } }
+@keyframes opening-line { 0% { opacity: 0; transform: translateY(0.45em); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-0.45em); } }
+
 /* Splash animation „Norsk for Deg“ (components/Splash.tsx): lettering, flag, comic scene (moved by script) */
 .splash {
   position: fixed;

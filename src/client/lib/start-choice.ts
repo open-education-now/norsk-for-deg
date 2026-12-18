@@ -21,16 +21,23 @@ export function deviceLang(languages: readonly string[]): UiLang {
 
 /**
  * Passed on over a restart of the app (sessionStorage, read once by client/main.tsx): „course“ = the course was switched in the menu –
- * then only the language is open; a language = chosen on the start page together with the other course.
+ * then only the language is open; a language = chosen on the start page together with the other course; „page“ = the app only loads
+ * another page (privacy notice, new version).
  */
 const PASS_ON = 'fordeg.passOn';
-export function passOn(value: UiLang | 'course'): void {
+export function passOn(value: UiLang | 'course' | 'page'): void {
   try {
     window.sessionStorage.setItem(PASS_ON, value);
   } catch {
     /* then the start page comes again */
   }
 }
+let restarted = false;
+/** The app restarted itself – no opening (opening.ts). */
+export const isRestart = (): boolean => restarted;
+let switched = false;
+/** The course was just switched in the menu. */
+export const isSwitched = (): boolean => switched;
 let courseGiven = false;
 /** The course is already decided for this start (menu or address) – the start page does not ask for it again. */
 export const isCourseGiven = (): boolean => courseGiven;
@@ -42,7 +49,9 @@ export function readPassedOn(): void {
   } catch {
     /* nothing passed on */
   }
-  courseGiven = value === 'course' || new URL(window.location.href).searchParams.has('kurs');
+  restarted = value !== null;
+  switched = value === 'course';
+  courseGiven = switched || new URL(window.location.href).searchParams.has('kurs');
   if (value === 'en' || value === 'no' || value === 'de') setStartLang(value);
 }
 

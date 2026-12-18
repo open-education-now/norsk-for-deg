@@ -4,8 +4,9 @@
  */
 import { course, COURSE_KEY, isCourseId, setCourse } from '../course/current.ts';
 import type { CourseId, UiLang } from '../course/types.ts';
+import { playOpening } from './opening.ts';
 import { UPDATE_READY_EVENT, watchFromStart } from './lib/app-update.ts';
-import { COURSES_IN, readPassedOn, setStartLang, startLang } from './lib/start-choice.ts';
+import { COURSES_IN, isRestart, passOn, readPassedOn, setStartLang, startLang } from './lib/start-choice.ts';
 
 const read = (key: string): string | null => {
   try {
@@ -50,7 +51,9 @@ async function ask(root: HTMLElement): Promise<CourseId> {
   if (currentPath() === PRIVACY) {
     // the privacy notice can be read before choosing; nothing is stored, and the way back leads to the start page
     onPathChange(() => {
-      if (currentPath() !== PRIVACY) window.location.reload();
+      if (currentPath() === PRIVACY) return;
+      passOn('page');
+      window.location.reload();
     });
     return COURSES_IN[lang ?? 'en'][0]!;
   }
@@ -63,10 +66,14 @@ async function ask(root: HTMLElement): Promise<CourseId> {
       /* the notice then starts in English */
     }
     navigate(PRIVACY);
+    passOn('page');
     window.location.reload();
   };
   // 1.3.1: a new version arrived while the page is open – nothing can be lost here, so show it at once
-  const renew = (): void => window.location.reload();
+  const renew = (): void => {
+    passOn('page');
+    window.location.reload();
+  };
   window.addEventListener(UPDATE_READY_EVENT, renew);
   const choice = await askStart(root, lang, privacy);
   window.removeEventListener(UPDATE_READY_EVENT, renew);
@@ -84,6 +91,7 @@ async function start(): Promise<void> {
   const root = document.getElementById('root');
   if (!root) return;
   readPassedOn();
+  if (!isRestart()) playOpening();
   const id = known() ?? (await ask(root));
   document.documentElement.dataset.course = id;
   setCourse(id === 'de' ? (await import('../course/german.ts')).german : (await import('../course/norwegian.ts')).norwegian);

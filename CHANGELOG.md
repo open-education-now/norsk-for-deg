@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 – 2026-12-18
+
+- **Opening of „Vennskap“ at every start** (owner's wish, `src/client/opening.ts`): fjord and castle glide together and become the app icon,
+  the sun rises, „Hei!“ and „Hallo!“ greet each other, then the name – in Norwegian, German and with „Learn together“. About four
+  seconds, light by day and dark in the evening; a tap or a key skips it, „reduce motion“ switches it off. The app loads underneath.
+- **The animation of the course comes after it was chosen** – on the start page for both courses (owner's feedback: it was missing for German
+  if German was already the stored course) and after switching in the menu. It no longer plays when the app is simply opened.
+
 ## 1.3.1 – 2026-12-18
 
 - The new start page also comes for people who skipped the welcome flow (owner's feedback: not shown on the phone) – before, they still

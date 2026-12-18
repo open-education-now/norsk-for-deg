@@ -4,12 +4,9 @@
  * Independent of the light/dark colour scheme of the app.
  */
 import { useEffect, useState } from 'react';
+import { isNightTime } from './night.ts';
 
-/** Evening/night from 19:00 to 7:00 (device time). */
-export const NIGHT_FROM = 19;
-export const NIGHT_UNTIL = 7;
-
-export const isNightTime = (d: Date = new Date()): boolean => d.getHours() >= NIGHT_FROM || d.getHours() < NIGHT_UNTIL;
+export { isNightTime, NIGHT_FROM, NIGHT_UNTIL } from './night.ts';
 
 /** Like isNightTime, but switches by itself at 19:00/7:00 while the page stays open (checked every minute). */
 export function useNightTime(): boolean {

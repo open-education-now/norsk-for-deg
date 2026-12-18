@@ -22,7 +22,7 @@ import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { useScene } from './lib/scene.ts';
-import { isCourseGiven, startLang } from './lib/start-choice.ts';
+import { isCourseGiven, setStartLang, startLang } from './lib/start-choice.ts';
 import { course } from '../course/current.ts';
 import { switchCourse } from './components/CourseSwitch.tsx';
 import { StartPage } from './pages/Start.tsx';
@@ -187,6 +187,14 @@ export function App() {
     markLangChosen(spoken);
     if (me.mode === 'local' && me.settings && me.settings.uiLanguage !== spoken) void put('/api/settings', { ...me.settings, uiLanguage: spoken }).catch(() => undefined);
   }, [me]);
+  // 1.3.2: the course already running does not restart after the start page, so its animation is started here
+  const [splashRun, setSplashRun] = useState(0);
+  const startHere = (next: Lang): void => {
+    applied.current = true; // chooseLang saves the language itself
+    setStartLang(next);
+    setSplashRun((n) => n + 1);
+    chooseLang(next);
+  };
   // App tour after the welcome flow (0.17.0) – once, on the overview; the settings can start it again
   const [tourClosed, setTourClosed] = useState(false);
   useEffect(() => {
@@ -260,7 +268,7 @@ export function App() {
   // or abort when switching from „loading“ to „signed in“.
   return (
     <LangContext.Provider value={langCtx}>
-      <Splash />
+      <Splash key={splashRun} />
       {renderContent()}
       {/* Phone app (0.18.2): notice when a new version has been loaded */}
       <UpdateNotice />
@@ -273,26 +281,26 @@ export function App() {
     // 0.28.0: the privacy notice can be read before choosing a language / signing in
     const gated = state === 'anon' || !ctx || (!chosen && me?.mode === 'local' && needsOnboarding) || (me?.profile?.welcomeDone === false && !askedThisStart);
     if (path === '/datenschutz' && gated) return <PrivacyPage mode={me?.mode} standalone />;
-    // PC version: language page on the first start of the device, then sign-in (accounts per course)
-    if (state === 'anon' && !chosen) return <LanguageChoicePage onChoose={chooseLang} />;
+    // 1.3.1: the start page (language and course) – the language page only if the course is already decided (menu, address)
+    const ask = isCourseGiven() ? (
+      <LanguageChoicePage onChoose={chooseLang} />
+    ) : (
+      <StartPage
+        first={getLang()}
+        onChoose={(id, l) => (id === course().id ? startHere(l) : switchCourse(id, l))}
+        onPrivacy={(l) => {
+          setLang(l);
+          navigate('/datenschutz');
+        }}
+      />
+    );
+    // PC version: on the first start of the device, then sign-in
+    if (state === 'anon' && !chosen) return ask;
     if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
-    // HTML version/phone app: no sign-in – the language page comes before the welcome flow
-    if (!chosen && me?.mode === 'local' && needsOnboarding) return <LanguageChoicePage onChoose={chooseLang} />;
-    // 0.21.0: welcome flow not completed (skipped or left) – language page again at the start, then the welcome flow
-    // 1.3.1: with the start page (language and course) – the language page only if the course is already decided (menu, address)
-    if (me?.profile?.welcomeDone === false && !askedThisStart) {
-      if (isCourseGiven()) return <LanguageChoicePage onChoose={chooseLang} />;
-      return (
-        <StartPage
-          first={getLang()}
-          onChoose={(id, l) => (id === course().id ? chooseLang(l) : switchCourse(id, l))}
-          onPrivacy={(l) => {
-            setLang(l);
-            navigate('/datenschutz');
-          }}
-        />
-      );
-    }
+    // HTML version/phone app: no sign-in – before the welcome flow
+    if (!chosen && me?.mode === 'local' && needsOnboarding) return ask;
+    // 0.21.0: welcome flow not completed (skipped or left) – again at the start, then the welcome flow
+    if (me?.profile?.welcomeDone === false && !askedThisStart) return ask;
     let page: ReactElement = <NotFoundPage />;
     for (const [pattern, render] of ROUTES) {
       const params = matchPath(pattern, path);
