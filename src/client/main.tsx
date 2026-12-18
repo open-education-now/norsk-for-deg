@@ -5,6 +5,7 @@
 import { COURSE_KEY, isCourseId, setCourse } from '../course/current.ts';
 import type { CourseId } from '../course/types.ts';
 import { chooseCourse } from './course-choice.ts';
+import { watchFromStart } from './lib/app-update.ts';
 
 const read = (key: string): string | null => {
   try {
@@ -31,12 +32,16 @@ function known(): CourseId | null {
 }
 
 async function start(): Promise<void> {
+  if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) watchFromStart();
   const root = document.getElementById('root');
   if (!root) return;
   const id = known() ?? (await chooseCourse(root));
   document.documentElement.dataset.course = id;
   setCourse(id === 'de' ? (await import('../course/german.ts')).german : (await import('../course/norwegian.ts')).norwegian);
-  await import('./main-local.tsx');
+  // 1.1.0: the PC version passes requests on to the course this cookie names (src/server/front.ts) – set before the first request
+  document.cookie = `vennskap_course=${id}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  if (document.documentElement.dataset.app === 'server') await import('./main-server.tsx');
+  else await import('./main-local.tsx');
 }
 
 start().catch(() => {

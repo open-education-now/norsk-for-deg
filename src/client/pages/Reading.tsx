@@ -226,7 +226,7 @@ export function OwnTextPage({ id }: { id: string }) {
         <div className="space-y-4">
           <Card>
             <h2 className="mb-2 font-semibold">{tr("KI-Hilfe")}</h2>
-            {!aiReady ? <Alert tone="info">{tr("Dafür brauchst du den KI-Tutor (Einstellungen → KI-Tutor).")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
+            {!aiReady ? <Alert tone="info">{me.mode === 'local' ? tr("Dafür brauchst du den KI-Tutor (Einstellungen → KI-Tutor).") : tr("Für Übersetzung und Fragen wird die KI benötigt.")}{tr(" Anklickbare Wörter funktionieren trotzdem.")}</Alert> : null}
             {aiReady && !a ? (
               <Button icon={LuSparkles} loading={busy === 'analyze'} onClick={() => void analyze()}>{tr("Übersetzen & Fragen erstellen")}</Button>
             ) : null}

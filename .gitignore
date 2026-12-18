@@ -1,5 +1,13 @@
 node_modules
 dist
+# learning data of the PC version (accounts, progress) and their backups – never in Git
+data/*.db
+data/*.db-*
+data/backup-*.db
+data/tts-cache/
+data/backups/
+# Local certificates (contain private keys)
+data/certs/
 .env
 *.log
 test-results

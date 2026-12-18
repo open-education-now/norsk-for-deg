@@ -25,6 +25,14 @@ function walk(dir: string, exts: string[]): string[] {
   return out;
 }
 
+/** CSS of the PC version (dist/public/app.css). */
+export async function buildCss(): Promise<number> {
+  const css = await compileCss();
+  fs.mkdirSync(publicOut, { recursive: true });
+  fs.writeFileSync(path.join(publicOut, 'app.css'), css);
+  return css.length;
+}
+
 export async function compileCss(): Promise<string> {
   const twDir = path.dirname(require.resolve('tailwindcss/package.json'));
   const inputPath = path.join(root, 'src/client/styles.css');
@@ -69,6 +77,27 @@ export const clientOptions: BuildOptions = {
   define: { 'process.env.NODE_ENV': '"production"', __APP_VERSION__: JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }).version) },
   logLevel: 'warning',
 };
+
+/** PC version (1.1.0, as before 1.0.0): server for both courses, see src/server/main.ts. */
+export const serverOptions: BuildOptions = {
+  entryPoints: [path.join(root, 'src/server/main.ts')],
+  bundle: true,
+  format: 'esm',
+  platform: 'node',
+  target: ['node22'],
+  outfile: path.join(outDir, 'server.mjs'),
+  sourcemap: true,
+  logLevel: 'warning',
+  banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+};
+
+/** Start page of the PC version and the files next to it (the folders are copied by buildMobileApp). */
+export function copyStatic(): void {
+  fs.mkdirSync(publicOut, { recursive: true });
+  for (const f of fs.readdirSync(path.join(root, 'public'), { withFileTypes: true })) {
+    if (f.isFile()) fs.copyFileSync(path.join(root, 'public', f.name), path.join(publicOut, f.name));
+  }
+}
 
 /**
  * HTML version: a single file with embedded JS and CSS. Runs by
@@ -315,11 +344,15 @@ self.addEventListener('fetch', (e) => {
 
 export async function buildAll(): Promise<void> {
   fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(publicOut, { recursive: true });
+  copyStatic();
+  // PC version: page served by the server (dist/public), the server itself (dist/server.mjs)
+  await build(clientOptions);
+  await buildCss();
+  await build(serverOptions);
   const standalone = await buildStandalone();
   const app = await buildMobileApp();
   const size = (f: string): string => `${(fs.statSync(f).size / 1024).toFixed(0)} KB`;
-  process.stdout.write(`Build ok: app.js ${size(path.join(app, 'app.js'))}, app.css ${size(path.join(app, 'app.css'))}, ${path.basename(standalone)} ${size(standalone)}\n`);
+  process.stdout.write(`Build ok: app.js ${size(path.join(app, 'app.js'))}, app.css ${size(path.join(app, 'app.css'))}, server.mjs ${size(path.join(outDir, 'server.mjs'))}, ${path.basename(standalone)} ${size(standalone)}\n`);
 }
 
 export { context };

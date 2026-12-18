@@ -15,6 +15,7 @@ import { LuCastle, LuScrollText, LuGraduationCap,
   LuArrowLeft,
   LuHouse,
   LuLanguages,
+  LuLogOut,
   LuMenu,
   LuMic,
   LuMountain,
@@ -298,7 +299,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
 }
 
 function MainLayout({ path, children }: { path: string; children: ReactNode }) {
-  const { me } = useApp();
+  const { me, logout } = useApp();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     setOpen(false);
@@ -327,16 +328,22 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
     <div className="space-y-3 border-t border-line pt-4 dark:border-night-line">
       <NavLink item={SETTINGS_ITEM} path={path} counts={counts} large={large} onNavigate={() => setOpen(false)} />
       <CourseSwitch />
-      {me.profile?.displayName && me.profile.displayName !== 'Du' ? (
-        <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("Angemeldet als ")}<span className="font-medium text-forest dark:text-night-text">{me.profile?.displayName ?? me.user.username}</span>
+      {me.mode !== 'local' || (me.profile?.displayName && me.profile.displayName !== 'Du') ? (
+        <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{me.mode === 'local' ? t("Du lernst als ") : t("Angemeldet als ")}<span className="font-medium text-forest dark:text-night-text">{me.profile?.displayName ?? me.user.username}</span>
       </p>
       ) : null}
       <p className="px-3">
         <PrivacyLink />
       </p>
-      <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}
+      {me.mode === 'local' ? (
+        <p className="px-3 text-xs text-forest-soft dark:text-night-muted">{t("HTML-Version · Daten in diesem Browser.")}{' '}
           <Link to="/einstellungen/daten" className="underline">{t("Backup")}</Link>
         </p>
+      ) : (
+        // PC version (1.1.0 again): sign out of the account of this course
+        <button type="button" onClick={() => void logout()} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-forest-soft hover:bg-sage-soft hover:text-forest dark:text-night-muted dark:hover:bg-night-line">
+          <LuLogOut className="h-[18px] w-[18px]" aria-hidden />{t(" Abmelden")}</button>
+      )}
     </div>
   );
 

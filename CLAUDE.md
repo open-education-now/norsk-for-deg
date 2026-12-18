@@ -19,12 +19,17 @@ Code comments, documentation and test names: English. German source texts are th
 - Ask before installing or downloading software (models, Piper, npm packages) or changing firewall/system settings.
 - Never commit `.env`, never print keys. Only read its content when necessary.
 - Commit only after the owner's go-ahead. Never commit `norsk-geschichte.bundle`.
+- Real learning data of the PC version are in `data/*.db` (owner's accounts). Never delete or overwrite them; test the server only with
+  temporary databases (`DATABASE_PATH`, `DATABASE_PATH_DE`) or `startTestApp` (in memory). Migrations: try them on a copy first.
 
 ## Commands
 
 ```bash
-npm run build            # dist/public/app (phone app), dist/vennskap.html (single file)
-npm start                # serves dist/public/app at http://localhost:4600 (this PC only)
+npm run build            # dist/public (PC version), dist/server.mjs, dist/public/app (phone app), dist/vennskap.html (single file)
+npm start                # PC version: both courses at http://127.0.0.1:3000 (start.bat does install + build + start)
+npm run dev              # PC version with rebuild on changes
+npm run app              # only the phone app at http://localhost:4600
+npm run users -- --kurs=de  # accounts of a course (benutzer.bat; without --kurs=de the Norwegian one)
 npm run check            # typecheck, lint, tests, build
 npm run test:e2e         # Playwright against dist/ (build first)
 npm run vertonen -- de   # recordings (also: no, --dry-run, --check, --limit=n)

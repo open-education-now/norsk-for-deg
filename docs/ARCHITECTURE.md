@@ -1,9 +1,11 @@
 # Architecture
 
-One engine, two courses. The app is a static website (React 19, Tailwind v4, esbuild); there is no server.
+One engine, two courses (React 19, Tailwind v4, esbuild). Three ways to run it: phone app and single HTML file (static, learning data in the
+browser, `src/client/local/`) and the PC version (Node.js server with accounts, local AI and Piper, `src/server/`).
 
 ```
-src/client/main.tsx        start: choose the course (address ?kurs=, stored choice, existing Norwegian learners) → setCourse → main-local.tsx
+src/client/main.tsx        start: choose the course (address ?kurs=, stored choice, existing Norwegian learners) → setCourse → cookie
+                           `vennskap_course` → main-server.tsx (PC page, data-app="server") or main-local.tsx (phone app, HTML file)
 src/client/course-choice.ts  first question „Which language do you want to learn?“ (plain DOM, nothing of a course is loaded yet)
 src/course/                types.ts = everything a course has to provide; norwegian.ts, german.ts; current.ts = course of this start
 src/course/text.ts         T('English', 'Norsk'): a text that carries both explanation languages (German course)
@@ -12,6 +14,7 @@ src/content-de/            German content (compact text format with strict check
 src/domain/                pure logic: FSRS, planner, grading, look-up, placement – same for both courses
 src/ai/                    tutor prompts and checks; `target()` in prompts.ts adapts them to the German course
 src/client/local/          backend in the browser (IndexedDB), AI tutor with the person's own key
+src/server/main.ts         PC version: front door (front.ts) or, with --kurs=no|de, one course server (course-server.ts)
 src/client/i18n/           interface texts; German source text = key; en.ts, no.ts, en-de.ts (texts that name the language being learned)
 ```
 
@@ -25,6 +28,29 @@ src/client/i18n/           interface texts; German source text = key; en.ts, no.
 - Languages: the Norwegian course looks up its German texts in the English pack; the German course resolves `T(…)` with `locDeep`
   when an answer leaves the local backend (`i18n/content.ts`) and before grading (`exerciseForLang`).
 - Colours: the German course overrides the `--color-*` variables under `html[data-course='de']` (styles.css).
+
+## PC version (`src/server/`, 1.1.0)
+
+The engine reads the course once at its start, so the PC version runs **one process per course**:
+
+```
+start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
+  front door on PORT (and HTTPS_PORT in the network, own certificate, /zertifikat.crt)
+  ├─ child process --kurs=no → course-server.ts → data/norsk.db    (accounts of „Norsk for Deg“, cookie nsc_session)
+  └─ child process --kurs=de → course-server.ts → data/deutsch.db  (accounts of „Deutsch für Dich“, cookie vsk_de_session)
+```
+
+- The front door passes every request on to the course named by the cookie `vennskap_course` (set by `main.tsx` before the first request;
+  without it Norwegian, so accounts from before 1.1.0 keep working). It adds `x-vennskap-client` with the real address for the limit of
+  sign-in attempts (`clientAddress` in auth.ts, only trusted from 127.0.0.1).
+- Each course server is the server of 0.32.1 with `course()` instead of the Norwegian content: seed, culture, forms, solutions, meanings,
+  CSV import, backups of the phone app (`storage.backup`), Piper voices of the language (`de_…` / `no_…`, none for German yet), default
+  interface language (`defaultUiLang()`: German for the Norwegian course as before, English for the German course).
+- Migration 13 allows `no` as interface language (table copied once; tried on a copy of real data).
+- The PC page (`public/index.html`) loads the same client; `main-server.tsx` uses the API instead of the local backend and the recordings of
+  the phone app under `/app/audio…/`.
+- Tests: `tests/server-helpers.ts` (`startTestApp` = one course server in memory, course from `use-*.ts`), `tests/integration/*` and
+  `tests/e2e/{session,features,tutor,voice,german-server}.test.ts`.
 
 ## German content format (`src/content-de/dsl.ts`)
 

@@ -12,6 +12,27 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 /** Event on `window` when a new version has taken over and a restart shows it. */
 export const UPDATE_READY_EVENT = 'norsk:update-ready';
 
+let earlyReady = false;
+
+/**
+ * 1.0.0: called first thing at the start of the page. The rest of the app is loaded only after the choice of the course; a new
+ * version that takes over in the meantime would otherwise go unnoticed (no notice, old version keeps running until the next start).
+ */
+export function watchFromStart(sw: ServiceWorkerContainer = navigator.serviceWorker): void {
+  if (!sw.controller) return;
+  sw.addEventListener(
+    'controllerchange',
+    () => {
+      earlyReady = true;
+      window.dispatchEvent(new Event(UPDATE_READY_EVENT));
+    },
+    { once: true },
+  );
+}
+
+/** A new version took over before the notice was on the screen. */
+export const updateReadyBeforeStart = (): boolean => earlyReady;
+
 /**
  * Watches for new versions. `hadController`: the page was already controlled by a service worker when it loaded –
  * only then is a change of controller an update (the very first installation is not).

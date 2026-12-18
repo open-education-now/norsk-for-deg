@@ -573,9 +573,13 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
         <EmptyState
           icon={LuSparkles}
           title={tr("KI ist noch nicht eingerichtet")}
-          action={<Button icon={LuSparkles} onClick={() => navigate('/einstellungen/ki')}>{tr("KI-Tutor einrichten")}</Button>}
+          action={me.mode === 'local' ? <Button icon={LuSparkles} onClick={() => navigate('/einstellungen/ki')}>{tr("KI-Tutor einrichten")}</Button> : undefined}
         >
-          <p>{tr("Du brauchst dafür einen eigenen API-Schlüssel von Claude, ChatGPT, Gemini oder Mistral. Die Einrichtung dauert ein paar Minuten. Alles andere in der App funktioniert auch ohne KI.")}</p>
+          {me.mode === 'local' ? (
+            <p>{tr("Du brauchst dafür einen eigenen API-Schlüssel von Claude, ChatGPT, Gemini oder Mistral. Die Einrichtung dauert ein paar Minuten. Alles andere in der App funktioniert auch ohne KI.")}</p>
+          ) : (
+            <p>{tr("Richte ein kostenloses lokales Sprachmodell ein (")}<code>AI_PROVIDER=ollama</code>{tr(" in ")}<code>.env</code>{tr(", siehe README) oder hinterlege einen Claude-Schlüssel und starte die App neu. Lektionen, Wiederholungen und der regelbasierte Lernplan funktionieren auch ohne KI.")}</p>
+          )}
         </EmptyState>
       </>
     );

@@ -5,6 +5,7 @@
  */
 import { LuArrowLeft, LuShieldCheck } from 'react-icons/lu';
 import { goBack, Link } from '../lib/router.tsx';
+import { useApp } from '../app-context.ts';
 import { Card, PageHeader } from '../components/ui.tsx';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { t } from '../i18n/index.ts';
@@ -12,11 +13,11 @@ import { t } from '../i18n/index.ts';
 export const REPO_URL = 'https://github.com/open-education-now/norsk-for-deg';
 const GITHUB_PRIVACY = 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement';
 
-type Variant = 'phone' | 'html';
+type Variant = 'phone' | 'html' | 'server';
 
-function variant(): Variant {
+function variant(mode: 'local' | 'server' | undefined): Variant {
   if (typeof document !== 'undefined' && document.documentElement.dataset.app === 'mobile') return 'phone';
-  return 'html';
+  return mode === 'local' ? 'html' : 'server';
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -34,9 +35,9 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
   </a>
 );
 
-export function PrivacyPage({ standalone = false }: { standalone?: boolean }) {
+export function PrivacyPage({ mode, standalone = false }: { mode?: 'local' | 'server'; standalone?: boolean }) {
   useDocumentTitle('Datenschutz');
-  const v = variant();
+  const v = variant(mode);
   const body = (
     <>
       {standalone ? (
@@ -48,7 +49,7 @@ export function PrivacyPage({ standalone = false }: { standalone?: boolean }) {
       <div className="space-y-4" data-testid="privacy">
         <Section title={t('Kurz gesagt')}>
           <ul className="list-disc space-y-1 pl-5">
-            <li>{t('Dein Lernstand liegt nur auf diesem Gerät – nicht bei uns und nicht in einer Cloud.')}</li>
+            <li>{v === 'server' ? t('Dein Lernstand liegt auf dem PC, auf dem die App läuft – nicht bei uns und nicht in einer Cloud.') : t('Dein Lernstand liegt nur auf diesem Gerät – nicht bei uns und nicht in einer Cloud.')}</li>
             <li>{t('Keine Werbung, keine Analyse- oder Tracking-Werkzeuge, kein Weitergeben oder Verkaufen von Daten.')}</li>
             <li>{t('Daten verlassen dein Gerät nur, wenn du eine Funktion nutzt, die das braucht, zum Beispiel die Spracherkennung oder das Radio. Welche das sind, steht unten.')}</li>
           </ul>
@@ -56,15 +57,21 @@ export function PrivacyPage({ standalone = false }: { standalone?: boolean }) {
         <Section title={t('Wer ist verantwortlich?')}>
           <p>
             {t('„Norsk for Deg“ ist ein nicht-kommerzielles Projekt mit öffentlich einsehbarem Quellcode.')}{' '}
-            {t('Fragen und Anliegen zum Datenschutz kannst du über die Projektseite auf GitHub stellen:')}{' '}
+            {v === 'server'
+              ? t('Für die PC-Version ist verantwortlich, wer sie auf seinem Rechner betreibt und dir Zugang gegeben hat.')
+              : t('Fragen und Anliegen zum Datenschutz kannst du über die Projektseite auf GitHub stellen:')}{' '}
             <A href={`${REPO_URL}/issues`}>{REPO_URL.replace('https://', '')}</A>
           </p>
         </Section>
         <Section title={t('Wo deine Daten liegen')}>
-          <p>{t('Lernstand, Wörterbuch, Fehlerjournal und Einstellungen speichert die App im Speicher deines Browsers auf diesem Gerät (IndexedDB und localStorage). Es gibt kein Konto und keine Anmeldung. Cookies setzt die App nicht.')}</p>
+          {v === 'server' ? (
+            <p>{t('Konto, Lernstand, Wörterbuch, Fehlerjournal und Tutor-Gespräche speichert die App in einer Datenbank auf dem PC, auf dem sie läuft. Dein Passwort wird nie im Klartext gespeichert, nur ein daraus berechneter Prüfwert (Hash). Zum Angemeldetbleiben setzt die App ein technisch notwendiges Cookie.')}</p>
+          ) : (
+            <p>{t('Lernstand, Wörterbuch, Fehlerjournal und Einstellungen speichert die App im Speicher deines Browsers auf diesem Gerät (IndexedDB und localStorage). Es gibt kein Konto und keine Anmeldung. Cookies setzt die App nicht.')}</p>
+          )}
           <p>
             {t('Sicherung und Löschen: Unter „Einstellungen“ kannst du deine Lerndaten als Datei herunterladen und löschen.')}
-            <> {t('Wenn du die Daten deines Browsers löschst, ist der Lernstand ebenfalls weg.')}</>
+            {v === 'server' ? null : <> {t('Wenn du die Daten deines Browsers löschst, ist der Lernstand ebenfalls weg.')}</>}
           </p>
         </Section>
         {v === 'phone' ? (
@@ -81,16 +88,22 @@ export function PrivacyPage({ standalone = false }: { standalone?: boolean }) {
         </Section>
         {v === 'phone' ? null : (
           <Section title={t('Vorlesen')}>
-            <p>{t('Liest eine Stimme deines Browsers oder Geräts vor, kann der Text dafür an den Hersteller gehen: Einige Stimmen in Chrome und Edge arbeiten online.')}</p>
+            <p>{t('Liest eine Stimme deines Browsers oder Geräts vor, kann der Text dafür an den Hersteller gehen: Einige Stimmen in Chrome und Edge arbeiten online. Die mitgelieferten Stimmen der PC-Version (Piper) laufen nur auf dem PC.')}</p>
           </Section>
         )}
         <Section title={t('Radio')}>
           <p>{t('Das Radio wird erst geladen, wenn du auf „Abspielen“ tippst. Dann ruft dein Gerät den Sender direkt bei NRK (Norwegen) oder Deutschlandradio (Deutschland) ab; der Sender erhält dabei deine IP-Adresse.')}</p>
         </Section>
-        <Section title={t('KI-Tutor')}>
+        {v === 'server' ? (
+          <Section title={t('KI-Tutor')}>
+            <p>{t('Mit einem lokalen KI-Modell (Ollama) bleibt alles auf dem PC. Hat der Betreiber stattdessen einen KI-Dienst im Internet eingerichtet, gehen deine Tutor-Nachrichten und dafür nötige Angaben (zum Beispiel dein Niveau) an diesen Dienst.')}</p>
+          </Section>
+        ) : (
+          <Section title={t('KI-Tutor')}>
             <p>{t('Der KI-Tutor ist freiwillig. Er arbeitet erst, wenn du einen eigenen API-Schlüssel von Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google) oder Mistral einträgst. Dann schickt die App deine Nachrichten und Texte direkt an diesen Anbieter, dazu Anzeigename, Niveau, Ziel, Beruf, letzte Fehler und einige gelernte Wörter. Der Anbieter verarbeitet sie nach seinen eigenen Bedingungen, meist auch außerhalb der EU. Wir erhalten davon nichts.')}</p>
             <p>{t('Den Schlüssel speichert die App nur auf diesem Gerät, unverschlüsselt im Speicher des Browsers. Er steht nicht in Backups. Entfernen kannst du ihn unter Einstellungen → KI-Tutor.')}</p>
           </Section>
+        )}
         {v === 'phone' ? (
           <Section title={t('Erinnerungen')}>
             <p>{t('Die Erinnerung im Kalender ist eine Datei, die du selbst in deinen Kalender einträgst. Schaltest du die Benachrichtigung der App ein, prüft dein Gerät selbst, ob du heute geübt hast. In beiden Fällen gehen keine Daten an uns oder einen anderen Server.')}</p>
@@ -112,7 +125,8 @@ export function PrivacyPage({ standalone = false }: { standalone?: boolean }) {
 
 /** Route inside the app (signed in / HTML version / phone app). */
 export function PrivacyRoutePage() {
-  return <PrivacyPage />;
+  const { me } = useApp();
+  return <PrivacyPage mode={me.mode} />;
 }
 
 /** Small link „Datenschutz“ for footers. */

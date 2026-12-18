@@ -1783,4 +1783,11 @@ export const EN: Record<string, string> = {
   "Auf diesem Gerät gibt es keine männliche deutsche Stimme – Männerrollen klingen deshalb nur tiefer.": "This device has no male German voice, so male roles only sound lower.",
   "Auf diesem Gerät gibt es keine weibliche deutsche Stimme – Frauenrollen klingen deshalb nur höher.": "This device has no female German voice, so female roles only sound higher.",
   "Liest eine Stimme deines Browsers oder Geräts vor, kann der Text dafür an den Hersteller gehen: Einige Stimmen in Chrome und Edge arbeiten online.": "If a voice of your browser or device reads aloud, the text may go to its maker: some voices in Chrome and Edge work online.",
+  "Läuft auf deinem eigenen Rechner – keine Kosten, keine Datenübertragung an Dritte. Open-Source-Modelle machen im Deutschen mehr Fehler als große kommerzielle Modelle; KI-Bewertungen sind gekennzeichnet und korrigierbar.": "Runs on your own computer – no costs, no data sent to third parties. Open-source models make more mistakes in German than large commercial models; AI gradings are marked and can be corrected.",
+  "Deine persönliche Sprachakademie – von den ersten Lauten bis zum Arbeitsalltag in Deutschland. Ruhig, adaptiv und mit gespeichertem Fortschritt.": "Your personal language academy – from the first sounds to everyday working life in Germany. Calm, adaptive and with saved progress.",
+  "Jeder Kurs hat eigene Konten.": "Each course has its own accounts.",
+  "Liest eine Stimme deines Browsers oder Geräts vor, kann der Text dafür an den Hersteller gehen: Einige Stimmen in Chrome und Edge arbeiten online. Die mitgelieferten Stimmen der PC-Version (Piper) laufen nur auf dem PC.": "When a voice of your browser or device reads aloud, the text may be sent to its maker: some voices in Chrome and Edge work online. The voices that come with the PC version (Piper) run only on the PC.",
+  "Die App aufs Handy holen": "Get the app on your phone",
+  "Du lernst als": "Learning as",
+  "PC-Adresse": "PC address",
 };

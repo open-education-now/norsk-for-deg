@@ -1,15 +1,33 @@
 /**
- * Settings area „KI-Tutor“ (0.31.0): connect the own API key (local/ai-settings.ts), language and corrections of the tutor.
+ * Settings area „KI-Tutor“ (0.31.0). Phone app/HTML version: connect the own API key (local/ai-settings.ts).
+ * PC version: mode, budget and usage of the AI configured in `.env`. Both: language and corrections of the tutor.
  */
+import { course } from '../../../course/current.ts';
 import { useState, type FormEvent } from 'react';
 import { LuExternalLink, LuKeyRound, LuPlugZap, LuShieldCheck, LuSparkles, LuTrash2 } from 'react-icons/lu';
 import { useApp } from '../../app-context.ts';
+import { useApi } from '../../lib/hooks.ts';
 import { navigate } from '../../lib/router.tsx';
 import { AI_PROVIDERS, aiKeySettings, aiUsage, cleanKey, maskKey, providerInfo, saveAiKeySettings, type AiProviderId } from '../../local/ai-settings.ts';
 import { AiUnavailableError } from '../../../ai/provider.ts';
-import { locale, t } from '../../i18n/index.ts';
+import { locale, t, translated } from '../../i18n/index.ts';
 import { Alert, Badge, Button, Card, Field, Input } from '../ui.tsx';
 import { Choice, Group, Toggle, useSettings } from './common.tsx';
+
+const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
+
+interface AiStatus {
+  configured: boolean;
+  provider: string;
+  free: boolean;
+  monthSpentUsd: number;
+  monthlyBudgetUsd: number;
+  budgetReached: boolean;
+  monthRequests: number;
+  monthInputTokens: number;
+  monthOutputTokens: number;
+  models: { main: string; light: string };
+}
 
 // ───────────── Own key (phone app, HTML version) ─────────────
 
@@ -178,13 +196,60 @@ function OwnKey() {
   );
 }
 
+// ───────────── AI on the PC ─────────────
+
+function ServerAi({ onMode, mode, budget, onBudget }: { mode: 'economy' | 'balanced' | 'intensive'; onMode: (m: 'economy' | 'balanced' | 'intensive') => void; budget: number; onBudget: (n: number) => void }) {
+  const ai = useApi<AiStatus>('/api/ai/status').data;
+  if (!ai) return null;
+  return (
+    <>
+      <Group title={t('KI-Nutzung diesen Monat')}>
+        <div className="space-y-3 text-sm">
+          <p>
+            {t('Status: ')}{ai.configured ? <Badge tone="success">{PROVIDER_LABELS[ai.provider] ?? ai.provider}</Badge> : <Badge tone="sand">{t('nicht konfiguriert')}</Badge>}
+            {ai.configured && ai.free ? <Badge tone="green" className="ml-2">{t('kostenlos · lokal')}</Badge> : null}
+            {ai.budgetReached ? <Badge tone="danger" className="ml-2">{t('Budget erreicht')}</Badge> : null}
+          </p>
+          <p>
+            {ai.free ? null : (
+              <>{t('Geschätzte Kosten: ')}<strong>{ai.monthSpentUsd.toFixed(4)}{t(' USD')}</strong>{t(' von ')}{ai.monthlyBudgetUsd.toFixed(2)}{t(' USD ·')}{' '}</>
+            )}
+            {ai.monthRequests}{t(' Anfragen · ')}{ai.monthInputTokens.toLocaleString(locale())}{t(' Eingabe- / ')}{ai.monthOutputTokens.toLocaleString(locale())}{t(' Ausgabe-Tokens')}
+          </p>
+          {ai.configured ? (
+            <p className="text-xs text-forest-soft dark:text-night-muted">{t('Modelle: ')}{ai.models.main}{t(' (groß) und ')}{ai.models.light}{t(' (klein).')}{' '}
+              {ai.free ? (course().id === 'de' ? t('Läuft auf deinem eigenen Rechner – keine Kosten, keine Datenübertragung an Dritte. Open-Source-Modelle machen im Deutschen mehr Fehler als große kommerzielle Modelle; KI-Bewertungen sind gekennzeichnet und korrigierbar.') : t('Läuft auf deinem eigenen Rechner – keine Kosten, keine Datenübertragung an Dritte. Open-Source-Modelle machen im Norwegischen mehr Fehler als große kommerzielle Modelle; KI-Bewertungen sind gekennzeichnet und korrigierbar.')) : t('Alle Kosten sind Schätzungen; maßgeblich ist die Abrechnung des Anbieters. Preise sind in .env konfigurierbar.')}
+            </p>
+          ) : (
+            <Alert tone="info">{t('Zum Aktivieren in ')}<code>.env</code>{t(' eintragen: ')}<code>AI_PROVIDER=ollama</code>{t(' (kostenloses lokales Modell, siehe README) oder einen Claude-Schlüssel. Danach die App neu starten.')}</Alert>
+          )}
+        </div>
+      </Group>
+      <Group title={t('Leistung und Kosten')}>
+        <Choice
+          id="s-ai"
+          label={t('KI-Modus')}
+          hint={t('Sparsam: kleines Modell, kürzere Antworten. Ausgewogen: kleines Modell für Bewertung/Generierung, großes für Tutor/Schreiben. Intensiv: großes Modell überall.')}
+          value={mode}
+          options={[['economy', t('Sparsam')], ['balanced', t('Ausgewogen (Standard)')], ['intensive', t('Intensiv')]] as const}
+          onChange={onMode}
+        />
+        {ai.free ? null : (
+          <Choice id="s-budget" label={t('Monatliches KI-Budget (USD, geschätzt)')} hint={t('Bei Erreichen werden weitere kostenpflichtige KI-Anfragen gesperrt. Für lokale Modelle (Ollama) ohne Bedeutung.')} value={budget} options={[0, 1, 2, 5, 10, 20, 50].map((n) => [n, `${n} USD`] as const)} onChange={onBudget} />
+        )}
+      </Group>
+    </>
+  );
+}
+
 export function AiSection() {
   const { me } = useApp();
   const { s, change, status } = useSettings();
+  const local = me.mode === 'local';
   return (
     <>
-      <OwnKey />
-      {!me.ai.configured ? null : (
+      {local ? <OwnKey /> : <ServerAi mode={s.aiMode} onMode={(aiMode) => void change({ aiMode })} budget={s.monthlyBudgetUsd} onBudget={(monthlyBudgetUsd) => void change({ monthlyBudgetUsd })} />}
+      {local && !me.ai.configured ? null : (
         <Group title={t('So spricht der Tutor mit dir')}>
           <Choice
             id="s-lang"

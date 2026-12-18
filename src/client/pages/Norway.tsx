@@ -184,7 +184,7 @@ export function NorwayPage() {
             <h3 className="mb-1 font-semibold">{t("Rollenspiele mit dem KI-Tutor")}</h3>
             <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p>
             {!aiReady ? (
-              <Alert tone="info">{t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.")}</Alert>
+              <Alert tone="info">{me.mode === 'local' ? t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.") : t("Für Rollenspiele wird die KI benötigt. Richte in .env ein lokales Sprachmodell (AI_PROVIDER=ollama) ein.")}</Alert>
             ) : null}
             <ul className="space-y-2">
               {world.roleplays.map((r) => (

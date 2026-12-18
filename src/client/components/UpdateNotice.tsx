@@ -1,12 +1,12 @@
 /** Notice in the phone app when a new version has been loaded (0.18.2) – a tap restarts the app. */
 import { useEffect, useState } from 'react';
 import { LuRefreshCw, LuX } from 'react-icons/lu';
-import { UPDATE_READY_EVENT } from '../lib/app-update.ts';
+import { UPDATE_READY_EVENT, updateReadyBeforeStart } from '../lib/app-update.ts';
 import { t } from '../i18n/index.ts';
 import { Button } from './ui.tsx';
 
 export function UpdateNotice() {
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(updateReadyBeforeStart);
   useEffect(() => {
     const on = (): void => setReady(true);
     window.addEventListener(UPDATE_READY_EVENT, on);

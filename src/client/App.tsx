@@ -8,9 +8,10 @@ import { Layout } from './components/Layout.tsx';
 import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
 import { LangContext } from './components/LanguageSwitch.tsx';
 import { loadPack, packLoaded } from './i18n/registry.ts';
-import { DEFAULT_LANG_KEY, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
+import { defaultLangKey, initialLang, isLang, langChosen, markLangChosen, SESSION_LANG_KEY, setLangValue, t, type Lang } from './i18n/index.ts';
 import { setContentName } from './i18n/content.ts';
 import { Spinner, ErrorBlock } from './components/ui.tsx';
+import { LoginPage } from './pages/Login.tsx';
 import { LanguageChoicePage } from './pages/LanguageChoice.tsx';
 import { Tour, TOUR_RESTART_EVENT } from './components/Tour.tsx';
 import { UpdateNotice } from './components/UpdateNotice.tsx';
@@ -191,7 +192,7 @@ export function App() {
       const accountLang = m.settings?.uiLanguage;
       if (isLang(accountLang)) {
         try {
-          window.localStorage.setItem(DEFAULT_LANG_KEY, accountLang);
+          window.localStorage.setItem(defaultLangKey(), accountLang);
         } catch {
           /* storage not available */
         }
@@ -257,8 +258,10 @@ export function App() {
     if (state === 'error') return <div className="mx-auto max-w-md p-10"><ErrorBlock error={error ?? new ApiError(0, t('Server nicht erreichbar.'), 'network')} onRetry={() => void refreshMe()} /></div>;
     // 0.28.0: the privacy notice can be read before choosing a language / signing in
     const gated = state === 'anon' || !ctx || (!chosen && me?.mode === 'local' && needsOnboarding) || (me?.profile?.welcomeDone === false && !askedThisStart);
-    if (path === '/datenschutz' && gated) return <PrivacyPage standalone />;
-    if (!ctx) return <ErrorBlock error={new ApiError(0, t('Server nicht erreichbar.'), 'network')} onRetry={() => void refreshMe()} />;
+    if (path === '/datenschutz' && gated) return <PrivacyPage mode={me?.mode} standalone />;
+    // PC version: language page on the first start of the device, then sign-in (accounts per course)
+    if (state === 'anon' && !chosen) return <LanguageChoicePage onChoose={chooseLang} />;
+    if (state === 'anon' || !ctx) return <LoginPage onDone={() => void refreshMe()} />;
     // HTML version/phone app: no sign-in – the language page comes before the welcome flow
     if (!chosen && me?.mode === 'local' && needsOnboarding) return <LanguageChoicePage onChoose={chooseLang} />;
     // 0.21.0: welcome flow not completed (skipped or left) – language page again at the start, then the welcome flow

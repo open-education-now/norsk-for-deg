@@ -18,10 +18,13 @@ export const LANG_LABELS: Record<Lang, string> = { de: 'Deutsch', en: 'English',
 
 /** Current language of this browser session (switcher at the top right). */
 export const SESSION_LANG_KEY = 'norsk.lang';
-/** Last known default language of the account – for the sign-in page before login. */
-export const DEFAULT_LANG_KEY = 'norsk.defaultLang';
-/** Language chosen on the first start of this device (0.17.0). */
-export const LANG_CHOSEN_KEY = 'norsk.langChosen';
+/**
+ * Last known default language of the account – for the sign-in page before login. 1.1.0: per course (the courses offer different
+ * languages); the Norwegian course keeps the names from before („norsk.defaultLang“, „norsk.langChosen“).
+ */
+export const defaultLangKey = (): string => `${course().storage.prefix}.defaultLang`;
+/** Language chosen on the first start of this device (0.17.0), per course. */
+export const langChosenKey = (): string => `${course().storage.prefix}.langChosen`;
 
 /**
  * Was a language already chosen on this device? Devices that already know an account language count as chosen
@@ -29,7 +32,7 @@ export const LANG_CHOSEN_KEY = 'norsk.langChosen';
  */
 export function langChosen(): boolean {
   try {
-    return window.localStorage.getItem(LANG_CHOSEN_KEY) === '1' || isLang(window.localStorage.getItem(DEFAULT_LANG_KEY));
+    return window.localStorage.getItem(langChosenKey()) === '1' || isLang(window.localStorage.getItem(defaultLangKey()));
   } catch {
     return true;
   }
@@ -38,8 +41,8 @@ export function langChosen(): boolean {
 /** Remembers the language chosen on the first start (also as the default for the sign-in page). */
 export function markLangChosen(lang: Lang): void {
   try {
-    window.localStorage.setItem(LANG_CHOSEN_KEY, '1');
-    window.localStorage.setItem(DEFAULT_LANG_KEY, lang);
+    window.localStorage.setItem(langChosenKey(), '1');
+    window.localStorage.setItem(defaultLangKey(), lang);
   } catch {
     /* storage not available – then the page appears again next time */
   }
@@ -178,7 +181,7 @@ export function initialLang(accountDefault?: string | null): Lang {
   }
   if (isLang(accountDefault)) return accountDefault;
   try {
-    const stored = window.localStorage.getItem(DEFAULT_LANG_KEY);
+    const stored = window.localStorage.getItem(defaultLangKey());
     if (isLang(stored)) return stored;
   } catch {
     /* storage not available */

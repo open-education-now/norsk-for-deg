@@ -155,6 +155,7 @@ export function SpeakingPage() {
           <Card>
             <h2 className="mb-1 font-semibold">{t("Sprechszenarien")}</h2>
             <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{!aiReady ? t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: Du bekommst zu jeder Antwort Vorschläge und kannst sie anhören oder selbst sprechen.") : t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
+            {!aiReady && me.mode !== 'local' ? <Alert tone="info" className="mb-3">{t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
             {err ? <Alert tone="danger" className="mb-3">{err}</Alert> : null}
             <ul className="grid gap-2 sm:grid-cols-2">
               {scenarios.map((s) => (

@@ -6,7 +6,7 @@
 import '../../src/course/use-norwegian.ts';
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { UPDATE_READY_EVENT, watchForUpdates } from '../../src/client/lib/app-update.ts';
+import { UPDATE_READY_EVENT, updateReadyBeforeStart, watchForUpdates, watchFromStart } from '../../src/client/lib/app-update.ts';
 
 const g = globalThis as unknown as { window?: unknown; document?: unknown };
 let win: EventTarget & { setInterval: typeof setInterval; clearInterval: typeof clearInterval };
@@ -59,4 +59,24 @@ test('coming back to the foreground checks for a new version', () => {
   doc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(checks(), 1, 'no check while in the background');
   stop();
+});
+
+test('1.0.0: a new version that takes over while the app is still loading is not missed', () => {
+  const { sw } = fakeSw(true);
+  let ready = 0;
+  win.addEventListener(UPDATE_READY_EVENT, () => ready++);
+  watchFromStart(sw);
+  assert.equal(updateReadyBeforeStart(), false);
+  sw.dispatchEvent(new Event('controllerchange'));
+  assert.equal(ready, 1);
+  assert.equal(updateReadyBeforeStart(), true, 'the notice shows it when it appears later');
+});
+
+test('1.0.0: the very first installation is not an update', () => {
+  const { sw } = fakeSw(false);
+  let ready = 0;
+  win.addEventListener(UPDATE_READY_EVENT, () => ready++);
+  watchFromStart(sw);
+  sw.dispatchEvent(new Event('controllerchange'));
+  assert.equal(ready, 0);
 });

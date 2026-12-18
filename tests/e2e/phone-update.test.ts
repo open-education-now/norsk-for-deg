@@ -41,7 +41,11 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
   const port = (server.address() as { port: number }).port;
   const browser = await chromium.launch();
   try {
-    const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    // 1.0.0: as slow as a weak phone or the GitHub runner. The app itself is loaded only after the choice of the course; on a slow
+    // device the new version took over before the app was watching, and the notice never came (failed run of 1.0.0 on GitHub).
+    await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 20 });
     const running = (): Promise<string> =>
       page.evaluate(() => fetch('./app.js').then((r) => r.text()).then((t) => (t.includes('MARK-v2') ? 'v2' : t.includes('MARK-v1') ? 'v1' : '?')));
     await page.goto(`http://localhost:${port}/?kurs=no`);
@@ -51,7 +55,7 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
     assert.equal(await running(), 'v1');
     current = 'v2';
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
-    await page.getByTestId('update-notice').waitFor({ timeout: 20000 });
+    await page.getByTestId('update-notice').waitFor({ timeout: 60000 });
     await page.getByTestId('update-notice').getByRole('button', { name: /Neu starten|Restart/ }).click();
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     assert.equal(await running(), 'v2', 'nach dem Neustart läuft noch die alte Version');

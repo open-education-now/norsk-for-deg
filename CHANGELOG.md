@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0 – 2026-12-18
+
+**The PC version is back** – for both courses, everything in one folder „Vennskap“. In 1.0.0 the PC server of „Norsk for Deg“ had been left
+out; the owner wants it, with the .bat files and the instructions on GitHub.
+
+- **One address, two courses** (`src/server/main.ts`, `front.ts`): `start.bat` / `npm start` starts one server per course with its own
+  database (`data/norsk.db`, `data/deutsch.db`) and passes requests on by the course the app has chosen. Accounts of „Norsk for Deg“ keep
+  working unchanged (same database, same sign-in cookie); the German course has its own accounts.
+- **Back:** sign-in and accounts, user management (`benutzer.bat`, now asks for the course), local AI with Ollama (`setup-ki.bat`), Piper
+  voices for Norwegian, sharing in the Wi-Fi with https for the microphone (`netzwerk.bat`), phone app from the PC, taking over the progress
+  of the phone app, automatic backups (German course in `data/backups/deutsch/`).
+- **The server follows the course:** content, culture, forms, solutions and meanings, CSV import with der/die/das, interface languages
+  (migration 13 allows Norwegian; tried on a copy of the real data: all accounts, answers, cards and settings unchanged), prompts of the AI.
+  The German course reads with its recordings on the PC too.
+- **Interface:** sign-in page per course (name, picture, greeting, „Each course has its own accounts“, switch to the other course);
+  sign-out, accounts, phone app, AI usage and Piper voices in the settings of the PC version again; all new texts in English and Norwegian.
+- **Interface language per course:** someone who learns Norwegian with a German interface is asked again when starting the German course
+  (it has no German interface) – also in the phone app.
+- **Update notice:** a new version that took over while the app was still loading was not announced (failed run of 1.0.0 on GitHub).
+  The app now watches from the very first moment; the test runs on a slowed-down browser.
+- **Folder:** everything in `Desktop\Vennskap` – project, voice tools (CosyVoice, Piper), the learning data and settings copied from the
+  old folder (the old folder is unchanged).
+- **README:** installation on the phone and on the PC, AI, voices, users, network, backups – as before, now for both courses.
+- Tested: typecheck, lint, 390 unit/integration tests (new: German course on the server, migration 13), build, browser tests incl. the
+  restored ones of the PC version (session, features, tutor, voice) and new ones – 48 in all (German course on the PC; the real dist/server.mjs with both
+  courses, switching, separate accounts). Not tested: `netzwerk.bat` with a real phone, `start.bat` by double-click on the owner's PC with the
+  copied data (first start runs migration 13 – a backup is made before), Ollama with the German course, Piper (only Norwegian voices exist).
+
 ## 1.0.0 – 2026-12-17
 
 **New name: „Vennskap – Learn together“** for the whole app; the courses keep their names „Deutsch für Dich“ and „Norsk for Deg“.
