@@ -202,7 +202,8 @@ describe('speech recognition on the iPhone (WebKit bug 321436)', () => {
       journal = [];
       const next = run();
       assert.deepEqual(journal, ['cue:Jetzt du.'], 'cue first, the recognition waits for its end');
-      await wait(40);
+      // wait for the start itself, not for a fixed time – a busy computer needs longer
+      for (let i = 0; i < 200 && !journal.includes('start'); i++) await wait(10);
       assert.deepEqual(journal, ['cue:Jetzt du.', 'start']);
       last().say(word, false);
       last().end();

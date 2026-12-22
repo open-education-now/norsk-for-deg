@@ -1,7 +1,8 @@
 /**
  * Dialogues in reading texts (0.14.2): lines of the form „Name: text“ are recognised as dialogue lines so that the
  * interface can highlight the speakers. A text only counts as a dialogue if at least three such
- * lines from at least two people occur – so normal texts („Tipp: …“) are not restructured.
+ * lines from at least two people occur – so normal texts („Tipp: …“) are not restructured. Somebody must speak twice (1.6.0): the sections
+ * of a report („Årsak: …“, „Tiltak: …“) come once each and are no people – they were read by five different voices.
  */
 export type ReadingLine = { kind: 'speaker'; speaker: string; text: string } | { kind: 'text'; text: string } | { kind: 'break' };
 
@@ -16,7 +17,8 @@ export function parseDialogue(text: string): ReadingLine[] | null {
     return m ? { kind: 'speaker', speaker: m[1]!, text: m[2]! } : { kind: 'text', text: line };
   });
   const speakers = lines.flatMap((l) => (l.kind === 'speaker' ? [l.speaker.replace(/ \(.*\)$/, '')] : []));
-  if (speakers.length < 3 || new Set(speakers).size < 2) return null;
+  const people = new Set(speakers).size;
+  if (speakers.length < 3 || people < 2 || people === speakers.length) return null;
   return lines;
 }
 

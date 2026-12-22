@@ -77,7 +77,7 @@ export function publicView(ex: Exercise): PublicExercise {
   switch (ex.type) {
     case 'multiple_choice': {
       const p = mcPayload.parse(ex.payload);
-      view = { question: p.question, options: p.options };
+      view = { question: p.question, options: p.options, ...(p.translation ? { translation: p.translation } : {}) };
       break;
     }
     case 'translation': {
@@ -215,7 +215,7 @@ export function speechMatch(recognized: string, target: string): { ratio: number
   return { ratio: lcsWords(t, r) / t.length, missing: t.filter((w) => !rs.has(w)) };
 }
 
-type MatchKind = 'exact' | 'typo' | 'special' | 'written' | 'none';
+export type MatchKind = 'exact' | 'typo' | 'special' | 'written' | 'none';
 
 /**
  * Typo tolerance (0.27.0, owner's request „weis“ → right, show „weiß“):

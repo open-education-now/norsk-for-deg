@@ -1,5 +1,9 @@
-/** Language switcher at the top right: shows the flag of the current language, a click switches. */
+/**
+ * Switch for the language of the explanations at the top right: „DE“, „EN“, „NO“. 1.6.0: letters instead of a flag – flags only stand for
+ * the courses (CourseSwitch), before the German flag meant both.
+ */
 import { createContext, useContext, useId } from 'react';
+import { LuGlobe } from 'react-icons/lu';
 import { course } from '../../course/current.ts';
 import { cx } from '../lib/format.ts';
 import type { Lang } from '../i18n/index.ts';
@@ -77,12 +81,13 @@ export function LanguageSwitch({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => setLang(next)}
-      className={cx('inline-flex items-center justify-center rounded-lg p-1.5 hover:bg-sage-soft focus-visible:outline-3 dark:hover:bg-night-line', className)}
+      className={cx('inline-flex items-center justify-center gap-1 rounded-lg p-1.5 text-sm font-semibold hover:bg-sage-soft focus-visible:outline-3 dark:hover:bg-night-line', className)}
       aria-label={label}
       title={label}
       data-testid="language-switch"
     >
-      <FlagIcon lang={lang} className="h-[18px] w-[27px]" />
+      <LuGlobe className="h-[18px] w-[18px]" aria-hidden />
+      <span aria-hidden>{lang.toUpperCase()}</span>
     </button>
   );
 }

@@ -4,6 +4,8 @@ import { areaSchema, exerciseSchema, levelSchema } from '../domain/exercise-sche
 
 const t = z.string().trim().min(1);
 const example = z.object({ no: t, de: t, note: z.string().optional() });
+/** Example of a word; `gap` = the word in the form of the sentence (1.6.0, domain/gap-cards.ts) */
+const wordExample = example.extend({ gap: t.optional() });
 export type Example = z.infer<typeof example>;
 
 export const POS = ['subst', 'verb', 'adj', 'adv', 'pron', 'prep', 'konj', 'num', 'interj', 'phrase', 'det'] as const;
@@ -28,7 +30,7 @@ export const vocabSchema = z.object({
   gender: z.enum(['m', 'f', 'n', 'pl']).nullable(),
   meaningDe: t,
   forms: z.array(t).default([]),
-  examples: z.array(example).default([]),
+  examples: z.array(wordExample).default([]),
   topic: t,
   level: levelSchema,
   lessonId: z.string().nullable(),

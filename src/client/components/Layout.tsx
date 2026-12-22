@@ -133,7 +133,7 @@ function NavLink({ item, path, counts, large, onNavigate }: { item: NavItem; pat
       className={cx(
         // Large menu (phone): at least 44 px high for safe finger taps
         'relative flex items-center gap-3 rounded-xl px-3 text-sm transition-colors',
-        large ? 'min-h-11 py-2.5' : 'py-2',
+        large ? 'min-h-11 py-2.5' : 'nav-row py-2',
         active
           ? 'bg-sage font-semibold text-forest before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:rounded-full before:bg-fjord-strong dark:bg-fjord/30 dark:text-night-text dark:before:bg-sage'
           : 'text-forest-soft hover:bg-sage-soft hover:text-forest dark:text-night-muted dark:hover:bg-night-line dark:hover:text-night-text',

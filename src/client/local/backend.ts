@@ -20,7 +20,8 @@ import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
 import type { Lesson, VocabItem } from '../../content/schema.ts';
 import { AREAS, ERROR_CATEGORY_LABELS, type ErrorCategory, type Exercise, type ExerciseType, type GradeResult } from '../../domain/exercise-schema.ts';
 import { fsrsScheduler, RATING_LABELS, type FsrsCard, type Rating } from '../../domain/fsrs.ts';
-import { grade, isCorrect, matchAgainst, needsLessonReading, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
+import { checkCard, gapForCard, type CardCheck } from '../../domain/gap-cards.ts';
+import { grade, isCorrect, needsLessonReading, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
 import { lookupWord } from '../../domain/lookup.ts';
 import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type MasteryState } from '../../domain/mastery.ts';
 import { estimateStepSeconds, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
@@ -493,9 +494,10 @@ export class LocalBackend {
   private card(id: string): Card {
     return this.data.cards.find((c) => c.id === id) ?? fail(404, 'Karte nicht gefunden.', 'not_found');
   }
-  private cardFront(id: string) {
+  private cardFront(id: string, reviewed = false) {
     const c = this.card(id);
     const v = this.getVocab(c.vocabularyId) ?? fail(404, 'Wort fehlt.');
+    const gap = gapForCard(c, v.examples, reviewed);
     return {
       cardId: c.id,
       direction: c.direction,
@@ -503,25 +505,26 @@ export class LocalBackend {
       prompt: c.direction === 'no_de' ? displayLemma(v) : v.meaningDe,
       promptLang: c.direction === 'no_de' ? course().tag : getLang(),
       pos: v.pos,
-      hint: c.direction === 'de_no' && v.pos === 'subst' ? course().nounHint : null,
+      hint: c.direction === 'de_no' && v.pos === 'subst' && !gap ? course().nounHint : null,
+      gap: gap ? { before: gap.before, after: gap.after, de: gap.de } : null,
     };
   }
-  private cardBack(id: string, typed: string | null) {
+  private cardBack(id: string, typed: string | null, reviewed = false) {
     const c = this.card(id);
     const v = this.getVocab(c.vocabularyId) ?? fail(404, 'Wort fehlt.');
     const preview = fsrsScheduler.previewAll(c, new Date());
-    let check: { kind: string; suggestion: Rating } | null = null;
+    const gap = gapForCard(c, v.examples, reviewed);
+    let check: CardCheck | null = null;
     if (typed && typed.trim()) {
       const accepted =
         c.direction === 'de_no'
           ? [...new Set([v.lemma, displayLemma(v), ...(v.forms[0] ?? '').split('/').map((x) => x.trim()).filter(Boolean), ...(course().lookup.prefix && v.lemma.startsWith(course().lookup.prefix) ? [v.lemma.slice(course().lookup.prefix.length)] : [])])]
           : meaningAnswers(v.meaningDe, getLang());
-      const m = matchAgainst(typed, accepted, c.direction === 'no_de' ? 'de' : 'no');
-      check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' || m.kind === 'written' ? 2 : 1 };
+      check = checkCard(typed, accepted, c.direction === 'no_de' ? 'de' : 'no', gap?.word);
     }
     return {
       cardId: c.id,
-      answer: c.direction === 'no_de' ? v.meaningDe : displayLemma(v),
+      answer: gap ? gap.word : c.direction === 'no_de' ? v.meaningDe : displayLemma(v),
       vocabulary: vocabDto(v),
       check,
       intervals: ([1, 2, 3, 4] as Rating[]).map((r) => ({ rating: r, label: RATING_LABELS[r], days: preview[r].ivl })),
@@ -725,7 +728,7 @@ export class LocalBackend {
         return { kind: 'exercise', index, block: step.block, exercise: publicView(ex), attempt: a ? this.attemptDto(a) : null, result: res, reading: lessonReading };
       }
       case 'review':
-        return { kind: 'review', index, block: step.block, card: this.cardFront(step.cardId), back: res?.status === 'reviewed' ? this.cardBack(step.cardId, null) : null, result: res };
+        return { kind: 'review', index, block: step.block, card: this.cardFront(step.cardId, res?.status === 'reviewed'), back: res?.status === 'reviewed' ? this.cardBack(step.cardId, null, true) : null, result: res };
       case 'lesson_complete':
         return { kind: 'lesson_complete', index, block: step.block, lessonId: step.lessonId, evaluation: res?.evaluation ?? null, result: res };
     }

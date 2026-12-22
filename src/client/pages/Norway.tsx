@@ -158,11 +158,12 @@ export function NorwayPage() {
 
           <Card>
             <h3 className="mb-3 font-semibold">{t("Redemittel")}</h3>
-            <div className="space-y-4">
-              {world.phrases.map((g) => (
-                <div key={g.situation}>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-forest-soft dark:text-night-muted">{t(g.situation)}</p>
-                  <ul className="space-y-2">
+            <div className="space-y-2">
+              {world.phrases.map((g, i) => (
+                // 1.6.0: folded, the page was over four phone screens long
+                <details key={`${world.id}-${g.situation}`} open={i === 0} className="rounded-xl border border-line dark:border-night-line" data-testid="phrase-group">
+                  <summary className="cursor-pointer px-3 py-3 text-sm font-medium">{t(g.situation)} <span className="text-forest-soft dark:text-night-muted">({g.items.length})</span></summary>
+                  <ul className="space-y-2 px-3 pb-3">
                     {g.items.map((p) => (
                       <li key={p.no} className="flex items-start gap-2">
                         <SpeakButton text={p.no} />
@@ -173,7 +174,7 @@ export function NorwayPage() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </details>
               ))}
             </div>
           </Card>
@@ -182,15 +183,16 @@ export function NorwayPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <h3 className="mb-1 font-semibold">{t("Rollenspiele mit dem KI-Tutor")}</h3>
-            <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p>
+            {aiReady ? <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet ein neues Tutor-Gespräch mit vorbereiteter Situation. Du kannst den Text vor dem Senden anpassen.")}</p> : null}
             {!aiReady ? (
               <Alert tone="info">{me.mode === 'local' ? t("Für Rollenspiele brauchst du den KI-Tutor. Du richtest ihn unter Einstellungen → KI-Tutor ein.") : t("Für Rollenspiele wird die KI benötigt. Richte in .env ein lokales Sprachmodell (AI_PROVIDER=ollama) ein.")}</Alert>
             ) : null}
+            {/* 1.6.0: without AI only the note – no buttons that do nothing */}
             <ul className="space-y-2">
-              {world.roleplays.map((r) => (
+              {(aiReady ? world.roleplays : []).map((r) => (
                 <li key={r.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 dark:border-night-line">
                   <Badge tone="outline">{r.level}</Badge>
-                  <span className="min-w-0 flex-1 font-medium">{t(r.title)}</span>
+                  <span className="min-w-min flex-1 font-medium">{t(r.title)}</span>
                   <Button size="sm" variant="secondary" icon={LuMessageSquarePlus} disabled={!aiReady || !!busy} loading={busy === r.title} onClick={() => void startRoleplay(t(`Rollenspiel: ${r.title}`), { scenarioId: `no:${r.id}` })}>{t("Starten")}</Button>
                 </li>
               ))}
@@ -199,14 +201,14 @@ export function NorwayPage() {
 
           <Card>
             <h3 className="mb-1 font-semibold">{t("Schreibaufgaben")}</h3>
-            <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{t("Öffnet das Schreibtraining mit dieser Aufgabe. Die KI zeigt Original, Korrektur und begründete Änderungen.")}</p>
+            <p className="mb-3 text-sm text-forest-soft dark:text-night-muted">{aiReady ? t("Öffnet das Schreibtraining mit dieser Aufgabe. Die KI zeigt Original, Korrektur und begründete Änderungen.") : t("Öffnet das Schreibtraining mit dieser Aufgabe. Eine Prüfliste und ein Mustertext helfen dir beim Vergleichen.")}</p>
             <ul className="space-y-2">
               {world.writingTasks.map((w) => (
                 <li key={w.title} className="rounded-xl border border-line p-3 dark:border-night-line">
                   <div className="mb-1 flex flex-wrap items-center gap-2">
                     <Badge tone="outline">{w.level}</Badge>
-                    <span className="min-w-0 flex-1 font-medium">{t(w.title)}</span>
-                    <Button size="sm" variant="secondary" icon={LuPenLine} disabled={!aiReady} onClick={() => startWriting(w.task)}>{t("Schreiben")}</Button>
+                    <span className="min-w-min flex-1 font-medium">{t(w.title)}</span>
+                    <Button size="sm" variant="secondary" icon={LuPenLine} onClick={() => startWriting(w.task)}>{t("Schreiben")}</Button>
                   </div>
                   <p className="text-sm text-forest-soft dark:text-night-muted">{w.task}</p>
                 </li>

@@ -117,6 +117,8 @@ test('Norway: switch topic world, role play opens the tutor with prepared text, 
   assert.equal(await page.getByRole('tab', { name: 'Wohnen & Umzug' }).getAttribute('aria-selected'), 'true');
   await page.getByText('Når er det visning?').first().waitFor();
   await page.getByRole('tab', { name: 'Beruf & Karriere' }).click();
+  // 1.6.0: the phrases are folded by situation
+  await page.getByTestId('phrase-group').filter({ hasText: 'Jeg ser det litt annerledes.' }).locator('summary').click();
   await page.getByText('Jeg ser det litt annerledes.').first().waitFor();
   await page.locator('li', { hasText: 'Vorstellungsgespräch' }).getByRole('button', { name: 'Starten' }).click();
   await page.waitForURL(/\/tutor\/[0-9a-f-]+$/);
@@ -171,6 +173,10 @@ test('Listening, speaking, reading: no placeholders, practice set starts, words 
   await page.getByText('Was bestellt der Kunde?').waitFor();
 
   await page.goto(`${app.base}/sprechen`);
+  // 1.6.0: folded by level – open all of them
+  const closed = page.locator('[aria-controls^="sec-speaking-scenes"][aria-expanded="false"]');
+  await page.locator('[aria-controls^="sec-speaking-scenes"]').first().waitFor();
+  while (await closed.count()) await closed.first().click();
   await page.getByText('Prüfungssimulation (mündlich)').waitFor();
   await page.getByText('Im Café bestellen').waitFor();
 

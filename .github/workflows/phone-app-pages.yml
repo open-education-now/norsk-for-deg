@@ -52,7 +52,16 @@ jobs:
           path: dist/public/app
       # „deploy“ only starts when this job is completely green
       - name: Browser tests
-        run: npm run test:e2e
+        shell: bash
+        run: npm run test:e2e 2>&1 | tee e2e.log
+      # 1.6.0: name the failed tests on the page of the run – the full log is only visible to people who are signed in
+      - name: Failed browser tests
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f e2e.log ]; then
+            echo "::error title=Browser tests::$(sed -n '/failing tests:/,$p' e2e.log | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          fi
 
   deploy:
     needs: build

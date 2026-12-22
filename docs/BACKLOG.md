@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.5.1 (2026-12-22)
+## Status of 1.6.0 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -10,9 +10,12 @@
 | Free practice (own choice of completed lessons, kind, time) | done | done |
 | Numbers, times and abbreviations in answers (50 kr = femti kroner) | done | done |
 | Arrange the overview by drag and drop | done | done |
+| Example sentence for every lesson word, flashcards with a gap | done | done |
+| Check of a text without AI (simple rules) | done | done |
+| Comprehension questions from B1 in the language itself | done before; no translation button | done, 67 questions with translation |
 | Interface languages | English, Norwegian | English, German |
 | AI tutor with the person's own key | prompts and checks done, **not tried with a real provider** | as in 0.32.1 |
-| Recordings | 3,078, length checked; not listened to (`docs/VERTONUNG.md`) | taken over |
+| Recordings | 3,978 with ElevenLabs, length checked (`docs/VERTONUNG.md`) | 3,573 with ElevenLabs, length checked |
 | PC version (accounts, Ollama, network, user management) | done, tested in the browser; Piper: no German voices (recordings instead) | as in 0.32.1 |
 
 ## Tested
@@ -20,6 +23,13 @@
 See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`tests/unit/german-course.test.ts`): every exercise is valid in both
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
+
+1.6.0 (2026-12-22): typecheck, lint, 448 unit/integration tests, 71 browser tests, build passed. The writing rules found nothing in the right sentences and
+texts of both courses. The content update ran on copies of the owner's databases, learning data unchanged. Text on the shorter landscape at least 5.1:1 (390 and
+320 px). Start button in view in both courses, also with Verdana. All recordings made again with ElevenLabs: 3,573 Norwegian, 3,978 German; length plausible in all, searched for remains of cuts, long pauses, clipping and
+loudness; a sample was approved by the owner, single words not checked. After that: 457 unit/integration tests, 71 browser tests.
+
+1.5.1 was refused by the check on GitHub (step „Browser tests“), the public phone app stayed at 1.5.0.
 
 1.5.1 (2026-12-22): typecheck, lint, 436 unit/integration tests, 68 browser tests, build passed. By hand on the built PC server (temporary data): unreadable
 address, broken cookie, one course process killed and started again. Phone overview measured in both courses (light and dark design; text on the landscape
@@ -33,6 +43,7 @@ Edge 159 on the page of the PC server.
 
 ## Not tested
 
+- 1.6.0: on a real phone; the example sentences, the Norwegian questions and the hints for writing by a native speaker or teacher; the new recordings (pronunciation of single words)
 - 1.5.1: on a real phone; the added word orders and commas by a native speaker; the two new recordings were checked for length, not listened to
 - radio (AAC streams, 1.4.2) in Safari/on the iPhone and in Firefox
 - real iPhone and Android phone with the fused app (a virtual Android phone was fine)

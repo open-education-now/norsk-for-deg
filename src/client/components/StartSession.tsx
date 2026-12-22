@@ -121,7 +121,7 @@ export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung sta
       </fieldset>
       {error ? <Alert tone="danger">{error}</Alert> : null}
       {conflictUi}
-      <Button size="lg" icon={LuPlay} loading={busy} className="w-full sm:w-auto" onClick={() => void start(effective, opts)} disabled={effective < 1}>
+      <Button size="lg" icon={LuPlay} loading={busy} className="w-full sm:w-auto" data-testid="start-session" onClick={() => void start(effective, opts)} disabled={effective < 1}>
         {label} · {effective}{t(" Min.")}</Button>
     </div>
   );

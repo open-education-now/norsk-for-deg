@@ -333,6 +333,8 @@
 .hero { position: relative; isolation: isolate; overflow: hidden; margin: -1.5rem -1rem 1.5rem; border-radius: 0 0 1.75rem 1.75rem; color: #1E2F29; }
 .hero-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .hero-text { position: relative; min-height: 14rem; padding: 1.5rem 1.25rem 6rem; }
+/* gap in the sentence of a flashcard (1.6.0) */
+.card-gap { display: inline-block; width: 5.5rem; border-bottom: 2px solid currentColor; vertical-align: baseline; }
 .hero-text h1 { font-size: 2rem; line-height: 1.15; font-weight: 600; }
 .hero-date { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .hero-note { max-width: 46rem; margin-top: 0.35rem; line-height: 1.5; }
@@ -341,8 +343,11 @@
 .hero.is-dark::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(11 22 34 / 0.5), rgb(11 22 34 / 0.58) 48%, rgb(11 22 34 / 0) 72%); }
 /* phones (1.5.1): the picture is lower, so mountains and castle reach behind the text – veil down to its last line */
 @media (max-width: 639px) {
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.5) 38%, rgb(255 255 255 / 0.5) 60%, rgb(255 255 255 / 0) 82%); }
-  .hero.is-dark::after { background: linear-gradient(to bottom, rgb(11 22 34 / 0.5), rgb(11 22 34 / 0.62) 38%, rgb(11 22 34 / 0.62) 60%, rgb(11 22 34 / 0) 82%); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.5) 38%, rgb(255 255 255 / 0.5) 70%, rgb(255 255 255 / 0) 90%); }
+  .hero.is-dark::after { background: linear-gradient(to bottom, rgb(11 22 34 / 0.5), rgb(11 22 34 / 0.62) 38%, rgb(11 22 34 / 0.62) 70%, rgb(11 22 34 / 0) 90%); }
+  /* 1.6.0: lower again – with a wider font (Linux, large text) the start button was behind the menu bar */
+  .hero { margin-bottom: 1rem; }
+  .hero-text { min-height: 11.5rem; padding: 1.1rem 1.25rem 3.4rem; }
 }
 @media (max-width: 359px) { /* the note needs three lines here */
   .hero::after { background: linear-gradient(to bottom, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.6) 40%, rgb(255 255 255 / 0.6) 82%, rgb(255 255 255 / 0)); }
@@ -576,3 +581,11 @@ body:has(.tab-bar.is-typing) .chat-form { bottom: 0; }
 }
 .reduce-motion .radio-note, .reduce-motion .radio-head, .reduce-motion .radio-steam, .reduce-motion .radio-aurora, .reduce-motion .radio-flame, .reduce-motion .radio-snow, .reduce-motion .kultur-aurora { animation: none !important; }
 .reduce-motion .snowfall { display: none; }
+
+/* 1.6.0: menu rows next to the page – 44 px on tablets (finger), compact with a mouse */
+@media (pointer: coarse) {
+  .nav-row { min-height: 2.75rem; }
+}
+
+/* the bar at the top must not cover the result of the writing check */
+.writing-top { scroll-margin-top: 6rem; }

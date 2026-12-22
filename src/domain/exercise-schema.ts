@@ -106,7 +106,8 @@ const accepted = z.array(nonEmpty).min(1);
 /** Optional: text that can be played via speech output before the question (listening comprehension). */
 const listen = z.string().trim().min(1).max(2000).optional();
 
-export const mcPayload = z.object({ question: nonEmpty, options: z.array(nonEmpty).min(2).max(6), listen });
+/** `translation`: question in the language being learned (from B1, 1.6.0) – the same in the language of the explanations, same order. */
+export const mcPayload = z.object({ question: nonEmpty, options: z.array(nonEmpty).min(2).max(6), listen, translation: z.object({ question: nonEmpty, options: z.array(nonEmpty) }).optional() });
 export const mcSolution = z.object({ correctIndex: z.number().int().min(0) });
 
 export const translationPayload = z.object({ source: nonEmpty, direction: z.enum(['de_no', 'no_de']) });
@@ -190,6 +191,7 @@ export const exerciseSchema = z
         const pl = p.data as z.infer<typeof mcPayload>;
         const so = sol.data as z.infer<typeof mcSolution>;
         if (so.correctIndex >= pl.options.length) ctx.addIssue({ code: 'custom', message: 'correctIndex außerhalb der Optionen' });
+        if (pl.translation && pl.translation.options.length !== pl.options.length) ctx.addIssue({ code: 'custom', message: 'Übersetzung hat eine andere Zahl von Antworten' });
       }
       if (ex.type === 'cloze') {
         const gaps = (p.data as z.infer<typeof clozePayload>).text.split('___').length - 1;

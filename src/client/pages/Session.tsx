@@ -44,7 +44,7 @@ interface Evaluation {
 type Current =
   | { kind: 'intro'; index: number; block: string; lesson: IntroLesson }
   | { kind: 'exercise'; index: number; block: string; exercise: PublicExercise; attempt: Attempt | null; result: { status: string } | null; /** Reading comprehension: reading text of the lesson (0.15.0) */ reading?: { title: string; text: string; translation: string } | null }
-  | { kind: 'review'; index: number; block: string; card: { cardId: string; direction: string; isNew: boolean; prompt: string; promptLang: string; pos: string; hint: string | null }; back: CardBack | null; result: { status: string; rating?: number; scheduledDays?: number } | null }
+  | { kind: 'review'; index: number; block: string; card: { cardId: string; direction: string; isNew: boolean; prompt: string; promptLang: string; pos: string; hint: string | null; gap?: { before: string; after: string; de: string } | null }; back: CardBack | null; result: { status: string; rating?: number; scheduledDays?: number } | null }
   | { kind: 'lesson_complete'; index: number; block: string; lessonId: string; evaluation: Evaluation | null };
 
 interface SessionView {
@@ -399,9 +399,21 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
       </div>
       <div className="mb-5 flex min-h-28 items-center justify-center gap-2 rounded-2xl bg-sage-soft p-6 text-center dark:bg-night-line">
         {card.promptLang === course().tag ? <SpeakButton text={card.prompt} auto /> : null}
-        <p lang={card.promptLang} className="font-display text-2xl font-semibold">
-          {card.prompt}
-        </p>
+        <div>
+          <p lang={card.promptLang} className="font-display text-2xl font-semibold">
+            {card.prompt}
+          </p>
+          {card.gap ? (
+            <div className="mt-3" data-testid="card-gap">
+              <p lang={course().tag} className="text-lg">
+                {card.gap.before}
+                {back ? <strong className="text-fjord-strong dark:text-sage">{back.answer}</strong> : <span className="card-gap" role="img" aria-label={t('Lücke')} />}
+                {card.gap.after}
+              </p>
+              <p className="mt-1 text-sm text-forest-soft dark:text-night-muted">{card.gap.de}</p>
+            </div>
+          ) : null}
+        </div>
       </div>
       {!back ? (
         <form
@@ -411,7 +423,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
             void reveal();
           }}
         >
-          <label htmlFor="typed" className="text-sm text-forest-soft dark:text-night-muted">{missed ? t("Zweiter Versuch – tippe die Antwort ein.") : t("Antwort eintippen – ohne Eingabe zählt die Karte als nicht gewusst.")}{card.hint ? ` · ${t(card.hint)}` : ''}
+          <label htmlFor="typed" className="text-sm text-forest-soft dark:text-night-muted">{missed ? t("Zweiter Versuch – tippe die Antwort ein.") : card.gap ? t('Tippe das Wort so ein, wie es in den Satz passt.') : t("Antwort eintippen – ohne Eingabe zählt die Karte als nicht gewusst.")}{card.hint ? ` · ${t(card.hint)}` : ''}
           </label>
           <Input
             id="typed"
@@ -440,7 +452,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
               {back.answer}
             </p>
             {back.check ? (
-              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : back.check.kind === 'written' ? t('fast – hier ist das Wort gefragt') : t("falsch")}
+              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : back.check.kind === 'written' ? t('fast – hier ist das Wort gefragt') : back.check.kind === 'form' ? t('fast – richtiges Wort, der Satz braucht eine andere Form') : t("falsch")}
               </p>
             ) : (
               <p className="mt-1 text-sm text-danger">{t("Keine Antwort eingegeben – zählt als nicht gewusst.")}</p>

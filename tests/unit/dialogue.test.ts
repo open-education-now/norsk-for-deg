@@ -2,12 +2,12 @@
 import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDialogue, speakerOrder, withoutSpeakers } from '../../src/domain/dialogue.ts';
+import { dialogueSpeech, parseDialogue, speakerOrder, withoutSpeakers } from '../../src/domain/dialogue.ts';
 import { loadContent } from '../../src/content/index.ts';
 
 test('„Name: text“ lines are recognised as a dialogue, narration lines and blank lines are kept', () => {
-  const lines = parseDialogue(['Læreren spør.', '', 'Lærer: Hvor kommer du fra?', 'Amir: Fra Syria.', 'Magnus (lørdag): Hei!'].join('\n'))!;
-  assert.deepEqual(lines.map((l) => l.kind), ['text', 'break', 'speaker', 'speaker', 'speaker']);
+  const lines = parseDialogue(['Læreren spør.', '', 'Lærer: Hvor kommer du fra?', 'Amir: Fra Syria.', 'Magnus (lørdag): Hei!', 'Lærer: Fint.'].join('\n'))!;
+  assert.deepEqual(lines.map((l) => l.kind), ['text', 'break', 'speaker', 'speaker', 'speaker', 'speaker']);
   assert.deepEqual(lines[4], { kind: 'speaker', speaker: 'Magnus (lørdag)', text: 'Hei!' });
   assert.deepEqual([...speakerOrder(lines).entries()], [['Lærer', 0], ['Amir', 1], ['Magnus', 2]]);
 });
@@ -31,4 +31,12 @@ test('The dialogue reading texts of the lessons have speaker names – also in t
     assert.ok(parseDialogue(r.translation), `${id}: Übersetzung`);
     assert.ok(!/^– /m.test(r.text), `${id}: keine Gedankenstriche ohne Namen mehr`);
   }
+});
+
+test('the sections of a report are no conversation (1.6.0)', () => {
+  const report = 'Kl. 09.15 ble det meldt om brudd.\nÅrsak: Kartet var gammelt.\nTiltak: Kartene skal oppdateres.\nVurdering: Samarbeidet var godt.';
+  assert.equal(parseDialogue(report), null);
+  assert.equal(dialogueSpeech(report), null);
+  assert.equal(withoutSpeakers(report), report); // the headings are read too
+  assert.ok(parseDialogue('Kari: Hei!\nHåkon: Hei, Kari!\nKari: Hvordan går det?'));
 });

@@ -1,7 +1,8 @@
 /**
  * Writing (W-01 basic function): free text with AI feedback – original, correction and reasons separated.
  * 0.18.0: every task has a model text, a checklist and useful phrases (content/writing.ts). Without AI (HTML version,
- * phone app) the learner writes and then compares with the model text and checks the own text with the checklist.
+ * phone app) the learner writes and then compares with the model text; 1.6.0: length, position of the verb and the points of the
+ * checklist are checked by simple rules (domain/writing-check.ts).
  */
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -16,6 +17,7 @@ import { t as tr } from '../i18n/index.ts';
 import { localizeContent } from '../i18n/content.ts';
 import { course } from '../../course/current.ts';
 import { writingModelFor } from '../../course/find.ts';
+import { WritingCheckPanel } from '../components/WritingCheckPanel.tsx';
 import type { WritingModel } from '../../content/writing.ts';
 
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
@@ -86,8 +88,8 @@ export function WritingPage() {
                 <Textarea id="text" ref={ref} lang={course().tag} value={text} onChange={(e: { target: { value: string } }) => setText(e.target.value)} className="min-h-48" maxLength={4000} spellCheck={false} />
               </Field>
               <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
-              <Button type="submit" icon={LuBookOpenCheck} disabled={text.trim().length < 3}>{tr("Mit Mustertext vergleichen")}</Button>
-              <p className="text-xs text-forest-soft dark:text-night-muted">{tr("Ohne KI gibt es keine automatische Korrektur – der Mustertext zeigt eine mögliche Lösung, nicht die einzige richtige.")}</p>
+              <Button type="submit" icon={LuBookOpenCheck} disabled={text.trim().length < 3}>{tr("Prüfen und vergleichen")}</Button>
+              <p className="text-xs text-forest-soft dark:text-night-muted">{tr("Ohne KI prüft die App Länge, Satzanfänge, Verbstellung und die geforderten Punkte. Der Mustertext zeigt eine mögliche Lösung, nicht die einzige richtige.")}</p>
             </form>
           </Card>
           <div className="space-y-4">
@@ -97,7 +99,8 @@ export function WritingPage() {
                 <No className="block whitespace-pre-wrap text-forest-soft dark:text-night-muted">{text}</No>
               </Card>
             ) : null}
-            {compared && model ? <ModelPanel model={model} /> : null}
+            {compared ? <WritingCheckPanel key={model?.id} text={text} model={model} /> : null}
+            {compared && model ? <ModelPanel model={model} checklist={false} /> : null}
             {!compared && model ? (
               <Card className="bg-sage-soft dark:bg-night-line/60">
                 <h2 className="mb-2 font-semibold">{tr("Darauf kommt es an")}</h2>
@@ -247,7 +250,7 @@ function Checklist({ model }: { model: WritingModel }) {
 }
 
 /** Model text with translation, checklist and useful phrases. */
-function ModelPanel({ model, bare = false }: { model: WritingModel; bare?: boolean }) {
+function ModelPanel({ model, bare = false, checklist = true }: { model: WritingModel; bare?: boolean; checklist?: boolean }) {
   const m = localizeContent(model);
   const body = (
     <div className="space-y-4">
@@ -262,10 +265,12 @@ function ModelPanel({ model, bare = false }: { model: WritingModel; bare?: boole
           <p className="mt-1 text-forest-soft dark:text-night-muted">{m.modelDe}</p>
         </details>
       </div>
-      <div>
-        <h3 className="mb-2 font-semibold">{tr("Prüfe deinen Text")}</h3>
-        <Checklist model={model} />
-      </div>
+      {checklist ? (
+        <div>
+          <h3 className="mb-2 font-semibold">{tr("Prüfe deinen Text")}</h3>
+          <Checklist model={model} />
+        </div>
+      ) : null}
       <div>
         <h3 className="mb-2 font-semibold">{tr("Nützliche Wendungen")}</h3>
         <ul className="space-y-1 text-sm">

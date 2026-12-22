@@ -2,8 +2,8 @@
 
 **Vennskap** (Norwegian for *friendship*) brings Norwegians and Germans closer through their languages. It began as „Norsk for Deg“,
 an app for learning Norwegian. Now German has been added, so that **Norwegians can learn German** as well – and the app is just as suitable
-for **English speakers** who want to learn German or Norwegian. One app, two courses, from the first word to C1. Free of charge and
-non-commercial.
+for **English speakers** who want to learn German or Norwegian. One app, two courses, from the first word on, with texts and
+exercises up to C1. Free of charge and non-commercial.
 
 | Course | You learn | Explained in |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.5.1. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** version 1.6.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
@@ -298,8 +298,6 @@ downloaded separately), the radio streams (property of NRK and Deutschlandradio,
 
 **Recordings** (GitHub release, not in Git; details: [`docs/VERTONUNG.md`](docs/VERTONUNG.md)):
 
-- German voices: CosyVoice 3 (Apache-2.0, FunAudioLLM); reference speakers from LibriVox readings in „Multilingual LibriSpeech“
-  (CC BY 4.0).
-- Norwegian voices: CosyVoice 3 with [cosy-norwegian](https://huggingface.co/AlexKjes/cosy-norwegian) by AlexKjes (**CC BY-NC 4.0** –
-  non-commercial use only, with attribution); reference speakers from the NST corpus of the National Library of Norway (Nasjonalbiblioteket,
-  CC0).
+- Both courses (from 1.6.0): made with [ElevenLabs](https://elevenlabs.io), model Eleven v4, during a paid plan; voices of its voice library.
+  Using the recordings to train or improve AI models is not permitted by the ElevenLabs [use policy](https://elevenlabs.io/use-policy).
+- Up to 1.5.1: CosyVoice 3 (Apache-2.0) with cosy-norwegian by AlexKjes (CC BY-NC 4.0); reference speakers from LibriVox (CC BY 4.0) and NST (CC0).

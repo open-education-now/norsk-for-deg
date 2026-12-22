@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.6.0 – 2026-12-22
+
+Stage 2 of the roadmap after the complete review: more of the language itself, less clutter.
+
+- **Example sentences for every word of the lessons**, in both courses, with translation into the languages of the explanations.
+- **Flashcards with a gap in the sentence**: every second review from the meaning to the word shows the example sentence and asks for the word in
+  the form that fits. The right word in another form is „almost“. New cards still ask for the word alone first (`domain/gap-cards.ts`).
+- **Norwegian comprehension questions from B1 upwards in Norwegian** (67 questions with their answers); the German or English version is one
+  tap away. The questions of the German course from B1 were in German before, there is no translation button yet.
+- **Writing without AI is checked**: length, points of the checklist (with the words that were found), position of the verb, beginnings of
+  sentences, German nouns with a small letter. Few careful rules, worded as hints – not a full correction (`domain/writing-check.ts`). What the app cannot
+  judge stays a tick box. Writing tasks of the topic worlds can now be opened without AI, too.
+- **Tidied up**: „Speaking“ folded by level (replaces the level filter), phrases of the topic worlds folded by situation, role-plays there only
+  listed when the AI is set up (before: buttons without function). Flags only stand for the courses;
+  the language of the explanations is a globe with DE/EN/NO. The start page says „with texts and exercises up to C1“. Menu rows are 44 px on tablets.
+- **Overview on the phone**: „Sitzung starten“ is also visible with a wider font (before it was 15 px behind the bar with Verdana) – probably why the
+  automatic check on GitHub refused 1.5.1. The check now names failed browser tests on the page of the run.
+- Tests: `gap-cards`, `writing-check`, `release-160` (browser); plan parity extended by the gap card.
+- A report with sections („Årsak: …“, „Tiltak: …“) is no longer shown and read as a conversation of five people.
+- **All recordings made again with ElevenLabs** (Eleven v4): 3,573 Norwegian, 3,978 German, six voices per course. Dialogues are spoken in one piece and then
+  cut into lines. `npm run vertonen` has a spending limit and a sample to listen to first.
+
 ## 1.5.1 – 2026-12-22
 
 Repairs after a complete review of app, content and code (stage 1 of the roadmap).

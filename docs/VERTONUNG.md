@@ -3,6 +3,31 @@
 The phone app reads only from recordings (`public/app-audio` Norwegian, `public/app-audio-de` German: `<key>.mp3` + `index.json`), because Safari on the
 iPhone gives web apps only a few built-in voices. They are made once on the PC; only new or changed texts are rendered again.
 
+## ElevenLabs (from 2026-12-22, owner's wish; voices chosen by the owner; all recordings from 1.6.0 on)
+
+Used for a course as soon as `scripts/eleven-voices.json` names six voices for it (`"Frau A": "<voice id>"` … `"Mann C"`); otherwise CosyVoice as below.
+
+1. The owner books the plan and creates a key (text to speech, voices); it goes into `.env` as `ELEVENLABS_API_KEY` – never into Git, the app or a message.
+2. `npm run stimmen -- no` / `-- de`: page with free samples (`tools/stimmen-<lang>.html`) to choose three women and three men.
+3. `npm run vertonen -- no --dry-run`: requests, characters and price. Without voices: add `--elevenlabs`.
+4. `npm run vertonen -- no --probe --zeichen=2000`: only a sample – dialogues with all six voices, words and sentences; page `tools/probe-<lang>.html`. The
+   recordings are used later. Another voice in `eleven-voices.json` gets other file names, so the sample can be repeated.
+5. `npm run vertonen -- no --zeichen=<limit>`: spends at most so many characters, can be stopped and continued. The app keeps its old recordings until
+   every text of the course is there; only then `index.json` changes and the old files are removed.
+
+- **Dialogues** (listening, reading, stories, practice tests, guided dialogues, question and answer in one example) are spoken in one piece by „Text to
+  Dialogue“ (model `eleven_v4`), so the answer fits the question. The time marks of the answer cut the recording into the lines the app plays one by one.
+  Who speaks with which voice stays as in the app (`prerenderAssignment`: women and men by name, the same person always the same voice).
+- Size on 2026-12-22: 125,873 (no) + 151,045 (de) = 276,918 characters, 77 dialogue requests with 601 lines; $0.08 per 1,000 characters = about $22 without tax.
+- Licence: recordings made during a paid plan may be used further after it ends; the free plan demands „elevenlabs.io“ in the title. The app names ElevenLabs
+  anyway (`credits`). Voices of the library can be withdrawn by their owners: finished recordings stay, new texts would then need another voice.
+- The cut is made at the quietest place near the named time (that is sometimes a little late). The uncut dialogues stay in `tools/eleven-<lang>/`: cutting
+  again costs nothing.
+- Measured with the sample: 684 credits for 1,687 characters (about 0.4 credits per character on the Starter plan).
+- The Starter plan allows three requests at the same time; refused ones cost nothing and are made up for by the next call.
+- The recordings must not be used as training data for other voice models (ElevenLabs use policy, section 12) – so new sentences are voiced there too.
+- Tests without ElevenLabs: `tests/unit/eleven.test.ts`.
+
 ## German voices (2026-12)
 
 | Part | Source | Licence |

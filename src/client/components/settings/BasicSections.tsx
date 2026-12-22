@@ -108,7 +108,7 @@ export function LookSection() {
             void change({ uiLanguage: l }).then((ok) => (ok ? setLang(l) : undefined));
           }}
         />
-        <p className="text-xs text-forest-soft dark:text-night-muted">{t('Über die Flagge oben rechts kannst du jederzeit umschalten.')}</p>
+        <p className="text-xs text-forest-soft dark:text-night-muted">{t('Mit dem Sprachknopf oben rechts kannst du jederzeit umschalten.')}</p>
       </Group>
       <Group title={t('Aussehen')}>
         <Segmented label={t('Farbschema')} value={s.theme} options={[['light', t('Hell')], ['dark', t('Dunkel')], ['system', t('Wie das Gerät')]] as const} onChange={(v) => void change({ theme: v })} />

@@ -20,6 +20,8 @@ export interface WritingModel {
   checklist: string[];
   /** useful phrases: Norwegian – German */
   phrases: [string, string][];
+  /** what the app recognises by itself, one entry per checklist item (1.6.0, writing-needs.ts); null = the learner checks it */
+  needs?: (string | null)[] | undefined;
 }
 
 export const WRITING_MODELS: WritingModel[] = [

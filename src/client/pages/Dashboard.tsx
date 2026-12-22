@@ -277,7 +277,7 @@ export function DashboardPage() {
     today: () => (
       <Card className="snowcap p-6" data-tour="today">
         <h2 className="mb-1 text-xl font-semibold">{t("Heute lernen")}</h2>
-        <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{data.nextLesson ? t(beginner ? 'Deine erste Lektion: „{0}“ – {1}.' : 'Als Nächstes: „{0}“ – {1}.', { 0: data.nextLesson.title, 1: t(data.nextLesson.subtitle) }) : t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
+        <p className="mb-2 text-sm text-forest-soft dark:text-night-muted">{data.nextLesson ? t(beginner ? 'Deine erste Lektion: „{0}“ – {1}.' : 'Als Nächstes: „{0}“ – {1}.', { 0: data.nextLesson.title, 1: t(data.nextLesson.subtitle) }) : t("Der Plan priorisiert fällige Wiederholungen, Wissenslücken und neue Inhalte – passend zu deiner Zeit.")}</p>
         <StartSession defaultMinutes={data.defaultMinutes} />
         {beginner ? null : <PlanExplainer data={data} />}
       </Card>

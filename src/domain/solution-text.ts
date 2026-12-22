@@ -73,6 +73,8 @@ export function solutionText(ex: Exercise, lookup: (no: string) => string | unde
     });
     de = lines.every((l) => l !== null) ? lines.join('\n') : null;
   } else de = lookup(no) ?? null;
+  // Comprehension question in the language being learned (1.6.0): the same answer in the language of the explanations
+  if (ex.type === 'multiple_choice' && !str(p.listen) && p.translation) de = (p.translation as { options: string[] }).options[Number(s.correctIndex)] ?? null;
   // Multiple choice: without a translation it is unclear whether the answer is Norwegian („danke“ would be German) → show nothing
   if (ex.type === 'multiple_choice' && !str(p.listen) && de === null) return null;
   return { no, de };

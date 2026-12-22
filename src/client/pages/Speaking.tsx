@@ -12,7 +12,8 @@ import { useApi, useDocumentTitle } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
 import { keyboardDictation, setSttConsent, sttAvailability, sttConsent } from '../lib/stt.ts';
 import { setVoiceMode } from '../lib/voice-mode.ts';
-import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Select, Spinner } from '../components/ui.tsx';
+import { Alert, Badge, Button, Card, ErrorBlock, Input, No, PageHeader, Spinner } from '../components/ui.tsx';
+import { currentLevel, LevelSection } from '../components/LevelSection.tsx';
 import { DictationHint, MicButton, SttConsent, SttUnavailable, useDictation, VoiceHint } from '../components/Speech.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { GuidedDialogueView } from '../components/GuidedDialogue.tsx';
@@ -84,7 +85,6 @@ export function SpeakingPage() {
   const starter = useStarter();
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
-  const [levelFilter, setLevelFilter] = useState('');
   // 0.18.0: guided dialogue without AI (scenario id) – also in the HTML version and the phone app
   const [dialogueId, setDialogueId] = useState<string | null>(null);
   const aiReady = me.ai.configured;
@@ -107,21 +107,16 @@ export function SpeakingPage() {
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBlock error={error} onRetry={reload} />;
   if (!data) return null;
-  const levels = [...new Set([...data.sets, ...data.scenarios.filter((s) => aiReady || dialogueFor(s.id))].map((x) => x.level))].sort();
-  const sets = data.sets.filter((s) => !levelFilter || s.level === levelFilter);
   // 0.29.0: without AI only what works – scenarios with a guided dialogue
-  const usable = data.scenarios.filter((s) => aiReady || dialogueFor(s.id));
-  const scenarios = usable.filter((s) => !levelFilter || s.level === levelFilter);
+  const scenarios = data.scenarios.filter((s) => aiReady || dialogueFor(s.id));
+  // 1.6.0: folded by level like „Hören“ (the page was over four phone screens long); this replaces the level filter
+  const levelsOf = (items: { level: string }[]): string[] => [...new Set(items.map((x) => x.level))].sort();
+  const current = currentLevel(levelsOf(data.sets), data.sets, (s) => s.stats.done === 0) ?? 'A0';
+  const scenarioLevels = levelsOf(scenarios);
+  const currentScenario = scenarioLevels.filter((l) => l <= current).at(-1) ?? scenarioLevels[0];
   return (
     <>
       <PageHeader eyebrow={t("Sprechtraining")} title={t("Sprechen")} subtitle={!aiReady ? t("Sätze nachsprechen und kurze Dialoge führen. Die App zeigt, welche Wörter erkannt wurden – sie bewertet nicht die Aussprache.") : t("Sätze nachsprechen, Dialoge mit dem KI-Tutor führen und eine mündliche Prüfung simulieren. Die Spracherkennung zeigt, was verstanden wurde – sie bewertet nicht die Aussprache.")} />
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <label htmlFor="speak-level" className="text-sm font-medium">{t("Niveau:")}</label>
-        <Select id="speak-level" value={levelFilter} onChange={(e: { target: { value: string } }) => setLevelFilter(e.target.value)} className="w-auto">
-          <option value="">{t("Alle Niveaus")}</option>
-          {levels.map((lv) => <option key={lv} value={lv}>{lv}</option>)}
-        </Select>
-      </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">
           {dialogueId && dialogueFor(dialogueId) ? (
@@ -137,19 +132,27 @@ export function SpeakingPage() {
             <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{keyboardDictation() ? t("Hör dir den Satz an, sprich ihn mit der Diktierfunktion deiner Tastatur nach und sieh, welche Wörter erkannt wurden. Du kannst ihn auch eintippen.") : t("Hör dir den Satz an, sprich ihn nach und sieh, welche Wörter erkannt wurden. Ohne Mikrofon kannst du den Satz laut sprechen und anschließend tippen.")}</p>
             {starter.conflictUi}
             {starter.error ? <p className="mb-2 text-sm text-danger">{starter.error}</p> : null}
-            <ul className="space-y-2">
-              {sets.map((s) => (
-                <li key={s.id} className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-line p-3 dark:border-night-line">
-                  <Badge tone="outline">{s.level}</Badge>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium">{t(s.title)}</p>
-                    <p lang={course().tag} className="truncate text-xs text-forest-soft dark:text-night-muted">{s.sentences.map((x) => x.no).join(' · ')}</p>
-                  </div>
-                  {s.stats.done ? <Badge tone={s.stats.correct === s.stats.total ? 'success' : 'sand'}>{s.stats.correct}/{s.stats.total}</Badge> : null}
-                  <Button size="sm" variant="secondary" icon={LuPlay} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'practice', practiceId: s.id })}>{t("Üben")}</Button>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3">
+              {levelsOf(data.sets).map((lv) => {
+                const inLevel = data.sets.filter((x) => x.level === lv);
+                return (
+                  <LevelSection key={lv} id={`speaking.repeat.${lv}`} level={lv} title={t('Niveau ') + lv} defaultOpen={lv === current} meta={<Badge tone="outline">{t('{0} von {1} geübt', { 0: inLevel.filter((x) => x.stats.done > 0).length, 1: inLevel.length })}</Badge>}>
+                  <ul className="space-y-2">
+                    {inLevel.map((s) => (
+                      <li key={s.id} className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-line p-3 dark:border-night-line">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium">{t(s.title)}</p>
+                          <p lang={course().tag} className="truncate text-xs text-forest-soft dark:text-night-muted">{s.sentences.map((x) => x.no).join(' · ')}</p>
+                        </div>
+                        {s.stats.done ? <Badge tone={s.stats.correct === s.stats.total ? 'success' : 'sand'}>{s.stats.correct}/{s.stats.total}</Badge> : null}
+                        <Button size="sm" variant="secondary" icon={LuPlay} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'practice', practiceId: s.id })}>{t("Üben")}</Button>
+                      </li>
+                    ))}
+                  </ul>
+                  </LevelSection>
+                );
+              })}
+            </div>
           </Card>
 
           <Card>
@@ -157,32 +160,38 @@ export function SpeakingPage() {
             <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{!aiReady ? t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: Du bekommst zu jeder Antwort Vorschläge und kannst sie anhören oder selbst sprechen.") : t("Café, Supermarkt, Wohnung, Arzt, Arbeitsplatz und Bewerbung: als geführter Dialog mit festen Antwortvorschlägen (auch ohne KI) oder frei mit dem KI-Tutor. Dazu ein freies Gespräch und eine Prüfungssimulation (nur mit KI).")}</p>
             {!aiReady && me.mode !== 'local' ? <Alert tone="info" className="mb-3">{t("Für freie Sprechdialoge wird die KI benötigt (AI_PROVIDER=ollama in .env). Die geführten Dialoge funktionieren auch ohne KI.")}</Alert> : null}
             {err ? <Alert tone="danger" className="mb-3">{err}</Alert> : null}
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {scenarios.map((s) => (
-                <li key={s.id} className="flex flex-col rounded-xl border border-line p-3 dark:border-night-line">
-                  <div className="mb-1 flex items-center gap-2">
-                    <Badge tone="outline">{s.level}</Badge>
-                    {aiReady ? <span className="text-xs text-forest-soft dark:text-night-muted">{KIND_LABEL[s.kind]}</span> : null}
-                  </div>
-                  <p className="font-medium">{t(s.title)}</p>
-                  <p className="mb-3 flex-1 text-sm text-forest-soft dark:text-night-muted">{t(s.description)}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {aiReady ? <Button size="sm" variant="secondary" icon={LuMessageSquarePlus} disabled={!!busy} loading={busy === s.id} onClick={() => void startScenario(s)}>{t("Mit KI-Tutor")}</Button> : null}
-                    {dialogueFor(s.id) ? (
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        icon={LuPlay}
-                        onClick={() => {
-                          setDialogueId(s.id);
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                      >{t("Geführter Dialog")}</Button>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3">
+              {levelsOf(scenarios).map((lv) => {
+                const inLevel = scenarios.filter((x) => x.level === lv);
+                return (
+                  <LevelSection key={lv} id={`speaking.scenes.${lv}`} level={lv} title={t('Niveau ') + lv} defaultOpen={lv === currentScenario} meta={<Badge tone="outline">{inLevel.length}</Badge>}>
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {inLevel.map((s) => (
+                      <li key={s.id} className="flex flex-col rounded-xl border border-line p-3 dark:border-night-line">
+                        {aiReady ? <span className="text-xs text-forest-soft dark:text-night-muted">{KIND_LABEL[s.kind]}</span> : null}
+                        <p className="font-medium">{t(s.title)}</p>
+                        <p className="mb-3 flex-1 text-sm text-forest-soft dark:text-night-muted">{t(s.description)}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {aiReady ? <Button size="sm" variant="secondary" icon={LuMessageSquarePlus} disabled={!!busy} loading={busy === s.id} onClick={() => void startScenario(s)}>{t("Mit KI-Tutor")}</Button> : null}
+                          {dialogueFor(s.id) ? (
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              icon={LuPlay}
+                              onClick={() => {
+                                setDialogueId(s.id);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }}
+                            >{t("Geführter Dialog")}</Button>
+                          ) : null}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  </LevelSection>
+                );
+              })}
+            </div>
           </Card>
         </div>
 

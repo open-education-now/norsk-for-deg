@@ -72,7 +72,11 @@ function SubmitRow({ disabled, canSubmit, onReset }: { disabled: boolean; canSub
 }
 
 function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
-  const v = ex.view as { question: string; options: string[]; listen?: string };
+  const v = ex.view as { question: string; options: string[]; listen?: string; translation?: { question: string; options: string[] } };
+  // 1.6.0: comprehension questions in the language being learned – translation at the touch of a button
+  const [translated, setTranslated] = useState(false);
+  const learned = v.translation ? course().tag : undefined;
+  const help = translated ? v.translation : undefined;
   const [sel, setSel] = useState<number | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
   // 0.29.0: a tap/click answers directly (switch in the settings); not in the placement test. The keyboard keeps two
@@ -99,7 +103,7 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
   // After checking: mark the chosen answer (also after reloading from the attempt) and the correct answer
   const answered = graded ? ((graded.answer as { index?: unknown } | null)?.index ?? null) : null;
   const chosen = typeof answered === 'number' ? answered : sel;
-  const correctIdx = graded ? v.options.findIndex((o) => graded.correctAnswers.includes(o)) : -1;
+  const correctIdx = graded ? v.options.findIndex((o, i) => graded.correctAnswers.includes(o) || graded.correctAnswers.includes(v.translation?.options[i] ?? o)) : -1;
   const stateOf = (i: number): 'correct' | 'wrong' | 'selected' | 'idle' => {
     if (graded && correctIdx >= 0) {
       if (i === correctIdx) return 'correct';
@@ -120,7 +124,15 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
       }}
     >
       {v.listen ? <ListenControl text={v.listen} label={tr("Text anhören")} /> : null}
-      <p className="text-lg font-medium">{v.question}</p>
+      <div>
+        <p lang={learned} className="text-lg font-medium">{v.question}</p>
+        {help ? <p className="mt-1 text-sm text-forest-soft dark:text-night-muted" data-testid="question-translation">{help.question}</p> : null}
+        {v.translation ? (
+          <button type="button" aria-pressed={translated} onClick={() => setTranslated((x) => !x)} className="mt-1 min-h-11 text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage" data-testid="translate-question">
+            {translated ? tr('Übersetzung ausblenden') : tr('Übersetzung anzeigen')}
+          </button>
+        ) : null}
+      </div>
       <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={tr(`Antwortmöglichkeiten (Tasten 1 bis ${v.options.length})`)}>
         {v.options.map((o, i) => {
           const st = stateOf(i);
@@ -145,7 +157,10 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-current text-xs">
                 {st === 'correct' ? <LuCheck className="h-3.5 w-3.5" aria-hidden /> : st === 'wrong' ? <LuX className="h-3.5 w-3.5" aria-hidden /> : i + 1}
               </span>
-              <span className="flex-1">{o}</span>
+              <span className="flex-1">
+                <span lang={learned}>{o}</span>
+                {help ? <span className="block text-sm opacity-80">{help.options[i]}</span> : null}
+              </span>
               {st === 'correct' ? <span className="sr-only">{tr("(richtige Antwort)")}</span> : st === 'wrong' ? <span className="sr-only">{tr("(deine Antwort, falsch)")}</span> : null}
             </button>
           );

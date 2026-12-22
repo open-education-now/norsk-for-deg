@@ -6,6 +6,7 @@ import { withMore } from './grammar-more.ts';
 import { grammarTopicsNew } from './grammar-new.ts';
 import { lexiconVocabulary } from './lexicon.ts';
 import { buildFormDrills } from './form-drills.ts';
+import type { RawExercise } from './builders.ts';
 import * as z from 'zod';
 import { grammarTopics } from './grammar.ts';
 import { grammarTopicsPlus } from './grammar-plus.ts';
@@ -20,6 +21,9 @@ import { lessonsPlus2, vocabPlus2 } from './lessons-plus2.ts';
 import { RELATIONS } from './relations.ts';
 import { lessonsEveryday, vocabEveryday } from './lessons-everyday.ts';
 import { speakable, withAudio } from './lesson-audio.ts';
+import { attachExamples, parseExampleLines } from '../domain/gap-cards.ts';
+import { EXAMPLES_NO } from './examples-no.ts';
+import { inNorwegian } from './questions-no.ts';
 import { norwayWorlds, norwayWorldSchema, type NorwayWorld } from './norway.ts';
 import { listeningExercises, listeningItems, listeningItemSchema, type ListeningItem } from './listening.ts';
 import { speakingExercises, speakingScenarios, speakingScenarioSchema, speakingSets, speakingSetSchema, type SpeakingScenario, type SpeakingSet } from './speaking.ts';
@@ -27,7 +31,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 20;
+export const CONTENT_VERSION = 21;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [
@@ -143,6 +147,8 @@ export function loadContent(): Content {
   const lessonVocab = [...vocabA0, ...vocabA1, ...vocabA2, ...vocabB1, ...vocabB2, ...vocabC1, ...vocabPlus, ...vocabPlus2, ...vocabEveryday];
   // 0.27.0: basic dictionary – every word of the learning texts that no lesson contains (content/lexicon-data.ts)
   const vocabulary = [...lessonVocab, ...lexiconVocabulary(lessonVocab)].map((v) => parse(vocabSchema, v, `Vokabel ${v.id}`)).filter((x): x is VocabItem => !!x);
+  // 1.6.0: one example sentence per lesson word
+  issues.push(...attachExamples(vocabulary, parseExampleLines(EXAMPLES_NO, 'v.'), (l) => l.other!));
   // Attach synonyms/antonyms; every lemma must occur in the vocabulary
   for (const [lemma, rel] of Object.entries(RELATIONS)) {
     const hits = vocabulary.filter((v) => v.lemma === lemma);
@@ -158,7 +164,7 @@ export function loadContent(): Content {
     .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.order - b.order)
     // 0.30.0: listening and speaking in every lesson; wrong answers may come from the neighbouring lesson
     .map((l, i, all) => withAudio({ ...l, order: i + 1 }, (all[i === 0 ? 1 : i - 1]!.examples as { no: string; de: string }[]).filter(speakable)));
-  const lessons = drafts.map((l) => parse(lessonSchema, l, `Lektion ${l.id}`)).filter((x): x is Lesson => !!x);
+  const lessons = drafts.map((l) => ({ ...l, exercises: (l.exercises as RawExercise[]).map(inNorwegian) })).map((l) => parse(lessonSchema, l, `Lektion ${l.id}`)).filter((x): x is Lesson => !!x);
   // 0.27.0: fuller explanations (grammar-more.ts), new topics (grammar-new.ts), sorted like the learning path
   const lessonOrder = new Map(lessons.map((l) => [l.id, l.order]));
   const LEVEL_RANK = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
@@ -197,7 +203,7 @@ export function loadContent(): Content {
   const speaking = speakingSets.map((x) => parse(speakingSetSchema, x, `Sprechset ${x.id}`)).filter((x): x is SpeakingSet => !!x);
   const scenarios = speakingScenarios.map((x) => parse(speakingScenarioSchema, x, `Sprechszenario ${x.id}`)).filter((x): x is SpeakingScenario => !!x);
   // 0.18.0: form training generated from the vocabulary forms (only words of a lesson)
-  const practiceExercises = [...listeningExercises, ...speakingExercises, ...buildFormDrills(vocabulary)].map((e) => parse(exerciseSchema, e, `Übung ${e.id}`)).filter((x): x is Exercise => !!x);
+  const practiceExercises = [...listeningExercises.map(inNorwegian), ...speakingExercises, ...buildFormDrills(vocabulary)].map((e) => parse(exerciseSchema, e, `Übung ${e.id}`)).filter((x): x is Exercise => !!x);
   const exercises = [...lessons.flatMap((l) => l.exercises), ...grammar.flatMap((g) => g.exercises), ...practiceExercises];
   const exIds = new Set<string>();
   for (const e of exercises) {

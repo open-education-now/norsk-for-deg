@@ -3,7 +3,7 @@ import { defaultUiLang } from '../../course/current.ts';
 import type { UiLang } from '../../course/types.ts';
 import { endOfDay, startOfDay } from '../../domain/day.ts';
 import { fsrsScheduler, RATING_LABELS, type FsrsCard, type Rating } from '../../domain/fsrs.ts';
-import { matchAgainst } from '../../domain/grading.ts';
+import { checkCard, gapForCard, type CardCheck } from '../../domain/gap-cards.ts';
 import { type Db, json } from '../db/database.ts';
 import { HttpError } from '../http.ts';
 import { newId, nowIso } from '../util.ts';
@@ -108,10 +108,11 @@ function acceptedAnswers(direction: 'de_no' | 'no_de', v: ReturnType<typeof rowT
   return course().meaningAnswers(v.meaningDe, lang ?? defaultUiLang());
 }
 
-/** Front of a card – without solution (UE-03). */
-export function cardFront(db: Db, userId: string, cardId: string, lang?: UiLang) {
+/** Front of a card – without solution (UE-03). `reviewed`: already rated in this step (domain/gap-cards.ts). */
+export function cardFront(db: Db, userId: string, cardId: string, lang?: UiLang, reviewed = false) {
   const c = getCard(db, userId, cardId);
   const v = rowToVocab(db.get<VocabRow>('SELECT * FROM vocabulary WHERE id = ?', c.vocabulary_id) as VocabRow);
+  const gap = gapForCard(c, v.examples, reviewed);
   return {
     cardId: c.id,
     direction: c.direction,
@@ -119,23 +120,21 @@ export function cardFront(db: Db, userId: string, cardId: string, lang?: UiLang)
     prompt: c.direction === 'no_de' ? displayLemma(v) : v.meaningDe,
     promptLang: c.direction === 'no_de' ? course().tag : (lang ?? defaultUiLang()),
     pos: v.pos,
-    hint: c.direction === 'de_no' && v.pos === 'subst' ? course().nounHint : null,
+    hint: c.direction === 'de_no' && v.pos === 'subst' && !gap ? course().nounHint : null,
+    gap: gap ? { before: gap.before, after: gap.after, de: gap.de } : null,
   };
 }
 
 /** Back + check of an optionally typed answer + interval preview. */
-export function cardBack(db: Db, userId: string, cardId: string, typed: string | null, now: Date = new Date(), lang?: UiLang) {
+export function cardBack(db: Db, userId: string, cardId: string, typed: string | null, now: Date = new Date(), lang?: UiLang, reviewed = false) {
   const c = getCard(db, userId, cardId);
   const v = rowToVocab(db.get<VocabRow>('SELECT * FROM vocabulary WHERE id = ?', c.vocabulary_id) as VocabRow);
   const preview = fsrsScheduler.previewAll(toFsrs(c), now);
-  let check: { kind: string; suggestion: Rating } | null = null;
-  if (typed && typed.trim()) {
-    const m = matchAgainst(typed, acceptedAnswers(c.direction, v, lang), c.direction === 'no_de' ? 'de' : 'no');
-    check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' || m.kind === 'written' ? 2 : 1 };
-  }
+  const gap = gapForCard(c, v.examples, reviewed);
+  const check: CardCheck | null = typed?.trim() ? checkCard(typed, acceptedAnswers(c.direction, v, lang), c.direction === 'no_de' ? 'de' : 'no', gap?.word) : null;
   return {
     cardId: c.id,
-    answer: c.direction === 'no_de' ? v.meaningDe : displayLemma(v),
+    answer: gap ? gap.word : c.direction === 'no_de' ? v.meaningDe : displayLemma(v),
     vocabulary: v,
     check,
     intervals: ([1, 2, 3, 4] as Rating[]).map((r) => ({ rating: r, label: RATING_LABELS[r], days: preview[r].ivl })),

@@ -52,6 +52,9 @@ start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
   sign-in attempts (`clientAddress` in auth.ts, only trusted from 127.0.0.1).
 - 1.5.1: `course-process.ts` keeps each course running – after an unexpected end it is started again (0.5 to 30 s pause, at most five ends in
   ten minutes); meanwhile the front door answers 503 for this course only.
+- 1.6.0, shared rules without database or interface: `domain/gap-cards.ts` (example sentences `content/examples-no.ts`, `content-de/examples.ts`; the gap is
+  the word in brackets), `domain/writing-check.ts` (patterns per checklist item in `writing-needs.ts` of the course; the test demands that every model text
+  fulfils them and that no right sentence of the courses gets a hint), `content/questions-no.ts` (questions from B1 in Norwegian; `payload.translation`).
 - Each course server is the server of 0.32.1 with `course()` instead of the Norwegian content: seed, culture, forms, solutions, meanings,
   CSV import, backups of the phone app (`storage.backup`), Piper voices of the language (`de_…` / `no_…`, none for German yet), default
   interface language (`defaultUiLang()`: German for the Norwegian course as before, English for the German course).

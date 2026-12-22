@@ -164,8 +164,9 @@ function stepDetail(db: Db, userId: string, s: Session, index: number) {
       return { kind: 'exercise' as const, index, block: step.block, exercise: publicView(ex), attempt, result: res ?? null, reading: lessonReading };
     }
     case 'review': {
-      const front = cardFront(db, userId, step.cardId);
-      const back = res?.status === 'reviewed' ? cardBack(db, userId, step.cardId, null) : null;
+      const reviewed = res?.status === 'reviewed';
+      const front = cardFront(db, userId, step.cardId, undefined, reviewed);
+      const back = reviewed ? cardBack(db, userId, step.cardId, null, new Date(), undefined, true) : null;
       return { kind: 'review' as const, index, block: step.block, card: front, back, result: res ?? null };
     }
     case 'lesson_complete': {
@@ -246,12 +247,12 @@ Lösung: ${solutionDisplay(ex).join(' / ').slice(0, 400)}${given}
 Die Aufgabe ist schon beantwortet – du darfst die Lösung erklären.`, forbidden: [] };
   }
   if (step?.kind === 'review') {
-    const front = cardFront(db, userId, step.cardId);
     const reviewed = res?.status === 'reviewed';
-    const back = reviewed ? cardBack(db, userId, step.cardId, null) : null;
+    const front = cardFront(db, userId, step.cardId, undefined, reviewed);
+    const back = reviewed ? cardBack(db, userId, step.cardId, null, new Date(), undefined, true) : null;
     return {
       context: `${head}
-Aktuell: Vokabelkarte „${front.prompt}“.${back ? ` Antwort: ${back.answer}.` : ' Die Person hat die Karte noch nicht aufgedeckt – verrate die Antwort nicht.'}`,
+Aktuell: Vokabelkarte „${front.prompt}“.${front.gap ? ` Lückensatz: ${front.gap.before}___${front.gap.after}` : ''}${back ? ` Antwort: ${back.answer}.` : ' Die Person hat die Karte noch nicht aufgedeckt – verrate die Antwort nicht.'}`,
       forbidden: reviewed ? [] : [cardBack(db, userId, step.cardId, null).answer],
     };
   }

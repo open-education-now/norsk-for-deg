@@ -1,6 +1,6 @@
 {
   "name": "vennskap",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Vennskap – Learn together: learn German or Norwegian (A0–C1) – phone app, PC version with accounts and local AI, single HTML file",
@@ -23,6 +23,7 @@
     "user:delete": "tsx src/server/db/cli.ts user-delete",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsx scripts/lint.ts",
+    "stimmen": "tsx scripts/eleven-stimmen.ts",
     "vertonen": "tsx scripts/vertonen.ts",
     "icons": "tsx scripts/app-icons.ts",
     "audio:paket": "tsx scripts/audio-release.ts pack",

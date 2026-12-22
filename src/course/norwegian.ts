@@ -9,6 +9,10 @@ import { NORSKPROVE } from '../content/norskprove.ts';
 import { solutionWithTranslation } from '../content/solution-lookup.ts';
 import { STORIES } from '../content/stories.ts';
 import { WRITING_MODELS } from '../content/writing.ts';
+import { WRITING_NEEDS_NO } from '../content/writing-needs.ts';
+import { parseNeeds } from '../domain/writing-check.ts';
+
+const NEEDS = parseNeeds(WRITING_NEEDS_NO);
 import { feminineEquivalent } from '../domain/feminine.ts';
 import { foldSpecialLetters } from '../domain/text.ts';
 import type { Course } from './types.ts';
@@ -39,7 +43,7 @@ export const norwegian: Course = {
   exams: NORSKPROVE,
   stories: STORIES,
   dialogues: GUIDED_DIALOGUES,
-  writing: WRITING_MODELS,
+  writing: WRITING_MODELS.map((m) => ({ ...m, needs: NEEDS.get(m.id) })),
   levels: [
     { level: 'A0', title: 'Einstieg', description: 'Alphabet, æ/ø/å, Laute, Begrüßung, Zahlen, erste Sätze', available: true },
     { level: 'A1', title: 'Grundlagen', description: 'Vorstellung, Familie, Uhrzeit, Einkaufen, Alltag, Wetter, Präsens, Artikel, Satzstellung', available: true },

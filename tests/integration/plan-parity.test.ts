@@ -89,3 +89,29 @@ test('0.29.0: the introduction (with the words for the quick questions) is the s
   assert.equal(server.lesson.vocabulary.length, 15);
   assert.deepEqual(server, JSON.parse(JSON.stringify(device)));
 });
+
+test('1.6.0: flashcards with a gap in the sentence look the same on server and device, before and after the rating', async () => {
+  const c = new Client(app.base);
+  const reg = await c.post('/api/auth/register', { username: 'gleich-karte', password: 'passwort99', displayName: 'Kari' });
+  const userId = reg.data.user.id as string;
+  const past = new Date(Date.now() - 86_400_000).toISOString();
+  const vid = app.db.get<{ id: string }>("SELECT id FROM vocabulary WHERE examples LIKE '%\"gap\"%' ORDER BY id LIMIT 1")!.id;
+  app.db.run("INSERT INTO cards (id, user_id, vocabulary_id, direction, state, stability, difficulty, due_at, last_review_at, reps, lapses, scheduled_days, created_at) VALUES ('k1', ?, ?, 'de_no', 'review', 3, 5, ?, ?, 1, 0, 3, ?)", userId, vid, past, past, past);
+  const data = emptyData();
+  data.cards.push({ id: 'k1', vocabularyId: vid, direction: 'de_no', state: 'review', stability: 3, difficulty: 5, due: past, lastReview: past, reps: 1, lapses: 0, scheduledDays: 3, createdAt: past } as never);
+  const device = new LocalBackend(data);
+  const start = { minutes: 10, mode: 'reviews' };
+  const s = (await c.post('/api/sessions', start)).data;
+  const d = device.handle('POST', '/api/sessions', start).data as typeof s;
+  assert.ok(s.current.card.gap, JSON.stringify(s.current));
+  assert.equal(s.current.card.hint, null);
+  assert.deepEqual(JSON.parse(JSON.stringify(d.current.card)), s.current.card);
+  const both = async (path: string, body: object) => [(await c.post(`/api/sessions/${s.id}/steps/${s.current.index}/${path}`, body)).data, JSON.parse(JSON.stringify(device.handle('POST', `/api/sessions/${d.id}/steps/${d.current.index}/${path}`, body).data))];
+  const word = JSON.parse(app.db.get<{ examples: string }>('SELECT examples FROM vocabulary WHERE id = ?', vid)!.examples).find((e: { gap?: string }) => e.gap).gap as string;
+  const [sb, db] = await both('card-back', { typed: word });
+  assert.equal(sb.answer, word);
+  assert.equal(sb.check.kind, 'exact');
+  assert.deepEqual({ answer: db.answer, check: db.check }, { answer: sb.answer, check: sb.check });
+  await both('review', { requestId: 'r-karte-1', rating: 3, typed: word, durationMs: 1000 });
+  assert.equal(app.db.get<{ reps: number }>("SELECT reps FROM cards WHERE id = 'k1'")!.reps, 2);
+});

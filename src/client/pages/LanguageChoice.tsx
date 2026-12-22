@@ -10,7 +10,6 @@ import { LuArrowRight } from 'react-icons/lu';
 import { course } from '../../course/current.ts';
 import { CourseSwitch } from '../components/CourseSwitch.tsx';
 import { BrandMark } from '../components/BrandMark.tsx';
-import { FlagIcon } from '../components/LanguageSwitch.tsx';
 import type { Lang } from '../i18n/index.ts';
 
 /** Every language in its own words, with what is being learned. */
@@ -62,7 +61,7 @@ export function LanguageChoicePage({ onChoose }: { onChoose: (lang: Lang) => voi
                 className="flex min-h-16 w-full items-center gap-4 rounded-2xl border border-line bg-paper px-5 py-4 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line"
                 data-testid={`choose-lang-${o.lang}`}
               >
-                <FlagIcon lang={o.lang} className="h-6 w-9 shrink-0" />
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sage-soft text-sm font-semibold dark:bg-night-line" aria-hidden>{o.lang.toUpperCase()}</span>
                 <span className="flex-1">
                   <span className="block text-lg font-semibold">{o.label}</span>
                   <span className="block text-sm text-forest-soft dark:text-night-muted">{o.hint}</span>

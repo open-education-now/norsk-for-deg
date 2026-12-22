@@ -7,6 +7,8 @@ import { exams, stories } from '../content-de/exam.ts';
 import { formDrillOpen, FORMS_LOCKED, formsReady } from '../content-de/form-drills.ts';
 import { CONTENT_SOURCE, CONTENT_VERSION, loadContent } from '../content-de/index.ts';
 import { guidedDialogues, writingModels } from '../content-de/practice.ts';
+import { WRITING_NEEDS_DE } from '../content-de/writing-needs.ts';
+import { parseNeeds } from '../domain/writing-check.ts';
 import { DLF_HOSTS } from '../domain/radio.ts';
 import { loc, locDeep, T } from './text.ts';
 import type { Course } from './types.ts';
@@ -46,6 +48,8 @@ function sentences(): Map<string, string> {
   return known;
 }
 
+const NEEDS = parseNeeds(WRITING_NEEDS_DE);
+
 export const german: Course = {
   id: 'de',
   brand: ['Deutsch', 'für Dich'],
@@ -68,7 +72,7 @@ export const german: Course = {
   exams,
   stories,
   dialogues: guidedDialogues,
-  writing: writingModels,
+  writing: writingModels.map((m) => ({ ...m, needs: NEEDS.get(m.id) })),
   levels: [
     { level: 'A0', title: T('First steps', 'De første stegene'), description: T('Umlauts, ß, sounds, greetings, numbers, first sentences', 'Omlyder, ß, lyder, hilsener, tall, de første setningene'), available: true },
     { level: 'A1', title: T('Basics', 'Grunnlag'), description: T('Introducing yourself, family, time, shopping, der/die/das, accusative, modal verbs', 'Presentere seg, familie, klokka, handling, der/die/das, akkusativ, modalverb'), available: true },

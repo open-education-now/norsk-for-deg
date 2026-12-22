@@ -15,6 +15,8 @@ import { buildFormDrills } from './form-drills.ts';
 import { GRAMMAR_A } from './grammar-1.ts';
 import { GRAMMAR_B } from './grammar-2.ts';
 import { GRAMMAR_MORE } from './grammar-more.ts';
+import { attachExamples, parseExampleLines } from '../domain/gap-cards.ts';
+import { EXAMPLES_DE } from './examples.ts';
 import { a0 } from './lessons-a0.ts';
 import { a1 } from './lessons-a1.ts';
 import { a2 } from './lessons-a2.ts';
@@ -26,7 +28,7 @@ import { listeningExercises, listeningItems, speakingExercises, speakingScenario
 import { RELATIONS } from './relations.ts';
 
 /** Increase on content changes – the app then updates the stored data. */
-export const CONTENT_VERSION = 3;
+export const CONTENT_VERSION = 4;
 export const CONTENT_SOURCE = T('Written editorially with Claude (Anthropic), December 2026; a review by a teacher of German is recommended.', 'Redaksjonelt laget med Claude (Anthropic), desember 2026; gjennomgang av en tysklærer anbefales.');
 
 /** Grammar and practice skills: id | level | area | title | needs */
@@ -84,6 +86,8 @@ export function loadContent(): Content {
 
   const lessonVocab = parts.flatMap((p) => p.vocab);
   const vocabulary = all(vocabSchema, [...lessonVocab, ...lexiconVocabulary(lessonVocab)], 'Vokabel');
+  // 1.6.0: one example sentence per lesson word
+  issues.push(...attachExamples(vocabulary, parseExampleLines(EXAMPLES_DE, 'v.de.'), (l) => T(l.en!, l.other!)));
   for (const [lemma, rel] of Object.entries(RELATIONS)) {
     const hits = vocabulary.filter((v) => v.lemma === lemma);
     if (!hits.length) issues.push(`Ähnliche Wörter: „${lemma}“ ist nicht im Wortschatz`);
