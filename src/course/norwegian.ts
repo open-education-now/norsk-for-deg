@@ -14,6 +14,7 @@ import { foldSpecialLetters } from '../domain/text.ts';
 import type { Course } from './types.ts';
 
 const NRK = 'https://cdn0-47115-liveicecast0.dna.contentdelivery.net';
+const nrk = (id: string): { url: string; fallback: string } => ({ url: `${NRK}/${id}_aac_h`, fallback: `${NRK}/${id}_mp3_h` });
 
 export const norwegian: Course = {
   id: 'no',
@@ -59,11 +60,11 @@ export const norwegian: Course = {
   radio: {
     title: 'Norwegisches Radio',
     stations: [
-      { id: 'p2', name: 'NRK P2', hint: 'Kultur, Gespräche und Nachrichten – viel gesprochenes Norwegisch.', url: `${NRK}/p2_mp3_h` },
-      { id: 'nyheter', name: 'NRK Alltid Nyheter', hint: 'Rund um die Uhr Nachrichten – klare, deutliche Aussprache.', url: `${NRK}/nyheter_mp3_h` },
-      { id: 'p1', name: 'NRK P1', hint: 'Das große Programm: Musik, Unterhaltung und Regionales.', url: `${NRK}/p1_mp3_h` },
-      { id: 'p3', name: 'NRK P3', hint: 'Junges Programm mit Pop und lockerer Alltagssprache.', url: `${NRK}/p3_mp3_h` },
-      { id: 'klassisk', name: 'NRK Klassisk', hint: 'Klassische Musik mit norwegischer Moderation.', url: `${NRK}/klassisk_mp3_h` },
+      { id: 'p2', name: 'NRK P2', hint: 'Kultur, Gespräche und Nachrichten – viel gesprochenes Norwegisch.', ...nrk('p2') },
+      { id: 'nyheter', name: 'NRK Alltid Nyheter', hint: 'Rund um die Uhr Nachrichten – klare, deutliche Aussprache.', ...nrk('nyheter') },
+      { id: 'p1', name: 'NRK P1', hint: 'Das große Programm: Musik, Unterhaltung und Regionales.', ...nrk('p1') },
+      { id: 'p3', name: 'NRK P3', hint: 'Junges Programm mit Pop und lockerer Alltagssprache.', ...nrk('p3') },
+      { id: 'klassisk', name: 'NRK Klassisk', hint: 'Klassische Musik mit norwegischer Moderation.', ...nrk('klassisk') },
     ],
   },
 };

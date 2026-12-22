@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2 – 2026-12-22
+
+- **Radio plays in Microsoft Edge again** (owner's feedback): Edge 159 receives endless MP3 streams but never starts to play them – not
+  a matter of localhost, the public phone app was affected in Edge, too. All eight stations now use their AAC stream; MP3 is
+  tried if that fails.
+- A station that does not start within 15 seconds is no longer shown as loading forever: MP3 is tried, then the message appears.
+- Test: `tests/e2e/radio.test.ts` (replaced stations). By hand with the real stations: see `docs/BACKLOG.md`.
+
 ## 1.4.1 – 2026-12-18
 
 - German radio works in the PC version (owner's feedback): the security rules of the PC server only allowed the address of NRK. Now also the

@@ -28,7 +28,10 @@ export interface RadioStation {
   id: string;
   name: string;
   hint: string;
+  /** AAC stream: Microsoft Edge does not start endless MP3 streams (1.4.2) */
   url: string;
+  /** MP3 stream of the same station, tried if the AAC one fails */
+  fallback: string;
 }
 
 export interface Course {

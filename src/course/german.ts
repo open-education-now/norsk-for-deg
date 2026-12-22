@@ -11,7 +11,10 @@ import { DLF_HOSTS } from '../domain/radio.ts';
 import { loc, locDeep, T } from './text.ts';
 import type { Course } from './types.ts';
 
-const dlf = (n: 1 | 2 | 3): string => `https://${DLF_HOSTS[n - 1]}/dlf/0${n}/128/mp3/stream.mp3`;
+const dlf = (n: 1 | 2 | 3): { url: string; fallback: string } => {
+  const base = `https://${DLF_HOSTS[n - 1]}/dlf/0${n}`;
+  return { url: `${base}/high/aac/stream.aac`, fallback: `${base}/128/mp3/stream.mp3` };
+};
 
 /** ä/ö/ü/ß can also be written ae/oe/ue/ss (keyboard without umlauts, Switzerland) – that is no mistake. */
 const plain = (s: string): string => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
@@ -113,9 +116,9 @@ export const german: Course = {
   radio: {
     title: T('German radio', 'Tysk radio'),
     stations: [
-      { id: 'dlf', name: 'Deutschlandfunk', hint: T('News, background, interviews – clear pronunciation.', 'Nyheter, bakgrunn, intervjuer – tydelig uttale.'), url: dlf(1) },
-      { id: 'kultur', name: 'Deutschlandfunk Kultur', hint: T('Culture, radio plays and conversations.', 'Kultur, hørespill og samtaler.'), url: dlf(2) },
-      { id: 'nova', name: 'Deutschlandfunk Nova', hint: T('Young programme: science, everyday life, casual language.', 'Ungt program: vitenskap, hverdag, uformelt språk.'), url: dlf(3) },
+      { id: 'dlf', name: 'Deutschlandfunk', hint: T('News, background, interviews – clear pronunciation.', 'Nyheter, bakgrunn, intervjuer – tydelig uttale.'), ...dlf(1) },
+      { id: 'kultur', name: 'Deutschlandfunk Kultur', hint: T('Culture, radio plays and conversations.', 'Kultur, hørespill og samtaler.'), ...dlf(2) },
+      { id: 'nova', name: 'Deutschlandfunk Nova', hint: T('Young programme: science, everyday life, casual language.', 'Ungt program: vitenskap, hverdag, uformelt språk.'), ...dlf(3) },
     ],
   },
 };

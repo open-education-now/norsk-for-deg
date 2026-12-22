@@ -4,7 +4,8 @@
  * - The browser loads the stream directly from NRK; the app stores and forwards nothing.
  *   With `Referrer-Policy: same-origin` NRK does not learn from which page it is being listened to.
  * - The allowed source is in the CSP (`media-src`, `server/http.ts` → `RADIO_SOURCES` in domain/radio.ts).
- * Addresses checked on 2026-12-07 (official NRK streaming server, audio/mpeg).
+ * - AAC first, MP3 only if that fails: Microsoft Edge (159) receives endless MP3 streams but never starts to play them.
+ * Addresses checked on 2026-12-22 (official streaming servers).
  */
 import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
@@ -17,7 +18,8 @@ import { useSeason } from '../lib/season.ts';
 
 const STATIONS = course().radio.stations;
 const KEY = `${course().storage.prefix}.radio`;
-const streamUrl = (id: string): string => STATIONS.find((s) => s.id === id)!.url;
+/** A station that has not started after this time counts as not reachable (instead of loading forever). */
+const START_TIMEOUT = 15_000;
 
 function storedStation(): string {
   try {
@@ -35,29 +37,57 @@ export function RadioCard() {
   const season = useSeason();
   const [station, setStation] = useState<string>(storedStation);
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
+  /** counts the started streams, so that each one gets its own time limit */
+  const [attempt, setAttempt] = useState(0);
   const audio = useRef<HTMLAudioElement | null>(null);
   const info = STATIONS.find((s) => s.id === station)!;
+
+  // A stream that sends data but never starts reports no error
+  useEffect(() => {
+    if (state !== 'loading') return;
+    const timer = setTimeout(failed, START_TIMEOUT);
+    return () => clearTimeout(timer);
+  }, [state, attempt]);
 
   // Close the connection when leaving the page
   useEffect(() => {
     return () => stop();
   }, []);
 
-  function stop(): void {
-    const a = audio.current;
-    if (!a) return;
+  function disconnect(a: HTMLAudioElement): void {
     a.pause();
     a.removeAttribute('src');
     a.load(); // aborts the running download
+  }
+
+  function stop(): void {
+    if (audio.current) disconnect(audio.current);
     setState('idle');
   }
 
-  function play(id: string): void {
-    const a = audio.current;
-    if (!a) return;
+  function start(a: HTMLAudioElement, url: string): void {
     setState('loading');
-    a.src = streamUrl(id);
-    a.play().catch(() => setState('error'));
+    setAttempt((n) => n + 1);
+    a.src = url;
+    a.play().catch((e: unknown) => {
+      // Stopped/switched (AbortError) is no failure; a stream that cannot be loaded also reports `onError`
+      if (e instanceof DOMException && e.name === 'NotAllowedError') setState('error');
+    });
+  }
+
+  /** The current stream does not work: try the MP3 one once, then say so. */
+  function failed(): void {
+    const a = audio.current;
+    const src = a?.getAttribute('src');
+    if (!a || !src) return;
+    const other = STATIONS.find((s) => s.url === src);
+    if (other) return start(a, other.fallback);
+    disconnect(a);
+    setState('error');
+  }
+
+  function play(id: string): void {
+    if (audio.current) start(audio.current, STATIONS.find((s) => s.id === id)!.url);
   }
 
   const choose = (id: string): void => {
@@ -117,7 +147,7 @@ export function RadioCard() {
         preload="none"
         onPlaying={() => setState('playing')}
         onWaiting={() => setState((s) => (s === 'idle' ? s : 'loading'))}
-        onError={() => setState((s) => (s === 'idle' ? s : 'error'))}
+        onError={failed}
       />
     </Card>
   );

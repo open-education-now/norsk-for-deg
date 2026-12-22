@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.4.1 (2026-12-18)
+## Status of 1.4.2 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -18,8 +18,12 @@ See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
 
+1.4.2 (2026-12-22): typecheck, lint, 406 unit/integration tests, 62 browser tests, build passed. All eight real radio stations played (muted) in Microsoft
+Edge 159 on the page of the PC server.
+
 ## Not tested
 
+- radio (AAC streams, 1.4.2) in Safari/on the iPhone and in Firefox
 - real iPhone and Android phone with the fused app (a virtual Android phone was fine)
 - AI tutor in the German course with a real provider
 - the content by a teacher of German; the explanations by a native Norwegian speaker; the voices by a native listener
