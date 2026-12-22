@@ -121,3 +121,14 @@ test('0.23.2: notes in brackets in the solution do not have to be typed („Bitt
   assert.equal(matchAgainst('bitte sehr', ['Bitte sehr (beim Geben)'], false).kind, 'exact');
   assert.equal(matchAgainst('Bitte', ['Bitte sehr (beim Geben)'], true).kind, 'none');
 });
+
+test('Word order: several right orders, commas only in the solution, a comma stays behind the corrected word (1.5.1)', () => {
+  const e = ex({ type: 'word_order', payload: { tokens: ['Hvis', 'det', 'regner', 'blir', 'vi', 'hjemme'] }, solution: { accepted: ['Hvis det regner, blir vi hjemme', 'Vi blir hjemme hvis det regner'] } });
+  const shown = publicView(e).view.tokens as string[];
+  assert.ok(!shown.join('').includes(','), 'the tiles do not give away the comma');
+  const order = (s: string): number[] => s.split(' ').map((w) => shown.findIndex((x) => x.toLowerCase() === w.toLowerCase()));
+  for (const s of ['Hvis det regner blir vi hjemme', 'Vi blir hjemme hvis det regner']) assert.equal(grade(e, { order: order(s) }).result, 'correct', s);
+  assert.equal(grade(e, { order: order('Hvis det regner vi blir hjemme') }).result, 'incorrect');
+  const err = ex({ type: 'error_detection', payload: { tokens: ['Wenn', 'ich', 'du', 'bin,', 'würde', 'ich', 'schlafen'] }, solution: { errorIndex: 3, correction: 'wäre' } });
+  assert.deepEqual(grade(err, { index: 3 }).correctAnswers, ['„bin“ → „wäre“: Wenn ich du wäre, würde ich schlafen']);
+});

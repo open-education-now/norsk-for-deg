@@ -19,7 +19,7 @@ export function correctAnswer(ex: Exercise, view: PublicExercise): unknown {
     case 'cloze':
       return { blanks: sol.blanks.map((b: string[]) => b[0]) };
     case 'word_order': {
-      const target: string[] = sol.accepted[0].split(' ');
+      const target: string[] = sol.accepted[0].replace(/,/g, '').split(' ');
       const used = new Set<number>();
       return {
         order: target.map((t) => {

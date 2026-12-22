@@ -19,7 +19,7 @@ gap: Er hat angefangen, Klavier ___ spielen. = zu
 gap: Wir hoffen, dich bald ___. (wiedersehen) = wiederzusehen
 gap: Ich lasse mir die Haare ___. (schneiden) = schneiden :: {No „zu“ after „lassen“.|Ikke „zu“ etter „lassen“.}
 gap: Es macht Spaß, mit euch ___ (zusammenarbeiten). = zusammenzuarbeiten
-ord: Ich habe keine Zeit ins Kino zu gehen = {I have no time to go to the cinema.|Jeg har ikke tid til å gå på kino.}
+ord: Ich habe keine Zeit, ins Kino zu gehen = {I have no time to go to the cinema.|Jeg har ikke tid til å gå på kino.} ; Ins Kino zu gehen, habe ich keine Zeit
 mc: {Where do you need „dass“ instead of „zu“?|Hvor trenger du „dass“ i stedet for „zu“?} = {I hope you feel better. (Ich hoffe, …)|Jeg håper at du blir bedre. (Ich hoffe, …)} ; {I hope to see you. (Ich hoffe, …)|Jeg håper å se deg. (Ich hoffe, …)} ; {I try to sleep. (Ich versuche, …)|Jeg prøver å sove. (Ich versuche, …)}
 mc: {What is correct?|Hva er riktig?} = Du musst pünktlich sein. ; Du musst pünktlich zu sein. ; Du musst zu pünktlich sein gehen. ; Du musst, pünktlich sein zu.
 de: {I’ve forgotten to call him.|Jeg har glemt å ringe ham.} = Ich habe vergessen, ihn anzurufen.
@@ -73,7 +73,7 @@ gap: Das Auto ist schon repariert ___. = worden & worden, geworden, werden
 gap: Die Rechnung muss bezahlt ___. = werden & werden, worden, wird
 gap: Er wurde ___ der Polizei gesucht. = von & von, durch, bei
 mc: {Passive of „Man öffnet die Tür.“|Passiv av „Man öffnet die Tür.“} = Die Tür wird geöffnet. ; Die Tür hat geöffnet. ; Die Tür ist öffnen. ; Die Tür wurde öffnen.
-ord: Hier darf nicht geraucht werden = {Smoking is not allowed here.|Her er det ikke lov å røyke.}
+ord: Hier darf nicht geraucht werden = {Smoking is not allowed here.|Her er det ikke lov å røyke.} ; Geraucht werden darf hier nicht
 de: {The window was broken. (kaputt gemacht: zerbrechen)|Vinduet ble knust. (zerbrechen)} = Das Fenster wurde zerbrochen. ; Das Fenster ist zerbrochen worden.
 
 @ g-relativ | B1 | {Relative clauses: der, die, das, dem, deren|Relativsetninger: der, die, das, dem, deren} | {Word order|Ordstilling} | g.subordinate | b1-04
@@ -98,8 +98,8 @@ gap: Das Kind, ___ ich helfe, ist fünf. = dem & das, dem, den
 gap: Die Freunde, mit ___ ich reise, kommen aus Köln. = denen & den, denen, die
 gap: Alles, ___ du sagst, stimmt. = was & was, das, die
 gap: Die Frau, ___ Auto hier steht, ist Ärztin. = deren & deren, dessen, der
-ord: Das ist die Stadt in der ich geboren bin = {That’s the town where I was born.|Det er byen der jeg ble født.}
-err: Der Mann mit *den* ich sprach war nett = dem
+ord: Das ist die Stadt, in der ich geboren bin = {That’s the town where I was born.|Det er byen der jeg ble født.}
+err: Der Mann, mit *den* ich sprach, war nett = dem
 
 @ g-praeteritum | B1 | {Simple past: the written past|Preteritum: den skriftlige fortiden} | {Past|Fortid} | g.past | b1-05
 ! {Regular: stem + **-te**. Irregular: **new vowel**, no ending with ich/er.|Regelrett: stamme + **-te**. Uregelrett: **ny vokal**, ingen endelse ved ich/er.}
@@ -146,8 +146,8 @@ gap: ___ du gehst, mach bitte das Licht aus. = Bevor & Bevor, Nachdem, Während
 gap: ___ ich koche, deckst du den Tisch. (gleichzeitig) = Während & Während, Nachdem, Bevor
 gap: Warte hier, ___ ich zurückkomme! = bis & bis, seitdem, während
 mc: {What happened first? „Als er anrief, hatte ich schon geduscht.“|Hva skjedde først? „Als er anrief, hatte ich schon geduscht.“} = {the shower|dusjen} ; {the call|telefonsamtalen} ; {both at once|begge samtidig}
-ord: Als wir ankamen hatte der Film schon begonnen = {When we arrived, the film had already started.|Da vi kom, hadde filmen allerede begynt.} ; Der Film hatte schon begonnen als wir ankamen
-err: Nachdem er gekommen *hatte* aßen wir = war
+ord: Als wir ankamen, hatte der Film schon begonnen = {When we arrived, the film had already started.|Da vi kom, hadde filmen allerede begynt.} ; Der Film hatte schon begonnen, als wir ankamen
+err: Nachdem er gekommen *hatte*, aßen wir = war
 
 @ g-genitiv | B1 | {Genitive: whose? and wegen, trotz, während|Genitiv: hvem sin? og wegen, trotz, während} | {Cases|Kasus} | g.case | b1-06
 ! {der/das → **des** + noun with **-(e)s**; die and plural → **der**. After **wegen, trotz, während, (an)statt, innerhalb, außerhalb**.|der/das → **des** + substantiv med **-(e)s**; die og flertall → **der**. Etter **wegen, trotz, während, (an)statt, innerhalb, außerhalb**.}
@@ -220,8 +220,8 @@ gap: Ich ___ an deiner Stelle warten. = würde & würde, wäre, hätte
 gap: Wenn wir mehr Platz ___, hätten wir einen Hund. (haben) = hätten
 gap: Du ___ mehr schlafen. (Rat: sollen) = solltest
 mc: {Most polite order:|Høfligste bestilling:} = Ich hätte gern ein Wasser. ; Ich will ein Wasser. ; Gib mir Wasser. ; Ich habe ein Wasser.
-ord: Wenn ich mehr Zeit hätte würde ich malen = {If I had more time, I would paint.|Hvis jeg hadde mer tid, ville jeg male.} ; Ich würde malen wenn ich mehr Zeit hätte
-err: Wenn ich reich *war* würde ich reisen = wäre
+ord: Wenn ich mehr Zeit hätte, würde ich malen = {If I had more time, I would paint.|Hvis jeg hadde mer tid, ville jeg male.} ; Ich würde malen, wenn ich mehr Zeit hätte
+err: Wenn ich reich *war*, würde ich reisen = wäre
 
 @ g-futur | B1 | {Future and assumptions with werden|Framtid og antakelser med werden} | {Verbs|Verb} | g.modal | b1-07
 ! {**werden** + infinitive at the end – for promises, forecasts and assumptions. For simple plans the present is enough.|**werden** + infinitiv til slutt – for løfter, prognoser og antakelser. Til vanlige planer holder presens.}
@@ -263,9 +263,9 @@ gap: Ich rufe dich an, ___ du nicht wartest. = damit & um, damit, dass
 gap: Er ging vorbei, ___ mich zu grüßen. (nicht gegrüßt) = ohne & ohne, um, damit
 gap: ___ zu helfen, sah er fern. = Statt / Anstatt & Statt, Um, Damit
 gap: Ich gehe früh ins Bett, um morgen fit ___ sein. = zu
-ord: Sie lernt Deutsch um in Wien zu studieren = {She’s learning German to study in Vienna.|Hun lærer tysk for å studere i Wien.} ; Um in Wien zu studieren lernt sie Deutsch
+ord: Sie lernt Deutsch, um in Wien zu studieren = {She’s learning German to study in Vienna.|Hun lærer tysk for å studere i Wien.} ; Um in Wien zu studieren, lernt sie Deutsch
 mc: {Which one needs „damit“?|Hvilken trenger „damit“?} = Ich koche, ___ ihr etwas esst. ; Ich koche, ___ satt zu werden. ; Ich koche, ___ Geld zu sparen. ; Ich koche, ___ mich zu entspannen.
-err: Er arbeitet viel *für* ein Haus zu kaufen = um
+err: Er arbeitet viel, *für* ein Haus zu kaufen = um
 
 @ g-konnektoren | B1 | {deshalb, trotzdem, obwohl, sonst|deshalb, trotzdem, obwohl, sonst} | {Word order|Ordstilling} | g.subordinate | b1-08
 ! {Three types: position 0 (**und, aber, denn**) · position 1 + verb (**deshalb, trotzdem, sonst, dann**) · verb at the end (**weil, obwohl, wenn**).|Tre typer: posisjon 0 (**und, aber, denn**) · posisjon 1 + verb (**deshalb, trotzdem, sonst, dann**) · verb til slutt (**weil, obwohl, wenn**).}
@@ -287,7 +287,7 @@ gap: Nimm einen Schirm, ___ wirst du nass. = sonst & sonst, deshalb, denn
 gap: Das ist nicht rot, ___ orange. = sondern & denn, sondern, oder
 gap: Er hat viel gelernt, ___ ist er durchgefallen. = trotzdem & trotzdem, obwohl, deshalb
 gap: ___ er viel gelernt hat, ist er durchgefallen. = Obwohl & Trotzdem, Obwohl, Deshalb
-ord: Es war kalt deshalb blieben wir zu Hause = {It was cold, so we stayed at home.|Det var kaldt, derfor ble vi hjemme.}
+ord: Es war kalt, deshalb blieben wir zu Hause = {It was cold, so we stayed at home.|Det var kaldt, derfor ble vi hjemme.} ; Es war kalt, wir blieben deshalb zu Hause
 mc: {What is correct?|Hva er riktig?} = Sie ist krank, trotzdem arbeitet sie. ; Sie ist krank, trotzdem sie arbeitet. ; Sie ist krank, trotzdem sie arbeiten. ; Sie ist krank, obwohl arbeitet sie.
 mc: {What is correct?|Hva er riktig?} = Er kam zu spät, denn der Bus hatte Verspätung. ; Er kam zu spät, denn der Bus Verspätung hatte. ; Er kam zu spät, weil der Bus hatte Verspätung. ; Er kam zu spät, weil hatte der Bus Verspätung.
 
@@ -360,8 +360,8 @@ gap: Sie ___ fast eingeschlafen. = wäre & wäre, hätte, würde
 gap: An deiner Stelle ___ ich das nicht gesagt. = hätte & hätte, wäre, würde
 gap: Er hätte besser aufpassen ___. (müssen) = müssen
 mc: {“You could have told me!”|«Du kunne ha sagt det til meg!»} = Das hättest du mir sagen können! ; Das könntest du mir gesagt! ; Das hast du mir sagen gekonnt! ; Das wärst du mir sagen können!
-ord: Ich hätte dich anrufen sollen = {I should have called you.|Jeg skulle ha ringt deg.}
-err: Wenn wir früher losgefahren *hätten* wären wir pünktlich gewesen = wären
+ord: Ich hätte dich anrufen sollen = {I should have called you.|Jeg skulle ha ringt deg.} ; Dich hätte ich anrufen sollen ; Anrufen hätte ich dich sollen
+err: Wenn wir früher losgefahren *hätten*, wären wir pünktlich gewesen = wären
 de: {I would have helped you.|Jeg ville ha hjulpet deg.} = Ich hätte dir geholfen.
 
 @ g-passiv-ersatz | B2 | {Alternatives to the passive: sich lassen, -bar, sein + zu, man|Alternativer til passiv: sich lassen, -bar, sein + zu, man} | {Verbs|Verb} | g.passive | b2-03
@@ -386,7 +386,7 @@ gap: Das ist kaum zu ___. (glauben) = glauben
 gap: Ich ___ mir morgen beim Friseur die Haare schneiden. = lasse & lasse, mache, habe
 mc: „Die Tür ist immer zu schließen.“ {means|betyr} = {The door must always be closed.|Døra må alltid lukkes.} ; {The door is always closed.|Døra er alltid lukket.} ; {The door can’t be closed.|Døra kan ikke lukkes.} ; {The door closes by itself.|Døra lukker seg selv.}
 mc: „Das kann gemacht werden.“ = Das lässt sich machen. ; Das ist gemacht worden. ; Das muss man machen. ; Das macht sich selbst.
-ord: Das lässt sich leicht erklären = {That can easily be explained.|Det lar seg lett forklare.}
+ord: Das lässt sich leicht erklären = {That can easily be explained.|Det lar seg lett forklare.} ; Leicht lässt sich das erklären ; Leicht erklären lässt sich das
 err: Das Problem ist leicht *lösen* = lösbar
 
 @ g-nomen-verb | B2 | {Fixed noun–verb pairs|Faste substantiv–verb-par} | {Style|Stil} | g.style | b2-04
@@ -441,7 +441,7 @@ gap: Er behauptete, er ___ nie dort gewesen. = sei & sei, habe, hat
 gap: Die Nachbarn sagen, sie ___ nichts gehört. (haben: „sie haben“ wäre gleich) = hätten
 mc: {Reported: „Ich komme morgen.“ (Er sagt, …)|Gjengitt: „Ich komme morgen.“ (Er sagt, …)} = er komme morgen ; er kommt morgen gewesen ; er kam morgen ; er käme gestern
 mc: {What does „er sei unschuldig“ tell you about the journalist?|Hva sier „er sei unschuldig“ om journalisten?} = {The journalist is only reporting.|Journalisten gjengir bare.} ; {The journalist is convinced.|Journalisten er overbevist.} ; {The journalist is lying.|Journalisten lyver.}
-err: Sie sagte sie *habt* keine Zeit = habe
+err: Sie sagte, sie *habt* keine Zeit = habe
 
 @ g-partizip-adj | B2 | {Participles as adjectives: kochend, gekocht|Partisipper som adjektiv: kochend, gekocht} | {Adjectives|Adjektiv} | g.adjectives | b2-06
 ! {Participle I (infinitive + **-d**) = active, at the same time. Participle II = finished or passive. Both take adjective endings.|Partisipp I (infinitiv + **-d**) = aktivt, samtidig. Partisipp II = ferdig eller passivt. Begge får adjektivendelser.}
@@ -487,7 +487,7 @@ gap: Es ist acht, sie ___ jetzt angekommen sein. (75 %) = dürfte & dürfte, wil
 gap: Das ___ nicht wahr sein! Unmöglich! = kann & kann, muss, soll
 mc: „Sie muss das gewusst haben.“ {means|betyr} = {I’m almost sure she knew it.|Jeg er nesten sikker på at hun visste det.} ; {She was obliged to know it.|Hun var forpliktet til å vite det.} ; {She claims she knew it.|Hun påstår at hun visste det.} ; {She didn’t know it.|Hun visste det ikke.}
 ord: Er soll viel Geld verloren haben = {He is said to have lost a lot of money.|Han skal ha tapt mye penger.} ; Viel Geld soll er verloren haben
-err: Er *soll* nichts gesehen haben behauptet er = will
+err: Er *soll* nichts gesehen haben, behauptet er = will
 
 @ g-partikeln | C1 | {Modal particles: doch, ja, mal, denn, halt|Modalpartikler: doch, ja, mal, denn, halt} | {Style|Stil} | g.style | c1-01
 ! {Little unstressed words after the verb that show your attitude. They can be left out – but then the sentence sounds cold.|Små ord uten trykk etter verbet som viser holdningen din. De kan sløyfes – men da høres setningen kald ut.}
@@ -538,7 +538,7 @@ gap: Bitte zahlen Sie pünktlich, ___ entstehen Gebühren. = andernfalls & ander
 gap: Das Zimmer war klein, ___ war es laut. (auch noch) = zudem & zudem, folglich, stattdessen
 gap: Er ging nicht zur Party. ___ las er ein Buch. = Stattdessen & Stattdessen, Folglich, Andernfalls
 gap: Ich koche; ___ kannst du den Tisch decken. = inzwischen / währenddessen & inzwischen, folglich, dennoch
-ord: Dennoch hat sie nicht aufgegeben = {Nevertheless she did not give up.|Likevel ga hun ikke opp.} ; Sie hat dennoch nicht aufgegeben
+ord: Dennoch hat sie nicht aufgegeben = {Nevertheless she did not give up.|Likevel ga hun ikke opp.} ; Sie hat dennoch nicht aufgegeben ; Aufgegeben hat sie dennoch nicht
 mc: {Which word does **not** express a consequence?|Hvilket ord uttrykker **ikke** en følge?} = hingegen ; folglich ; somit ; demnach
 mc: {What is correct?|Hva er riktig?} = Dennoch kam er pünktlich. ; Dennoch er kam pünktlich. ; Er dennoch kam pünktlich. ; Dennoch pünktlich er kam.
 
@@ -590,8 +590,8 @@ gap: ___ er jung ist, hat er viel Erfahrung. (Tatsache) = Obwohl & Obwohl, Zwar,
 gap: Was du ___ machst, pass auf dich auf! = auch & auch, zwar, selbst
 gap: ___ müde ich auch war, ich konnte nicht schlafen. = So & So, Obwohl, Zwar
 mc: {Fact or imagined? „Selbst wenn er mich fragen würde, …“|Faktum eller tenkt? „Selbst wenn er mich fragen würde, …“} = {imagined|tenkt} ; {fact|faktum}
-ord: Selbst wenn es regnet gehe ich laufen = {Even if it rains, I’ll go running.|Selv om det regner, går jeg og løper.} ; Ich gehe laufen selbst wenn es regnet
-err: Das ist *obwohl* schwer aber möglich = zwar
+ord: Selbst wenn es regnet, gehe ich laufen = {Even if it rains, I’ll go running.|Selv om det regner, går jeg og løper.} ; Ich gehe laufen, selbst wenn es regnet
+err: Das ist *obwohl* schwer, aber möglich = zwar
 
 @ g-varianten | C1 | {German in Germany, Austria and Switzerland|Tysk i Tyskland, Østerrike og Sveits} | {Style|Stil} | g.style | c1-05
 ! {Three standards, all correct. Differences: vocabulary, some genders, „sein“ with „sitzen/stehen/liegen“ in the south, no ß in Switzerland.|Tre standarder, alle riktige. Forskjeller: ordforråd, noen kjønn, „sein“ med „sitzen/stehen/liegen“ i sør, ingen ß i Sveits.}
@@ -640,6 +640,6 @@ gap: die Aufgaben, die zu erledigen sind → die zu ___ Aufgaben = erledigenden
 gap: das Haus, das 1900 gebaut wurde → das 1900 ___ Haus = gebaute
 mc: „der von der Polizei gesuchte Mann“ = der Mann, den die Polizei sucht ; der Mann, der die Polizei sucht ; der Polizist, der gesucht wird ; der Mann, der Polizist ist
 mc: „ein nicht zu unterschätzender Vorteil“ {means|betyr} = {an advantage one must not underestimate|en fordel man ikke må undervurdere} ; {an advantage that was underestimated|en fordel som ble undervurdert} ; {no advantage|ingen fordel} ; {a small advantage|en liten fordel}
-ord: Die im Garten spielenden Kinder lachen = {The children playing in the garden are laughing.|Barna som leker i hagen, ler.}
+ord: Die im Garten spielenden Kinder lachen = {The children playing in the garden are laughing.|Barna som leker i hagen, ler.} ; Die spielenden Kinder im Garten lachen
 err: Der gestern *gekauften* Wein ist gut = gekaufte
 `;

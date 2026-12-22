@@ -103,7 +103,8 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
   const stateOf = (i: number): 'correct' | 'wrong' | 'selected' | 'idle' => {
     if (graded && correctIdx >= 0) {
       if (i === correctIdx) return 'correct';
-      if (i === chosen) return 'wrong';
+      // an answer from before the options were mixed (1.5.1) has another position – never mark a right answer as wrong
+      if (i === chosen && graded.result !== 'correct') return 'wrong';
       return 'idle';
     }
     return sel === i ? 'selected' : 'idle';

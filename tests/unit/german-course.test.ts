@@ -117,7 +117,7 @@ test('multiple choice, pairs and word lists are unambiguous in both languages', 
         for (const b of blanks) if (!b.some((x) => p.wordBank!.includes(x))) problems.push(`${ex.id}: Lösung nicht in der Wortliste`);
       }
       if (ex.type === 'word_order')
-        for (const a of (ex.solution as { accepted: string[] }).accepted) if (a.toLowerCase().split(' ').sort().join(' ') !== p.tokens!.map((x) => x.toLowerCase()).sort().join(' ')) problems.push(`${ex.id}: „${a}“ passt nicht zu den Bausteinen`);
+        for (const a of (ex.solution as { accepted: string[] }).accepted) if (a.toLowerCase().replace(/,/g, '').split(' ').sort().join(' ') !== p.tokens!.map((x) => x.toLowerCase()).sort().join(' ')) problems.push(`${ex.id}: „${a}“ passt nicht zu den Bausteinen`);
     }
   assert.deepEqual([...new Set(problems)], []);
 });

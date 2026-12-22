@@ -4,6 +4,7 @@
  * via scripts/vertonen.ts). Facts were chosen to be stable and checkable; numbers are rounded on purpose.
  * The quiz questions are Norwegian (A2) – their solutions only come from POST /api/questions/:id/check (rule 6).
  */
+import { mixOptions } from '../domain/text.ts';
 import type { ExamQuestion } from './norskprove.ts';
 
 export type StationIcon = 'ice' | 'ship' | 'crown' | 'church' | 'skull' | 'handshake' | 'scroll' | 'flag' | 'vote' | 'shield' | 'fuel' | 'globe' | 'heart';
@@ -364,7 +365,7 @@ export const FACTS: Fact[] = [
   { value: '2 + 1', label: 'Schriftsprachen', note: 'Bokmål und Nynorsk – dazu Samisch' },
 ];
 
-export const CULTURE_QUIZ: ExamQuestion[] = [
+export const CULTURE_QUIZ: ExamQuestion[] = ([
   { id: 'ku-q1', q: 'Når er Norges nasjonaldag?', options: ['1. mai', '17. mai', '23. juni', '6. februar'], correct: 1 },
   { id: 'ku-q2', q: 'I hvilken by står Nidarosdomen?', options: ['Bergen', 'Tromsø', 'Trondheim', 'Stavanger'], correct: 2 },
   { id: 'ku-q3', q: 'Hvem kom først til Sydpolen?', options: ['Roald Amundsen', 'Fridtjof Nansen', 'Thor Heyerdahl', 'Edvard Grieg'], correct: 0 },
@@ -373,7 +374,7 @@ export const CULTURE_QUIZ: ExamQuestion[] = [
   { id: 'ku-q6', q: 'Hva fant man i Nordsjøen i 1969?', options: ['olje', 'gull', 'et vikingskip', 'en ny øy'], correct: 0 },
   { id: 'ku-q7', q: 'Hvem malte «Skrik»?', options: ['Henrik Ibsen', 'Sigrid Undset', 'Edvard Grieg', 'Edvard Munch'], correct: 3 },
   { id: 'ku-q8', q: 'Hva sier du etter middagen?', options: ['God morgen!', 'Takk for maten!', 'Ha det bra!', 'Unnskyld!'], correct: 1 },
-];
+] satisfies ExamQuestion[]).map((q) => ({ ...q, ...mixOptions(q.options, q.correct, q.id) }));
 
 /** View for the client: everything except the quiz solutions. */
 export function publicCulture() {

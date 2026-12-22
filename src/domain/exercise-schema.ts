@@ -196,9 +196,11 @@ export const exerciseSchema = z
         if (gaps !== (sol.data as z.infer<typeof clozeSolution>).blanks.length) ctx.addIssue({ code: 'custom', message: `Anzahl Lücken (${gaps}) ≠ Lösungen` });
       }
       if (ex.type === 'word_order') {
-        const tokens = (p.data as z.infer<typeof wordOrderPayload>).tokens.map((x) => x.toLowerCase()).sort().join(' ');
+        // punctuation does not count: the solution shows commas, the tiles do not (1.5.1)
+        const words = (list: string[]): string => list.map((x) => x.toLowerCase().replace(/[.,!?]+$/, '')).sort().join(' ');
+        const tokens = words((p.data as z.infer<typeof wordOrderPayload>).tokens);
         for (const a of (sol.data as z.infer<typeof wordOrderSolution>).accepted) {
-          if (a.toLowerCase().split(/\s+/).sort().join(' ') !== tokens) ctx.addIssue({ code: 'custom', message: `Lösung "${a}" nutzt nicht genau die Bausteine` });
+          if (words(a.split(/\s+/)) !== tokens) ctx.addIssue({ code: 'custom', message: `Lösung "${a}" nutzt nicht genau die Bausteine` });
         }
       }
       if (ex.type === 'error_detection') {

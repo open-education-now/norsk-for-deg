@@ -8,8 +8,8 @@ import { App } from './App.tsx';
 import { getLang, initialLang, setLangValue } from './i18n/index.ts';
 import { loadPack } from './i18n/registry.ts';
 import { ApiError, setLocalHandler } from './lib/api.ts';
-import { emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
-import { loadState, requestPersistence, saveState } from './local/storage.ts';
+import { emptyData, LocalBackend, validateBackup } from './local/backend.ts';
+import { onState, requestPersistence, StorageError } from './local/storage.ts';
 import { watchForUpdates } from './lib/app-update.ts';
 import { loadPrerender } from './lib/tts.ts';
 import { aiKeySettings } from './local/ai-settings.ts';
@@ -19,20 +19,24 @@ import type { LocalAi } from './local/ai.ts';
 async function boot(): Promise<void> {
   const el = document.getElementById('root');
   if (!el) return;
-  let stored: LocalData | null = null;
+  const backend = new LocalBackend(emptyData());
+  let stored = false;
+  const adopt = (data: unknown): void => {
+    backend.data = validateBackup(data);
+    stored = true;
+  };
   try {
-    stored = await loadState<LocalData>();
-  } catch {
+    await onState(adopt, () => ({ result: null, ...(stored ? {} : { save: backend.data }) }));
+  } catch (e) {
+    if (stored) throw e;
     el.textContent = 'Dein Browser erlaubt hier keinen lokalen Speicher (IndexedDB). Bitte öffne die Datei in Chrome, Edge oder Firefox und nicht im privaten Modus.';
     return;
   }
-  const backend = new LocalBackend(stored ? validateBackup(stored) : emptyData());
   // 1.2.0: learners from before have their name only in their learning data – from now on the other course knows it too
   rememberName(backend.data.profile.displayName);
-  if (!stored) await saveState(backend.data);
   void requestPersistence();
 
-  // Process requests one after another so that saving and reading stay consistent
+  // Process requests one after another so that saving and reading stay consistent (across tabs: onState in local/storage.ts)
   let queue: Promise<unknown> = Promise.resolve();
   const inQueue = <T,>(job: () => Promise<T>): Promise<T> => {
     const p = queue.then(job, job);
@@ -48,11 +52,7 @@ async function boot(): Promise<void> {
         new m.LocalAi(
           backend,
           (change) =>
-            inQueue(async () => {
-              const result = change(backend);
-              await saveState(backend.data);
-              return result;
-            }),
+            inQueue(() => onState(adopt, () => ({ result: change(backend), save: backend.data }))),
           getLang,
         ),
       (e: unknown) => {
@@ -64,24 +64,25 @@ async function boot(): Promise<void> {
 
   setLocalHandler(async (method, path, body) => {
     if (isAiPath(path) && aiKeySettings()) {
+      await inQueue(() => onState(adopt, () => ({ result: null })));
       const answer = (await loadAi()).handle(method, path, body);
       if (answer) return JSON.parse(JSON.stringify(await answer)) as unknown;
     }
     const run = async (): Promise<unknown> => {
-      if (method === 'POST' && path === '/api/local/import') {
-        backend.data = validateBackup(body);
-        await saveState(backend.data);
-        return { ok: true };
+      try {
+        const answer = await onState(adopt, () => {
+          if (method === 'POST' && path === '/api/local/import') {
+            backend.data = validateBackup(body);
+            return { result: { ok: true } as unknown, save: backend.data };
+          }
+          const { data, mutated } = backend.handle(method, path, body === undefined ? undefined : JSON.parse(JSON.stringify(body)));
+          return { result: data, ...(mutated ? { save: backend.data } : {}) };
+        });
+        return JSON.parse(JSON.stringify(answer)) as unknown;
+      } catch (e) {
+        if (e instanceof StorageError) throw new ApiError(500, 'Speichern im Browser fehlgeschlagen. Bitte exportiere ein Backup (Einstellungen).', 'storage');
+        throw e;
       }
-      const { data, mutated } = backend.handle(method, path, body === undefined ? undefined : JSON.parse(JSON.stringify(body)));
-      if (mutated) {
-        try {
-          await saveState(backend.data);
-        } catch {
-          throw new ApiError(500, 'Speichern im Browser fehlgeschlagen. Bitte exportiere ein Backup (Einstellungen).', 'storage');
-        }
-      }
-      return JSON.parse(JSON.stringify(data));
     };
     return inQueue(run);
   });

@@ -1,4 +1,5 @@
 /** Vocabulary & personal dictionary (V-02, V-03): search, topics, notes, own words, CSV export. */
+import { endOfDay } from '../../domain/day.ts';
 import { course } from '../../course/current.ts';
 import { RichText } from '../components/RichText.tsx';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -219,7 +220,7 @@ export function VocabularyPage() {
   // dictionary still empty: no review button and no filters, only the search and „Alle Wörter“
   const empty = scope === 'mine' && !debounced && !topic && data?.items.length === 0;
   const filters = Number(Boolean(topic)) + Number(Boolean(level)) + Number(sort !== 'default');
-  const due = data?.items.reduce((a, i) => a + i.cards.filter((c) => c.state !== 'new' && new Date(c.dueAt) <= new Date()).length, 0) ?? 0;
+  const due = data?.items.reduce((a, i) => a + i.cards.filter((c) => c.state !== 'new' && c.dueAt <= endOfDay()).length, 0) ?? 0;
 
   return (
     <>

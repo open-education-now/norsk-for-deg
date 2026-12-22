@@ -27,7 +27,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 19;
+export const CONTENT_VERSION = 20;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [

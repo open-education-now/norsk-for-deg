@@ -4,12 +4,13 @@
  * Implements the published FSRS-5 algorithm (open-spaced-repetition)
  * in „long-term“ mode (intervals in whole days, like ts-fsrs with
  * enable_short_term=false) with the official default parameters.
- * Deviation from the requirement „established library“: ts-fsrs could not be
- * installed in the offline development environment. The `Scheduler`
- * interface allows a later replacement without data migration, since
- * stability/difficulty/due date have the same meaning.
+ * Own implementation instead of a library: small, the same in the PC version and the phone app, and stability,
+ * difficulty and due date mean the same as in ts-fsrs, so a change would need no data migration.
+ * Days are calendar days (1.5.1, domain/day.ts): a card learned in the evening is due the whole next day.
  * No fuzz (random spread) – intervals are deterministic and testable.
  */
+
+import { daysBetween } from './day.ts';
 
 export const FSRS5_DEFAULT_W = [
   0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605,
@@ -100,10 +101,7 @@ export function nextInterval(p: FsrsParams, s: number): number {
   return clamp(Math.round(ivl), 1, p.maximumInterval);
 }
 
-function elapsedDaysBetween(from: string | null, now: Date): number {
-  if (!from) return 0;
-  return Math.max(0, Math.floor((now.getTime() - new Date(from).getTime()) / DAY_MS));
-}
+const elapsedDaysBetween = (from: string | null, now: Date): number => (from ? daysBetween(from, now) : 0);
 
 interface Candidate {
   s: number;

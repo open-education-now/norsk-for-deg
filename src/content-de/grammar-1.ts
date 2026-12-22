@@ -96,7 +96,7 @@ gap: Das ist ___ Problem. = kein & kein, keine, nicht
 gap: Ich bin ___ krank. = nicht & nicht, kein, keine
 gap: Er hat ___ Geschwister. = keine & kein, keine, nicht
 gap: Ich verstehe das ___. = nicht & nicht, kein, nein
-ord: Ich wohne nicht in Berlin = {I don’t live in Berlin.|Jeg bor ikke i Berlin.}
+ord: Ich wohne nicht in Berlin = {I don’t live in Berlin.|Jeg bor ikke i Berlin.} ; In Berlin wohne ich nicht
 err: Wir haben *nicht* Auto = kein
 de: {I have no time.|Jeg har ikke tid.} = Ich habe keine Zeit. ; Ich hab keine Zeit.
 de: {That isn’t good.|Det er ikke bra.} = Das ist nicht gut. ; Das ist nicht schön.
@@ -118,7 +118,7 @@ x Heute ich arbeite. → Heute arbeite ich. : {Verb second!|Verbet på andreplas
 x Und kommt er morgen. → Und er kommt morgen. : {„und“ doesn’t count as position one.|„und“ teller ikke som første ledd.}
 ord: Heute arbeite ich nicht = {I’m not working today.|I dag jobber jeg ikke.} ; Ich arbeite heute nicht
 ord: Am Montag beginnt der Kurs = {The course begins on Monday.|På mandag begynner kurset.} ; Der Kurs beginnt am Montag
-ord: In Berlin gibt es viele Museen = {There are many museums in Berlin.|I Berlin er det mange museer.} ; Es gibt in Berlin viele Museen ; Es gibt viele Museen in Berlin
+ord: In Berlin gibt es viele Museen = {There are many museums in Berlin.|I Berlin er det mange museer.} ; Es gibt in Berlin viele Museen ; Es gibt viele Museen in Berlin ; Viele Museen gibt es in Berlin
 mc: {What is correct?|Hva er riktig?} = Jetzt habe ich Hunger. ; Jetzt ich habe Hunger. ; Ich jetzt habe Hunger. ; Habe jetzt ich Hunger.
 mc: {What is correct?|Hva er riktig?} = Das finde ich gut. ; Das ich finde gut. ; Ich das finde gut. ; Finde das ich gut.
 de: {Tomorrow I’m coming later.|I morgen kommer jeg senere.} = Morgen komme ich später. ; Ich komme morgen später.
@@ -286,7 +286,7 @@ gap: Ich stehe jeden Tag um sechs ___. = auf & auf, an, aus
 gap: Wann ___ der Film an? (anfangen) = fängt
 gap: Bitte mach das Licht ___! (ausmachen) = aus & aus, ein, auf
 ord: Wir kaufen am Samstag ein = {We go shopping on Saturday.|Vi handler på lørdag.} ; Am Samstag kaufen wir ein
-ord: Ich möchte dich morgen anrufen = {I’d like to call you tomorrow.|Jeg vil gjerne ringe deg i morgen.} ; Morgen möchte ich dich anrufen ; Ich möchte morgen dich anrufen
+ord: Ich möchte dich morgen anrufen = {I’d like to call you tomorrow.|Jeg vil gjerne ringe deg i morgen.} ; Morgen möchte ich dich anrufen ; Ich möchte morgen dich anrufen ; Dich möchte ich morgen anrufen
 mc: {Which verb is **not** separable?|Hvilket verb er **ikke** løst sammensatt?} = verstehen ; aufstehen ; mitkommen ; einladen
 err: Er *ankommt* um acht Uhr = kommt
 de: {He’s picking me up.|Han henter meg.} = Er holt mich ab.
@@ -601,14 +601,14 @@ err: Schick *deine* Oma eine Karte = deiner
 > Weil es regnet, fahren wir mit dem Bus. = {Because it’s raining, we’re taking the bus.|Fordi det regner, tar vi bussen.}
 x …, weil ich bin müde. → …, weil ich müde bin. : {Verb at the end.|Verbet til slutt.}
 x Ich denke das er kommt. → Ich denke, dass er kommt. : {Conjunction „dass“ with ss and a comma.|Bindeordet „dass“ med ss og komma.}
-ord: Ich glaube dass er recht hat = {I think that he is right.|Jeg tror at han har rett.}
-ord: Er kommt nicht weil er arbeiten muss = {He isn’t coming because he has to work.|Han kommer ikke fordi han må jobbe.} ; Weil er arbeiten muss kommt er nicht
+ord: Ich glaube, dass er recht hat = {I think that he is right.|Jeg tror at han har rett.} ; Dass er recht hat, glaube ich
+ord: Er kommt nicht, weil er arbeiten muss = {He isn’t coming because he has to work.|Han kommer ikke fordi han må jobbe.} ; Weil er arbeiten muss, kommt er nicht
 gap: Ich freue mich, ___ du da bist. = dass & dass, das, denn
 gap: Sie geht zum Arzt, ___ sie hat Fieber. = denn & denn, weil, dass :: {Normal word order → „denn“.|Vanlig ordstilling → „denn“.}
 gap: Wir bleiben zu Hause, weil es ___. (regnen) = regnet
 gap: Ich bin müde, weil ich schlecht geschlafen ___. = habe & habe, bin, hat
 mc: {What is correct?|Hva er riktig?} = Weil ich Hunger habe, esse ich. ; Weil ich Hunger habe, ich esse. ; Weil ich habe Hunger, esse ich. ; Weil habe ich Hunger, esse ich.
-err: Ich hoffe *das* es klappt = dass
+err: Ich hoffe, *das* es klappt = dass
 
 @ g-wenn-als | A2 | {wenn, als, wann: three words for when|wenn, als, wann: tre ord for når} | {Word order|Ordstilling} | g.subordinate | a2-06
 ! {**als** = once in the past · **wenn** = every time, in the future, or if · **wann** = question about time.|**als** = én gang i fortiden · **wenn** = hver gang, i framtiden eller hvis · **wann** = spørsmål om tid.}
@@ -630,8 +630,8 @@ gap: Immer ___ ich Musik höre, bin ich glücklich. = wenn & als, wenn, wann
 gap: Ich freue mich, ___ du mich besuchst. (Zukunft) = wenn & als, wenn, wann
 gap: ___ das Telefon klingelte, stand ich unter der Dusche. = Als & Als, Wenn, Wann
 gap: Frag ihn, ___ er Zeit hat! (Uhrzeit) = wann & als, wenn, wann
-ord: Wenn es regnet nehme ich den Bus = {When it rains, I take the bus.|Når det regner, tar jeg bussen.} ; Ich nehme den Bus wenn es regnet
-err: *Wann* ich achtzehn wurde machte ich eine Party = Als
+ord: Wenn es regnet, nehme ich den Bus = {When it rains, I take the bus.|Når det regner, tar jeg bussen.} ; Ich nehme den Bus, wenn es regnet
+err: *Wann* ich achtzehn wurde, machte ich eine Party = Als
 
 @ g-reflexiv | A2 | {Reflexive verbs: sich freuen|Refleksive verb: sich freuen} | {Pronouns|Pronomen} | g.pronouns | a2-06
 ! {ich … **mich**, du … **dich**, er/sie/es … **sich**, wir … **uns**, ihr … **euch**, sie/Sie … **sich**.|ich … **mich**, du … **dich**, er/sie/es … **sich**, wir … **uns**, ihr … **euch**, sie/Sie … **sich**.}
@@ -672,7 +672,7 @@ de: {We’re meeting at eight.|Vi møtes klokka åtte.} = Wir treffen uns um ach
 x Ich fahre nach Wien morgen. → Ich fahre morgen nach Wien. : {Time before place.|Tid før sted.}
 x Ich habe gestern ihm geholfen. → Ich habe ihm gestern geholfen. : {Short pronouns come early, right after the verb.|Korte pronomen kommer tidlig, rett etter verbet.}
 ord: Ich fahre morgen mit dem Auto nach Hamburg = {I’m driving to Hamburg tomorrow.|Jeg kjører til Hamburg i morgen.} ; Morgen fahre ich mit dem Auto nach Hamburg ; Mit dem Auto fahre ich morgen nach Hamburg ; Nach Hamburg fahre ich morgen mit dem Auto
-ord: Wir essen sonntags immer bei Oma = {We always eat at Grandma’s on Sundays.|Vi spiser alltid hos bestemor på søndager.} ; Sonntags essen wir immer bei Oma ; Wir essen immer sonntags bei Oma ; Bei Oma essen wir sonntags immer
+ord: Wir essen sonntags immer bei Oma = {We always eat at Grandma’s on Sundays.|Vi spiser alltid hos bestemor på søndager.} ; Sonntags essen wir immer bei Oma ; Wir essen immer sonntags bei Oma ; Bei Oma essen wir sonntags immer ; Immer sonntags essen wir bei Oma
 mc: {Which order is best?|Hvilken rekkefølge er best?} = Sie geht jeden Tag zu Fuß zur Arbeit. ; Sie geht zur Arbeit zu Fuß jeden Tag. ; Sie geht zu Fuß zur Arbeit jeden Tag. ; Sie jeden Tag geht zu Fuß zur Arbeit.
 mc: {Which order is best?|Hvilken rekkefølge er best?} = Wir haben gestern im Garten gegrillt. ; Wir haben im Garten gestern gegrillt. ; Wir haben gegrillt gestern im Garten. ; Wir gestern haben im Garten gegrillt.
 gap: {when – how – where|når – hvordan – hvor}: Er fährt ___ mit dem Bus zur Schule. = täglich & täglich, dorthin, schnell
@@ -740,8 +740,8 @@ err: Das war ein *schönen* Tag = schöner
 > Frag sie, warum sie traurig ist. = {Ask her why she is sad.|Spør henne hvorfor hun er trist.}
 x Weißt du, wo ist er? → Weißt du, wo er ist? : {Verb at the end.|Verbet til slutt.}
 x Ich weiß nicht, wenn er kommt. → Ich weiß nicht, ob er kommt. : {whether = „ob“.|om = „ob“.}
-ord: Wissen Sie wo der Bahnhof ist = {Do you know where the station is?|Vet du hvor stasjonen er?}
-ord: Ich weiß nicht ob sie Zeit hat = {I don’t know whether she has time.|Jeg vet ikke om hun har tid.} ; Ob sie Zeit hat weiß ich nicht
+ord: Wissen Sie, wo der Bahnhof ist = {Do you know where the station is?|Vet du hvor stasjonen er?}
+ord: Ich weiß nicht, ob sie Zeit hat = {I don’t know whether she has time.|Jeg vet ikke om hun har tid.} ; Ob sie Zeit hat, weiß ich nicht
 gap: Ich frage mich, ___ er die Wahrheit sagt. = ob & ob, dass, wenn
 gap: Weißt du, ___ das kostet? = was & was, wer, wo
 gap: Können Sie mir sagen, wann der Zug ___? (abfahren) = abfährt

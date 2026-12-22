@@ -247,7 +247,7 @@ export const grammarTopicsPlus: RawTopic[] = [
     },
     (x) => [
       x.cloze('Han spurte ___ jeg hadde tid.', [['om']], { why: 'Indirekte Ja/Nein-Frage mit „om“ (= ob).', cat: 'subordinate_clause' }, ['om', 'hvis', 'at']),
-      x.order('Hun sa at hun ikke kunne komme', { translation: 'Sie sagte, sie könne nicht kommen.', why: 'Nebensatz: „ikke“ vor dem finiten Verb „kunne“.', cat: 'subordinate_clause', diff: 3 }),
+      x.order('Hun sa at hun ikke kunne komme', { also: ['At hun ikke kunne komme, sa hun'], translation: 'Sie sagte, sie könne nicht kommen.', why: 'Nebensatz: „ikke“ vor dem finiten Verb „kunne“.', cat: 'subordinate_clause', diff: 3 }),
       x.toNo('Er sagte, dass er müde war.', ['Han sa at han var trøtt.', 'Han sa at han var sliten.', 'Han sa han var trøtt.', 'Han sa han var sliten.'], { why: 'Indirekte Rede mit „at“ (darf entfallen); Zeitform Präteritum.', cat: 'subordinate_clause', area: 'writing' }),
     ],
   ),
@@ -281,7 +281,7 @@ export const grammarTopicsPlus: RawTopic[] = [
     (x) => [
       x.cloze('Hvis jeg ___ mer penger, ville jeg kjøpt en hytte.', [['hadde']], { why: 'Hypothetisch → Präteritum im hvis-Satz.', cat: 'verb_past' }, ['har', 'hadde', 'ville']),
       // 0.15.4: own sentences – previously identical to lesson b2-04 (duplicate exercises in mixed sessions)
-      x.order('Hvis vi hadde mer tid ville vi reist til Lofoten', { translation: 'Wenn wir mehr Zeit hätten, würden wir nach Lofoten reisen.', why: 'Nebensatz vorn → „ville“ direkt danach (V2).', cat: 'word_order_v2', diff: 3 }),
+      x.order('Hvis vi hadde mer tid, ville vi reist til Lofoten', { also: ['Vi ville reist til Lofoten hvis vi hadde mer tid'], translation: 'Wenn wir mehr Zeit hätten, würden wir nach Lofoten reisen.', why: 'Nebensatz vorn → „ville“ direkt danach (V2).', cat: 'word_order_v2', diff: 3 }),
       x.toNo('Es wäre besser, mit der Chefin zu sprechen.', ['Det ville vært bedre å snakke med sjefen.', 'Det hadde vært bedre å snakke med sjefen.', 'Det kunne vært bedre å snakke med sjefen.', 'Det ville ha vært bedre å snakke med sjefen.', 'Det ville vært bedre å snakke med lederen.', 'Det hadde vært bedre å snakke med lederen.'], { why: 'Höflicher Vorschlag: „Det ville/hadde vært bedre å …“.', cat: 'verb_past', area: 'writing', diff: 3 }),
     ],
   ),

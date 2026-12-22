@@ -1105,6 +1105,7 @@ export const NO: Record<string, string> = {
   "Die Übung hat bereits begonnen.": "Øvelsen har allerede begynt.",
   "Diese Lektion ist noch nicht freigeschaltet – schließe zuerst die vorherigen Lektionen ab.": "Denne leksjonen er ikke åpnet ennå – fullfør leksjonene før først.",
   "Diese Schnittstelle gibt es nicht.": "Dette endepunktet finnes ikke.",
+  "Diese Adresse ist ungültig.": "Denne adressen er ugyldig.",
   "Diese Sitzung ist bereits beendet.": "Denne økten er allerede avsluttet.",
   "Dieser Einstufungstest ist schon beendet.": "Denne nivåtesten er allerede avsluttet.",
   "Dieser Schritt ist nicht der aktuelle.": "Dette er ikke det aktuelle trinnet.",

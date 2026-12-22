@@ -79,6 +79,29 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
+/** Answers that refer to the other answers („Alle drei“, „Beide“, „Keine“) only make sense in the written order. */
+const REFERS_TO_OTHERS = /^(alle drei|beide|beides|begge|keine|keiner|ingen av)(?![\p{L}])/iu;
+
+/**
+ * Mixes the options of a question, always the same way for the same question (1.5.1): written by hand, the right answer
+ * stood in second place far too often.
+ */
+export function mixOptions(options: string[], correct: number, seed: string): { options: string[]; correct: number } {
+  if (options.some((o) => REFERS_TO_OTHERS.test(o))) return { options, correct };
+  const rnd = seededRandom(`options:${seed}`);
+  const order = options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [order[i], order[j]] = [order[j] as number, order[i] as number];
+  }
+  return { options: order.map((i) => options[i] as string), correct: order.indexOf(correct) };
+}
+
+/** Sentence with the wrong word replaced; a comma behind it stays („Wenn ich du bin, …“ → „Wenn ich du wäre, …“). */
+export function correctedTokens(tokens: string[], index: number, correction: string): string[] {
+  return tokens.map((t, i) => (i === index ? (t.endsWith(',') && !correction.endsWith(',') ? `${correction},` : correction) : t));
+}
+
 /** Shuffles deterministically; returns the permutation (new position → old index). */
 export function seededPermutation(n: number, seed: string): number[] {
   const idx = Array.from({ length: n }, (_, i) => i);

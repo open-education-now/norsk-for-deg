@@ -27,7 +27,7 @@
  */
 import { T } from '../course/text.ts';
 import type { ErrorCategory, Level } from '../domain/exercise-schema.ts';
-import { seededPermutation } from '../domain/text.ts';
+import { correctedTokens, seededPermutation } from '../domain/text.ts';
 import { exercises, type Opts, type RawExercise } from '../content/builders.ts';
 import type { Example, VocabItem } from '../content/schema.ts';
 
@@ -196,11 +196,11 @@ export function exercise(line: string, make: Make, seed: string, defaults: { cat
     case 'err': {
       const [sentence, right] = two(main, '=');
       const tokens = sentence.split(' ');
-      const i = tokens.findIndex((x) => /^\*.+\*$/.test(x));
+      const i = tokens.findIndex((x) => /^\*.+\*,?$/.test(x));
       if (i < 0) throw new ContentError(`Fehlerwort mit *…* markieren: ${line.slice(0, 140)}`);
-      tokens[i] = tokens[i]!.slice(1, -1);
+      tokens[i] = tokens[i]!.replace(/\*/g, '');
       if (tokens[i] === right.trim()) throw new ContentError(`Fehlerwort und Lösung sind gleich: ${line.slice(0, 140)}`);
-      return make.findError(tokens.join(' '), i, right.trim(), o(`„${tokens.map((x, k) => (k === i ? right.trim() : x)).join(' ')}“`));
+      return make.findError(tokens.join(' '), i, right.trim(), o(`„${correctedTokens(tokens, i, right.trim()).join(' ')}“`));
     }
     case 'pair': {
       const pairs = split(main, ';').map((p) => two(p, '=').map(text) as [string, string]);

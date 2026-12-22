@@ -1359,6 +1359,7 @@ export const EN: Record<string, string> = {
   'Die Übung hat bereits begonnen.': 'The exercise has already started.',
   'Diese Lektion ist noch nicht freigeschaltet – schließe zuerst die vorherigen Lektionen ab.': 'This lesson is not unlocked yet – complete the previous lessons first.',
   'Diese Schnittstelle gibt es nicht.': 'This endpoint does not exist.',
+  'Diese Adresse ist ungültig.': 'This address is not valid.',
   'Diese Sitzung ist bereits beendet.': 'This session has already ended.',
   'Dieser Benutzername ist bereits vergeben.': 'This username is already taken.',
   'Dieser Einstufungstest ist schon beendet.': 'This placement test has already ended.',

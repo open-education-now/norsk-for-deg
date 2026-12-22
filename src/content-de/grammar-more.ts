@@ -20,7 +20,7 @@ gap: Wir haben ___ Milch mehr. = keine & nicht, kein, keine
 gap: Am Samstag ___ wir ins Kino. (gehen) = gehen
 gap: Morgen ___ er nicht. (arbeiten) = arbeitet
 mc: {What is correct?|Hva er riktig?} = Manchmal koche ich abends. ; Manchmal ich koche abends. ; Manchmal abends ich koche. ; Koche manchmal ich abends.
-ord: Nach der Arbeit trinkt sie einen Tee = {After work she drinks a tea.|Etter jobben drikker hun en te.} ; Sie trinkt nach der Arbeit einen Tee ; Einen Tee trinkt sie nach der Arbeit
+ord: Nach der Arbeit trinkt sie einen Tee = {After work she drinks a tea.|Etter jobben drikker hun en te.} ; Sie trinkt nach der Arbeit einen Tee ; Einen Tee trinkt sie nach der Arbeit ; Sie trinkt einen Tee nach der Arbeit
 ord: Im Sommer fahren wir nach Norwegen = {In summer we go to Norway.|Om sommeren reiser vi til Norge.} ; Wir fahren im Sommer nach Norwegen ; Nach Norwegen fahren wir im Sommer
 mc: {What is correct?|Hva er riktig?} = Heute habe ich Geburtstag. ; Heute ich habe Geburtstag. ; Ich heute habe Geburtstag. ; Heute Geburtstag ich habe.
 @ g-zeit
@@ -35,7 +35,7 @@ gap: Ich rufe dich morgen ___. (anrufen) = an
 gap: Der Zug kommt um zehn ___. (ankommen) = an
 gap: Wann ___ du auf? (aufstehen) = stehst
 gap: Sie ___ im Supermarkt ein. (einkaufen) = kauft
-ord: Ich räume heute mein Zimmer auf = {I’m tidying my room today.|Jeg rydder rommet mitt i dag.} ; Heute räume ich mein Zimmer auf ; Mein Zimmer räume ich heute auf
+ord: Ich räume heute mein Zimmer auf = {I’m tidying my room today.|Jeg rydder rommet mitt i dag.} ; Heute räume ich mein Zimmer auf ; Mein Zimmer räume ich heute auf ; Ich räume mein Zimmer heute auf
 mc: {Which verb is separable?|Hvilket verb er løst sammensatt?} = einkaufen ; verkaufen ; bezahlen ; verstehen
 @ g-fragen
 gap: ___ heißt du? = Wie & Wie, Wer, Was, Wo
@@ -50,7 +50,7 @@ conj: müssen = {must, to have to|å måtte} : ich=muss ; du=musst ; er/sie/es=m
 conj: wollen = {to want to|å ville} : ich=will ; du=willst ; er/sie/es=will ; wir=wollen ; ihr=wollt ; sie/Sie=wollen
 gap: Hier ___ man nicht rauchen. (verboten) = darf & darf, muss, will
 gap: Der Arzt sagt, ich ___ viel trinken. (sein Rat) = soll & soll, will, darf
-ord: Kannst du mir bitte helfen = {Can you help me, please?|Kan du hjelpe meg, er du snill?} ; Kannst du bitte mir helfen
+ord: Kannst du mir bitte helfen = {Can you help me, please?|Kan du hjelpe meg, er du snill?} ; Kannst du bitte mir helfen ; Kannst du mir helfen, bitte
 @ g-pronomen-akk
 gap: Der Film ist gut. Kennst du ___? = ihn & er, ihn, es, sie
 gap: Die Tasche ist schön. Ich nehme ___. = sie & ihn, es, sie, er
@@ -75,14 +75,14 @@ gap: Ich komme nicht, weil ich krank ___. (sein) = bin
 gap: Er sagt, dass er keine Zeit ___. (haben) = hat / habe
 gap: Wir bleiben hier, ___ es regnet. = weil & weil, dass, denn
 gap: Ich glaube, ___ sie recht hat. = dass & weil, dass, denn
-ord: Ich lerne Deutsch weil ich in Wien wohne = {I’m learning German because I live in Vienna.|Jeg lærer tysk fordi jeg bor i Wien.} ; Weil ich in Wien wohne lerne ich Deutsch
+ord: Ich lerne Deutsch, weil ich in Wien wohne = {I’m learning German because I live in Vienna.|Jeg lærer tysk fordi jeg bor i Wien.} ; Weil ich in Wien wohne, lerne ich Deutsch
 mc: {What is correct?|Hva er riktig?} = Ich bin müde, weil ich viel gearbeitet habe. ; Ich bin müde, weil ich habe viel gearbeitet. ; Ich bin müde, weil habe ich viel gearbeitet. ; Ich bin müde, weil viel gearbeitet ich habe.
 @ g-wenn-als
 gap: ___ ich acht war, zogen wir um. = Als & Als, Wenn, Wann
 gap: ___ es regnet, nehme ich den Bus. = Wenn & Als, Wenn, Wann
 gap: Weißt du, ___ der Zug fährt? = wann & als, wenn, wann
 gap: Immer ___ sie lachte, lachten alle. = wenn & als, wenn, wann
-ord: Wenn du Zeit hast rufe mich an = {If you have time, call me.|Ring meg hvis du har tid.} ; Rufe mich an wenn du Zeit hast
+ord: Wenn du Zeit hast, rufe mich an = {If you have time, call me.|Ring meg hvis du har tid.} ; Rufe mich an, wenn du Zeit hast
 mc: {Once in the past → …|Én gang i fortiden → …} = als ; wenn ; wann ; ob
 @ g-reflexiv
 conj: sich freuen = {to be pleased|å glede seg} : ich=freue mich ; du=freust dich ; er/sie=freut sich ; wir=freuen uns ; ihr=freut euch ; sie/Sie=freuen sich
@@ -92,7 +92,7 @@ gap: Ich wasche ___ die Hände. = mir & mich, mir, sich, ich
 gap: Kinder, habt ihr ___ ausgeruht? = euch & sich, uns, euch, ihr
 @ g-satzbau
 ord: Ich fahre morgen mit dem Zug nach Bonn = {I’m going to Bonn by train tomorrow.|Jeg tar toget til Bonn i morgen.} ; Morgen fahre ich mit dem Zug nach Bonn ; Nach Bonn fahre ich morgen mit dem Zug
-ord: Sie arbeitet heute allein zu Hause = {She’s working at home alone today.|Hun jobber alene hjemme i dag.} ; Heute arbeitet sie allein zu Hause ; Zu Hause arbeitet sie heute allein
+ord: Sie arbeitet heute allein zu Hause = {She’s working at home alone today.|Hun jobber alene hjemme i dag.} ; Heute arbeitet sie allein zu Hause ; Zu Hause arbeitet sie heute allein ; Allein arbeitet sie heute zu Hause
 ord: Er gibt dem Kind einen Apfel = {He gives the child an apple.|Han gir barnet et eple.} ; Dem Kind gibt er einen Apfel ; Einen Apfel gibt er dem Kind
 mc: {Best word order?|Best ordstilling?} = Wir gehen am Freitag zusammen ins Theater. ; Wir gehen ins Theater zusammen am Freitag. ; Wir am Freitag gehen zusammen ins Theater. ; Wir gehen zusammen am Freitag Theater ins.
 mc: „Ich gebe dem Mann das Buch.“ → {with pronouns|med pronomen} = Ich gebe es ihm. ; Ich gebe ihm es das. ; Ich gebe ihn es. ; Ich es gebe ihm.
@@ -101,7 +101,7 @@ gap: Kannst du ___ es erklären? (ich: mir/mich) = mir
 gap: Weißt du, ___ sie kommt? (ja oder nein?) = ob & ob, wenn, dass
 gap: Können Sie mir sagen, ___ der Bahnhof ist? = wo & wo, ob, dass
 gap: Ich frage mich, wie das ___. (funktionieren) = funktioniert
-ord: Ich weiß nicht ob er heute arbeitet = {I don’t know whether he’s working today.|Jeg vet ikke om han jobber i dag.}
+ord: Ich weiß nicht, ob er heute arbeitet = {I don’t know whether he’s working today.|Jeg vet ikke om han jobber i dag.} ; Ob er heute arbeitet, weiß ich nicht
 mc: {What is correct?|Hva er riktig?} = Weißt du, wo mein Schlüssel ist? ; Weißt du, wo ist mein Schlüssel? ; Weißt du, mein Schlüssel wo ist? ; Weißt du, ist wo mein Schlüssel?
 mc: {Indirect question for „Wann beginnt der Film?“|Indirekte spørsmål til „Wann beginnt der Film?“} = Weißt du, wann der Film beginnt? ; Weißt du, wann beginnt der Film? ; Weißt du, wenn der Film beginnt? ; Weißt du, ob der Film beginnt wann?
 @ g-dieser
@@ -146,7 +146,7 @@ gap: Ich ___ schon gegessen, als du kamst. = hatte & hatte, war, habe
 gap: Nachdem wir angekommen ___, aßen wir. = waren & waren, hatten, sind
 gap: ___ ich einschlief, las ich noch. = Bevor & Bevor, Nachdem, Seitdem
 gap: ___ er in Bonn wohnt, sehe ich ihn oft. = Seitdem & Seitdem, Bevor, Bis
-ord: Nachdem sie gegessen hatte ging sie spazieren = {After she had eaten, she went for a walk.|Etter at hun hadde spist, gikk hun en tur.} ; Sie ging spazieren nachdem sie gegessen hatte
+ord: Nachdem sie gegessen hatte, ging sie spazieren = {After she had eaten, she went for a walk.|Etter at hun hadde spist, gikk hun en tur.} ; Sie ging spazieren, nachdem sie gegessen hatte
 @ g-n-dekl
 gap: Guten Tag, ich möchte zu ___ Müller. (Herr) = Herrn
 gap: Der Artikel ist über einen ___. (Präsident) = Präsidenten
@@ -177,7 +177,7 @@ gap: Wir gehen spazieren, ___ es regnet. = obwohl & obwohl, trotzdem, deshalb
 gap: Es regnet. ___ gehen wir spazieren. = Trotzdem & Obwohl, Trotzdem, Weil
 gap: Ich habe kein Auto, ___ fahre ich Bus. = deshalb & deshalb, weil, obwohl
 gap: Sie kommt nicht am Montag, ___ am Dienstag. = sondern & oder, sondern, denn
-ord: Er war krank trotzdem kam er = {He was ill but came anyway.|Han var syk, likevel kom han.}
+ord: Er war krank, trotzdem kam er = {He was ill but came anyway.|Han var syk, likevel kom han.} ; Er war krank, er kam trotzdem
 @ g-adj-ohne
 gap: Ich trinke gern ___ Kaffee. (stark) = starken
 gap: ___ Milch ist gut fürs Müsli. (frisch) = Frische
@@ -189,7 +189,7 @@ gap: Ich spreche ___ Deutsch als auch Englisch. = sowohl & sowohl, weder, entwed
 gap: Er ist weder reich ___ berühmt. = noch & noch, oder, und
 gap: Je länger ich warte, ___ nervöser werde ich. = desto / umso & desto, je, als
 gap: Entweder Tee ___ Kaffee, beides geht nicht. = oder & oder, noch, und
-ord: Es ist zwar teuer aber sehr gut = {It’s expensive but very good.|Det er riktignok dyrt, men veldig bra.} ; Zwar ist es teuer aber sehr gut
+ord: Es ist zwar teuer, aber sehr gut = {It’s expensive but very good.|Det er riktignok dyrt, men veldig bra.} ; Zwar ist es teuer, aber sehr gut ; Teuer ist es zwar, aber sehr gut
 @ g-konj2-verg
 gap: Ich ___ beinahe den Zug verpasst. = hätte & hätte, wäre, würde
 gap: Wir ___ länger geblieben, wenn du gefragt hättest. = wären & wären, hätten, würden

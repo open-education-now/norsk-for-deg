@@ -4,12 +4,13 @@
  * course the browser has chosen. Which course: cookie `vennskap_course` (`no`/`de`), set by the app at its start; without
  * it Norwegian, so that accounts from before 1.1.0 keep working unchanged.
  */
-import { fork, type ChildProcess } from 'node:child_process';
+import { fork } from 'node:child_process';
 import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import { loadConfig } from './config.ts';
 import { CA_NAME, ensureCertificates, lanAddresses, watchCertificates, type Certificates } from './certs.ts';
+import { keepRunning } from './course-process.ts';
 import { parseCookies } from './http.ts';
 
 export const COURSE_COOKIE = 'vennskap_course';
@@ -36,26 +37,25 @@ interface Ready {
   accounts: string;
 }
 const ports = new Map<CourseId, number>();
-const children = new Map<CourseId, ChildProcess>();
-let stopping = false;
+const running = new Map<CourseId, { stop: () => void }>();
 
-function startCourse(id: CourseId): Promise<Ready> {
-  return new Promise((resolve, reject) => {
+async function startCourse(id: CourseId): Promise<Ready> {
+  const course = keepRunning<Ready>({
     // same program (dist/server.mjs or src/server/main.ts with tsx), same Node options
-    const child = fork(process.argv[1]!, [`--kurs=${id}`], { execArgv: process.execArgv, env: { ...process.env, INTERNAL_PORT: '0' }, stdio: ['ignore', 'inherit', 'inherit', 'ipc'] });
-    children.set(id, child);
-    child.on('message', (m: unknown) => {
-      const r = m as Ready;
-      if (r?.type !== 'ready') return;
+    start: () => fork(process.argv[1]!, [`--kurs=${id}`], { execArgv: process.execArgv, env: { ...process.env, INTERNAL_PORT: '0' }, stdio: ['ignore', 'inherit', 'inherit', 'ipc'] }),
+    ready: (m) => ((m as Ready | null)?.type === 'ready' ? (m as Ready) : null),
+    onUp: (r, restarted) => {
       ports.set(id, r.port);
-      resolve(r);
-    });
-    child.on('exit', (code) => {
+      if (restarted) process.stdout.write(`  ${NAMES[id]} läuft wieder.\n`);
+    },
+    onDown: (code, retry) => {
       ports.delete(id);
-      if (stopping) return;
-      reject(new Error(`Kurs ${NAMES[id]} wurde beendet (Code ${code ?? '?'}).`));
-      process.stderr.write(`\n  ${NAMES[id]} wurde unerwartet beendet (Code ${code ?? '?'}). Bitte Vennskap neu starten.\n`);
-    });
+      process.stderr.write(`\n  ${NAMES[id]} wurde unerwartet beendet (Code ${code ?? '?'}). ${retry ? 'Der Kurs wird automatisch neu gestartet.' : 'Das ist mehrmals hintereinander passiert – bitte Vennskap neu starten.'}\n`);
+    },
+  });
+  running.set(id, course);
+  return course.first.catch((e: Error) => {
+    throw new Error(`Kurs ${NAMES[id]} wurde beendet (${e.message}).`);
   });
 }
 
@@ -75,6 +75,8 @@ function proxy(req: http.IncomingMessage, res: http.ServerResponse, secure: bool
   else delete headers['x-vennskap-https'];
   const upstream = http.request({ host: '127.0.0.1', port, method: req.method, path: req.url, headers }, (r) => {
     res.writeHead(r.statusCode ?? 502, r.rawHeaders);
+    // the course server ended in the middle of an answer
+    r.on('error', () => res.destroy());
     r.pipe(res);
   });
   upstream.on('error', () => {
@@ -142,8 +144,7 @@ server.on('error', (err: NodeJS.ErrnoException) => {
 });
 
 function stop(code = 0): void {
-  stopping = true;
-  for (const c of children.values()) c.kill();
+  for (const c of running.values()) c.stop();
   secure?.close();
   server.close(() => process.exit(code));
   setTimeout(() => process.exit(code), 2500).unref();

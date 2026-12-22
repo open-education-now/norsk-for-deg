@@ -12,6 +12,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { startTestApp } from '../server-helpers.ts';
 import { acceptedEncoding } from '../../src/server/app.ts';
+import { parseCookies } from '../../src/server/http.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>;
 let dir = '';
@@ -93,4 +94,14 @@ test('Accept-Encoding is read correctly (q=0 means „not wanted“)', () => {
   assert.equal(acceptedEncoding('gzip;q=0.0'), null);
   assert.equal(acceptedEncoding('identity'), null);
   assert.equal(acceptedEncoding(undefined), null);
+});
+
+test('broken addresses and cookies get an answer and do not stop the server (1.5.1)', async () => {
+  for (const p of ['/%E0%A4%A', '/api/%E0%A4%A', '/api/lessons/%', '//', '/%00']) {
+    const r = await get(p);
+    assert.ok(p === '//' ? r.status === 200 : r.status === 400, `${p}: ${r.status}`);
+  }
+  assert.equal((await get('/', { cookie: 'fremd=100%; x=%zz' })).status, 200);
+  assert.equal((await get('/api/me', { cookie: 'nsc_session=%' })).status, 401);
+  assert.deepEqual(parseCookies('a=100%; b=%C3%B8; c'), { a: '100%', b: 'ø' });
 });

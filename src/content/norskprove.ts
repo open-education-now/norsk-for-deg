@@ -5,6 +5,7 @@
  * Questions are answered in Norwegian like in the real test; hints and checklists are German (translated in the app).
  */
 
+import { mixOptions } from '../domain/text.ts';
 export type ExamLevel = 'A2' | 'B1' | 'B2';
 
 export interface ExamQuestion {
@@ -61,7 +62,7 @@ export interface ExamSet {
   speaking: ExamSpeaking[];
 }
 
-const q = (id: string, text: string, options: string[], correct: number): ExamQuestion => ({ id, q: text, options, correct });
+const q = (id: string, text: string, options: string[], correct: number): ExamQuestion => ({ id, q: text, ...mixOptions(options, correct, id) });
 
 export const NORSKPROVE: ExamSet[] = [
   // ───────────────────────────── A2 ─────────────────────────────

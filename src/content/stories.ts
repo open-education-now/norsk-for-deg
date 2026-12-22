@@ -3,6 +3,7 @@
  * clickable words and recordings. Written editorially for this app; review by a native speaker recommended
  * (included in the review document). Questions use the same checking as the Norskprøve training (domain/exam.ts).
  */
+import { mixOptions } from '../domain/text.ts';
 import type { ExamQuestion } from './norskprove.ts';
 
 export interface Story {
@@ -15,7 +16,7 @@ export interface Story {
   questions: ExamQuestion[];
 }
 
-const q = (id: string, text: string, options: string[], correct: number): ExamQuestion => ({ id, q: text, options, correct });
+const q = (id: string, text: string, options: string[], correct: number): ExamQuestion => ({ id, q: text, ...mixOptions(options, correct, id) });
 
 export const STORIES: Story[] = [
   {

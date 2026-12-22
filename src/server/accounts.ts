@@ -30,7 +30,7 @@ export function langFor(courseUiLangs: readonly UiLang[], wanted: unknown, fallb
 export function ensureProfile(db: Db, userId: string, displayName: string, goal: string, uiLanguage: UiLang): void {
   const t = now();
   db.run('INSERT OR IGNORE INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, ?, ?, ?)', userId, displayName, goal, t, t);
-  db.run('INSERT OR IGNORE INTO user_settings (user_id, updated_at, ui_language) VALUES (?, ?, ?)', userId, t, uiLanguage);
+  db.run('INSERT OR IGNORE INTO user_settings (user_id, updated_at, ui_language, theme) VALUES (?, ?, ?, \'system\')', userId, t, uiLanguage);
 }
 
 /** Display name of the account (profile of the Norwegian course), otherwise the user name. */

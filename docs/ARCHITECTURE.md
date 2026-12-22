@@ -29,6 +29,11 @@ src/client/i18n/           interface texts; German source text = key; en.ts, no.
 - Languages: the Norwegian course looks up its German texts in the English pack; the German course resolves `T(…)` with `locDeep`
   when an answer leaves the local backend (`i18n/content.ts`) and before grading (`exerciseForLang`).
 - Numbers, times and abbreviations („50 kr“ = „femti kroner“): `domain/written-forms.ts` rewrites an answer like the solution before it is compared; word tables per language in `course/number-words.ts`.
+- Multiple choice: the content names the right option, `mixOptions` (`domain/text.ts`) mixes the order with a fixed seed when the content is built;
+  options such as „Alle drei“ keep their place. Word order: commas belong to the solution, not to the tiles, and do not count when grading.
+- Due dates count calendar days (`domain/day.ts`): a card due today is due from the morning on. Checks of competences keep their exact time.
+- Phone app/HTML version: every request runs through `onState` (`client/local/storage.ts`) – one IndexedDB transaction that first takes over what another
+  tab has saved (`revision`). Never write the learning data in another way.
 - Colours: the German course overrides the `--color-*` variables under `html[data-course='de']` (styles.css).
 
 ## PC version (`src/server/`, 1.1.0)
@@ -45,6 +50,8 @@ start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
 - The front door passes every request on to the course named by the cookie `vennskap_course` (set by `main.tsx` before the first request;
   without it Norwegian, so accounts from before 1.1.0 keep working). It adds `x-vennskap-client` with the real address for the limit of
   sign-in attempts (`clientAddress` in auth.ts, only trusted from 127.0.0.1).
+- 1.5.1: `course-process.ts` keeps each course running – after an unexpected end it is started again (0.5 to 30 s pause, at most five ends in
+  ten minutes); meanwhile the front door answers 503 for this course only.
 - Each course server is the server of 0.32.1 with `course()` instead of the Norwegian content: seed, culture, forms, solutions, meanings,
   CSV import, backups of the phone app (`storage.backup`), Piper voices of the language (`de_…` / `no_…`, none for German yet), default
   interface language (`defaultUiLang()`: German for the Norwegian course as before, English for the German course).

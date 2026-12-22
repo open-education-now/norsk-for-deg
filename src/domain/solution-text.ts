@@ -4,7 +4,7 @@
  * (gaps filled, word order arranged, mistakes corrected, listening dialogue) and – where available – the German translation.
  */
 import type { Exercise } from './exercise-schema.ts';
-import { normalizeAnswer } from './text.ts';
+import { correctedTokens, normalizeAnswer } from './text.ts';
 
 type Obj = Record<string, unknown>;
 const str = (x: unknown): string => (typeof x === 'string' ? x : '');
@@ -35,11 +35,10 @@ export function solutionNorwegian(ex: Exercise): string | null {
     case 'word_order':
       return (s.accepted as string[] | undefined)?.[0] ?? null;
     case 'error_detection': {
-      const tokens = [...((p.tokens as string[] | undefined) ?? [])];
+      const tokens = (p.tokens as string[] | undefined) ?? [];
       const i = Number(s.errorIndex);
       if (!tokens.length || Number.isNaN(i)) return null;
-      tokens[i] = str(s.correction);
-      return tokens.join(' ');
+      return correctedTokens(tokens, i, str(s.correction)).join(' ');
     }
     case 'translation':
       return p.direction === 'no_de' ? str(p.source) : ((s.accepted as string[] | undefined)?.[0] ?? null);

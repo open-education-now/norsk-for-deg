@@ -82,6 +82,16 @@ export function securityHeaders(res: ServerResponse, phoneApp = false): void {
   );
 }
 
+/** Address of a request; null if it cannot be read („//“, broken percent signs) – such requests must never stop the server (1.5.1). */
+export function requestUrl(raw: string | undefined): { url: URL; path: string } | null {
+  try {
+    const url = new URL(`http://localhost${raw?.startsWith('/') ? raw : `/${raw ?? ''}`}`);
+    return { url, path: decodeURIComponent(url.pathname) };
+  } catch {
+    return null;
+  }
+}
+
 export class Router {
   private routes: RouteDef[] = [];
 
@@ -131,7 +141,12 @@ export class Router {
 
   /** Returns true if the request was handled. */
   async handle(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
-    const url = new URL(req.url ?? '/', 'http://localhost');
+    const url = requestUrl(req.url)?.url;
+    if (!url) {
+      securityHeaders(res);
+      sendJson(res, 400, { error: 'Diese Adresse ist ungültig.', code: 'bad_address' });
+      return true;
+    }
     if (!url.pathname.startsWith('/api/')) return false;
     securityHeaders(res);
     try {
@@ -199,7 +214,13 @@ export function parseCookies(header: string | undefined): Record<string, string>
   for (const part of header.split(';')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
-    out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    const value = part.slice(i + 1).trim();
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(value);
+    } catch {
+      // cookies of other programs on localhost may contain a single „%“
+      out[part.slice(0, i).trim()] = value;
+    }
   }
   return out;
 }

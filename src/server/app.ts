@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import type { Config } from './config.ts';
 import { Db, migrate } from './db/database.ts';
 import { seedContent } from './db/seed.ts';
-import { securityHeaders, Router } from './http.ts';
+import { requestUrl, securityHeaders, Router } from './http.ts';
 import { userFromRequest } from './auth.ts';
 import { joinCourse, syncAccounts, type Accounts } from './accounts.ts';
 import { registerRoutes } from './routes.ts';
@@ -66,7 +66,12 @@ export function createApp(opts: AppOptions) {
     void (async () => {
       if (await router.handle(req, res)) return;
       serveStatic(staticDir, req, res);
-    })();
+    })().catch((err: unknown) => {
+      // one broken request must never end the whole server
+      process.stderr.write(`[server] Fehler bei ${req.method}: ${err instanceof Error ? err.message : 'unbekannt'}\n`);
+      if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end();
+    });
   };
   const server = http.createServer(handler);
   return { server, handler, db, ai, tts, accounts, sync };
@@ -78,12 +83,16 @@ function serveStatic(dir: string, req: http.IncomingMessage, res: http.ServerRes
     res.writeHead(405).end();
     return;
   }
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  if (url.pathname === '/app') {
+  const address = requestUrl(req.url);
+  if (!address) {
+    res.writeHead(400).end();
+    return;
+  }
+  if (address.url.pathname === '/app') {
     res.writeHead(301, { Location: '/app/' }).end();
     return;
   }
-  let rel = decodeURIComponent(url.pathname);
+  let rel = address.path;
   if (rel.includes('\0')) {
     res.writeHead(400).end();
     return;
@@ -126,7 +135,8 @@ function serveStatic(dir: string, req: http.IncomingMessage, res: http.ServerRes
   }
   res.writeHead(200, { ...headers, 'Content-Length': stat.size });
   if (req.method === 'HEAD') res.end();
-  else fs.createReadStream(file).pipe(res);
+  // the file can disappear while it is read (npm run build with a running server)
+  else fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
 }
 
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.json', '.map', '.webmanifest']);

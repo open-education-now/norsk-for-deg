@@ -159,8 +159,8 @@ export const lessonB2_02 = {
   grammarTopicIds: ['g-leddsetning'],
   exercises: [
     e2.mc('Was bedeutet „Fortell litt om deg selv“?', ['Erzähl ein bisschen von dir.', 'Erzähl von deiner Familie.', 'Was sind deine Schwächen?', 'Warum willst du wechseln?'], 0, { why: 'Klassische Einstiegsfrage in jedem Interview.' }),
-    e2.order('Jeg søker fordi jeg ønsker mer ansvar', { translation: 'Ich bewerbe mich, weil ich mehr Verantwortung möchte.', why: 'Nebensatz mit „fordi“: Subjekt – Verb – Rest.', cat: 'subordinate_clause', skill: 'g.subordinate' }),
-    e2.order('Selv om jeg ikke har jobbet i Norge har jeg mye erfaring', { translation: 'Obwohl ich nicht in Norwegen gearbeitet habe, habe ich viel Erfahrung.', why: 'Nebensatz vorn mit „ikke“ vor dem Verb; danach V2: „har jeg“.', cat: 'subordinate_clause', skill: 'g.subordinate', diff: 3 }),
+    e2.order('Jeg søker fordi jeg ønsker mer ansvar', { also: ['Fordi jeg ønsker mer ansvar, søker jeg'], translation: 'Ich bewerbe mich, weil ich mehr Verantwortung möchte.', why: 'Nebensatz mit „fordi“: Subjekt – Verb – Rest.', cat: 'subordinate_clause', skill: 'g.subordinate' }),
+    e2.order('Selv om jeg ikke har jobbet i Norge, har jeg mye erfaring', { also: ['Jeg har mye erfaring selv om jeg ikke har jobbet i Norge'], translation: 'Obwohl ich nicht in Norwegen gearbeitet habe, habe ich viel Erfahrung.', why: 'Nebensatz vorn mit „ikke“ vor dem Verb; danach V2: „har jeg“.', cat: 'subordinate_clause', skill: 'g.subordinate', diff: 3 }),
     e2.toNo('Eine meiner Stärken ist, dass ich sorgfältig bin.', ['En av mine styrker er at jeg er nøyaktig.', 'En av styrkene mine er at jeg er nøyaktig.'], { why: '„eine meiner“ = „en av mine“ / „en av … mine“; „dass“ = „at“.', cat: 'subordinate_clause' }),
     e2.toNo('Wie ist die Einarbeitung organisiert?', ['Hvordan er opplæringen organisert?'], { why: 'Einarbeitung = opplæring (bestimmt: opplæringen).', cat: 'question' }),
     e2.pairs(
@@ -247,7 +247,7 @@ export const lessonB2_03 = {
   grammarTopicIds: ['g-modalverb', 'g-leddsetning'],
   exercises: [
     e3.mc('Wie widersprichst du höflich?', ['Det er feil.', 'Nei, absolutt ikke.', 'Jeg ser det litt annerledes.', 'Du tar feil.'], 2, { why: 'In Norwegen widerspricht man meist weich: „Jeg ser det litt annerledes.“' }),
-    e3.order('Jeg foreslår at vi tester løsningen først', { translation: 'Ich schlage vor, dass wir die Lösung zuerst testen.', why: 'Nach „at“ Nebensatzstellung: Subjekt – Verb – Rest.', cat: 'subordinate_clause', skill: 'g.subordinate' }),
+    e3.order('Jeg foreslår at vi tester løsningen først', { also: ['Jeg foreslår at vi først tester løsningen'], translation: 'Ich schlage vor, dass wir die Lösung zuerst testen.', why: 'Nach „at“ Nebensatzstellung: Subjekt – Verb – Rest.', cat: 'subordinate_clause', skill: 'g.subordinate' }),
     e3.toNo('Im Anhang findest du das Protokoll.', ['Vedlagt finner du referatet.', 'I vedlegget finner du referatet.', 'Referatet ligger vedlagt.'], { why: 'Feste Wendung: „Vedlagt finner du …“ – V2 nach „Vedlagt“.', cat: 'word_order_v2' }),
     e3.toNo('Sag Bescheid, wenn du Fragen hast.', ['Gi beskjed hvis du har spørsmål.', 'Si fra hvis du har spørsmål.', 'Gi beskjed om du har spørsmål.', 'Si ifra hvis du har spørsmål.'], { why: '„Bescheid sagen“ = „gi beskjed“ / „si fra“.' }),
     e3.cloze('Kan vi gå videre til neste ___?', [['sak']], { why: '„sak“ = Punkt auf der Tagesordnung.' }, ['sak', 'ansatt', 'referat']),
@@ -335,7 +335,7 @@ export const lessonB2_04 = {
   grammarTopicIds: ['g-hypotetisk'],
   exercises: [
     e4.cloze('Hvis vi ___ mer tid, ville vi testet grundigere.', [['hadde']], { why: 'Hypothetisch → Präteritum im hvis-Satz.', cat: 'verb_past', skill: 'g.hypothetical' }, ['har', 'hadde', 'ville ha']),
-    e4.order('Hvis jeg var deg ville jeg spurt sjefen', { translation: 'Wenn ich du wäre, würde ich den Chef fragen.', why: 'Nebensatz vorn → danach V2 mit „ville“.', cat: 'word_order_v2', skill: 'g.hypothetical', diff: 3 }),
+    e4.order('Hvis jeg var deg, ville jeg spurt sjefen', { also: ['Jeg ville spurt sjefen hvis jeg var deg'], translation: 'Wenn ich du wäre, würde ich den Chef fragen.', why: 'Nebensatz vorn → danach V2 mit „ville“.', cat: 'word_order_v2', skill: 'g.hypothetical', diff: 3 }),
     e4.toNo('Zusammenfassend empfehlen wir Alternative B.', ['For å oppsummere anbefaler vi alternativ B.', 'Oppsummert anbefaler vi alternativ B.', 'Kort oppsummert anbefaler vi alternativ B.'], { why: '„For å oppsummere …“ auf Position 1 → V2: „anbefaler vi“.', cat: 'word_order_v2', diff: 3 }),
     e4.mc('Was bedeutet „derimot“?', ['deshalb', 'dagegen, hingegen', 'außerdem', 'trotzdem'], 1, { why: '„derimot“ stellt eine Gegenposition dar.' }),
     e4.toNo('Es wäre klug, früher anzufangen.', ['Det ville vært lurt å begynne tidligere.', 'Det hadde vært lurt å begynne tidligere.', 'Det ville ha vært lurt å begynne tidligere.', 'Det kunne vært lurt å begynne tidligere.'], { why: 'Höflicher hypothetischer Vorschlag: „Det hadde/ville vært lurt å …“.', cat: 'verb_past', skill: 'g.hypothetical', diff: 3 }),

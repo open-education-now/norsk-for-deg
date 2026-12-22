@@ -94,7 +94,7 @@ de[poss]: {My parents live in Germany.|Foreldrene mine bor i Tyskland.} = Meine 
 de[voc]: {Do you have children?|Har du barn?} = Hast du Kinder? ; Haben Sie Kinder?
 to[voc]: Mein Onkel hat drei Söhne. = {My uncle has three sons.|Onkelen min har tre sønner.} ; {My uncle has got three sons.|Onkel har tre sønner.}
 err[poss]: *Mein* Eltern sind nett = Meine :: {Plural → „meine“.|Flertall → „meine“.}
-ord[v2]: Am Sonntag besuchen wir Oma = {On Sunday we visit Grandma.|På søndag besøker vi bestemor.} ; Wir besuchen Oma am Sonntag ; Wir besuchen am Sonntag Oma
+ord[v2]: Am Sonntag besuchen wir Oma = {On Sunday we visit Grandma.|På søndag besøker vi bestemor.} ; Wir besuchen Oma am Sonntag ; Wir besuchen am Sonntag Oma ; Oma besuchen wir am Sonntag
 rq: {Who is Frieda?|Hvem er Frieda?} = {Lea’s daughter|datteren til Lea} ; {Lea’s sister|søsteren til Lea} ; {the grandma|bestemoren} ; {the dog|hunden} :: „… die Tochter heißt Frieda und ist zwei.“
 rq: {What does Grandpa do a lot?|Hva gjør bestefar mye?} = {work in the garden|jobber i hagen} ; {bake cakes|baker kake} ; {walk the dog|går tur med hunden} ; {sleep|sover} :: „Mein Opa … arbeitet noch viel im Garten.“
 = {You can talk about your family and say whose something is.|Du kan snakke om familien din og si hvem noe tilhører.}
@@ -194,7 +194,7 @@ mc[time]: {How do you say 9:45?|Hvordan sier du 9.45?} = Viertel vor zehn ; Vier
 de[time]: {What time is it?|Hva er klokka?} = Wie spät ist es? ; Wie viel Uhr ist es? ; Wieviel Uhr ist es?
 de[num]: {thirty-five|trettifem} = fünfunddreißig
 to[time]: Am Wochenende habe ich Zeit. = {I have time at the weekend.|I helga har jeg tid.} ; {I have time on the weekend.|I helgen har jeg tid.} ; {At the weekend I have time.|Jeg har tid i helga.} ; {I'm free at the weekend.|Jeg har tid i helgen.}
-ord[v2]: Am Montag habe ich keine Zeit = {I don’t have time on Monday.|På mandag har jeg ikke tid.} ; Ich habe am Montag keine Zeit
+ord[v2]: Am Montag habe ich keine Zeit = {I don’t have time on Monday.|På mandag har jeg ikke tid.} ; Ich habe am Montag keine Zeit ; Keine Zeit habe ich am Montag
 err[time]: Der Film beginnt *am* acht Uhr = um :: {Clock time with „um“.|Klokkeslett med „um“.}
 rq: {When is the appointment?|Når er timen?} = {Wednesday, 4:15 pm|onsdag kl. 16.15} ; {Tuesday, 8:30 am|tirsdag kl. 8.30} ; {Wednesday, 3:45 pm|onsdag kl. 15.45} :: „Am Mittwoch um Viertel nach vier.“
 rq: {Why not on Tuesday?|Hvorfor ikke på tirsdag?} = {Ali is working.|Ali jobber.} ; {The practice is closed.|Legekontoret er stengt.} ; {Ali is ill.|Ali er syk.} :: „Da arbeite ich leider.“
@@ -397,7 +397,7 @@ mc[voc]: {Dark clouds, everyone has an umbrella.|Mørke skyer, alle har paraply.
 mc[adj]: {What is correct?|Hva er riktig?} = Die Schuhe sind rot. ; Die Schuhe sind rote. ; Die Schuhe ist rot. ; Die Schuhe sind roten. :: {After „sind“ the adjective has no ending.|Etter „sind“ har adjektivet ingen endelse.}
 de[voc]: {It is cold today.|Det er kaldt i dag.} = Heute ist es kalt. ; Es ist heute kalt. ; Es ist kalt heute.
 de[case]: {I’m wearing a sweater.|Jeg har på meg en genser.} = Ich trage einen Pullover. ; Ich habe einen Pullover an.
-ord[v2]: Im Winter schneit es oft = {It often snows in winter.|Om vinteren snør det ofte.} ; Es schneit im Winter oft ; Es schneit oft im Winter
+ord[v2]: Im Winter schneit es oft = {It often snows in winter.|Om vinteren snør det ofte.} ; Es schneit im Winter oft ; Es schneit oft im Winter ; Oft schneit es im Winter
 err[pres]: Er *tragt* eine rote Jacke = trägt :: {a → ä with „du“ and „er/sie“.|a → ä ved „du“ og „er/sie“.}
 to[voc]: Die Sonne scheint, aber es ist kalt. = {The sun is shining, but it is cold.|Sola skinner, men det er kaldt.} ; {The sun is shining, but it's cold.|Solen skinner, men det er kaldt.} ; {The sun shines, but it is cold.|Det er sol, men det er kaldt.}
 pair[voc]: der Schnee=weiß ; die Sonne=gelb ; der Wald=grün ; die Nacht=schwarz ; das Meer=blau
@@ -448,7 +448,7 @@ gap[mod]: Wir möchten gern ___. = zahlen & zahlen, zahlt, gezahlt :: {After a m
 mc[voc]: {„Zusammen oder getrennt?“ What does the waiter want to know?|„Zusammen oder getrennt?“ Hva vil servitøren vite?} = {whether you pay together|om dere betaler sammen} ; {whether you want milk|om du vil ha melk} ; {where you want to sit|hvor dere vil sitte} ; {whether it tastes good|om det smaker}
 de[voc]: {The cake tastes good.|Kaka smaker godt.} = Der Kuchen schmeckt gut. ; Der Kuchen schmeckt lecker.
 de[mod]: {Can I have the menu, please?|Kan jeg få menyen, er du snill?} = Kann ich bitte die Speisekarte haben? ; Kann ich die Speisekarte haben, bitte? ; Könnte ich bitte die Speisekarte haben? ; Kann ich bitte die Speisekarte bekommen? ; Kann ich die Karte haben, bitte?
-to[voc]: Ist der Platz noch frei? = {Is this seat free?|Er plassen ledig?} ; {Is this seat still free?|Er denne plassen ledig?} ; {Is this seat taken?|Er det ledig her?} ; {Is the seat still free?|Er plassen fortsatt ledig?}
+to[voc]: Ist der Platz noch frei? = {Is this seat free?|Er plassen ledig?} ; {Is this seat still free?|Er denne plassen ledig?} ; {Is this place free?|Er det ledig her?} ; {Is the seat still free?|Er plassen fortsatt ledig?}
 err[mod]: Ich möchte einen Tee *trinke* = trinken :: {Modal verb + basic form at the end.|Modalverb + grunnform til slutt.}
 conj[mod]: können = {can, to be able to|å kunne} : ich=kann ; du=kannst ; er/sie=kann ; wir=können :: {„ich“ and „er“ have no ending.|„ich“ og „er“ har ingen endelse.}
 rq: {Who pays?|Hvem betaler?} = Otto ; Hanna ; {each for themselves|hver for seg} :: „Zusammen, ich lade dich ein.“
@@ -546,7 +546,7 @@ gap[time]: Ich habe ___ zehnten Juli Geburtstag. = am & am, im, um :: {Dates wit
 mc[num]: {How do you say “on 3 May”?|Hvordan sier du «den 3. mai»?} = am dritten Mai ; am dreiten Mai ; im dritte Mai ; am drei Mai :: {„drei“ → „dritte“; after „am“ -n.|„drei“ → „dritte“; etter „am“ -n.}
 mc[voc]: {When do you congratulate in Germany?|Når gratulerer man i Tyskland?} = {on the day or later|på dagen eller senere} ; {a day early|dagen før} ; {a week early|en uke før} :: {Congratulating too early is bad luck.|Å gratulere for tidlig bringer ulykke.}
 gap[oth]: ___ bitte einen Salat mit! (du) = Bring / Bringe & Bring, Bringst, Bringt :: {Request to „du“: verb without -st.|Oppfordring til „du“: verbet uten -st.}
-ord[v2]: Im Mai feiern wir eine Party = {In May we’re having a party.|I mai har vi fest.} ; Wir feiern im Mai eine Party ; Wir feiern eine Party im Mai
+ord[v2]: Im Mai feiern wir eine Party = {In May we’re having a party.|I mai har vi fest.} ; Wir feiern im Mai eine Party ; Wir feiern eine Party im Mai ; Eine Party feiern wir im Mai
 de[voc]: {Happy birthday!|Gratulerer med dagen!} = Herzlichen Glückwunsch zum Geburtstag! ; Alles Gute zum Geburtstag! ; Herzlichen Glückwunsch! ; Alles Gute!
 de[time]: {My birthday is in August.|Jeg har bursdag i august.} = Ich habe im August Geburtstag. ; Mein Geburtstag ist im August. ; Im August habe ich Geburtstag.
 pair[num]: erste=1. ; zweite=2. ; dritte=3. ; siebte=7. ; zwanzigste=20.

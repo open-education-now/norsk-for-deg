@@ -103,7 +103,7 @@ export const grammarTopics: RawTopic[] = [
       commonErrors: [{ wrong: 'Jeg ikke snakker norsk.', right: 'Jeg snakker ikke norsk.', note: 'Im Hauptsatz kommt „ikke“ nach dem Verb.' }],
     },
     (x) => [
-      x.order('Jeg forstår ikke norsk', { translation: 'Ich verstehe kein Norwegisch.', why: 'Verb – dann „ikke“.', cat: 'negation' }),
+      x.order('Jeg forstår ikke norsk', { also: ['Norsk forstår jeg ikke'], translation: 'Ich verstehe kein Norwegisch.', why: 'Verb – dann „ikke“.', cat: 'negation' }),
       x.findError('Jeg ikke snakker norsk', 1, 'snakker ikke', { why: 'Im Hauptsatz: Verb vor „ikke“.', cat: 'negation' }),
       x.toNo('Ich habe keine Zeit.', ['Jeg har ikke tid.', 'Jeg har ingen tid.'], { why: '„keine Zeit“ = „ikke tid“ (häufig) oder „ingen tid“.', cat: 'negation', area: 'writing' }),
     ],
@@ -307,7 +307,7 @@ export const grammarTopics: RawTopic[] = [
     },
     (x) => [
       x.cloze('Jeg kan ___ litt norsk. (snakke)', [['snakke']], { why: 'Modalverb + Infinitiv ohne „å“.', cat: 'modal_verb' }),
-      x.order('Jeg vil bo i Norge', { translation: 'Ich will in Norwegen wohnen.', why: 'Der Infinitiv folgt direkt auf das Modalverb.', cat: 'modal_verb' }),
+      x.order('Jeg vil bo i Norge', { also: ['I Norge vil jeg bo'], translation: 'Ich will in Norwegen wohnen.', why: 'Der Infinitiv folgt direkt auf das Modalverb.', cat: 'modal_verb' }),
       x.toNo('Kannst du mir helfen?', ['Kan du hjelpe meg?'], { why: 'Ja/Nein-Frage: Modalverb vorne; mir = meg.', cat: 'modal_verb', area: 'writing' }),
     ],
   ),
@@ -335,7 +335,7 @@ export const grammarTopics: RawTopic[] = [
       commonErrors: [{ wrong: 'I dag jeg jobber.', right: 'I dag jobber jeg.', note: 'Verb an Position 2.' }],
     },
     (x) => [
-      x.order('I morgen går jeg på jobb', { translation: 'Morgen gehe ich zur Arbeit.', why: 'Zeitangabe – Verb – Subjekt.', cat: 'word_order_v2', also: ['Jeg går på jobb i morgen'] }),
+      x.order('I morgen går jeg på jobb', { translation: 'Morgen gehe ich zur Arbeit.', why: 'Zeitangabe – Verb – Subjekt.', cat: 'word_order_v2', also: ['Jeg går på jobb i morgen', 'På jobb går jeg i morgen'] }),
       x.findError('Nå jeg spiser frokost', 1, 'spiser (Nå spiser jeg frokost)', { why: 'Nach „Nå“ (jetzt) folgt das Verb.', cat: 'word_order_v2' }),
       x.toNo('Heute arbeite ich nicht.', ['I dag jobber jeg ikke.', 'Jeg jobber ikke i dag.'], { why: 'V2: „I dag jobber jeg …“; „ikke“ nach dem Subjekt.', cat: 'word_order_v2', area: 'writing', diff: 3 }),
     ],
@@ -422,7 +422,7 @@ export const grammarTopics: RawTopic[] = [
       commonErrors: [{ wrong: '… fordi jeg har ikke tid.', right: '… fordi jeg ikke har tid.', note: 'Im Nebensatz steht „ikke“ vor dem Verb.' }],
     },
     (x) => [
-      x.order('Jeg lærer norsk fordi jeg vil bo i Norge', { translation: 'Ich lerne Norwegisch, weil ich in Norwegen wohnen will.', why: 'Kein Verb am Ende: „fordi jeg vil bo …“.', cat: 'subordinate_clause', diff: 3 }),
+      x.order('Jeg lærer norsk fordi jeg vil bo i Norge', { also: ['Fordi jeg vil bo i Norge, lærer jeg norsk'], translation: 'Ich lerne Norwegisch, weil ich in Norwegen wohnen will.', why: 'Kein Verb am Ende: „fordi jeg vil bo …“.', cat: 'subordinate_clause', diff: 3 }),
       // 0.15.4: own sentence – previously identical to lesson a2-06 (duplicate exercise in mixed sessions)
       x.mc('Welcher Nebensatz ist richtig? („…, dass er heute nicht kommt.“)', ['… at han kommer ikke i dag.', '… at ikke han kommer i dag.', '… at han ikke kommer i dag.', '… at han kommer i dag ikke.'], 2, { why: 'Im Nebensatz steht „ikke“ vor dem finiten Verb: „at han ikke kommer“.', cat: 'subordinate_clause', area: 'grammar', diff: 3 }),
     ],

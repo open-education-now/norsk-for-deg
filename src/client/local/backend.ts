@@ -30,6 +30,7 @@ import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../../domain/exam.ts';
 import { answerPlacement, buildPlacementSources, lessonsToPlace, placementView, startPlacement, type PlacementState } from '../../domain/placement.ts';
 import { LEARNER_NAME, personalize, sentenceName } from '../../domain/personalize.ts';
+import { endOfDay, startOfDay } from '../../domain/day.ts';
 import { checkDueAfterCompletion, checkDueAfterFail, checkOutcome, pickCheckExercises } from '../../domain/check.ts';
 import { getLang } from '../i18n/index.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
@@ -191,7 +192,7 @@ export function emptyData(): LocalData {
     createdAt: new Date().toISOString(),
     // 1.2.0: the name from the other course of this device, if there is one
     profile: { displayName: sharedName() ?? DEFAULT_NAME, targetLevel: 'B2', goal: course().defaultGoal, profession: '', interests: [], tourDoneAt: null, welcomeDoneAt: null },
-    settings: { aiMode: 'balanced', correctionMode: 'immediate', monthlyBudgetUsd: 0, defaultMinutes: 15, maxNewCards: 15, theme: 'light', fontScale: 1, reducedMotion: false, ttsEnabled: true },
+    settings: { aiMode: 'balanced', correctionMode: 'immediate', monthlyBudgetUsd: 0, defaultMinutes: 15, maxNewCards: 15, theme: 'system', fontScale: 1, reducedMotion: false, ttsEnabled: true },
     lessonProgress: {},
     userVocab: {},
     ownVocab: [],
@@ -213,11 +214,6 @@ const newId = (): string => (typeof crypto !== 'undefined' && 'randomUUID' in cr
 const fail = (status: number, message: string, code = 'error'): never => {
   throw new ApiError(status, message, code);
 };
-function startOfDay(d: Date = new Date()): string {
-  const x = new Date(d);
-  x.setHours(0, 0, 0, 0);
-  return x.toISOString();
-}
 const { contentSource: CONTENT_SOURCE, contentVersion: CONTENT_VERSION, solution: solutionWithTranslation, exerciseForLang, meaningAnswers, culture: publicCulture } = course();
 const formsReady = course().forms.ready;
 const BACKUP_FORMAT = course().storage.backup;
@@ -481,7 +477,7 @@ export class LocalBackend {
     return created;
   }
   private dueCardIds(now: Date): string[] {
-    return this.data.cards.filter((c) => c.state !== 'new' && c.due <= nowIso(now)).sort((a, b) => a.due.localeCompare(b.due)).map((c) => c.id);
+    return this.data.cards.filter((c) => c.state !== 'new' && c.due <= endOfDay(now)).sort((a, b) => a.due.localeCompare(b.due)).map((c) => c.id);
   }
   private newCardIds(limit: number): string[] {
     return this.data.cards
@@ -630,7 +626,7 @@ export class LocalBackend {
       newCardIds: (limit) => this.newCardIds(limit),
       upcomingCardIds: (now, limit) =>
         this.data.cards
-          .filter((c) => c.state !== 'new' && c.due > nowIso(now))
+          .filter((c) => c.state !== 'new' && c.due > endOfDay(now))
           .sort((a, b) => a.due.localeCompare(b.due))
           .slice(0, limit)
           .map((c) => c.id),
@@ -993,7 +989,7 @@ export class LocalBackend {
         monthlyBudgetUsd: Number(s.monthlyBudgetUsd) || 0,
         defaultMinutes: num(s.defaultMinutes, 1, 240),
         maxNewCards: num(s.maxNewCards, 0, 100),
-        theme: ['light', 'dark', 'system'].includes(s.theme) ? s.theme : 'light',
+        theme: ['light', 'dark', 'system'].includes(s.theme) ? s.theme : 'system',
         fontScale: Math.min(1.4, Math.max(0.85, Number(s.fontScale) || 1)),
         reducedMotion: Boolean(s.reducedMotion),
         ttsEnabled: Boolean(s.ttsEnabled),

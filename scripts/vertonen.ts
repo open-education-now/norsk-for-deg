@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { course, setCourse } from '../src/course/current.ts';
 import { german } from '../src/course/german.ts';
@@ -214,7 +214,12 @@ let failed = 0;
 
 if (todo.length) {
   // one Python process renders all WAVs on the graphics card (model loaded once), then MP3 here
-  const py = path.join(cosyDir, process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python');
+  const venv = path.join(cosyDir, process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python');
+  // the environment knows its Python by an absolute path: after moving the project folder use the Python next to it directly
+  const own = path.join(cosyDir, 'python/cpython-3.10.22-windows-x86_64-none/python.exe');
+  const moved = spawnSync(venv, ['--version']).status !== 0 && fs.existsSync(own);
+  const py = moved ? own : venv;
+  const packages = moved ? { PYTHONPATH: path.join(cosyDir, '.venv/Lib/site-packages') } : {};
   if (!fs.existsSync(py)) throw new Error(`CosyVoice nicht eingerichtet: ${py} (siehe docs/VERTONUNG.md)`);
   const work = path.join(root, 'tools', `render-${lang}`);
   const wavDir = path.join(work, 'wav');
@@ -222,7 +227,7 @@ if (todo.length) {
   fs.mkdirSync(wavDir, { recursive: true });
   fs.writeFileSync(jobsFile, JSON.stringify(todo.map((i) => ({ key: i.key, voice: voices[i.voice]!.id, text: de ? germanSpeech(i.text) : i.text }))));
   await new Promise<void>((resolve, reject) => {
-    const child = spawn(py, [path.join(root, 'scripts/cosy_render.py'), lang, jobsFile, wavDir], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, COSY_ROOT: cosyDir, PYTHONIOENCODING: 'utf-8' } });
+    const child = spawn(py, [path.join(root, 'scripts/cosy_render.py'), lang, jobsFile, wavDir], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...packages, COSY_ROOT: cosyDir, PYTHONIOENCODING: 'utf-8' } });
     child.stdout.on('data', (d: Buffer) => {
       for (const line of d.toString().split('\n')) if (/übrig|FERTIG|AUFFAELLIG|FEHLER|zu vertonen/.test(line)) console.log(line.trim());
     });

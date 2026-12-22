@@ -163,7 +163,7 @@ export const lessonB1_02 = {
     e2.toNo('Ich arbeite in der IT-Abteilung.', ['Jeg jobber i IT-avdelingen.', 'Jeg arbeider i IT-avdelingen.'], { why: '„in der Abteilung“ = „i avdelingen“.', cat: 'preposition' }),
     e2.toNo('Kannst du mir bei dieser Aufgabe helfen?', ['Kan du hjelpe meg med denne oppgaven?', 'Kunne du hjelpe meg med denne oppgaven?'], { why: '„helfen bei“ = „hjelpe med“; „diese Aufgabe“ = „denne oppgaven“ (bestimmte Form!).', cat: 'preposition' }),
     e2.mc('Wie sprichst du in Norwegen deine Chefin normalerweise an?', ['Mit „De“ und Nachnamen', 'Mit „du“ und Vornamen', 'Mit „frue“', 'Nur mit Titel'], 1, { why: 'Am Arbeitsplatz duzt man sich in der Regel – auch Vorgesetzte.' }),
-    e2.order('Vi har møte hver mandag', { translation: 'Wir haben jeden Montag eine Besprechung.', why: 'Subjekt – Verb – Objekt – Zeit.', also: ['Hver mandag har vi møte'] }),
+    e2.order('Vi har møte hver mandag', { translation: 'Wir haben jeden Montag eine Besprechung.', why: 'Subjekt – Verb – Objekt – Zeit.', also: ['Hver mandag har vi møte', 'Møte har vi hver mandag'] }),
     e2.mc('Was ist eine „matpakke“?', ['Ein Paket vom Chef', 'Mitgebrachtes belegtes Brot', 'Ein Kantinengericht', 'Eine Gehaltsabrechnung'], 1, { why: 'Die „matpakke“ ist das klassische mitgebrachte Pausenbrot.' }),
     e2.mc('Lies „Første uke på jobben“. Was fand Sindre ungewohnt?', ['Dass alle sich duzen', 'Dass viele schon um vier nach Hause gehen', 'Dass es keine Kantine gibt', 'Dass er eine Patin hat'], 1, { why: '„Sindre syntes det var uvant at mange gikk hjem allerede klokka fire.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e2.mc('Lies „Første uke på jobben“. Was überraschte Sindre in der Besprechung?', ['Dass sie so lang war', 'Dass die Leiterin nach seiner Meinung fragte', 'Dass sie auf Englisch war', 'Dass der Chef allein entschied'], 1, { why: '„Lederen, Siri, spurte hva Sindre tenkte …“ – in Deutschland hatte nur der Chef entschieden.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
@@ -329,7 +329,7 @@ export const lessonB1_04 = {
     e4.mc('Was sagst du nach dem Essen bei Gastgebern?', ['Takk for sist!', 'Takk for maten!', 'Takk for i dag!', 'Velkommen!'], 1, { why: '„Takk for maten“ – nach jeder Mahlzeit, auch zu Hause.' }),
     e4.mc('Du triffst jemanden wieder, bei dem du letzte Woche zu Gast warst. Was sagst du?', ['Takk for sist!', 'Takk for maten!', 'Ha det bra!', 'God bedring!'], 0, { why: '„Takk for sist“ bedankt sich für das letzte Treffen.' }),
     e4.toNo('Danke für die Einladung!', ['Takk for invitasjonen!'], { why: '„für“ = „for“; Einladung = invitasjon (bestimmt).' }),
-    e4.order('Naboen som bor over meg er hyggelig', { translation: 'Der Nachbar, der über mir wohnt, ist nett.', why: 'Relativsatz direkt nach dem Bezugswort, danach geht der Hauptsatz weiter.', cat: 'subordinate_clause', skill: 'g.relative', diff: 3 }),
+    e4.order('Naboen som bor over meg, er hyggelig', { translation: 'Der Nachbar, der über mir wohnt, ist nett.', why: 'Relativsatz direkt nach dem Bezugswort, danach geht der Hauptsatz weiter.', cat: 'subordinate_clause', skill: 'g.relative', diff: 3 }),
     e4.toNo('Hast du Lust, mitzukommen?', ['Har du lyst til å bli med?', 'Har du lyst å bli med?', 'Vil du bli med?'], { why: '„Lust haben“ = „ha lyst til“; „mitkommen“ = „bli med“.' }),
     e4.mc('Was ist ein „dugnad“?', ['Ein Feiertag', 'Ein gemeinsamer, freiwilliger Arbeitseinsatz', 'Ein Grillfest', 'Eine Mieterversammlung'], 1, { why: 'Beim „dugnad“ packen alle gemeinsam an – ein zentraler Teil der norwegischen Kultur.' }),
     e4.mc('Lies den Text. Warum war der dugnad für Silje wichtig?', ['Sie hat Geld verdient.', 'Sie hat die Nachbarn kennengelernt.', 'Sie musste den Garten allein aufräumen.', 'Sie hat ihre Wohnung gestrichen.'], 1, { why: '„… den beste måten å bli kjent med naboene på.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
@@ -404,10 +404,10 @@ export const lessonB1_05 = {
   vocabularyIds: vocabB1_05.map((v) => v.id),
   grammarTopicIds: ['g-indirekte-tale'],
   exercises: [
-    e5.order('Derfor lærer jeg norsk', { translation: 'Deshalb lerne ich Norwegisch.', why: '„Derfor“ auf Position 1 → Verb „lærer“ auf Position 2.', cat: 'word_order_v2', skill: 'g.v2' }),
+    e5.order('Derfor lærer jeg norsk', { also: ['Jeg lærer derfor norsk'], translation: 'Deshalb lerne ich Norwegisch.', why: '„Derfor“ auf Position 1 → Verb „lærer“ auf Position 2.', cat: 'word_order_v2', skill: 'g.v2' }),
     e5.findError('Likevel jeg vil bo i Oslo', 1, 'vil (Likevel vil jeg …)', { why: 'Nach „Likevel“ (Position 1) kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.v2' }),
     e5.cloze('Han spurte ___ jeg ville bli med.', [['om']], { why: 'Indirekte Ja/Nein-Frage mit „om“ (= ob).', cat: 'subordinate_clause', skill: 'g.indirect' }, ['om', 'hvis', 'at']),
-    e5.order('Hun sa at hun ikke hadde tid', { translation: 'Sie sagte, sie habe keine Zeit.', why: 'Nebensatz: „ikke“ vor dem finiten Verb „hadde“.', cat: 'subordinate_clause', skill: 'g.indirect', diff: 3 }),
+    e5.order('Hun sa at hun ikke hadde tid', { also: ['At hun ikke hadde tid, sa hun'], translation: 'Sie sagte, sie habe keine Zeit.', why: 'Nebensatz: „ikke“ vor dem finiten Verb „hadde“.', cat: 'subordinate_clause', skill: 'g.indirect', diff: 3 }),
     e5.pairs(
       [
         ['først', 'zuerst'],

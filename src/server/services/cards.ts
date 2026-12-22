@@ -1,11 +1,12 @@
 /** Flashcards with FSRS (V-01): create, query, rate – idempotent and separated by direction. */
 import { defaultUiLang } from '../../course/current.ts';
 import type { UiLang } from '../../course/types.ts';
+import { endOfDay, startOfDay } from '../../domain/day.ts';
 import { fsrsScheduler, RATING_LABELS, type FsrsCard, type Rating } from '../../domain/fsrs.ts';
 import { matchAgainst } from '../../domain/grading.ts';
 import { type Db, json } from '../db/database.ts';
 import { HttpError } from '../http.ts';
-import { newId, nowIso, startOfDay } from '../util.ts';
+import { newId, nowIso } from '../util.ts';
 import { displayLemma, rowToVocab, type VocabRow } from './content.ts';
 import { course } from '../../course/current.ts';
 
@@ -58,16 +59,17 @@ export function addVocabularyToUser(db: Db, userId: string, vocabularyIds: strin
   return created;
 }
 
+/** Cards due today – by calendar day, not by the time of the last review (1.5.1). */
 export function dueCardIds(db: Db, userId: string, now: Date, limit = 500): string[] {
   return db
-    .all<{ id: string }>("SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state != 'new' AND due_at <= ? ORDER BY due_at LIMIT ?", userId, now.toISOString(), limit)
+    .all<{ id: string }>("SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state != 'new' AND due_at <= ? ORDER BY due_at LIMIT ?", userId, endOfDay(now), limit)
     .map((r) => r.id);
 }
 
 /** 0.27.0: cards that are due next (not due yet, not new) – for „Wiederholen“ when nothing is due. */
 export function upcomingCardIds(db: Db, userId: string, now: Date, limit = 60): string[] {
   return db
-    .all<{ id: string }>("SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state != 'new' AND due_at > ? ORDER BY due_at LIMIT ?", userId, now.toISOString(), limit)
+    .all<{ id: string }>("SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state != 'new' AND due_at > ? ORDER BY due_at LIMIT ?", userId, endOfDay(now), limit)
     .map((r) => r.id);
 }
 

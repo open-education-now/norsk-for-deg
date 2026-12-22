@@ -182,6 +182,17 @@ export function App() {
   );
   // 1.3.0: the language chosen on the start page also becomes the default of the learning data (phone app, HTML version)
   const applied = useRef(false);
+  // 1.5.1: new learners follow the device by default – also when it changes between light and dark while the app is open
+  useEffect(() => {
+    if (me?.settings?.theme !== 'system') return;
+    const device = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (): void => {
+      applySettings(me);
+      setMe({ ...me }); // the landscape has its own night picture
+    };
+    device.addEventListener('change', onChange);
+    return () => device.removeEventListener('change', onChange);
+  }, [me]);
   useEffect(() => {
     const spoken = startLang();
     if (!spoken || applied.current || !me) return;

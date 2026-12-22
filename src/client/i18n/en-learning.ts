@@ -349,7 +349,7 @@ export const EN_LEARNING: Record<string, string> = {
   "29 Buchstaben": "29 letters",
   "30 % mehr Kunden": "30 % more customers",
   "30 % weniger Beschwerden": "30 % fewer complaints",
-  "4 = fire – ein falscher Freund zum deutschen „Feuer“.": "4 = fire – not the English “fire”!",
+  "4 = fire – sieht aus wie das englische „fire“ (Feuer), heißt aber „vier“.": "4 = fire – not the English “fire”!",
   "40 Prozent": "40 percent",
   "7 = sju. Die ältere Form „syv“ ist ebenfalls korrekt. „sjø“ heißt See.": "7 = sju. The older form „syv“ is also correct. „sjø“ means lake.",
   "å gå → gikk (unregelmäßig).": "å gå → gikk (irregular).",

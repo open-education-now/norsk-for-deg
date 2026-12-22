@@ -114,7 +114,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       // The first account becomes admin (user management)
       db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, body.username, accounts.shared ? '!shared' : hashPassword(body.password), now, hasUsers ? 0 : 1);
       db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, ?, ?, ?)", id, body.displayName, course().defaultGoal, now, now);
-      db.run('INSERT INTO user_settings (user_id, updated_at, ui_language) VALUES (?, ?, ?)', id, now, uiLang(body.uiLanguage));
+      db.run('INSERT INTO user_settings (user_id, updated_at, ui_language, theme) VALUES (?, ?, ?, \'system\')', id, now, uiLang(body.uiLanguage));
     });
     const s = createAuthSession(adb, id, config.SESSION_TTL_DAYS);
     ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));

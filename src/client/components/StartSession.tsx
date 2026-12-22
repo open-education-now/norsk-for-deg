@@ -79,7 +79,11 @@ export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung sta
   return (
     <div className="space-y-4">
       <fieldset>
-        <legend className="mb-2 text-sm font-medium">{t("Wie viel Zeit hast du?")}</legend>
+        <legend className="sr-only">{t("Wie viel Zeit hast du?")}</legend>
+        <div className="mb-1 flex min-h-11 flex-wrap items-center justify-between gap-x-3">
+          <span className="text-sm font-medium" aria-hidden>{t("Wie viel Zeit hast du?")}</span>
+          {free ? null : <button type="button" onClick={() => setFree(true)} className="rounded-lg text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage">{t('Andere Zeit')}</button>}
+        </div>
         <div className="time-row" role="radiogroup">
           {OPTIONS.map((m) => (
             <button
@@ -113,9 +117,7 @@ export function StartSession({ defaultMinutes, opts = {}, label = t("Sitzung sta
               aria-label={t("Freie Dauer in Minuten")}
             />
           </label>
-        ) : (
-          <button type="button" onClick={() => setFree(true)} className="mt-2 rounded-lg py-1 text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage">{t('Andere Zeit')}</button>
-        )}
+        ) : null}
       </fieldset>
       {error ? <Alert tone="danger">{error}</Alert> : null}
       {conflictUi}

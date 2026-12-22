@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.1 – 2026-12-22
+
+Repairs after a complete review of app, content and code (stage 1 of the roadmap).
+
+- **PC version keeps running**: an unreadable address or a broken cookie ended the server – now there is a clear answer (400 or „not signed in“).
+  If one course stops anyway, it is started again by itself (at most five times in ten minutes); the other course is not affected.
+- **Two open tabs of the phone app/HTML version** no longer overwrite each other: every change first takes over the newest state (`onState`
+  in `client/local/storage.ts`, one IndexedDB transaction for all tabs).
+- **Multiple choice**: the right answer was in the same place far too often (German questions with two options: second in 97 of 107). The
+  options are now mixed with a fixed seed in both courses, also in the placement test, practice tests, stories and the culture quiz.
+- **Flashcards are due by calendar day**: what is due today is there in the morning, not only at the time of day of the last review.
+- **Word order**: about 90 exercises accept further correct orders; commas are shown in the solution and not demanded from the person;
+  missing commas and four wrong or unclear texts corrected. An earlier right answer is never marked wrong afterwards.
+- **Light/dark follows the device** for new learners, also while the app is open. People who already use the app keep their setting.
+- **Overview on the phone**: smaller landscape, „Andere Zeit“ next to the question – „Sitzung starten“ is visible without scrolling
+  (measured at 390 × 664 and 375 × 667; at 320 × 568 the time choice is visible, the button starts below the bar). Arrows of „Übersicht anpassen“ 44 px.
+- Two changed German reading texts voiced again; `vertonen.ts` also works after the project folder was moved.
+- Tests: `course-process`, `answer-positions`, `two-tabs`, `overview-phone`; `static`, `fsrs`, `grading`, `standalone` extended.
+
 ## 1.5.0 – 2026-12-22
 
 - **Free practice** („Freies Üben“, owner's wish; button on the learning path, both courses and all interface languages): choose completed

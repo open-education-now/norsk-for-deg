@@ -1,6 +1,7 @@
 import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { daysBetween, endOfDay } from '../../src/domain/day.ts';
 import { forgettingCurve, initDifficulty, newCard, previewAll, review, DEFAULT_PARAMS, nextDifficulty } from '../../src/domain/fsrs.ts';
 
 const now = new Date('2026-12-01T08:00:00Z');
@@ -57,4 +58,18 @@ test('FSRS: a review on the same day uses short-term stability', () => {
   const same = review(c, 3, new Date(now.getTime() + 3600_000));
   assert.equal(same.elapsedDays, 0);
   assert.ok(same.card.stability >= c.stability);
+});
+
+test('FSRS: calendar days – learned in the evening, due the whole next day, and that counts as one day (1.5.1)', () => {
+  const evening = new Date(2026, 11, 7, 20, 0);
+  const c = review(newCard(evening), 1, evening).card;
+  assert.equal(c.scheduledDays, 1);
+  assert.ok(c.due > endOfDay(evening), 'not again on the same day');
+  const morning = new Date(2026, 11, 8, 7, 0);
+  assert.ok(c.due <= endOfDay(morning), 'due in the morning of the next day');
+  assert.equal(review(c, 3, morning).elapsedDays, 1);
+  assert.equal(review(c, 3, new Date(2026, 11, 7, 23, 50)).elapsedDays, 0);
+  // the nights of the time change have 23 and 25 hours
+  assert.equal(daysBetween(new Date(2026, 2, 28, 12).toISOString(), new Date(2026, 2, 30, 12)), 2);
+  assert.equal(daysBetween(new Date(2026, 9, 24, 23).toISOString(), new Date(2026, 9, 26, 1)), 2);
 });

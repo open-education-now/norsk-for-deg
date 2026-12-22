@@ -30,7 +30,7 @@ import {
   wordOrderSolution,
 } from './exercise-schema.ts';
 import { course } from '../course/current.ts';
-import { levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
+import { correctedTokens, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
 import { otherNumbers, writeLike } from './written-forms.ts';
 
 export interface CellFeedback {
@@ -171,7 +171,8 @@ export function solutionDisplay(ex: Exercise): string[] {
       return [parts.map((part, i) => part + (i < s.blanks.length ? (s.blanks[i]?.[0] ?? '') : '')).join('')];
     }
     case 'word_order':
-      return wordOrderSolution.parse(ex.solution).accepted;
+      // the most usual orders come first; the rest is accepted but would only confuse here
+      return wordOrderSolution.parse(ex.solution).accepted.slice(0, 3);
     case 'match_pairs':
       return matchPairsPayload.parse(ex.payload).pairs.map((p) => `${p.left} – ${p.right}`);
     case 'flashcard':
@@ -179,9 +180,8 @@ export function solutionDisplay(ex: Exercise): string[] {
     case 'error_detection': {
       const p = errorDetectionPayload.parse(ex.payload);
       const s = errorDetectionSolution.parse(ex.solution);
-      const fixed = [...p.tokens];
-      fixed[s.errorIndex] = s.correction;
-      return [`„${p.tokens[s.errorIndex]}“ → „${s.correction}“: ${fixed.join(' ')}`];
+      const fixed = correctedTokens(p.tokens, s.errorIndex, s.correction);
+      return [`„${p.tokens[s.errorIndex]?.replace(/,$/, '')}“ → „${s.correction}“: ${fixed.join(' ')}`];
     }
     case 'conjugation':
       return conjugationSolution.parse(ex.solution).cells.map((c) => `${c.label}: ${c.accepted.join(' / ')}`);

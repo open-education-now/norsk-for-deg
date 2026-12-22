@@ -4,7 +4,7 @@ import { AREAS } from '../../domain/exercise-schema.ts';
 import { masteryLabel, masteryScore } from '../../domain/mastery.ts';
 import { dailyProgress } from '../../domain/streak.ts';
 import type { Db } from '../db/database.ts';
-import { startOfDay } from '../util.ts';
+import { startOfDay } from '../../domain/day.ts';
 import { dueCardIds, newCardIds, newCardsIntroducedToday } from './cards.ts';
 import { allLessons, completedLessonIds } from './content.ts';
 import { nextLessonFor } from './plan-input.ts';

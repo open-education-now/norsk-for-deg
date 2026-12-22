@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { STORIES } from '../../src/content/stories.ts';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { throughIntro, toOverview } from './flow.ts';
 
@@ -149,7 +150,8 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   await p.getByTestId('stories').getByRole('link', { name: /Den første vinteren/ }).click();
   const qs = p.getByTestId('story-questions');
   await qs.getByRole('radiogroup').first().waitFor();
-  for (const g of await qs.getByRole('radiogroup').all()) await g.getByRole('radio').nth(1).click();
+  // the options are mixed (1.5.1) → choose the right one by its text
+  for (const q of STORIES[0]!.questions) await qs.getByRole('radiogroup', { name: q.q }).getByRole('radio', { name: q.options[q.correct]!, exact: true }).click();
   await qs.getByRole('button', { name: 'Antworten prüfen' }).click();
   await qs.getByText('3 von 3 richtig').waitFor();
   assert.deepEqual(errors, []);

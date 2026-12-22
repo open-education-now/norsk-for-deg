@@ -3,6 +3,7 @@
  * All created objects are validated with exerciseSchema during the seed.
  */
 import type { Area, ErrorCategory, ExerciseType, Level } from '../domain/exercise-schema.ts';
+import { mixOptions } from '../domain/text.ts';
 import type { VocabItem } from './schema.ts';
 
 /** Clear instruction for cloze texts: says how many gaps there are and where the words come from. */
@@ -72,10 +73,14 @@ export function exercises(ctx: Ctx) {
     grammarTopicId: ctx.grammarTopicId ?? null,
     practiceId: ctx.practiceId ?? null,
   });
+  const choice = (instruction: string, payload: { question: string; options: string[]; listen?: string }, correct: number, o: Opts, area: Area): RawExercise => {
+    const m = mixOptions(payload.options, correct, `${ctx.prefix}.${n + 1}`);
+    return make('multiple_choice', instruction, { ...payload, options: m.options }, { correctIndex: m.correct }, o, area, 'vocabulary');
+  };
   return {
     /** Listening comprehension: question about a text read aloud. */
     listenMc: (listen: string, question: string, options: string[], correctIndex: number, o: Opts) =>
-      make('multiple_choice', 'Hör dir den Text an und beantworte die Frage.', { question, options, listen }, { correctIndex }, o, 'listening', 'vocabulary'),
+      choice('Hör dir den Text an und beantworte die Frage.', { question, options, listen }, correctIndex, o, 'listening'),
     /** Dictation: listen to a sentence and write it down. */
     dictation: (sentence: string, translation: string, o: Opts, also: string[] = []) =>
       make('dictation', 'Hör zu und schreibe den Satz auf Norwegisch auf.', { listen: sentence, translation }, { accepted: [sentence, ...also] }, { diff: 2, ...o }, 'listening', 'spelling'),
@@ -83,7 +88,7 @@ export function exercises(ctx: Ctx) {
     speak: (text: string, translation: string, o: Opts, also: string[] = []) =>
       make('speak', 'Sprich den Satz laut nach.', { text, translation }, { accepted: [text, ...also] }, o, 'speaking', 'other'),
     mc: (question: string, options: string[], correctIndex: number, o: Opts, instruction = 'Wähle die richtige Antwort.') =>
-      make('multiple_choice', instruction, { question, options }, { correctIndex }, o, 'vocabulary', 'vocabulary'),
+      choice(instruction, { question, options }, correctIndex, o, 'vocabulary'),
     toNo: (source: string, accepted: string[], o: Opts) =>
       make('translation', 'Übersetze ins Norwegische.', { source, direction: 'de_no' }, { accepted }, { diff: 2, ...o }, 'writing', 'vocabulary'),
     toDe: (source: string, accepted: string[], o: Opts) =>
@@ -91,12 +96,15 @@ export function exercises(ctx: Ctx) {
     cloze: (text: string, blanks: string[][], o: Opts, wordBank?: string[], instruction = clozeInstruction(blanks.length, !!wordBank)) =>
       make('cloze', instruction, wordBank ? { text, wordBank } : { text }, { blanks }, o, 'grammar', 'other'),
     order: (sentence: string, o: Opts & { translation?: string; also?: string[] }) => {
+      // the commas belong to the solution, not to the tiles: they would give away the order (1.5.1)
       const clean = sentence.replace(/[.!?]$/, '');
+      const tokens = clean.replace(/,/g, '').split(' ');
+      const upper = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
       return make(
         'word_order',
         'Bringe die Wörter in die richtige Reihenfolge.',
-        o.translation ? { tokens: clean.split(' '), translation: o.translation } : { tokens: clean.split(' ') },
-        { accepted: [clean, ...(o.also ?? [])] },
+        o.translation ? { tokens, translation: o.translation } : { tokens },
+        { accepted: [clean, ...(o.also ?? []).map(upper)] },
         { diff: 2, ...o },
         'grammar',
         'word_order_v2',
