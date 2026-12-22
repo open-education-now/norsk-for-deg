@@ -59,7 +59,6 @@ Edge 159 on the page of the PC server.
 - real iPhone and Android phone with the fused app (a virtual Android phone was fine)
 - AI tutor in the German course with a real provider
 - the content by a teacher of German; the explanations by a native Norwegian speaker; the voices by a native listener
-- 1.0.0 was pushed, its GitHub run failed at the update test (fixed in 1.1.0) – the old phone app stayed online; 1.1.0 is not published yet
 - `netzwerk.bat` and `start.bat` on the owner's PC with the copied data
 
 ## Open ideas

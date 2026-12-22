@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.6.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** current version and changes: [`CHANGELOG.md`](CHANGELOG.md); scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ There are three ways to use it:
 | practice tests | A2, B1, B2 in the style of the usual German certificates | A2, B1, B2 in the style of the Norskprøve |
 | picture on the overview | Rhine with castle and half-timbered houses; carnival, Easter, harvest, St Martin, Christmas market | fjord with cabins; winter and Norwegian Christmas |
 | radio | Deutschlandfunk, Kultur, Nova | NRK |
-| recordings | 3,153 with six voices | 2,972 with six voices |
+| recordings | 3,978 with six voices | 3,573 with six voices |
 
 ## What you can do with it
 
@@ -51,16 +51,17 @@ There are three ways to use it:
 - **Grammar with tables, contrast to the learner's language and typical mistakes.** The German course puts its weight here: cases,
   articles, adjective endings, two-way prepositions, word order, subjunctive, passive, reported speech, modal particles.
 - **Competence check**: a few days after a lesson, four exercises check whether it has stuck.
-- **Dictionary & flashcards**: FSRS-5, both directions separately, synonyms and antonyms, own words and notes, CSV import and export
+- **Dictionary & flashcards**: FSRS-5, both directions separately, an example sentence for every lesson word, cards with a gap in the sentence, synonyms and antonyms, own words and notes, CSV import and export
   (in the German course „das Haus“ is recognised as a noun), **form training** generated from the stored word forms.
 - **Listening** (recorded dialogues with several voices, speed control, transcript, questions, dictation), **speaking** (speech recognition
-  or keyboard dictation, guided dialogues), **reading** (stories and own texts with clickable words), **writing** (tasks with model texts).
+  or keyboard dictation, guided dialogues), **reading** (stories and own texts with clickable words), **writing** (tasks with model texts and,
+  even without AI, hints on length, required points and word order).
 - **Practice tests**, **culture & history**, **topic worlds** for everyday life and work, an **Advent calendar** and seasonal pictures.
 - **Free practice**: a round of exercises from completed lessons – choose the lessons, the kind (mixed, listening, translating, gaps, own mistakes) and the time.
 - **Error journal** that feeds into the next plan; **statistics** only from real data.
 - **AI tutor** (optional): in the phone app with your own key for Claude, ChatGPT, Gemini or Mistral (the key stays on the device); in the
   PC version with a free local model (Ollama) or Claude. Explains, corrects, plays role plays, gives writing feedback.
-- Light and dark design, text size, reduced motion, reminders, backup file.
+- **Overview in your own order** (drag and drop), light and dark design, text size, reduced motion, reminders, backup file.
 
 ## Phone app (installable)
 
@@ -81,13 +82,14 @@ chosen provider and is not part of backups. No key = no AI, everything else work
    - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.
    - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“).
 4. Open the app once from the home screen while you are online and wait a few seconds – after that it also works **offline**, like a
-   normal app. The recordings of the course are loaded the first time they are played.
+   normal app. The recordings of the course are loaded the first time they are played; to have all of them offline, tap „Store all
+   recordings“ in the settings for reading aloud.
 
 Your learning progress is stored **only on your phone** – nothing is sent to GitHub or anywhere else.
 
 **Updates:** a new version loads automatically in the background when you open the app with internet. The app then shows „New version
-loaded.“ – tap **„Restart“** (or close and reopen the app). Your learning progress stays: it is stored separately from the app files. The
-app version is shown at the bottom of the settings. Progress is only lost if you delete the app from the home screen, clear the browser's
+loaded.“ – tap **„Restart“** (or close and reopen the app). If you close the notice, it comes back later. *Settings → About the app* shows the
+app version and has a button **„Check for updates“**. Your learning progress stays: it is stored separately from the app files. Progress is only lost if you delete the app from the home screen, clear the browser's
 website data, or use the app only in a browser tab (not installed) and do not open it for weeks – so install it, and download a backup now
 and then (Settings → Data & backup). The app from your PC address and the one from GitHub are separate apps: move your progress with backup
 and restore (into the PC version: Settings → Data & backup → „Take over progress from your phone“).
@@ -107,13 +109,15 @@ learn once under Settings → General → Keyboard → Keyboards (German or Norw
 ### Installation
 
 On Windows simply **double-click `start.bat`**: it installs the packages on the first start, builds the app, starts it and opens the
-browser at **http://127.0.0.1:3000**. Keep the window open while you learn; close it to stop.
+browser at **http://127.0.0.1:3000**. Keep the window open while you learn; close it to stop. The recordings are downloaded separately,
+see [Voices](#voices).
 
 By hand:
 
 ```bash
 npm install
 cp .env.example .env          # Windows (PowerShell): Copy-Item .env.example .env
+npm run audio:holen           # recommended: the recordings of both courses (approx. 120 MB)
 npm run build                 # PC version, phone app (dist/public/app) and HTML version (dist/vennskap.html)
 npm start                     # http://127.0.0.1:3000
 ```
@@ -181,9 +185,11 @@ Without AI (or on an outage/timeout), lessons, reviews and the rule-based plan w
 
 ### Voices
 
-- **German course:** the 3,078 recordings of the phone app are used on the PC as well; texts without a recording are read by the voices of
-  the device.
-- **Norwegian course – Piper voices (optional):** on Windows run in the project folder in PowerShell
+- **Recordings (both courses):** the PC version can use the same recordings as the phone app. They are not part of the source code – download
+  them once (approx. 120 MB) with `npm run audio:holen` in the project folder, then restart. Texts without a recording are read by the
+  voices of the device.
+- **Norwegian course – Piper voices (optional):** Piper can read any text, also your own. If it is installed, the Norwegian course on the PC
+  uses Piper **instead of** the recordings. On Windows run in the project folder in PowerShell
   `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-stimmen.ps1`. The script downloads
   [Piper](https://github.com/rhasspy/piper) (open source, runs locally) and two Bokmål voice packages – „Talesyntese“ (male; MIT; data
   from NST/Språkbanken) and „nvcc“ (10 speakers; CC0, Språkbanken) – into `tools/piper` (approx. 155 MB). Then restart. The server
@@ -255,7 +261,7 @@ npm run check                  # type check, project rules, tests, build
 npx playwright install chromium   # once, for the browser tests
 npm run test:e2e               # browser tests (after npm run build)
 npm run app                    # only the phone app at http://localhost:4600
-npm run vertonen -- de|no      # voice new or changed texts (graphics card, docs/VERTONUNG.md)
+npm run vertonen -- de|no      # voice new or changed texts (ElevenLabs, needs a key and costs credits, docs/VERTONUNG.md)
 ```
 
 How it is built: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Rules for changes: [`CLAUDE.md`](CLAUDE.md).
