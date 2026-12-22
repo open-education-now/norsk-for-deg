@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1 – 2026-12-22
+
+- **The notice „Neue Version geladen“ comes back** (owner's report): closing it meant never again while the app stayed open. Now it returns when the app is
+  opened again after ten minutes, at the latest after an hour of use. Until the restart, „Einstellungen → Über die App“ also offers „Neu starten“.
+- A new version that took over while the app was asleep is noticed on returning, too.
+
 ## 1.7.0 – 2026-12-22
 
 The phone app stays fast after years of learning (from stage 4 of the review).

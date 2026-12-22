@@ -62,6 +62,20 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
       await notice.waitFor({ timeout: 5000 }).catch(() => undefined);
     }
     await notice.waitFor({ timeout: 1000 });
+    // 1.7.1: closing means „later“ – the notice comes back when the app is opened again after ten minutes
+    await notice.getByRole('button', { name: /Hinweis schließen|Close notice/ }).click();
+    await notice.waitFor({ state: 'detached' });
+    const comeBack = (minutes: number): Promise<void> =>
+      page.evaluate((m) => {
+        const now = Date.now();
+        Date.now = () => now + m * 60_000;
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, minutes);
+    await comeBack(1);
+    await page.waitForTimeout(500);
+    assert.equal(await notice.count(), 0, 'not at once again');
+    await comeBack(10);
+    await notice.waitFor({ timeout: 10_000 });
     await page.getByTestId('update-notice').getByRole('button', { name: /Neu starten|Restart/ }).click();
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     assert.equal(await running(), 'v2', 'nach dem Neustart läuft noch die alte Version');

@@ -92,6 +92,16 @@ test('long history: put away without loss, both tabs see everything, deleting re
     await a.getByText('Test ordlangto').first().waitFor();
     await b.close();
 
+    // 1.7.1: a new version is ready – after closing the notice the settings still offer the restart
+    await a.goto(`${base}#/einstellungen/info`);
+    await a.getByText(/App-Version/).waitFor();
+    assert.equal(await a.getByTestId('update-in-settings').count(), 0);
+    await a.evaluate(() => window.dispatchEvent(new Event('norsk:update-ready')));
+    await a.getByTestId('update-notice').getByRole('button', { name: 'Hinweis schließen' }).click();
+    await a.getByTestId('update-notice').waitFor({ state: 'detached' });
+    await a.getByTestId('update-in-settings').getByRole('button', { name: 'Neu starten' }).click();
+    await a.getByTestId('update-in-settings').waitFor({ state: 'detached' });
+
     // everything deleted: no old answers may stay behind on the device
     assert.ok((await readAll(a)).some(([k]) => k.startsWith('old:')));
     await a.goto(`${base}#/einstellungen/daten`);

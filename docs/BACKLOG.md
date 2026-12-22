@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.7.0 (2026-12-22)
+## Status of 1.7.1 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
 
+1.7.1 (2026-12-22): typecheck, lint, 464 unit/integration tests, 72 browser tests, build passed.
+
 1.7.0 (2026-12-22): typecheck, lint, 462 unit/integration tests, 72 browser tests, build passed. Long history: simulated, not from a real person; speed measured in a slowed-down
 Chromium, not on a real phone.
 
@@ -46,6 +48,7 @@ Edge 159 on the page of the PC server.
 
 ## Not tested
 
+- 1.7.1: the returning update notice on a real iPhone
 - 1.7.0: taking over the existing data on a real phone (Safari/iPhone)
 - 1.6.0: on a real phone; the example sentences, the Norwegian questions and the hints for writing by a native speaker or teacher; the new recordings (pronunciation of single words)
 - 1.5.1: on a real phone; the added word orders and commas by a native speaker; the two new recordings were checked for length, not listened to

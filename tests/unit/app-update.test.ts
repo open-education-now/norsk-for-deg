@@ -6,7 +6,7 @@
 import '../../src/course/use-norwegian.ts';
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { UPDATE_READY_EVENT, updateReadyBeforeStart, watchForUpdates, watchFromStart } from '../../src/client/lib/app-update.ts';
+import { newerVersionStored, noticeDue, UPDATE_READY_EVENT, updateReady, watchForUpdates, watchFromStart } from '../../src/client/lib/app-update.ts';
 
 const g = globalThis as unknown as { window?: unknown; document?: unknown };
 let win: EventTarget & { setInterval: typeof setInterval; clearInterval: typeof clearInterval };
@@ -29,6 +29,18 @@ function fakeSw(controlled: boolean) {
   const reg = { update: async () => void checks++ } as unknown as ServiceWorkerRegistration;
   return { sw, reg, checks: () => checks };
 }
+
+// first, because „ready“ stays true until the restart of the app
+test('1.0.0: a new version that takes over while the app is still loading is not missed', () => {
+  const { sw } = fakeSw(true);
+  let ready = 0;
+  win.addEventListener(UPDATE_READY_EVENT, () => ready++);
+  watchFromStart(sw);
+  assert.equal(updateReady(), false);
+  sw.dispatchEvent(new Event('controllerchange'));
+  assert.equal(ready, 1);
+  assert.equal(updateReady(), true, 'the notice shows it when it appears later');
+});
 
 test('a new version shows the notice when the app was already installed', () => {
   const { sw, reg } = fakeSw(true);
@@ -61,17 +73,6 @@ test('coming back to the foreground checks for a new version', () => {
   stop();
 });
 
-test('1.0.0: a new version that takes over while the app is still loading is not missed', () => {
-  const { sw } = fakeSw(true);
-  let ready = 0;
-  win.addEventListener(UPDATE_READY_EVENT, () => ready++);
-  watchFromStart(sw);
-  assert.equal(updateReadyBeforeStart(), false);
-  sw.dispatchEvent(new Event('controllerchange'));
-  assert.equal(ready, 1);
-  assert.equal(updateReadyBeforeStart(), true, 'the notice shows it when it appears later');
-});
-
 test('1.0.0: the very first installation is not an update', () => {
   const { sw } = fakeSw(false);
   let ready = 0;
@@ -79,4 +80,19 @@ test('1.0.0: the very first installation is not an update', () => {
   watchFromStart(sw);
   sw.dispatchEvent(new Event('controllerchange'));
   assert.equal(ready, 0);
+});
+
+test('a closed notice comes back: on returning after ten minutes, otherwise after an hour (1.7.1)', () => {
+  const min = 60_000;
+  assert.equal(noticeDue(0, 9 * min, true), false);
+  assert.equal(noticeDue(0, 10 * min, true), true);
+  assert.equal(noticeDue(0, 59 * min, false), false);
+  assert.equal(noticeDue(0, 60 * min, false), true);
+});
+
+test('stored app files tell a missed update, but not while the new version is still loading (1.7.1)', () => {
+  assert.equal(newerVersionStored(['norsk-app-1.7.1-aa', 'norsk-audio-1'], '1.7.0'), true);
+  assert.equal(newerVersionStored(['norsk-app-1.7.0-bb', 'norsk-app-1.7.1-aa'], '1.7.0'), false);
+  assert.equal(newerVersionStored(['norsk-app-1.7.0-bb'], '1.7.0'), false);
+  assert.equal(newerVersionStored(['norsk-audio-1'], '1.7.0'), false);
 });

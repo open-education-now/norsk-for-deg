@@ -12,7 +12,26 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 /** Event on `window` when a new version has taken over and a restart shows it. */
 export const UPDATE_READY_EVENT = 'norsk:update-ready';
 
-let earlyReady = false;
+/** A new version has taken over and this page still runs the old one. Stays true until the restart. */
+let ready = false;
+function announce(): void {
+  ready = true;
+  window.dispatchEvent(new Event(UPDATE_READY_EVENT));
+}
+
+/** „Hinweis schließen“ means „later“ (1.7.1): the notice comes back when the app is opened again after this time, at the latest after an hour. */
+export const NOTICE_PAUSE_MS = 10 * 60_000;
+export const NOTICE_AGAIN_MS = 60 * 60_000;
+export const noticeDue = (closedAt: number, now: number, returned: boolean): boolean => now - closedAt >= (returned ? NOTICE_PAUSE_MS : NOTICE_AGAIN_MS);
+
+/**
+ * A sleeping app can miss the change (iPhone). The names of the stored app files tell it as well: sw.js deletes the files of the
+ * old version when the new one takes over. While a new version is still loading, the old files are there – then nothing is ready yet.
+ */
+export function newerVersionStored(cacheNames: string[], running = APP_VERSION): boolean {
+  const app = cacheNames.filter((n) => n.startsWith('norsk-app-'));
+  return app.length > 0 && !app.some((n) => n.startsWith(`norsk-app-${running}-`));
+}
 
 /**
  * 1.0.0: called first thing at the start of the page. The rest of the app is loaded only after the choice of the course; a new
@@ -22,16 +41,13 @@ export function watchFromStart(sw: ServiceWorkerContainer = navigator.serviceWor
   if (!sw.controller) return;
   sw.addEventListener(
     'controllerchange',
-    () => {
-      earlyReady = true;
-      window.dispatchEvent(new Event(UPDATE_READY_EVENT));
-    },
+    announce,
     { once: true },
   );
 }
 
-/** A new version took over before the notice was on the screen. */
-export const updateReadyBeforeStart = (): boolean => earlyReady;
+/** Is a restart due? Also true if the new version took over before the notice was on the screen. */
+export const updateReady = (): boolean => ready;
 
 /**
  * Watches for new versions. `hadController`: the page was already controlled by a service worker when it loaded –
@@ -40,12 +56,13 @@ export const updateReadyBeforeStart = (): boolean => earlyReady;
 export function watchForUpdates(reg: ServiceWorkerRegistration, sw: ServiceWorkerContainer = navigator.serviceWorker): () => void {
   const hadController = !!sw.controller;
   const onChange = (): void => {
-    if (hadController) window.dispatchEvent(new Event(UPDATE_READY_EVENT));
+    if (hadController) announce();
   };
   sw.addEventListener('controllerchange', onChange);
   // Check again when the app comes back to the foreground and every hour while it stays open
   const check = (): void => {
     void reg.update().catch(() => undefined);
+    if (hadController && !ready && typeof caches !== 'undefined') void caches.keys().then((names) => newerVersionStored(names) && announce(), () => undefined);
   };
   const onVisible = (): void => {
     if (document.visibilityState === 'visible') check();

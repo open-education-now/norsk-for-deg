@@ -14,6 +14,7 @@ import { useLang } from '../LanguageSwitch.tsx';
 import { PlacementSettings } from '../PlacementSettings.tsx';
 import { TOUR_RESTART_EVENT } from '../Tour.tsx';
 import { CourseGroup } from '../CourseSwitch.tsx';
+import { useUpdateReady } from '../UpdateNotice.tsx';
 import { Button, Card, Field, Input, Select } from '../ui.tsx';
 import { Choice, Group, Saved, Segmented, Toggle, useSettings, type Message } from './common.tsx';
 
@@ -136,6 +137,7 @@ export function LookSection() {
 
 export function AboutSection() {
   const { me, refreshMe } = useApp();
+  const newVersion = useUpdateReady();
   const [msg, setMsg] = useState<Message>(null);
   const restartTour = (): void => {
     void post('/api/tour', { done: false })
@@ -156,6 +158,12 @@ export function AboutSection() {
         <p className="text-sm">
           {t('App-Version {0}', { 0: APP_VERSION })} · {t('Lerninhalte Version ')}{me.content.version}
         </p>
+        {newVersion && (
+          <div className="flex flex-wrap items-center gap-3 text-sm" data-testid="update-in-settings">
+            <p>{t('Neue Version geladen.')} {t('Dein Lernfortschritt bleibt erhalten.')}</p>
+            <Button size="sm" onClick={() => window.location.reload()}>{t('Neu starten')}</Button>
+          </div>
+        )}
         <p className="text-sm text-forest-soft dark:text-night-muted">{t(me.content.source)}</p>
         <p className="flex flex-wrap gap-4 text-sm">
           <PrivacyLink className="text-fjord-strong underline underline-offset-2 dark:text-sage" />
