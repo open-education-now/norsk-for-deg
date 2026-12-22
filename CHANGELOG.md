@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.0 – 2026-12-22
+
+The phone app stays fast after years of learning (from stage 4 of the review).
+
+- **Old answers, card reviews and sessions are put away in pieces that are written once** (`client/local/archive.ts`). Before, every answer saved the
+  whole learning history again. Nothing is deleted or summarised: statistics, error journal and backups stay complete. Data of earlier
+  versions are taken over with the first save, in one transaction.
+- **Overview and progress page** work out the calendar days and the state of the words in one pass (`domain/streak.ts`, also in the PC version).
+- Measured with a simulated history of three years (one 15-minute session a day, 14,398 answers, 23 MB) in Chromium slowed down six times: saving an answer
+  330 → 30 ms, overview 415 → 75 ms, progress page 1,688 → 48 ms, planning a session 397 → 107 ms. After three months: 31 → 11 ms per answer.
+- The notice „Neue Version geladen“ could be missed on a very slow phone if the new version arrived in the instant the app was being drawn.
+- Tests: `archive` (integration and browser), `tests/simulate.ts` plays months of learning.
+
 ## 1.6.0 – 2026-12-22
 
 Stage 2 of the roadmap after the complete review: more of the language itself, less clutter.

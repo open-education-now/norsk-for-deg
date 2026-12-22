@@ -21,9 +21,10 @@ async function boot(): Promise<void> {
   if (!el) return;
   const backend = new LocalBackend(emptyData());
   let stored = false;
-  const adopt = (data: unknown): void => {
+  const adopt = (data: unknown): object => {
     backend.data = validateBackup(data);
     stored = true;
+    return backend.data;
   };
   try {
     await onState(adopt, () => ({ result: null, ...(stored ? {} : { save: backend.data }) }));
@@ -52,7 +53,7 @@ async function boot(): Promise<void> {
         new m.LocalAi(
           backend,
           (change) =>
-            inQueue(() => onState(adopt, () => ({ result: change(backend), save: backend.data }))),
+            inQueue(() => onState(adopt, () => ({ result: change(backend), save: backend.data, oldChanged: backend.takeOldChanged() }))),
           getLang,
         ),
       (e: unknown) => {
@@ -76,7 +77,7 @@ async function boot(): Promise<void> {
             return { result: { ok: true } as unknown, save: backend.data };
           }
           const { data, mutated } = backend.handle(method, path, body === undefined ? undefined : JSON.parse(JSON.stringify(body)));
-          return { result: data, ...(mutated ? { save: backend.data } : {}) };
+          return { result: data, ...(mutated ? { save: backend.data, oldChanged: backend.takeOldChanged() } : {}) };
         });
         return JSON.parse(JSON.stringify(answer)) as unknown;
       } catch (e) {

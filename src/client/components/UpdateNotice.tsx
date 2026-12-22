@@ -10,6 +10,8 @@ export function UpdateNotice() {
   useEffect(() => {
     const on = (): void => setReady(true);
     window.addEventListener(UPDATE_READY_EVENT, on);
+    // 1.7.0: on a slow phone the event can come between the first drawing and this line
+    if (updateReadyBeforeStart()) on();
     return () => window.removeEventListener(UPDATE_READY_EVENT, on);
   }, []);
   if (!ready) return null;

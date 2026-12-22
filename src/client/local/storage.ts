@@ -4,6 +4,7 @@
  * persistent storage (navigator.storage.persist).
  */
 import { course } from '../../course/current.ts';
+import { pack, PIECE_PREFIX, piecesOf, unpack, type Piece } from './archive.ts';
 
 const DB_NAME = course().storage.db;
 const STORE = 'state';
@@ -36,14 +37,19 @@ export class StorageError extends Error {}
 const REVISION = 'revision';
 /** Revision this tab has in memory; undefined = nothing read yet. */
 let known: string | null | undefined;
+/** What is already put away (archive.ts) of which state object. A new object (backup read in, everything deleted) is not in here and is written anew. */
+let putAway = new WeakMap<object, Piece[]>();
+/** Pieces already read – they never change, so taking over from another tab only reads what is new. */
+let pieceCache = new Map<string, unknown[]>();
 
 /**
  * One step on the learning data (1.5.1). Several tabs share one stored state; before, each saved its own copy and wiped out
  * what the other had learned. Now everything happens in ONE write transaction – the browser lets only one at a time run,
  * across all tabs: if another tab has saved in the meantime its state is taken over first (`adopt`), then `job` runs and
  * its result is saved. `job` must not wait for anything (the transaction would end).
+ * `adopt` returns the object the state now lives in. `oldChanged`: something that may already be put away was changed – write all pieces anew.
  */
-export async function onState<T>(adopt: (stored: unknown) => void, job: () => { result: T; save?: unknown }): Promise<T> {
+export async function onState<T>(adopt: (stored: unknown) => object, job: () => { result: T; save?: object; oldChanged?: boolean }): Promise<T> {
   const d = await db();
   return new Promise<T>((resolve, reject) => {
     const tx = d.transaction(STORE, 'readwrite');
@@ -51,8 +57,9 @@ export async function onState<T>(adopt: (stored: unknown) => void, job: () => { 
     let result: { value: T } | null = null;
     let failed: { error: unknown } | null = null;
     let saved: string | null = null;
+    let after: (() => void) | null = null;
     const run = (): void => {
-      let r: { result: T; save?: unknown };
+      let r: { result: T; save?: object; oldChanged?: boolean };
       try {
         r = job();
       } catch (error) {
@@ -63,8 +70,22 @@ export async function onState<T>(adopt: (stored: unknown) => void, job: () => { 
       if (r.save === undefined) return;
       try {
         saved = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-        store.put(r.save, KEY);
+        const state = r.save;
+        const before = r.oldChanged ? undefined : putAway.get(state);
+        const packed = pack(state as Record<string, unknown>, before ?? []);
+        for (const w of packed.write) store.put(w.items, w.key);
+        store.put(packed.data, KEY);
         store.put(saved, REVISION);
+        if (!before?.length) removeOtherPieces(store, packed.pieces);
+        after = () => {
+          putAway.set(state, packed.pieces);
+          const cache = new Map<string, unknown[]>();
+          for (const p of packed.pieces) {
+            const items = pieceCache.get(p.key) ?? packed.write.find((w) => w.key === p.key)?.items;
+            if (items) cache.set(p.key, items);
+          }
+          pieceCache = cache;
+        };
       } catch (error) {
         failed = { error: new StorageError(String(error)) };
         tx.abort();
@@ -76,23 +97,57 @@ export async function onState<T>(adopt: (stored: unknown) => void, job: () => { 
       if (known === current) return run();
       const data = store.get(KEY);
       data.onsuccess = () => {
-        try {
-          if (data.result !== undefined) adopt(data.result);
-          known = current;
-        } catch (error) {
-          failed = { error };
-          return;
+        const pieces = piecesOf(data.result);
+        const read = new Map<string, unknown[]>();
+        const takeOver = (): void => {
+          try {
+            if (data.result !== undefined) {
+              putAway.set(adopt(unpack(data.result, (key) => read.get(key))), pieces);
+              pieceCache = read;
+            }
+            known = current;
+          } catch (error) {
+            failed = { error };
+            return;
+          }
+          run();
+        };
+        let open = pieces.length;
+        if (!open) return takeOver();
+        for (const p of pieces) {
+          const cached = pieceCache.get(p.key);
+          const get = cached ? null : store.get(p.key);
+          const done = (items: unknown): void => {
+            if (Array.isArray(items)) read.set(p.key, items);
+            if (--open === 0) takeOver();
+          };
+          if (get) get.onsuccess = () => done(get.result);
+          else done(cached);
         }
-        run();
       };
     };
     tx.oncomplete = () => {
       if (saved) known = saved;
+      after?.();
       if (result && !failed) resolve(result.value);
       else reject(failed?.error ?? new StorageError('Speichern fehlgeschlagen'));
     };
-    tx.onabort = () => reject(failed?.error ?? new StorageError(tx.error?.message ?? 'Speichern fehlgeschlagen'));
+    tx.onabort = () => {
+      // what is in memory is no longer certain to match the pieces – write them anew next time
+      putAway = new WeakMap();
+      pieceCache = new Map();
+      reject(failed?.error ?? new StorageError(tx.error?.message ?? 'Speichern fehlgeschlagen'));
+    };
   });
+}
+
+/** After everything was written anew: pieces nobody refers to any more. Part of the same transaction. */
+function removeOtherPieces(store: IDBObjectStore, keep: Piece[]): void {
+  const wanted = new Set(keep.map((p) => p.key));
+  const keys = store.getAllKeys(IDBKeyRange.bound(PIECE_PREFIX, `${PIECE_PREFIX}\uffff`));
+  keys.onsuccess = () => {
+    for (const k of keys.result) if (!wanted.has(String(k))) store.delete(k);
+  };
 }
 
 /** Switch and texts of the app's own reminder (lib/reminder.ts) – read by the service worker (0.31.0). */

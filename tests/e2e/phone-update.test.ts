@@ -54,8 +54,14 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     assert.equal(await running(), 'v1');
     current = 'v2';
-    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
-    await page.getByTestId('update-notice').waitFor({ timeout: 60000 });
+    // A check that is already running (the page has just started) may still have seen v1, and the browser then ignores another request.
+    // The app itself checks again whenever it comes back to the foreground – so ask again here, too.
+    const notice = page.getByTestId('update-notice');
+    for (let i = 0; i < 12 && !(await notice.isVisible()); i++) {
+      await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
+      await notice.waitFor({ timeout: 5000 }).catch(() => undefined);
+    }
+    await notice.waitFor({ timeout: 1000 });
     await page.getByTestId('update-notice').getByRole('button', { name: /Neu starten|Restart/ }).click();
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     assert.equal(await running(), 'v2', 'nach dem Neustart läuft noch die alte Version');

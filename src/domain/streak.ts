@@ -41,9 +41,19 @@ export interface DailyProgress {
   week: { date: string; minutes: number; active: boolean; goalReached: boolean }[];
 }
 
+/**
+ * One time per quarter of an hour (1.7.0): the calendar day is slow to work out and a history has tens of thousands of times.
+ * Every time zone differs from UTC by whole quarters, so all times of one quarter are on the same day.
+ */
+function onePerQuarter(times: string[]): string[] {
+  const seen = new Map<string, string>();
+  for (const iso of times) seen.set(iso.endsWith('Z') ? `${iso.slice(0, 14)}${Math.floor(Number(iso.slice(14, 16)) / 15)}` : iso, iso);
+  return [...seen.values()];
+}
+
 export function dailyProgress(input: DailyInput): DailyProgress {
   const goal = Math.max(1, Math.round(input.goalMinutes));
-  const activeDays = new Set(input.activity.map((iso) => localDay(new Date(iso))));
+  const activeDays = new Set(onePerQuarter(input.activity).map((iso) => localDay(new Date(iso))));
   const seconds = new Map<string, number>();
   for (const s of input.sessionSeconds) {
     const day = localDay(new Date(s.at));

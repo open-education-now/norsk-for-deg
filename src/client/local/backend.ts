@@ -37,6 +37,7 @@ import { getLang } from '../i18n/index.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
 import { languageForLevel } from '../../ai/prompts.ts';
 import type { Scenario } from '../../ai/scenarios.ts';
+import { RECENT } from './archive.ts';
 import { aiKeySettings, aiUsage } from './ai-settings.ts';
 
 // ───────────────────────── Data model ─────────────────────────
@@ -235,6 +236,17 @@ function vocabDto(v: VocabItem & { source?: string }) {
 
 export class LocalBackend {
   constructor(public data: LocalData) {}
+  /** Something old was touched that may already be put away (archive.ts); asked for when saving. */
+  private oldChanged = false;
+  takeOldChanged(): boolean {
+    const x = this.oldChanged;
+    this.oldChanged = false;
+    return x;
+  }
+  /** Before changing an entry of a list that is put away: anything but the last ones counts as old. */
+  private touchOld(list: unknown[], index: number, recent: number): void {
+    if (index < list.length - recent) this.oldChanged = true;
+  }
 
   private getVocab(id: string): (VocabItem & { source?: string }) | undefined {
     return seedVocab.get(id) ?? this.data.ownVocab.find((v) => v.id === id);
@@ -412,6 +424,7 @@ export class LocalBackend {
   private override(attemptId: string, correct: boolean): Attempt {
     const a = this.data.attempts.find((x) => x.id === attemptId) ?? fail(404, 'Versuch nicht gefunden.', 'not_found');
     if (a.result === 'revealed') fail(400, 'Aufgedeckte Lösungen können nicht umgewertet werden.');
+    this.touchOld(this.data.attempts, this.data.attempts.indexOf(a), RECENT.attempts);
     const ex = this.getExercise(a.exerciseId);
     a.feedback = { ...a.feedback, result: correct ? 'correct' : 'incorrect', overriddenBy: 'user', originalResult: a.feedback.originalResult ?? a.result };
     a.result = correct ? 'correct' : 'incorrect';
@@ -421,7 +434,13 @@ export class LocalBackend {
     if (correct) for (const e of this.data.errors) if (e.attemptId === attemptId) Object.assign(e, { status: 'dismissed', updatedAt: nowIso() });
     this.recomputeMastery(ex.skillId, ex.area);
     // Update the step result
-    for (const s of this.data.sessions) for (const r of Object.values(s.results)) if (r.attemptId === attemptId) Object.assign(r, { result: a.result, score: a.score });
+    this.data.sessions.forEach((s, i) => {
+      for (const r of Object.values(s.results)) {
+        if (r.attemptId !== attemptId) continue;
+        this.touchOld(this.data.sessions, i, RECENT.sessions);
+        Object.assign(r, { result: a.result, score: a.score });
+      }
+    });
     return a;
   }
   private evaluateLesson(lessonId: string): Evaluation {
@@ -697,7 +716,10 @@ export class LocalBackend {
 
   // ── Sessions ──
   private session(id: string): Session {
-    return this.data.sessions.find((s) => s.id === id) ?? fail(404, 'Sitzung nicht gefunden.', 'not_found');
+    const i = this.data.sessions.findIndex((s) => s.id === id);
+    // whoever asks for a session may change it
+    if (i >= 0) this.touchOld(this.data.sessions, i, RECENT.sessions);
+    return this.data.sessions[i] ?? fail(404, 'Sitzung nicht gefunden.', 'not_found');
   }
   private activeSession(): Session | null {
     return [...this.data.sessions].filter((s) => s.status === 'active' || s.status === 'paused').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null;
@@ -913,8 +935,13 @@ export class LocalBackend {
         reviews: this.data.reviews.filter((r) => r.reviewedAt >= start && r.reviewedAt < end).length,
       });
     }
-    const lastRating = (cardId: string): number | undefined => this.data.reviews.filter((r) => r.cardId === cardId).sort((a, b) => b.reviewedAt.localeCompare(a.reviewedAt))[0]?.rating;
-    const vocabState = (dir: string): number => this.data.cards.filter((c) => c.direction === dir && c.reps > 0 && (lastRating(c.id) ?? 0) >= 2).length;
+    // 1.7.0: one pass – before, every card searched through all reviews
+    const lastReview = new Map<string, Review>();
+    for (const r of this.data.reviews) {
+      const prev = lastReview.get(r.cardId);
+      if (!prev || r.reviewedAt > prev.reviewedAt) lastReview.set(r.cardId, r);
+    }
+    const vocabState = (dir: string): number => this.data.cards.filter((c) => c.direction === dir && c.reps > 0 && (lastReview.get(c.id)?.rating ?? 0) >= 2).length;
     const errCats = new Map<string, { open: number; total: number }>();
     for (const e of this.data.errors) {
       const x = errCats.get(e.category) ?? { open: 0, total: 0 };
@@ -1571,5 +1598,7 @@ export function validateBackup(x: unknown): LocalData {
   const d = x as Partial<LocalData>;
   if (!d || d.format !== BACKUP_FORMAT || d.version !== 1) throw new ApiError(400, 'Das ist keine Sicherungsdatei der HTML-Version.', 'bad_backup');
   for (const k of ['cards', 'reviews', 'sessions', 'attempts', 'errors', 'ownVocab'] as const) if (!Array.isArray(d[k])) throw new ApiError(400, `Sicherung unvollständig (${k}).`, 'bad_backup');
-  return { ...emptyData(), ...d } as LocalData;
+  const { archive: _archive, ...rest } = d as Partial<LocalData> & { archive?: unknown }; // only the saved form knows pieces (archive.ts)
+  void _archive;
+  return { ...emptyData(), ...rest } as LocalData;
 }

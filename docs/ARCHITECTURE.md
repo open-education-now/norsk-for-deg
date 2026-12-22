@@ -34,6 +34,9 @@ src/client/i18n/           interface texts; German source text = key; en.ts, no.
 - Due dates count calendar days (`domain/day.ts`): a card due today is due from the morning on. Checks of competences keep their exact time.
 - Phone app/HTML version: every request runs through `onState` (`client/local/storage.ts`) – one IndexedDB transaction that first takes over what another
   tab has saved (`revision`). Never write the learning data in another way.
+- Saved form since 1.7.0 (`client/local/archive.ts`): `data` holds the recent entries of `attempts`, `reviews` and `sessions`, older ones are in pieces under `old:…`
+  that never change. In memory everything is complete. These three lists only grow at the end; code that changes an old entry must call `touchOld`
+  in `backend.ts`, otherwise the change is not saved (`tests/integration/archive.test.ts` compares after simulated months).
 - Colours: the German course overrides the `--color-*` variables under `html[data-course='de']` (styles.css).
 
 ## PC version (`src/server/`, 1.1.0)
