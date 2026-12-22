@@ -1,7 +1,8 @@
 # CLAUDE.md – project instructions for „Vennskap – Learn together“
 
 One app („Vennskap“, Norwegian for friendship) with two courses – „Deutsch für Dich“ and „Norsk for Deg“: German (explained in English and Norwegian) and Norwegian (explained in English and German). Created 2026-12 from
-„Norsk for Deg“ 0.32.1; that project (folder `../norsk-sprakcoach`) stays as it is. Read `docs/ARCHITECTURE.md` first.
+„Norsk for Deg“ 0.32.1; its old folder (`norsk-sprakcoach`) was deleted on purpose – Vennskap in `E:\Vennskap` is the current project
+and stays there. Read `docs/ARCHITECTURE.md` first.
 Code comments, documentation and test names: English. German source texts are the keys of the interface.
 
 ## Working with the user
