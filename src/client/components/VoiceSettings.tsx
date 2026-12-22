@@ -1,12 +1,12 @@
 /**
  * Settings → read-aloud voice (only for this device, 0.12.3).
- * „Automatic“ uses Piper from your own PC, otherwise the device voice.
+ * „Automatic“ uses the recordings, then Piper from your own PC, then the device voice (1.7.3).
  * Alternatively a specific Norwegian device voice – e.g. „Nora“ (female) on the iPhone.
  */
 import { course } from '../../course/current.ts';
 import { useEffect, useState } from 'react';
 import { LuVolume2 } from 'react-icons/lu';
-import { AUDIO_CACHE, isPhoneApp, autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, preferredDeviceVoice, preferredServerVoice, prerenderInfo, serverTts, serverVoiceNames, setAutoRead, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
+import { AUDIO_CACHE, isPhoneApp, autoReadEnabled, dialogueVoiceSummary, norwegianVoices, onVoicesChanged, piperOnly, preferredDeviceVoice, preferredServerVoice, prerenderInfo, serverTts, serverVoiceNames, setAutoRead, setPiperOnly, setPreferredDeviceVoice, setPreferredServerVoice, speak, stopSpeaking } from '../lib/tts.ts';
 import { Button, Card, Field, Select } from './ui.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -108,14 +108,19 @@ export function VoiceSettings({ id }: { id?: string }) {
   // PC version with Piper (1.1.0 again): the voices of the PC sound the same on every device
   const server = serverTts();
   const piper = serverVoiceNames();
-  const value = wanted && voices.some((v) => v.voiceURI === wanted) ? wanted : server ? `piper:${preferredServerVoice()}` : 'auto';
+  const recordings = prerenderInfo();
+  const value = wanted && voices.some((v) => v.voiceURI === wanted) ? wanted : server && (!recordings || piperOnly()) ? `piper:${preferredServerVoice()}` : 'auto';
   const [auto, setAuto] = useState(autoReadEnabled);
   const choose = (v: string): void => {
     stopSpeaking();
     if (v.startsWith('piper:')) {
       setPreferredDeviceVoice(null);
       setPreferredServerVoice(Number(v.slice(6)));
-    } else setPreferredDeviceVoice(v === 'auto' ? null : v);
+      setPiperOnly(true);
+    } else {
+      setPiperOnly(false);
+      setPreferredDeviceVoice(v === 'auto' ? null : v);
+    }
     setTick((n) => n + 1);
   };
   const autoRead = (
@@ -150,17 +155,14 @@ export function VoiceSettings({ id }: { id?: string }) {
     <Card id={id} className="scroll-mt-28">
       <h2 className="mb-1 font-semibold">{t('Vorlesestimme')}</h2>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Gilt nur für dieses Gerät, weil jedes Gerät andere Stimmen hat.')}</p>
-      <Field label={t('Stimme')} htmlFor="s-voice" hint={server ? t('Piper läuft auf deinem PC und klingt auf jedem Gerät gleich. In Dialogen sprechen Frauen- und Männerrollen automatisch mit passender Stimme.') : undefined}>
+      <Field label={t('Stimme')} htmlFor="s-voice" hint={value === 'auto' && recordings ? t(server ? 'Texte ohne Aufnahme liest Piper vom PC.' : 'Texte ohne Aufnahme liest die Stimme des Geräts.') : server ? t('Piper läuft auf deinem PC und klingt auf jedem Gerät gleich. In Dialogen sprechen Frauen- und Männerrollen automatisch mit passender Stimme.') : undefined}>
         <Select id="s-voice" value={value} onChange={(e: { target: { value: string } }) => choose(e.target.value)} data-testid="voice-select">
-          {server ? (
-            piper.map((name, n) => (
-              <option key={name} value={`piper:${n}`}>
-                {t('Piper vom PC: {0}', { 0: t(name) })}
-              </option>
-            ))
-          ) : (
-            <option value="auto">{t('Automatisch – beste norwegische Stimme des Geräts')}</option>
-          )}
+          {recordings ? <option value="auto">{t('Aufnahmen mit Frauen- und Männerstimmen (empfohlen)')}</option> : server ? null : <option value="auto">{t('Automatisch – beste norwegische Stimme des Geräts')}</option>}
+          {piper.map((name, n) => (
+            <option key={name} value={`piper:${n}`}>
+              {t('Piper vom PC: {0}', { 0: t(name) })}
+            </option>
+          ))}
           {voices.map((v) => (
             <option key={v.voiceURI} value={v.voiceURI}>
               {t('Gerät: {0}', { 0: `${v.name}${v.localService ? '' : ` (${t('online')})`}` })}
@@ -174,6 +176,8 @@ export function VoiceSettings({ id }: { id?: string }) {
       <Button variant="secondary" size="sm" icon={LuVolume2} className="mt-3" onClick={() => speak(SAMPLE)}>
         {t('Probehören')}
       </Button>
+
+      {recordings?.credits ? <p className="mt-3 text-xs text-forest-soft dark:text-night-muted" data-testid="prerender-credits">{recordings.credits}</p> : null}
 
       <div className="mt-3">
         <DialogueVoiceHint />

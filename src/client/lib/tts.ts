@@ -1,9 +1,10 @@
 /**
  * Speech output. Never starts automatically (UX-04).
- * 1. Preferred: Piper on your own PC (open source). The server returns a WAV file
+ * 1. Preferred: the recordings (phone app and PC version, 1.7.3), if there is one for the text.
+ * 2. Otherwise Piper on your own PC (open source). The server returns a WAV file
  *    that every device can play – including phones without a Norwegian voice.
- * 2. Otherwise: the browser's Web Speech API, only if a Norwegian voice is available.
- * Selectable per device (0.12.3): „Automatic“ (Piper, otherwise device) or a specific device voice –
+ * 3. Otherwise: the browser's Web Speech API, only if a Norwegian voice is available.
+ * Selectable per device (0.12.3): „Automatic“ (this order), always Piper, or a specific device voice –
  * e.g. the female voice „Nora“ on the iPhone. The choice is stored in the browser (localStorage) because every
  * device has different voices.
  */
@@ -120,6 +121,26 @@ export function setPreferredServerVoice(index: number | null): void {
     else window.localStorage.setItem(SERVER_VOICE_KEY, String(index));
   } catch {
     /* without storage: default */
+  }
+}
+
+const PIPER_ONLY_KEY = 'norsk.piperOnly';
+
+/** Piper reads everything, also texts with a recording (1.7.3, chosen in the settings of this device). */
+export function piperOnly(): boolean {
+  try {
+    return serverTts() && window.localStorage.getItem(PIPER_ONLY_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setPiperOnly(on: boolean): void {
+  try {
+    if (on) window.localStorage.setItem(PIPER_ONLY_KEY, '1');
+    else window.localStorage.removeItem(PIPER_ONLY_KEY);
+  } catch {
+    /* without storage: recordings first */
   }
 }
 
@@ -313,6 +334,9 @@ function playServer(items: { text: string; voice: number }[], rate: number, opts
     el.onended = () => playAt(i + 1);
     el.onerror = () => finish();
     el.src = ttsUrl(item.text, item.voice, rate);
+    // Piper already speaks at the wanted speed – do not keep the playback rate of a recording played before (1.7.3)
+    el.defaultPlaybackRate = 1;
+    el.playbackRate = 1;
     opts.onLine?.(i);
     // play() must happen directly in the click the first time (iPhone) – therefore no await before it
     void el.play().catch(() => finish());
@@ -354,9 +378,9 @@ export function prerenderInfo(): { base: string; files: string[]; bytes: number 
 /** Cache of the recordings in the service worker (scripts/build-lib.ts, sw.js). */
 export const AUDIO_CACHE = 'norsk-audio-1';
 
-/** Recordings are used unless Piper runs on the PC or a device voice was chosen explicitly. */
+/** Recordings are used unless Piper or a device voice was chosen explicitly. */
 function usePrerender(): boolean {
-  return !!prerender && !serverTts() && !useDeviceVoice();
+  return !!prerender && !piperOnly() && !useDeviceVoice();
 }
 
 function singleKey(text: string): string | null {

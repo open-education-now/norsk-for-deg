@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.3 – 2026-12-22
+
+- **PC version: the recordings come before Piper** (owner's decision). Before, the Norwegian course read everything with Piper as soon as it was installed, so the new
+  ElevenLabs recordings were never heard there. Piper now reads the texts without a recording (own texts, AI tutor). „Einstellungen → Vorlesen“: recordings, always
+  Piper, or a voice of the device; the origin of the recordings is shown there, too. The phone app does not change.
+- Piper after a slowed-down recording is not slowed down twice.
+
 ## 1.7.2 – 2026-12-22
 
 - **„Nach Updates suchen“** in the phone app under „Einstellungen → Über die App“ (owner's wish): says „Du hast die neueste Version“, offers „Neu starten“ once the new

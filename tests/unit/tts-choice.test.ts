@@ -14,6 +14,7 @@ const voices: Voice[] = [
 ];
 const spoken: { text: string; voice: Voice; pitch?: number }[] = [];
 const played: string[] = [];
+const rates: (number | undefined)[] = [];
 const store = new Map<string, string>();
 
 let tts: typeof import('../../src/client/lib/tts.ts');
@@ -41,6 +42,7 @@ before(async () => {
     onerror: unknown = null;
     play(): Promise<void> {
       played.push(this.src);
+      rates.push((this as { playbackRate?: number }).playbackRate);
       return Promise.resolve();
     }
     pause(): void {}
@@ -101,5 +103,43 @@ test('Stop in the middle of a dialogue (pause button of the listening exercise) 
   (spoken[0] as unknown as { onend: () => void }).onend();
   assert.equal(spoken.length, 1);
   assert.equal(ended, 1);
+  tts.setPreferredDeviceVoice(null);
+});
+
+test('1.7.3: recordings come before Piper; Piper reads the rest at the right speed; „always Piper“ and device voices still work', async () => {
+  const { audioKey } = await import('../../src/domain/prerender.ts');
+  const voiceList = [
+    { id: 'f1', label: 'Frau A' },
+    { id: 'm1', label: 'Mann A' },
+  ];
+  const files = voiceList.flatMap((v) => ['Hei!', 'Ha det!'].map((x) => audioKey(v.id, x)));
+  const before = globalThis.fetch;
+  globalThis.fetch = (() => Promise.resolve(new Response(JSON.stringify({ version: 1, voices: voiceList, files })))) as typeof fetch;
+  await tts.loadPrerender('/app/audio/');
+  globalThis.fetch = before;
+  tts.setPreferredDeviceVoice(null);
+  played.length = rates.length = spoken.length = 0;
+  tts.speak('Hei!', 0.6);
+  assert.match(played.at(-1)!, /^\/app\/audio\//);
+  assert.ok(rates.at(-1)! < 0.7, 'recording played slowly');
+  tts.speak('Dette er min egen tekst.', 0.6);
+  assert.match(played.at(-1)!, /^\/api\/tts\?.*rate=0\.6/);
+  assert.equal(rates.at(-1), 1, 'Piper speaks slowly by itself – not slowed down twice');
+  // dialogue: recordings only if every line has one
+  tts.speakLines([{ text: 'Hei!', speaker: 'Kari' }, { text: 'Ha det!', speaker: 'Ola' }]);
+  assert.match(played.at(-1)!, /^\/app\/audio\//);
+  const recorded = played.length;
+  tts.speakLines([{ text: 'Hei!', speaker: 'Kari' }, { text: 'Uten opptak.', speaker: 'Ola' }]);
+  assert.ok(!played.slice(recorded).some((x) => x.startsWith('/app/audio/')), 'not half a dialogue from recordings');
+  assert.equal(spoken.at(-1)!.voice.name, 'Nora', 'Piper has only men here – the woman gets the voice of the device');
+  tts.setPiperOnly(true);
+  tts.speak('Hei!');
+  assert.match(played.at(-1)!, /^\/api\/tts\?/);
+  tts.setPiperOnly(false);
+  tts.setPreferredDeviceVoice('nora');
+  const count = played.length;
+  tts.speak('Hei!');
+  assert.equal(played.length, count);
+  assert.equal(spoken.at(-1)!.voice.name, 'Nora');
   tts.setPreferredDeviceVoice(null);
 });

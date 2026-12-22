@@ -58,6 +58,25 @@ test('Server voices: dialogue is played with two voices, speed applies, no voice
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(page);
 
+  // 1.7.3: recordings come first, also with Piper on the PC (GitHub and this PC have them, a fresh copy may not)
+  const audio: string[] = [];
+  page.on('request', (r) => {
+    if (/\/app\/audio\/.*\.mp3|\/api\/tts\?/.test(r.url())) audio.push(r.url());
+  });
+  if (fs.existsSync(path.resolve('dist/public/app/audio/index.json'))) {
+    await page.goto(`${app.base}/lektion/a0-01`);
+    await page.getByRole('button', { name: /^Vorlesen: / }).first().click();
+    await page.waitForTimeout(800);
+    assert.ok(audio.length > 0 && audio.every((u) => u.includes('/app/audio/')), audio.join(' '));
+    assert.equal(calls().length, 0, 'Piper is not asked');
+    await page.goto(`${app.base}/einstellungen/vorlesen`);
+    assert.equal(await page.getByTestId('voice-select').inputValue(), 'auto');
+    assert.match(await page.getByTestId('prerender-credits').innerText(), /ElevenLabs/);
+  } else await page.goto(`${app.base}/einstellungen/vorlesen`);
+  // from here on: Piper chosen
+  await page.getByTestId('voice-select').selectOption('piper:0');
+  assert.equal(await page.getByTestId('voice-select').inputValue(), 'piper:0');
+
   await page.goto(`${app.base}/hoeren/h-a1-01`);
   await page.getByRole('button', { name: 'Dialog abspielen' }).waitFor();
   assert.equal(await page.getByText('Keine norwegische Stimme').count(), 0, 'kein Hinweis – der Server spricht');

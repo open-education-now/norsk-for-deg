@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.7.2 (2026-12-22)
+## Status of 1.7.3 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -23,6 +23,8 @@
 See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`tests/unit/german-course.test.ts`): every exercise is valid in both
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
+
+1.7.3 (2026-12-22): typecheck, lint, 465 unit/integration tests, 73 browser tests, build passed. Piper in the browser test is a test double.
 
 1.7.2 (2026-12-22): typecheck, lint, 464 unit/integration tests, 73 browser tests, build passed.
 

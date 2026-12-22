@@ -24,5 +24,5 @@ async function boot(): Promise<void> {
 }
 
 void boot();
-// Recordings of the phone app are on the PC too (dist/public/app): used where Piper has no voice for the course
+// Recordings of the phone app are on the PC too (dist/public/app): they come first, Piper reads the texts without a recording (1.7.3)
 void loadPrerender(`/app/${course().audioBase.replace(/^\.\//, '')}`);

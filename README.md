@@ -188,8 +188,8 @@ Without AI (or on an outage/timeout), lessons, reviews and the rule-based plan w
 - **Recordings (both courses):** the PC version can use the same recordings as the phone app. They are not part of the source code – download
   them once (approx. 120 MB) with `npm run audio:holen` in the project folder, then restart. Texts without a recording are read by the
   voices of the device.
-- **Norwegian course – Piper voices (optional):** Piper can read any text, also your own. If it is installed, the Norwegian course on the PC
-  uses Piper **instead of** the recordings. On Windows run in the project folder in PowerShell
+- **Norwegian course – Piper voices (optional):** Piper can read any text, also your own. If it is installed, it reads what has
+  no recording; *Settings → Read aloud* can switch to Piper for everything. On Windows run in the project folder in PowerShell
   `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-stimmen.ps1`. The script downloads
   [Piper](https://github.com/rhasspy/piper) (open source, runs locally) and two Bokmål voice packages – „Talesyntese“ (male; MIT; data
   from NST/Språkbanken) and „nvcc“ (10 speakers; CC0, Språkbanken) – into `tools/piper` (approx. 155 MB). Then restart. The server
