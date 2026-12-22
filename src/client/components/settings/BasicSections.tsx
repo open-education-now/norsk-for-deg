@@ -1,10 +1,10 @@
 /** Settings areas „Profil“, „Lernen“, „Aussehen & Sprache“ and „Über die App“ (0.31.0, taken out of the long settings page). */
 import { course } from '../../../course/current.ts';
 import { useState, type FormEvent } from 'react';
-import { LuCompass, LuSave } from 'react-icons/lu';
+import { LuCompass, LuRefreshCw, LuSave } from 'react-icons/lu';
 import { useApp } from '../../app-context.ts';
 import { errorMessage, post, put } from '../../lib/api.ts';
-import { APP_VERSION } from '../../lib/app-update.ts';
+import { APP_VERSION, searchForUpdate } from '../../lib/app-update.ts';
 import { instantCheck, setInstantCheck } from '../../lib/exercise-prefs.ts';
 import { navigate } from '../../lib/router.tsx';
 import { setWinterDesign, winterDesignEnabled } from '../../lib/season.ts';
@@ -135,6 +135,27 @@ export function LookSection() {
   );
 }
 
+/** Phone app (1.7.2): look for a new version by hand. If there is one, „Neu starten“ takes the place of this button. */
+function UpdateSearch() {
+  const [searching, setSearching] = useState(false);
+  const [msg, setMsg] = useState<Message>(null);
+  if (document.documentElement.dataset.app !== 'mobile' || !('serviceWorker' in navigator)) return null;
+  const search = async (): Promise<void> => {
+    setSearching(true);
+    setMsg(null);
+    const result = await searchForUpdate();
+    setSearching(false);
+    if (result === 'current') setMsg({ tone: 'success', text: t('Du hast die neueste Version.') });
+    if (result === 'failed') setMsg({ tone: 'danger', text: t('Die Suche nach Updates hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.') });
+  };
+  return (
+    <div className="space-y-2" data-testid="update-search">
+      <Button variant="secondary" icon={LuRefreshCw} loading={searching} onClick={() => void search()}>{searching ? t('Suche nach Updates …') : t('Nach Updates suchen')}</Button>
+      <Saved msg={msg} />
+    </div>
+  );
+}
+
 export function AboutSection() {
   const { me, refreshMe } = useApp();
   const newVersion = useUpdateReady();
@@ -164,6 +185,7 @@ export function AboutSection() {
             <Button size="sm" onClick={() => window.location.reload()}>{t('Neu starten')}</Button>
           </div>
         )}
+        {!newVersion && <UpdateSearch />}
         <p className="text-sm text-forest-soft dark:text-night-muted">{t(me.content.source)}</p>
         <p className="flex flex-wrap gap-4 text-sm">
           <PrivacyLink className="text-fjord-strong underline underline-offset-2 dark:text-sage" />

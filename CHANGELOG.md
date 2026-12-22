@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2 – 2026-12-22
+
+- **„Nach Updates suchen“** in the phone app under „Einstellungen → Über die App“ (owner's wish): says „Du hast die neueste Version“, offers „Neu starten“ once the new
+  version is stored completely, or says that the search did not work (no connection, download broken off).
+
 ## 1.7.1 – 2026-12-22
 
 - **The notice „Neue Version geladen“ comes back** (owner's report): closing it meant never again while the app stayed open. Now it returns when the app is

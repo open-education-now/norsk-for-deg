@@ -9,7 +9,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, type Page } from 'playwright';
 
 const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
@@ -83,5 +83,74 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
     await browser.close();
     server.close();
     fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('1.7.2: „Nach Updates suchen“ in the settings – newest version, no connection, broken download, new version', async () => {
+  const src = path.resolve('dist/public/app');
+  const original = fs.readFileSync(path.join(src, 'sw.js'), 'utf8');
+  /** What the server does with sw.js; the first version is the build itself. */
+  let sw: { version: string; status: number; broken?: boolean } = { version: 'v1', status: 200 };
+  const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(src, p);
+    if (p === '/sw.js') {
+      res.writeHead(sw.status, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-cache' });
+      res.end(original.replace(/const CACHE = '([^']+)'/, `const CACHE = '$1-${sw.version}'`));
+      return;
+    }
+    if (!fs.existsSync(f) || (sw.broken && p === '/app.css')) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] ?? 'application/octet-stream' });
+    res.end(fs.readFileSync(f));
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://localhost:${(server.address() as { port: number }).port}/`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ locale: 'de-DE', reducedMotion: 'reduce', viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    context.setDefaultTimeout(15_000);
+    const page: Page = await context.newPage();
+    await page.goto(base);
+    await page.getByTestId('choose-course-no').click();
+    await page.locator('#ob-name').fill('Kari');
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
+    await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
+    await page.getByTestId('intro-part').waitFor();
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await page.goto(`${base}#/einstellungen/info`);
+    const box = page.getByTestId('update-search');
+    const search = box.getByRole('button');
+    const restart = page.getByTestId('update-in-settings');
+    await search.click();
+    await box.getByText('Du hast die neueste Version.').waitFor();
+    assert.ok((await search.boundingBox())!.height >= 44, 'touch target');
+
+    sw = { version: 'v1', status: 503 };
+    await search.click();
+    await box.getByText(/hat nicht geklappt/).waitFor();
+    assert.equal(await box.getByText('Du hast die neueste Version.').count(), 0);
+
+    sw = { version: 'v2', status: 200, broken: true };
+    await search.click();
+    await box.getByText('Du hast die neueste Version.').waitFor({ state: 'detached' });
+    await box.getByText(/hat nicht geklappt/).waitFor();
+    assert.equal(await restart.count(), 0, 'half a download is not an update');
+
+    sw = { version: 'v3', status: 200 };
+    await search.click();
+    await restart.getByRole('button', { name: 'Neu starten' }).click();
+    await search.waitFor();
+    assert.equal(await restart.count(), 0);
+    assert.ok((await page.evaluate(() => caches.keys())).some((k) => k.endsWith('-v3')));
+    await search.click();
+    await box.getByText('Du hast die neueste Version.').waitFor();
+  } finally {
+    await browser.close();
+    server.closeAllConnections();
+    server.close();
   }
 });

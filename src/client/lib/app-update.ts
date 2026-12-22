@@ -75,3 +75,36 @@ export function watchForUpdates(reg: ServiceWorkerRegistration, sw: ServiceWorke
     window.clearInterval(timer);
   };
 }
+
+export type UpdateResult = 'ready' | 'current' | 'failed';
+
+/**
+ * „Nach Updates suchen“ in the settings (1.7.2). „ready“ only when the new version is stored completely and a restart really shows it;
+ * „failed“ = no connection or the download broke off – never „you have the newest version“ without having asked.
+ */
+export async function searchForUpdate(sw: ServiceWorkerContainer = navigator.serviceWorker, patienceMs = 120_000): Promise<UpdateResult> {
+  if (ready) return 'ready';
+  try {
+    const reg = await sw.getRegistration();
+    if (!reg) return 'failed';
+    const before = reg.active;
+    await reg.update();
+    const next = reg.installing ?? reg.waiting ?? (reg.active !== before ? reg.active : null);
+    if (next) {
+      const done = await new Promise<boolean>((resolve) => {
+        const look = (): void => {
+          if (next.state === 'activated') resolve(true);
+          else if (next.state === 'redundant') resolve(false);
+        };
+        next.addEventListener('statechange', look);
+        setTimeout(() => resolve(false), patienceMs);
+        look();
+      });
+      if (!done) return 'failed';
+      announce();
+    }
+    return updateReady() ? 'ready' : 'current';
+  } catch {
+    return 'failed';
+  }
+}
