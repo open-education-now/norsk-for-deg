@@ -71,6 +71,11 @@ test('Listening: overview with 13 dialogues, practice set as session, dictation 
   assert.ok(after.stats.correct >= 2);
   const stats = (await c.get('/api/stats')).data;
   assert.ok(JSON.stringify(stats).includes('listening'));
+  // 1.8.0 week review from the same answers
+  assert.equal(stats.weekReview.days.length, 7);
+  assert.ok(stats.weekReview.answers >= item.exerciseIds.length);
+  assert.ok(stats.weekReview.activeDays >= 1);
+  assert.ok(stats.weekReview.streak >= 1);
 });
 
 test('Speaking: sets and scenarios; repeat-aloud is graded by recognised words (no pronunciation score)', async () => {

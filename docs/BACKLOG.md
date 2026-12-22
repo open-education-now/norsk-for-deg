@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.7.3 (2026-12-22)
+## Status of 1.8.0 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | Listening, speaking, reading, stories, writing, guided dialogues | done | done |
 | Practice tests A2/B1/B2, culture, topic worlds, Advent calendar, radio | done | done |
 | Free practice (own choice of completed lessons, kind, time) | done | done |
+| Week review of the last 7 days, picture to share (1.8.0) | done | done |
 | Numbers, times and abbreviations in answers (50 kr = femti kroner) | done | done |
 | Arrange the overview by drag and drop | done | done |
 | Example sentence for every lesson word, flashcards with a gap | done | done |
@@ -23,6 +24,9 @@
 See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`tests/unit/german-course.test.ts`): every exercise is valid in both
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
+
+1.8.0 (2026-12-22): typecheck, lint, 467 unit/integration tests, 74 browser tests, build passed. The picture was checked as a downloaded PNG
+(1080 × 1350) in Chromium and looked at; the share menu of a phone was not tried.
 
 1.7.3 (2026-12-22): typecheck, lint, 465 unit/integration tests, 73 browser tests, build passed. Piper in the browser test is a test double.
 
@@ -52,6 +56,7 @@ Edge 159 on the page of the PC server.
 
 ## Not tested
 
+- 1.8.0: „Als Bild teilen“ with the share menu on a real phone (iPhone/Android); the week review in the German course and with English/Norwegian interface only through the automatic checks, not looked at; the Norwegian texts of the week review by a native speaker
 - 1.7.2: „Nach Updates suchen“ on a real iPhone
 - 1.7.1: the returning update notice on a real iPhone
 - 1.7.0: taking over the existing data on a real phone (Safari/iPhone)

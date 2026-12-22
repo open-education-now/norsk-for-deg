@@ -64,6 +64,14 @@ test('HTML version: complete 15-minute session incl. mistakes, lesson completion
   call('POST', `/api/sessions/${r.id}/finish`, {});
   assert.equal(call('GET', '/api/errors').length, 0, 'durch „Wiederholen“ behoben');
   assert.equal(call('GET', '/api/errors?status=all').length, 1);
+  // 1.8.0 week review: the lesson just finished is the lesson of the week
+  const week = call('GET', '/api/stats').weekReview;
+  assert.equal(week.days.length, 7);
+  assert.ok(week.answers >= 10);
+  assert.ok(week.correct < week.answers, 'die falsche Antwort zählt nicht als richtig');
+  assert.equal(week.lessonsCompleted, 1);
+  assert.equal(week.topLesson?.id, 'a0-01');
+  assert.equal(week.newWords, 0, 'neue Wörter zählen erst mit der ersten Wiederholung');
 });
 
 test('HTML version: reviews idempotent and separated by direction (AC-03)', () => {
@@ -78,6 +86,7 @@ test('HTML version: reviews idempotent and separated by direction (AC-03)', () =
   const other = be.data.cards.find((c) => c.vocabularyId === card.vocabularyId && c.direction !== card.direction)!;
   assert.equal(other.reps, 0);
   call('POST', `/api/sessions/${s.id}/finish`);
+  assert.equal(call('GET', '/api/stats').weekReview.newWords, 1, '1.8.0: ein wiederholtes Wort zählt einmal');
 });
 
 test('HTML version: correcting a grading and planning with error weight', () => {

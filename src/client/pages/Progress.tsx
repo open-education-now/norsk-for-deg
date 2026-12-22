@@ -9,9 +9,12 @@ import { categoriesOf, EMPTY_ERROR_FILTER, filterErrors, isFilterActive, type Er
 import { Alert, Badge, Button, Card, EmptyState, ErrorBlock, Input, No, PageHeader, ProgressBar, Select, Spinner, Stat } from '../components/ui.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { locale, t as tr, tText } from '../i18n/index.ts';
+import { WeekReviewCard } from '../components/WeekReviewCard.tsx';
+import type { WeekReview } from '../../domain/week-review.ts';
 
 interface Stats {
   weeks: { weekStart: string; minutes: number; attempts: number; correct: number; reviews: number }[];
+  weekReview: WeekReview;
   areas: { area: string; score: number | null; attempts: number; label: string }[];
   vocabulary: { inDictionary: number; cards: number; unseenCards: number; active: number; passive: number };
   errors: { category: string; open: number; total: number; attempts: number }[];
@@ -81,6 +84,7 @@ function StatsTab() {
   const total = data.weeks.reduce((a, w) => a + w.minutes + w.attempts + w.reviews, 0);
   return (
     <div className="space-y-6">
+      <WeekReviewCard review={data.weekReview} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card>
           <h2 className="mb-4 font-semibold">{tr("Lernzeit pro Woche (Minuten)")}</h2>

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0 – 2026-12-22
+
+- **Week review „Deine letzten 7 Tage“** on the progress page (idea from the owner's Claude-Cloud): learning minutes and active days, new words,
+  answers with the share of right ones, learning streak (with the longest one), one bar per day and the lesson of the week. Only real data
+  (`domain/week-review.ts`, same in the PC version and the phone app): a word counts as new with the first review of one of its cards, lessons
+  skipped by the placement test do not count, the lesson of the week has the most answers in these seven days.
+- **„Als Bild teilen“**: a picture 1080 × 1350 in the colours of the course (only the numbers, no name). On a phone the share menu opens,
+  elsewhere the picture is downloaded.
+- Lerndaten sichern was also suggested; it exists already (backup and restore in the phone app, export, phone import and daily database
+  backups in the PC version) – nothing added.
+
 ## 1.7.3 – 2026-12-22
 
 - **PC version: the recordings come before Piper** (owner's decision). Before, the Norwegian course read everything with Piper as soon as it was installed, so the new

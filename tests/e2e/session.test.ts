@@ -224,6 +224,26 @@ test('Learning path, grammar, vocabulary and settings are reachable (no dead nav
   await shot('08-grammar-topic');
 });
 
+test('1.8.0 week review: card on the statistics page, picture as PNG', async () => {
+  await page.goto(`${app.base}/fortschritt`);
+  const card = page.getByTestId('week-review');
+  await card.getByRole('heading', { name: 'Deine letzten 7 Tage' }).waitFor();
+  assert.equal(await card.getByRole('list', { name: 'Lernminuten an den letzten 7 Tagen' }).getByRole('listitem').count(), 7);
+  const share = card.getByRole('button', { name: 'Als Bild teilen' });
+  assert.equal(await share.isEnabled(), true, 'earlier tests in this file have practised');
+  const [download] = await Promise.all([page.waitForEvent('download'), share.click()]);
+  assert.match(download.suggestedFilename(), /^norsk-woche-\d{4}-\d{2}-\d{2}\.png$/);
+  const file = await download.path();
+  const { readFileSync } = await import('node:fs');
+  const png = readFileSync(file);
+  assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1080);
+  assert.equal(png.readUInt32BE(20), 1350);
+  await download.saveAs(path.join(shots, 'week-review-picture.png'));
+  await card.getByText('Das Bild wurde heruntergeladen.').waitFor();
+  await shot('week-review');
+});
+
 test('AC-07: the API key appears neither in the bundle nor in API responses', async () => {
   const js = await (await fetch(`${app.base}/app.js`)).text();
   assert.equal(js.includes(FAKE_KEY), false);

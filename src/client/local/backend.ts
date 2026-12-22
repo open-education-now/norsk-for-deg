@@ -27,6 +27,7 @@ import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type Mastery
 import { estimateStepSeconds, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
 import { ApiError } from '../lib/api.ts';
 import { dailyProgress } from '../../domain/streak.ts';
+import { weekReview } from '../../domain/week-review.ts';
 import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../../domain/exam.ts';
 import { answerPlacement, buildPlacementSources, lessonsToPlace, placementView, startPlacement, type PlacementState } from '../../domain/placement.ts';
@@ -917,6 +918,30 @@ export class LocalBackend {
       recommendation: this.recommendation(),
     };
   }
+  /** Review of the last seven days (1.8.0). */
+  private weekReview(now = new Date()) {
+    const since = nowIso(new Date(now.getTime() - 8 * DAY));
+    const first = new Map<string, string>();
+    for (const r of this.data.reviews) {
+      const prev = first.get(r.cardId);
+      if (!prev || r.reviewedAt < prev) first.set(r.cardId, r.reviewedAt);
+    }
+    const vocabOf = new Map(this.data.cards.map((c) => [c.id, c.vocabularyId]));
+    return weekReview({
+      daily: this.daily(now),
+      attempts: this.data.attempts
+        .filter((a) => a.result !== 'revealed' && a.createdAt >= since)
+        .map((a) => ({ at: a.createdAt, correct: isCorrect(a.result), lessonId: exerciseById.get(a.exerciseId)?.lessonId ?? null })),
+      firstReviews: [...first].filter(([, at]) => at >= since).flatMap(([cardId, at]) => {
+        const v = vocabOf.get(cardId);
+        return v ? [{ vocabularyId: v, at }] : [];
+      }),
+      completed: Object.entries(this.data.lessonProgress)
+        .filter(([, x]) => x.status === 'completed' && !x.placed && x.completedAt && x.completedAt >= since)
+        .map(([lessonId, x]) => ({ lessonId, at: x.completedAt as string })),
+      lessons: lessons.map((l) => ({ id: l.id, title: l.title })),
+    });
+  }
   private statistics() {
     const now = new Date();
     const monday = new Date(now);
@@ -962,6 +987,7 @@ export class LocalBackend {
     }
     return {
       weeks,
+      weekReview: this.weekReview(now),
       areas: this.areaMastery(),
       vocabulary: { inDictionary: Object.keys(this.data.userVocab).length, cards: this.data.cards.length, unseenCards: this.data.cards.filter((c) => c.state === 'new').length, active: vocabState('de_no'), passive: vocabState('no_de') },
       errors: [...errCats].sort((a, b) => b[1].total - a[1].total).map(([category, x]) => ({ category, ...x, attempts: attCats.get(category) ?? 0 })),

@@ -589,3 +589,10 @@ body:has(.tab-bar.is-typing) .chat-form { bottom: 0; }
 
 /* the bar at the top must not cover the result of the writing check */
 .writing-top { scroll-margin-top: 6rem; }
+
+/* 1.8.0 week review: one bar per day (plain classes, the Tailwind scanner does not know percentage heights) */
+.week-bar-track { display: flex; align-items: flex-end; width: 100%; max-width: 2.75rem; height: 4.5rem; border-radius: 0.5rem; overflow: hidden; background: var(--color-sage-soft); }
+.dark .week-bar-track { background: var(--color-night); }
+.week-bar { display: block; width: 100%; border-radius: 0.5rem; background: transparent; }
+.week-bar.is-active { background: var(--color-fjord); }
+.dark .week-bar.is-active { background: var(--color-fjord); }

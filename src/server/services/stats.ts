@@ -3,6 +3,7 @@ import { course } from '../../course/current.ts';
 import { AREAS } from '../../domain/exercise-schema.ts';
 import { masteryLabel, masteryScore } from '../../domain/mastery.ts';
 import { dailyProgress } from '../../domain/streak.ts';
+import { weekReview } from '../../domain/week-review.ts';
 import type { Db } from '../db/database.ts';
 import { startOfDay } from '../../domain/day.ts';
 import { dueCardIds, newCardIds, newCardsIntroducedToday } from './cards.ts';
@@ -37,6 +38,27 @@ export function dailyGoal(db: Db, userId: string, now = new Date()) {
     .map((r) => ({ at: r.at, seconds: r.s }));
   const goal = db.get<{ g: number }>('SELECT daily_goal_minutes AS g FROM user_settings WHERE user_id = ?', userId)?.g ?? 10;
   return dailyProgress({ activity, sessionSeconds, goalMinutes: goal, now });
+}
+
+/** Review of the last seven days (1.8.0) from real data. */
+export function weekReviewFor(db: Db, userId: string, now = new Date()) {
+  const since = new Date(now.getTime() - 8 * DAY).toISOString();
+  const attempts = db
+    .all<{ at: string; result: string; lesson: string | null }>(
+      "SELECT a.created_at AS at, a.result, e.lesson_id AS lesson FROM attempts a JOIN exercises e ON e.id = a.exercise_id WHERE a.user_id = ? AND a.result != 'revealed' AND a.created_at >= ?",
+      userId, since,
+    )
+    .map((r) => ({ at: r.at, correct: r.result === 'correct' || r.result === 'correct_with_typo', lessonId: r.lesson }));
+  const firstReviews = db
+    .all<{ v: string; at: string }>(
+      'SELECT c.vocabulary_id AS v, MIN(r.reviewed_at) AS at FROM reviews r JOIN cards c ON c.id = r.card_id WHERE r.user_id = ? GROUP BY c.vocabulary_id HAVING MIN(r.reviewed_at) >= ?',
+      userId, since,
+    )
+    .map((r) => ({ vocabularyId: r.v, at: r.at }));
+  const completed = db
+    .all<{ id: string; at: string }>("SELECT lesson_id AS id, completed_at AS at FROM lesson_progress WHERE user_id = ? AND status = 'completed' AND completed_at >= ? AND COALESCE(placed, 0) = 0", userId, since)
+    .map((r) => ({ lessonId: r.id, at: r.at }));
+  return weekReview({ daily: dailyGoal(db, userId, now), attempts, firstReviews, completed, lessons: allLessons(db).map((l) => ({ id: l.id, title: l.title })) });
 }
 
 export function dashboard(db: Db, userId: string, now = new Date()) {
@@ -112,6 +134,7 @@ export function statistics(db: Db, userId: string, now = new Date()) {
   );
   return {
     weeks,
+    weekReview: weekReviewFor(db, userId, now),
     areas: areaMastery(db, userId),
     vocabulary: { inDictionary: dict?.n ?? 0, cards: cards?.total ?? 0, unseenCards: cards?.fresh ?? 0, active: vocabState('de_no'), passive: vocabState('no_de') },
     errors: errorsByCat.map((e) => ({ ...e, attempts: attemptsByCat.get(e.category) ?? 0 })),
