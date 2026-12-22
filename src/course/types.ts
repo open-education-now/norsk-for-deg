@@ -3,6 +3,7 @@
  * that depends on the language – content, spelling rules, voices, names, wording, design – comes from the course.
  * Field names `no`/`de` in the content are historical: `no` = the language being learned, `de` = the explanation.
  */
+import type { NumberLang } from './number-words.ts';
 import type { Content } from '../content/index.ts';
 import type { CalendarDoor } from '../content/julekalender.ts';
 import type { GuidedDialogue } from '../content/dialogues.ts';
@@ -86,6 +87,8 @@ export interface Course {
     /** remark on a right answer, e.g. nouns without a capital letter */
     remark?(expected: string, given: string): string | null;
   };
+  /** languages of the answers, for numbers and abbreviations (domain/written-forms.ts) */
+  answerLangs: { learned: NumberLang; explained: NumberLang[] };
   lookup: { prefix: string; endings: string[] };
   /** hint on a flashcard when a noun is asked */
   nounHint: string;

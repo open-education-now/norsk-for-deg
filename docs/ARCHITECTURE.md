@@ -28,6 +28,7 @@ src/client/i18n/           interface texts; German source text = key; en.ts, no.
 - Field names in the content are historical: `no` = the language being learned, `de` = the explanation; directions `no_de`/`de_no` likewise.
 - Languages: the Norwegian course looks up its German texts in the English pack; the German course resolves `T(…)` with `locDeep`
   when an answer leaves the local backend (`i18n/content.ts`) and before grading (`exerciseForLang`).
+- Numbers, times and abbreviations („50 kr“ = „femti kroner“): `domain/written-forms.ts` rewrites an answer like the solution before it is compared; word tables per language in `course/number-words.ts`.
 - Colours: the German course overrides the `--color-*` variables under `html[data-course='de']` (styles.css).
 
 ## PC version (`src/server/`, 1.1.0)

@@ -6,6 +6,7 @@ import { defaultUiLang } from '../course/current.ts';
 import { course } from '../course/current.ts';
 import * as z from 'zod';
 import { ERROR_CATEGORIES, errorCategorySchema } from '../domain/exercise-schema.ts';
+import { FREE_KINDS, freePracticeCounts, MAX_FREE_LESSONS } from '../domain/free-practice.ts';
 import { MINUTE_OPTIONS } from '../domain/planner.ts';
 import { POS } from '../content/schema.ts';
 import { professionPrompt } from '../content/norway.ts';
@@ -21,7 +22,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { AiService } from './ai/service.ts';
 import { isExplainLang, type ExplainLang } from '../ai/prompts.ts';
 import { startScenario, tutorLanguageFor } from './ai/features.ts';
-import { learnerLevel } from './services/plan-input.ts';
+import { learnerLevel, serverPlanPort } from './services/plan-input.ts';
 import { findScenario, parseScenario } from '../ai/scenarios.ts';
 import { aiRecommendation, aiReviewAttempt, generateExercises, professionVocabulary, reviewConversation, ruleRecommendation, tutorMessage, writingFeedback, analyzeReadingText, explainWord } from './ai/features.ts';
 import { addVocabularyToUser, dueCardIds } from './services/cards.ts';
@@ -337,11 +338,15 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   });
 
   // ───────────── Sessions ─────────────
+  r.get('/api/free-practice', ({ user }) => {
+    const counts = freePracticeCounts(serverPlanPort(db, user.id), new Date());
+    return { lessons: allLessons(db).flatMap((l) => (counts[l.id] ? [{ id: l.id, level: l.level, title: l.title, counts: counts[l.id] }] : [])) };
+  });
   r.post('/api/sessions', async ({ req, user, body }) => {
     const b = await body(
       z.object({
         minutes,
-        mode: z.enum(['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes']).default('mixed'),
+        mode: z.enum(['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes', 'free']).default('mixed'),
         lessonId: z.string().max(40).optional(),
         grammarTopicId: z.string().max(60).optional(),
         practiceId: z.string().max(60).optional(),
@@ -350,6 +355,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
         plannerSource: z.enum(['rules', 'ai']).optional(),
         lessonScope: z.enum(['open', 'all']).optional(),
         skipIntro: z.boolean().optional(),
+        // 1.5.0 „Freies Üben“: chosen completed lessons and kind of exercise
+        free: z.object({ lessonIds: z.array(z.string().max(40)).max(MAX_FREE_LESSONS), kind: z.enum(FREE_KINDS) }).optional(),
         // 0.16.1: AI creates 10 new exercises (grammar topic, lesson or topic from the tutor) and the session practises exactly these
         aiGenerate: z.boolean().optional(),
         aiTopic: z.string().trim().max(300).optional(),

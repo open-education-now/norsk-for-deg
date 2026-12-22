@@ -70,7 +70,7 @@ test('German course: every area opens without errors, in English and in Norwegia
   for (const lang of ['en', 'no'] as const) {
     const { ctx, page, errors } = await phone();
     await begin(page, lang);
-    for (const p of ['/pfad', '/lektion/a0-01', '/grammatik', '/grammatik/g-wechsel', '/wortschatz', '/hoeren', '/hoeren/h-a1-01', '/sprechen', '/lesen', '/lesen/geschichte/de-st-b1-1', '/schreiben', '/tutor', '/norwegen', '/kultur', '/norskprove', '/norskprove/A2', '/fortschritt', '/fehlerjournal', '/einstellungen', '/einstellungen/aussehen', '/einstellungen/vorlesen', '/einstellungen/ki', '/einstellungen/erinnerungen', '/einstellungen/daten', '/datenschutz']) {
+    for (const p of ['/pfad', '/pfad/ueben', '/lektion/a0-01', '/grammatik', '/grammatik/g-wechsel', '/wortschatz', '/hoeren', '/hoeren/h-a1-01', '/sprechen', '/lesen', '/lesen/geschichte/de-st-b1-1', '/schreiben', '/tutor', '/norwegen', '/kultur', '/norskprove', '/norskprove/A2', '/fortschritt', '/fehlerjournal', '/einstellungen', '/einstellungen/aussehen', '/einstellungen/vorlesen', '/einstellungen/ki', '/einstellungen/erinnerungen', '/einstellungen/daten', '/datenschutz']) {
       await go(page, p);
       await page.waitForTimeout(200);
       for (let i = 0; i < 20 && (await main(page)).trim().length <= 40; i++) await page.waitForTimeout(100);

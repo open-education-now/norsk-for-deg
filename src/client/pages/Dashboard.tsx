@@ -4,12 +4,12 @@
  */
 import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
+import { LuArrowDown, LuArrowRight, LuArrowUp, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuGauge, LuGripVertical, LuLayers, LuLightbulb, LuNotebookPen, LuPlay, LuRotateCcw, LuSlidersHorizontal, LuSparkles } from 'react-icons/lu';
 import { useApp } from '../app-context.ts';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi, useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { Link, navigate } from '../lib/router.tsx';
-import { AREA_LABELS, pct } from '../lib/format.ts';
+import { cx, AREA_LABELS, pct } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, ProgressBar, Spinner, Stat } from '../components/ui.tsx';
 import { Hero } from '../components/Hero.tsx';
 import { StartSession, useStarter } from '../components/StartSession.tsx';
@@ -17,7 +17,8 @@ import { DailyGoalCard, type DailyProgress } from '../components/DailyGoal.tsx';
 import { RadioCard } from '../components/RadioCard.tsx';
 import { Snowfall } from '../components/Snowfall.tsx';
 import { AdventCalendar, calendarFolded } from '../components/AdventCalendar.tsx';
-import { ALWAYS_VISIBLE, emptyCards, hasOwnLayout, loadLayout, moveCard, normalizeLayout, saveLayout, setHidden, splitColumns, type DashboardCardId, type DashboardLayout } from '../lib/dashboard-layout.ts';
+import { useDragOrder } from '../lib/use-drag-order.ts';
+import { ALWAYS_VISIBLE, emptyCards, hasOwnLayout, loadLayout, moveCard, moveCardTo, normalizeLayout, saveLayout, setHidden, splitColumns, type DashboardCardId, type DashboardLayout } from '../lib/dashboard-layout.ts';
 import { useSeason } from '../lib/season.ts';
 import { useNightTime } from '../lib/daytime.ts';
 import { ReviewNotice } from '../components/ReviewNotice.tsx';
@@ -150,21 +151,25 @@ function scrollBehavior(): ScrollBehavior {
  * „Übersicht anpassen“: compact list of all cards with up/down and show/hide – easy on the phone too.
  * 0.20.2: opens as a dialog over the page (bottom sheet on the phone), so it is visible wherever the page is scrolled –
  * scrolling to an inline panel did not work reliably on the iPhone.
+ * 1.5.0: rows can also be dragged (mouse: the whole row, finger: the handle); the arrows stay for keyboard and screen reader.
  */
 function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout: DashboardLayout; available: DashboardCardId[]; onChange: (l: DashboardLayout) => void; onDone: () => void; onReset: () => void }) {
   const list = layout.order.filter((id) => available.includes(id));
   const heading = useRef<HTMLHeadingElement>(null);
-  // the latest onDone without re-running the effect (otherwise the focus would jump back to the heading on every click)
-  const done = useRef(onDone);
-  done.current = onDone;
-  // focus the heading once, keep the page behind still, Escape closes
+  const drag = useDragOrder((from, to) => onChange(moveCardTo(layout, list[from]!, to, available)));
+  // the latest functions without re-running the effect (otherwise the focus would jump back to the heading on every click)
+  const escape = useRef(onDone);
+  escape.current = () => {
+    if (!drag.cancel()) onDone();
+  };
+  // focus the heading once, keep the page behind still, Escape cancels dragging or closes
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     const body = document.body.style;
     const before = body.overflow;
     body.overflow = 'hidden';
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') done.current();
+      if (e.key === 'Escape') escape.current();
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -173,21 +178,24 @@ function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout
     };
   }, []);
   return (
-    <div className="arrange-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onDone(); }}>
-    <Card as="div" className="arrange-sheet" data-testid="arrange-panel" role="dialog" aria-modal="true" aria-labelledby="arrange-title">
+    <div className="arrange-backdrop" onClick={(e) => { if (e.target === e.currentTarget && !drag.justDropped()) onDone(); }}>
+    <Card as="div" className="arrange-sheet" data-drag-scroller data-testid="arrange-panel" role="dialog" aria-modal="true" aria-labelledby="arrange-title">
       <div className="mb-1 flex items-center gap-2">
         <LuSlidersHorizontal className="h-5 w-5 text-fjord-strong dark:text-sage" aria-hidden />
         <h2 id="arrange-title" ref={heading} tabIndex={-1} className="font-semibold focus:outline-none">{t('Übersicht anpassen')}</h2>
       </div>
-      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Lege mit den Pfeilen fest, was oben steht, und blende aus, was du nicht brauchst. Gilt nur auf diesem Gerät.')}</p>
-      <ol className="space-y-2">
+      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t('Ziehe die Bereiche am Griff oder nutze die Pfeile, um festzulegen, was oben steht. Blende aus, was du nicht brauchst. Gilt nur auf diesem Gerät.')}</p>
+      <ol className={cx('arrange-list space-y-2', drag.dragged !== null && 'is-dragging')}>
         {list.map((id, i) => {
           const hidden = layout.hidden.includes(id);
           const label = cardLabel(id);
           const fixed = ALWAYS_VISIBLE.includes(id);
           return (
-            <li key={id} data-testid={`arrange-${id}`} className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${hidden ? 'border-dashed border-line text-forest-soft dark:border-night-line dark:text-night-muted' : 'border-line bg-snow dark:border-night-line dark:bg-night-line/40'}`}>
-              <span className="w-6 text-right text-sm tabular-nums text-forest-soft dark:text-night-muted">{i + 1}.</span>
+            <li key={id} {...drag.row(i)} style={drag.style(i)} data-testid={`arrange-${id}`} className={`arrange-row flex items-center rounded-xl border px-1 py-1.5 sm:gap-1 ${drag.dragged === i ? 'is-dragged' : ''} ${hidden ? 'border-dashed border-line text-forest-soft dark:border-night-line dark:text-night-muted' : 'border-line bg-snow dark:border-night-line dark:bg-night-line/40'}`}>
+              <span className="arrange-handle text-forest-soft dark:text-night-muted" data-drag-handle title={t('Ziehen zum Verschieben')}>
+                <LuGripVertical className="h-5 w-5 shrink-0" aria-hidden />
+                <span className="text-sm tabular-nums">{drag.position(i) + 1}.</span>
+              </span>
               <span className="min-w-0 flex-1 text-sm font-medium break-words">
                 <span lang={id === 'calendar' ? course().tag : undefined}>{label}</span>
                 {hidden ? <span className="block text-xs font-normal">{t('(ausgeblendet)')}</span> : null}
@@ -213,7 +221,7 @@ function ArrangePanel({ layout, available, onChange, onDone, onReset }: { layout
           );
         })}
       </ol>
-      <div className="arrange-footer flex flex-wrap gap-2">
+      <div data-drag-footer className="arrange-footer flex flex-wrap gap-2">
         <Button icon={LuCheck} onClick={onDone}>{t('Fertig')}</Button>
         <Button variant="ghost" icon={LuRotateCcw} onClick={onReset}>{t('Standard wiederherstellen')}</Button>
       </div>

@@ -1,12 +1,15 @@
 # Status and open points
 
-## Status of 1.4.2 (2026-12-22)
+## Status of 1.5.0 (2026-12-22)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
 | Lessons, grammar, flashcards, form training, placement, reviews | done | done (from 0.32.1) |
 | Listening, speaking, reading, stories, writing, guided dialogues | done | done |
 | Practice tests A2/B1/B2, culture, topic worlds, Advent calendar, radio | done | done |
+| Free practice (own choice of completed lessons, kind, time) | done | done |
+| Numbers, times and abbreviations in answers (50 kr = femti kroner) | done | done |
+| Arrange the overview by drag and drop | done | done |
 | Interface languages | English, Norwegian | English, German |
 | AI tutor with the person's own key | prompts and checks done, **not tried with a real provider** | as in 0.32.1 |
 | Recordings | 3,078, length checked; not listened to (`docs/VERTONUNG.md`) | taken over |
@@ -17,6 +20,9 @@
 See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`tests/unit/german-course.test.ts`): every exercise is valid in both
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
+
+1.5.0 (2026-12-22): typecheck, lint, 427 unit/integration tests, 66 browser tests, build passed. Free practice looked at in screenshots
+(PC and phone size, light); not tried on a real phone, Norwegian interface texts not read by a native speaker.
 
 1.4.2 (2026-12-22): typecheck, lint, 406 unit/integration tests, 62 browser tests, build passed. All eight real radio stations played (muted) in Microsoft
 Edge 159 on the page of the PC server.
@@ -32,6 +38,7 @@ Edge 159 on the page of the PC server.
 
 ## Open ideas
 
+- conversation cards for two people under „Sprechen“, linked to completed lessons (draft on the owner's PC); first have the Norwegian questions read by a native speaker
 - German Piper voices for the PC version (e.g. „thorsten“, CC0) – would need a download; the recordings cover the course texts
 - more lessons B1–C1, more listening texts, genitive and adjective drills in sentences from the lessons
 - further courses: a new file in `src/course/` with its content is enough

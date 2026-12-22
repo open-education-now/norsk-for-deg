@@ -273,7 +273,7 @@ function FocusLayout({ path, children }: { path: string; children: ReactNode }) 
 
 /** Parent page if there is no history within the app (e.g. link opened directly). */
 function parentOf(path: string): string {
-  const parents: [string, string][] = [['/einstellungen/', '/einstellungen'], ['/lektion/', '/pfad'], ['/grammatik/', '/grammatik'], ['/hoeren/', '/hoeren'], ['/lesen/', '/lesen'], ['/tutor/', '/tutor'], ['/norwegen/', '/norwegen']];
+  const parents: [string, string][] = [['/einstellungen/', '/einstellungen'], ['/lektion/', '/pfad'], ['/pfad/', '/pfad'], ['/grammatik/', '/grammatik'], ['/hoeren/', '/hoeren'], ['/lesen/', '/lesen'], ['/tutor/', '/tutor'], ['/norwegen/', '/norwegen']];
   for (const [prefix, parent] of parents) if (path.startsWith(prefix)) return parent;
   return '/';
 }

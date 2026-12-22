@@ -6,6 +6,7 @@
 import { course } from '../course/current.ts';
 import { FORMS_PRACTICE, formsPracticeId } from '../domain/forms.ts';
 import type { ErrorCategory } from './exercise-schema.ts';
+import { freePool, type FreeSelection } from './free-practice.ts';
 import { mistakeExercises, type MistakeAttempt } from './mistakes.ts';
 import type { CandidateExercise, LessonCandidate, PlannerInput } from './planner.ts';
 
@@ -56,6 +57,8 @@ export interface PlanRequestCore {
   lessonScope?: 'open' | 'all' | undefined;
   /** skip the introduction (already read on the lesson page) */
   skipIntro?: boolean | undefined;
+  /** mode 'free' (1.5.0): chosen lessons and kind of exercise */
+  free?: FreeSelection | undefined;
 }
 
 /** Refusal with HTTP status – the server turns it into an HttpError, the HTML version into an ApiError. */
@@ -69,12 +72,35 @@ export class PlanError extends Error {
   }
 }
 
+/** „Freies Üben“ (1.5.0): only exercises of the chosen, completed lessons. The application pool serves „Austauschen“. */
+function freeInput(port: PlanPort, req: PlanRequestCore, completed: Set<string>, exclude: Set<string>, now: Date): PlannerInput {
+  const sel = req.free;
+  if (!sel?.lessonIds.length) throw new PlanError(400, 'Wähle mindestens eine Lektion aus.', 'validation');
+  if (sel.lessonIds.some((id) => !completed.has(id))) throw new PlanError(403, 'Frei üben kannst du nur Lektionen, die du schon abgeschlossen hast.', 'locked');
+  const pool = freePool(port, sel, now).filter((e) => !exclude.has(e.id));
+  return {
+    minutes: req.minutes,
+    now,
+    mode: 'free',
+    free: { pool, lessons: sel.lessonIds.length, mistakes: sel.kind === 'mistakes' },
+    dueCardIds: [],
+    newCardIds: [],
+    maxNewCards: 0,
+    nextLesson: null,
+    grammarPool: [],
+    applicationPool: pool,
+    errorWeights: port.errorWeights(now),
+    masteryBySkill: port.masteryBySkill(),
+  };
+}
+
 export function assemblePlannerInput(port: PlanPort, req: PlanRequestCore, now: Date): PlannerInput {
   const practiceId = req.practiceId;
   const mode: PlannerInput['mode'] = req.mode === 'practice' ? 'grammar' : req.mode;
   const completed = port.completedLessonIds();
   const exclude = req.excludeExerciseIds ?? new Set<string>();
   const excludeCards = req.excludeCardIds ?? new Set<string>();
+  if (mode === 'free') return freeInput(port, req, completed, exclude, now);
 
   // Lesson: the chosen one (only if unlocked, DID-01) or the next one in the path
   let nextLesson: LessonCandidate | null = null;

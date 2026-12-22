@@ -55,6 +55,7 @@ export const norwegian: Course = {
   meaningAnswers: (m, lang) => meaningAnswers(m, lang === 'en' ? 'en' : 'de'),
   specialChars: ['æ', 'ø', 'å'],
   spelling: { fold: foldSpecialLetters, special: /[æøå]/, note: 'Achte auf æ, ø und å – sie sind eigene Buchstaben.', same: feminineEquivalent },
+  answerLangs: { learned: 'no', explained: ['de', 'en'] },
   lookup: { prefix: 'å ', endings: ['este', 'ere', 'ene', 'ane', 'ste', 'est', 'en', 'et', 'er', 'te', 'de', 'a', 'e', 'r', 't', 's'] },
   nounHint: 'Mit Artikel (en/ei/et) antworten.',
   radio: {

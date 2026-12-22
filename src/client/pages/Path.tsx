@@ -3,12 +3,12 @@
  * 0.31.0: the lessons of a level are stations on a trail; the next one stands out and can be started directly.
  */
 import { course } from '../../course/current.ts';
-import { LuCheck, LuChevronRight, LuLock, LuMountainSnow } from 'react-icons/lu';
+import { LuCheck, LuChevronRight, LuDumbbell, LuLock, LuMountainSnow } from 'react-icons/lu';
 import { useState } from 'react';
 import { useApi, useDocumentTitle } from '../lib/hooks.ts';
-import { Link } from '../lib/router.tsx';
+import { Link, navigate } from '../lib/router.tsx';
 import { cx, pct } from '../lib/format.ts';
-import { Badge, Card, ErrorBlock, PageHeader, ProgressBar, Spinner } from '../components/ui.tsx';
+import { Badge, Button, Card, ErrorBlock, PageHeader, ProgressBar, Spinner } from '../components/ui.tsx';
 import { currentLevel, LevelSection } from '../components/LevelSection.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -91,7 +91,7 @@ export function PathPage() {
   const doneAll = data.lessons.filter(finished).length;
   return (
     <>
-      <PageHeader title={t('Lernpfad')} subtitle={t('Schritt für Schritt von den ersten Wörtern bis zum Beruf. Die nächste Lektion öffnet sich, sobald du die vorherige geschafft hast.')} />
+      <PageHeader title={t('Lernpfad')} subtitle={t('Schritt für Schritt von den ersten Wörtern bis zum Beruf. Die nächste Lektion öffnet sich, sobald du die vorherige geschafft hast.')} actions={doneAll ? <Button variant="secondary" icon={LuDumbbell} className="min-h-11" onClick={() => navigate('/pfad/ueben')} data-testid="free-practice">{t('Freies Üben')}</Button> : undefined} />
       <div className="mb-5 space-y-1.5">
         <p className="flex items-center justify-between text-sm">
           <span className="inline-flex items-center gap-2 font-medium">

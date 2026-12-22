@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.0 – 2026-12-22
+
+- **Free practice** („Freies Üben“, owner's wish; button on the learning path, both courses and all interface languages): choose completed
+  lessons, the kind of exercise (mixed, listening, translating, gaps and forms, own mistakes) and 5–30 minutes. The numbers next to the kinds
+  are the exercises that really exist in the choice. Only completed lessons can be chosen; the lessons take turns, what was long ago
+  or went wrong comes first. No cards and nothing new; „+10 Min.“ and „Austauschen“ stay within the choice.
+- **Numbers and abbreviations in answers** (owner's report: the phone keyboard writes „50 kr“ when somebody says „femti kroner“, the app
+  said „wrong“). Numbers, ordinals, prices, times and common abbreviations now count the same as the words, typed, dictated and when
+  repeating aloud, in both courses; the answer shows how the solution writes it. Another number stays wrong – also a wrong year, which
+  used to pass as a typing mistake. Where only the word is asked for (gap, flashcard) a digit gives „almost – write it as a word“;
+  „1“ does not replace an article (en/ei/et, einen), except before units.
+- **Arrange the overview by drag and drop** (owner's wish): with the mouse the whole row, with the finger the handle on the left; the list
+  scrolls along at the edges, Escape cancels. The arrows stay (keyboard, screen reader). No extra package (`lib/use-drag-order.ts`).
+- Database of the PC version: migration 14 adds one empty column (choice of a free session); tried on copies of real backups.
+- Tests: `free-practice.test.ts` (unit, integration for server and device, browser), plan parity extended.
+
 ## 1.4.2 – 2026-12-22
 
 - **Radio plays in Microsoft Edge again** (owner's feedback): Edge 159 receives endless MP3 streams but never starts to play them – not

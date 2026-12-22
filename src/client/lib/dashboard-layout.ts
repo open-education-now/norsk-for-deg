@@ -58,6 +58,15 @@ export function moveCard(layout: DashboardLayout, id: DashboardCardId, dir: -1 |
   return { ...layout, order };
 }
 
+/** Moves a card to a position among the cards in `available` (drag and drop, 1.5.0); cards that are not shown now keep their place. */
+export function moveCardTo(layout: DashboardLayout, id: DashboardCardId, to: number, available: readonly DashboardCardId[] = DASHBOARD_CARDS): DashboardLayout {
+  const visible = layout.order.filter((x) => available.includes(x));
+  if (!visible.includes(id) || visible[to] === undefined || visible[to] === id) return layout;
+  const next = visible.filter((x) => x !== id);
+  next.splice(to, 0, id);
+  return { ...layout, order: layout.order.map((x) => (available.includes(x) ? next.shift()! : x)) };
+}
+
 export function setHidden(layout: DashboardLayout, id: DashboardCardId, hide: boolean): DashboardLayout {
   if (hide && ALWAYS_VISIBLE.includes(id)) return layout;
   const hidden = layout.hidden.filter((x) => x !== id);

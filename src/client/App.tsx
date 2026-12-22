@@ -17,6 +17,7 @@ import { Tour, TOUR_RESTART_EVENT } from './components/Tour.tsx';
 import { UpdateNotice } from './components/UpdateNotice.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
 import { PathPage } from './pages/Path.tsx';
+import { FreePracticePage } from './pages/FreePractice.tsx';
 import { LessonPage } from './pages/Lesson.tsx';
 import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
@@ -95,6 +96,7 @@ const PlacementPage = lazyPage(() => import('./pages/Placement.tsx'), 'Placement
 const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/', () => <DashboardPage />],
   ['/pfad', () => <PathPage />],
+  ['/pfad/ueben', () => <FreePracticePage />],
   ['/lektion/:id', (p) => <LessonPage id={p.id as string} />],
   ['/sitzung/:id', (p) => <SessionPage id={p.id as string} />],
   ['/tutor', () => <TutorPage />],

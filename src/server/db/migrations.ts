@@ -440,4 +440,10 @@ INSERT INTO user_settings_new (user_id, ai_mode, correction_mode, monthly_budget
 DROP TABLE user_settings;
 ALTER TABLE user_settings_new RENAME TO user_settings;`,
   },
+  {
+    id: 14,
+    name: 'free_practice',
+    // 1.5.0 „Freies Üben“: chosen lessons and kind of exercise, so that extending and swapping stay within the choice
+    sql: `ALTER TABLE learning_sessions ADD COLUMN selection TEXT;`,
+  },
 ];

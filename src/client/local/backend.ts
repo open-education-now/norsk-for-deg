@@ -8,7 +8,8 @@
 import { DEFAULT_NAME, rememberName, sharedName } from './shared-name.ts';
 import { chooseSwap } from '../../domain/swap-core.ts';
 import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
-import type { NoAudioCandidate } from '../../domain/no-audio.ts';
+import { freePracticeCounts, parseFreeSelection, type FreeSelection } from '../../domain/free-practice.ts';
+import { needsListening, type NoAudioCandidate } from '../../domain/no-audio.ts';
 import { course } from '../../course/current.ts';
 import { displayLemma } from '../../domain/display-lemma.ts';
 import type { UiLang } from '../../course/types.ts';
@@ -131,7 +132,7 @@ interface StepResult {
   scheduledDays?: number;
   evaluation?: Evaluation;
 }
-type Mode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
+type Mode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes' | 'free';
 interface Session {
   id: string;
   status: 'active' | 'paused' | 'completed' | 'abandoned';
@@ -145,6 +146,8 @@ interface Session {
   createdAt: string;
   updatedAt: string;
   completedAt: string | null;
+  /** „Freies Üben“ (1.5.0): the choice, so that extending and swapping stay within it */
+  free?: FreeSelection;
 }
 
 /** Tutor conversation on the phone (0.31.0). */
@@ -518,7 +521,7 @@ export class LocalBackend {
           ? [...new Set([v.lemma, displayLemma(v), ...(v.forms[0] ?? '').split('/').map((x) => x.trim()).filter(Boolean), ...(course().lookup.prefix && v.lemma.startsWith(course().lookup.prefix) ? [v.lemma.slice(course().lookup.prefix.length)] : [])])]
           : meaningAnswers(v.meaningDe, getLang());
       const m = matchAgainst(typed, accepted, c.direction === 'no_de' ? 'de' : 'no');
-      check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' ? 2 : 1 };
+      check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' || m.kind === 'written' ? 2 : 1 };
     }
     return {
       cardId: c.id,
@@ -546,7 +549,7 @@ export class LocalBackend {
     const latest = this.latest(pool.map((e) => e.id));
     return pool.map((e) => {
       const l = latest.get(e.id);
-      return { id: e.id, type: e.type, skillId: e.skillId, errorCategory: e.errorCategory, lastAttemptAt: l?.createdAt ?? null, lastCorrect: l ? l.result === 'correct' || l.result === 'correct_with_typo' : null, attempts: l?.attempts ?? 0, dupKey: exerciseDupKey(e) };
+      return { id: e.id, type: e.type, skillId: e.skillId, errorCategory: e.errorCategory, lastAttemptAt: l?.createdAt ?? null, lastCorrect: l ? l.result === 'correct' || l.result === 'correct_with_typo' : null, attempts: l?.attempts ?? 0, dupKey: exerciseDupKey(e), lessonId: e.lessonId ?? null, listening: needsListening(e) };
     });
   }
   private errorWeights(now: Date): Partial<Record<ErrorCategory, number>> {
@@ -642,7 +645,7 @@ export class LocalBackend {
     };
   }
 
-  private plannerInput(req: { minutes: number; mode: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; exclude?: Set<string>; excludeCards?: Set<string>; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean }): PlannerInput {
+  private plannerInput(req: { minutes: number; mode: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; exclude?: Set<string>; excludeCards?: Set<string>; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean; free?: FreeSelection }): PlannerInput {
     try {
       return assemblePlannerInput(
         this.planPort(),
@@ -658,6 +661,7 @@ export class LocalBackend {
           focusCategories: req.focusCategories,
           lessonScope: req.lessonScope,
           skipIntro: req.skipIntro,
+          free: req.free,
         },
         new Date(),
       );
@@ -760,15 +764,15 @@ export class LocalBackend {
     return step as PlanStep;
   }
 
-  private createSession(b: { minutes: number; mode?: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; replace?: boolean; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean }) {
+  private createSession(b: { minutes: number; mode?: Mode; lessonId?: string; grammarTopicId?: string; practiceId?: string; replace?: boolean; focusCategories?: ErrorCategory[]; lessonScope?: 'open' | 'all'; skipIntro?: boolean; free?: FreeSelection }) {
     const existing = this.activeSession();
     if (existing && !b.replace) fail(409, 'Es gibt bereits eine offene Sitzung. Setze sie fort oder beende sie.', 'session_exists');
     const mode = b.mode ?? 'mixed';
-    const plan = planSession(this.plannerInput({ minutes: b.minutes, mode, ...(b.lessonId ? { lessonId: b.lessonId } : {}), ...(b.grammarTopicId ? { grammarTopicId: b.grammarTopicId } : {}), ...(b.practiceId ? { practiceId: b.practiceId } : {}), ...(b.focusCategories ? { focusCategories: b.focusCategories } : {}), ...(b.lessonScope ? { lessonScope: b.lessonScope } : {}), ...(b.skipIntro ? { skipIntro: true } : {}) }));
+    const plan = planSession(this.plannerInput({ minutes: b.minutes, mode, ...(b.lessonId ? { lessonId: b.lessonId } : {}), ...(b.grammarTopicId ? { grammarTopicId: b.grammarTopicId } : {}), ...(b.practiceId ? { practiceId: b.practiceId } : {}), ...(b.focusCategories ? { focusCategories: b.focusCategories } : {}), ...(b.lessonScope ? { lessonScope: b.lessonScope } : {}), ...(b.skipIntro ? { skipIntro: true } : {}), ...(b.free ? { free: b.free } : {}) }));
     if (plan.steps.length === 0) fail(422, plan.reasons.join(' ') || 'Für diese Auswahl gibt es gerade nichts zu lernen.', 'empty_plan');
     if (mode === 'practice') plan.reasons = [b.practiceId === FORMS_PRACTICE ? 'Formentraining: Wörter aus deinen Lektionen.' : 'Übungsset: alle Aufgaben dieses Sets.'];
     if (existing) for (const s of this.data.sessions) if (s.status === 'active' || s.status === 'paused') s.status = 'abandoned';
-    const s: Session = { id: newId(), status: 'active', mode, plannedMinutes: b.minutes, steps: plan.steps, results: {}, cursor: 0, activeSeconds: 0, reasons: plan.reasons, createdAt: nowIso(), updatedAt: nowIso(), completedAt: null };
+    const s: Session = { id: newId(), status: 'active', mode, plannedMinutes: b.minutes, steps: plan.steps, results: {}, cursor: 0, activeSeconds: 0, reasons: plan.reasons, createdAt: nowIso(), updatedAt: nowIso(), completedAt: null, ...(mode === 'free' && b.free ? { free: b.free } : {}) };
     this.data.sessions.push(s);
     return this.view(s);
   }
@@ -1189,9 +1193,14 @@ export class LocalBackend {
     }
 
     // Sessions
+    if (is('GET', 'free-practice')) {
+      const counts = freePracticeCounts(this.planPort(), new Date());
+      return R({ lessons: lessons.flatMap((l) => (counts[l.id] ? [{ id: l.id, level: l.level, title: l.title, counts: counts[l.id] }] : [])) });
+    }
     if (is('POST', 'sessions')) {
+      const free = parseFreeSelection(b.free);
       const minutes = num(b.minutes, 1, 240);
-      const mode = (['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes'].includes(String(b.mode)) ? b.mode : 'mixed') as Mode;
+      const mode = (['mixed', 'reviews', 'lesson', 'grammar', 'practice', 'mistakes', 'free'].includes(String(b.mode)) ? b.mode : 'mixed') as Mode;
       return R(
         this.createSession({
           minutes,
@@ -1203,6 +1212,7 @@ export class LocalBackend {
           ...(Array.isArray(b.focusCategories) ? { focusCategories: (b.focusCategories as ErrorCategory[]).filter((c) => c in ERROR_CATEGORY_LABELS).slice(0, 3) } : {}),
           ...(b.lessonScope === 'open' || b.lessonScope === 'all' ? { lessonScope: b.lessonScope } : {}),
           ...(b.skipIntro === true ? { skipIntro: true } : {}),
+          ...(free ? { free } : {}),
         }),
         true,
       );
@@ -1281,7 +1291,7 @@ export class LocalBackend {
         // 0.28.0: shared rules (domain/swap-core.ts) – same as services/sessions.ts swapStep
         const cand = (e: (typeof content.exercises)[number]): NoAudioCandidate => ({ id: e.id, type: e.type, payload: e.payload, lessonId: e.lessonId ?? null });
         const other = chooseSwap(s.steps, index, { noAudio: b.noAudio === true }, {
-          plannerInput: () => this.plannerInput({ minutes: 5, mode: 'mixed', exclude: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }),
+          plannerInput: () => this.plannerInput({ minutes: 5, ...(s.free ? { mode: 'free' as const, free: s.free } : { mode: 'mixed' as const }), exclude: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }),
           exerciseInfo: (ids) => ids.map((id) => exerciseById.get(id)).filter((e): e is (typeof content.exercises)[number] => !!e).map(cand),
           lessonExercises: (lessonId) => content.exercises.filter((e) => e.lessonId === lessonId).map(cand),
         });
@@ -1362,7 +1372,7 @@ export class LocalBackend {
       const minutes = num(b.minutes, 1, 240);
       const usedEx = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
       const usedCards = new Set(s.steps.flatMap((x) => (x.kind === 'review' ? [x.cardId] : [])));
-      const plan = planSession(this.plannerInput({ minutes, mode: s.mode === 'lesson' || s.mode === 'practice' ? 'mixed' : s.mode, exclude: usedEx, excludeCards: usedCards }));
+      const plan = planSession(this.plannerInput({ minutes, mode: s.mode === 'lesson' || s.mode === 'practice' || (s.mode === 'free' && !s.free) ? 'mixed' : s.mode, ...(s.free ? { free: s.free } : {}), exclude: usedEx, excludeCards: usedCards }));
       if (!plan.steps.length) fail(422, 'Es gibt gerade keine weiteren passenden Inhalte.', 'empty_plan');
       s.steps.push(...plan.steps);
       s.plannedMinutes += minutes;

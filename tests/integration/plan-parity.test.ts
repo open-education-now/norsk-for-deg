@@ -26,6 +26,7 @@ const summary = (i: PlannerInput) => ({
   grammar: ids(i.grammarPool),
   application: ids(i.applicationPool),
   mistakes: ids(i.mistakePool ?? []),
+  free: i.free ? { ...i.free, pool: ids(i.free.pool) } : null,
   check: i.check ?? null,
   dupKeys: i.dupKeys,
 });
@@ -53,6 +54,8 @@ const REQUESTS: PlanRequestCore[] = [
   { minutes: 10, mode: 'practice', practiceId: 'forms', maxNewCards: 10 },
   { minutes: 10, mode: 'mistakes', maxNewCards: 10 },
   { minutes: 10, mode: 'reviews', maxNewCards: 10 },
+  { minutes: 10, mode: 'free', free: { lessonIds: ['a0-01', 'a0-03'], kind: 'mixed' }, maxNewCards: 10 },
+  { minutes: 10, mode: 'free', free: { lessonIds: ['a0-01', 'a0-03'], kind: 'listen' }, excludeExerciseIds: new Set(['a0-01.h1']), maxNewCards: 10 },
 ];
 
 let n = 0;

@@ -111,6 +111,7 @@ export const german: Course = {
       return small.length ? T(`Right! In German every noun has a capital letter: „${small[0]}“.`, `Riktig! På tysk skrives alle substantiv med stor bokstav: „${small[0]}“.`) : null;
     },
   },
+  answerLangs: { learned: 'de', explained: ['en', 'no'] },
   lookup: { prefix: '', endings: ['esten', 'ester', 'estes', 'eren', 'erer', 'eres', 'sten', 'ste', 'ere', 'ern', 'ten', 'tet', 'est', 'en', 'em', 'er', 'es', 'et', 'st', 'te', 'e', 'n', 's', 't'] },
   nounHint: T('Answer with the article (der/die/das).', 'Svar med artikkel (der/die/das).'),
   radio: {

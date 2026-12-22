@@ -247,6 +247,19 @@
 }
 .dark .arrange-footer { background: var(--color-night-card); border-top-color: var(--color-night-line); }
 
+/* Arrange by dragging (1.5.0): the handle takes the finger, the rest of the row still scrolls */
+.arrange-row { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; }
+.arrange-row button { cursor: pointer; }
+.arrange-handle {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 2.75rem; min-height: 2.75rem;
+  touch-action: none; -webkit-touch-callout: none;
+}
+.arrange-list.is-dragging .arrange-row { cursor: grabbing; transition: transform 0.16s ease; }
+.arrange-list.is-dragging .arrange-row.is-dragged {
+  z-index: 1; transition: none; border-color: var(--color-fjord-strong); background: var(--color-sage-soft); box-shadow: 0 8px 20px rgb(31 42 38 / 0.25);
+}
+.dark .arrange-list.is-dragging .arrange-row.is-dragged { border-color: var(--color-sage); background: var(--color-night-line); }
+
 /* Arrange the overview (0.20.0): square icon buttons, 40 px touch target */
 .arrange-btn {
   display: inline-flex; align-items: center; justify-content: center;

@@ -24,7 +24,7 @@ There are three ways to use it:
 > **[https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 > Open the link in Safari (iPhone) or Chrome (Android) and add it to your home screen – see [Install on your phone](#install-on-your-phone--the-easy-way-no-pc-needed).
 
-> **Status:** version 1.4.2. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
+> **Status:** version 1.5.0. Scope, open points and test results: [`docs/BACKLOG.md`](docs/BACKLOG.md), changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ There are three ways to use it:
 - **Listening** (recorded dialogues with several voices, speed control, transcript, questions, dictation), **speaking** (speech recognition
   or keyboard dictation, guided dialogues), **reading** (stories and own texts with clickable words), **writing** (tasks with model texts).
 - **Practice tests**, **culture & history**, **topic worlds** for everyday life and work, an **Advent calendar** and seasonal pictures.
+- **Free practice**: a round of exercises from completed lessons – choose the lessons, the kind (mixed, listening, translating, gaps, own mistakes) and the time.
 - **Error journal** that feeds into the next plan; **statistics** only from real data.
 - **AI tutor** (optional): in the phone app with your own key for Claude, ChatGPT, Gemini or Mistral (the key stays on the device); in the
   PC version with a free local model (Ollama) or Claude. Explains, corrects, plays role plays, gives writing feedback.

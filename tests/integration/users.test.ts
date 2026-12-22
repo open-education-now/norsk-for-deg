@@ -78,7 +78,7 @@ test('Migration 3 makes the oldest account admin in an existing database; tool f
   }
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u2', 'spaeter', ?, '2026-02-01T00:00:00Z')", hashPassword('geheim123'));
   db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES ('u1', 'erst', ?, '2026-01-01T00:00:00Z')", hashPassword('geheim123'));
-  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.deepEqual(migrate(db), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   assert.deepEqual(listUsers(db).map((u) => [u.username, u.isAdmin]), [['erst', true], ['spaeter', false]]);
   resetPassword(db, 'SPAETER', 'NeuesPasswort1');
   assert.throws(() => deleteUser(db, 'erst', null), /letzte Admin/);
@@ -98,7 +98,7 @@ test('Migration 11 (0.17.0): accounts that already did the welcome flow do not g
     db.run("INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, 'x', '2026-12-01T00:00:00Z')", id, id);
     db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at, onboarded_at) VALUES (?, ?, 'Reisen', '2026-12-01', '2026-12-01', ?)", id, id, onboarded);
   }
-  assert.deepEqual(migrate(db), [11, 12, 13]);
+  assert.deepEqual(migrate(db), [11, 12, 13, 14]);
   const tour = (id: string) => db.get<{ tour_done_at: string | null }>('SELECT tour_done_at FROM profiles WHERE user_id = ?', id)?.tour_done_at;
   assert.equal(tour('alt'), '2026-12-01T10:00:00Z');
   assert.equal(tour('neu'), null);
@@ -120,7 +120,7 @@ test('Migration 13 (1.1.0): settings are kept, Norwegian becomes an allowed inte
   db.run("INSERT INTO user_settings (user_id, updated_at, ui_language, ai_mode, theme, daily_goal_minutes, tutor_language, tutor_language_auto, max_new_cards) VALUES ('u1', '2026-12-01', 'en', 'intensive', 'dark', 20, 'mixed', 1, 7)");
   const before = db.get('SELECT * FROM user_settings');
   assert.throws(() => db.run("UPDATE user_settings SET ui_language = 'no'"));
-  assert.deepEqual(migrate(db), [13]);
+  assert.deepEqual(migrate(db), [13, 14]);
   assert.deepEqual({ ...(db.get('SELECT * FROM user_settings') as object) }, { ...(before as object) });
   db.run("UPDATE user_settings SET ui_language = 'no'");
   assert.throws(() => db.run("UPDATE user_settings SET ui_language = 'fr'"));

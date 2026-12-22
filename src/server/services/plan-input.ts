@@ -8,6 +8,8 @@ import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { masteryScore } from '../../domain/mastery.ts';
 import type { CandidateExercise, LessonCandidate, PlannerInput } from '../../domain/planner.ts';
 import { type Db, json } from '../db/database.ts';
+import type { FreeSelection } from '../../domain/free-practice.ts';
+import { needsListening } from '../../domain/no-audio.ts';
 import { exerciseDupKey } from '../../domain/solution-text.ts';
 import { HttpError } from '../http.ts';
 import { dueCardIds, newCardIds, newCardsIntroducedToday, upcomingCardIds } from './cards.ts';
@@ -64,13 +66,14 @@ function lessonCandidate(db: Db, userId: string, lesson: LessonDto, repeatAll: b
 }
 
 function candidates(db: Db, userId: string, whereSql: string, params: (string | number)[]): CandidateExercise[] {
-  const rows = db.all<{ id: string; type: string; skill_id: string; error_category: string; payload: string; solution: string }>(
-    `SELECT id, type, skill_id, error_category, payload, solution FROM exercises WHERE active = 1 AND (owner_user_id IS NULL OR owner_user_id = ?) AND (${whereSql})`,
+  const rows = db.all<{ id: string; type: string; skill_id: string; error_category: string; payload: string; solution: string; lesson_id: string | null }>(
+    `SELECT id, type, skill_id, error_category, payload, solution, lesson_id FROM exercises WHERE active = 1 AND (owner_user_id IS NULL OR owner_user_id = ?) AND (${whereSql})`,
     userId, ...params,
   );
   const latest = latestAttempts(db, userId, rows.map((r) => r.id));
   return rows.map((r) => {
     const l = latest.get(r.id);
+    const payload = json.parse<Record<string, unknown>>(r.payload, {});
     return {
       id: r.id,
       type: r.type as ExerciseType,
@@ -79,7 +82,9 @@ function candidates(db: Db, userId: string, whereSql: string, params: (string | 
       lastAttemptAt: l?.createdAt ?? null,
       lastCorrect: l ? l.result === 'correct' || l.result === 'correct_with_typo' : null,
       attempts: l?.attempts ?? 0,
-      dupKey: exerciseDupKey({ type: r.type as ExerciseType, payload: json.parse(r.payload, {}), solution: json.parse(r.solution, {}) }),
+      dupKey: exerciseDupKey({ type: r.type as ExerciseType, payload: payload as never, solution: json.parse(r.solution, {}) }),
+      lessonId: r.lesson_id,
+      listening: needsListening({ type: r.type, payload }),
     };
   });
 }
@@ -161,6 +166,8 @@ export interface PlanRequest {
   lessonScope?: 'open' | 'all';
   /** Skip the introduction (already read on the lesson page) */
   skipIntro?: boolean;
+  /** „Freies Üben“ (1.5.0) */
+  free?: FreeSelection;
 }
 
 /** The server side of the shared planning rules (domain/plan-input-core.ts): answers from SQLite. */

@@ -18,9 +18,10 @@ import { buildPlannerInput, type PlanRequest } from './plan-input.ts';
 import { evaluateLesson, recordAttempt, revealSolution, rowToAttempt, type AttemptRecord, type LessonEvaluation } from './progress.ts';
 import { checkDueAfterFail, checkOutcome } from '../../domain/check.ts';
 import type { NoAudioCandidate } from '../../domain/no-audio.ts';
+import { parseFreeSelection, type FreeSelection } from '../../domain/free-practice.ts';
 import { chooseSwap } from '../../domain/swap-core.ts';
 
-export type SessionMode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
+export type SessionMode = 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes' | 'free';
 
 export interface StepResult {
   status: 'done' | 'answered' | 'revealed' | 'skipped' | 'reviewed';
@@ -45,6 +46,8 @@ interface SessionRow {
   active_seconds: number;
   reasons: string;
   planner_source: string;
+  /** „Freies Üben“ (1.5.0): FreeSelection as JSON */
+  selection: string | null;
   created_at: string;
   updated_at: string;
   completed_at: string | null;
@@ -74,6 +77,9 @@ function save(db: Db, s: Session, patch: Partial<Pick<SessionRow, 'status' | 'cu
   s.row = { ...r, updated_at: nowIso() };
 }
 
+/** Choice of a „Freies Üben“ session – extending and swapping stay within it. */
+const freeOf = (s: Session): FreeSelection | null => (s.row.mode === 'free' ? parseFreeSelection(json.parse<unknown>(s.row.selection ?? 'null', null)) : null);
+
 function addTime(s: Session, durationMs: number | undefined): number {
   const sec = Math.max(0, Math.min(MAX_STEP_SECONDS, Math.round((durationMs ?? 0) / 1000)));
   return s.row.active_seconds + sec;
@@ -96,6 +102,8 @@ export interface CreateSessionInput {
   plannerSource?: 'rules' | 'ai';
   lessonScope?: 'open' | 'all' | undefined;
   skipIntro?: boolean | undefined;
+  /** „Freies Üben“ (1.5.0) */
+  free?: FreeSelection | undefined;
   /** fixed exercise list (AI exercise, 0.16.1) instead of the planner */
   exerciseIds?: string[] | undefined;
   reasons?: string[] | undefined;
@@ -105,7 +113,7 @@ export function createSession(db: Db, userId: string, input: CreateSessionInput,
   const existing = activeSession(db, userId);
   if (existing && !input.replace) throw new HttpError(409, 'Es gibt bereits eine offene Sitzung. Setze sie fort oder beende sie.', 'session_exists');
   if (input.mode === 'practice' && !input.practiceId) throw new HttpError(400, 'Übungsset fehlt.', 'validation');
-  const req: PlanRequest = { minutes: input.minutes, mode: input.mode === 'practice' ? 'grammar' : input.mode, maxNewCards, ...(input.practiceId ? { practiceId: input.practiceId } : {}), ...(input.lessonId ? { lessonId: input.lessonId } : {}), ...(input.grammarTopicId ? { grammarTopicId: input.grammarTopicId } : {}), ...(input.focusCategories ? { focusCategories: input.focusCategories } : {}), ...(input.lessonScope ? { lessonScope: input.lessonScope } : {}), ...(input.skipIntro ? { skipIntro: true } : {}) };
+  const req: PlanRequest = { minutes: input.minutes, mode: input.mode === 'practice' ? 'grammar' : input.mode, maxNewCards, ...(input.practiceId ? { practiceId: input.practiceId } : {}), ...(input.lessonId ? { lessonId: input.lessonId } : {}), ...(input.grammarTopicId ? { grammarTopicId: input.grammarTopicId } : {}), ...(input.focusCategories ? { focusCategories: input.focusCategories } : {}), ...(input.lessonScope ? { lessonScope: input.lessonScope } : {}), ...(input.skipIntro ? { skipIntro: true } : {}), ...(input.free ? { free: input.free } : {}) };
   if (input.exerciseIds) {
     // only own or general, active exercises
     for (const eid of input.exerciseIds) if (!db.get('SELECT 1 FROM exercises WHERE id = ? AND active = 1 AND (owner_user_id IS NULL OR owner_user_id = ?)', eid, userId)) throw new HttpError(404, 'Übung nicht gefunden.', 'not_found');
@@ -120,9 +128,9 @@ export function createSession(db: Db, userId: string, input: CreateSessionInput,
   db.tx(() => {
     if (existing) db.run("UPDATE learning_sessions SET status = 'abandoned', updated_at = ? WHERE user_id = ? AND status IN ('active','paused')", nowIso(), userId);
     db.run(
-      `INSERT INTO learning_sessions (id, user_id, status, mode, planned_minutes, steps, step_results, cursor, active_seconds, reasons, planner_source, created_at, updated_at)
-       VALUES (?, ?, 'active', ?, ?, ?, '{}', 0, 0, ?, ?, ?, ?)`,
-      id, userId, input.mode, input.minutes, json.str(plan.steps), json.str(plan.reasons), input.plannerSource ?? 'rules', nowIso(now), nowIso(now),
+      `INSERT INTO learning_sessions (id, user_id, status, mode, planned_minutes, steps, step_results, cursor, active_seconds, reasons, planner_source, selection, created_at, updated_at)
+       VALUES (?, ?, 'active', ?, ?, ?, '{}', 0, 0, ?, ?, ?, ?, ?)`,
+      id, userId, input.mode, input.minutes, json.str(plan.steps), json.str(plan.reasons), input.plannerSource ?? 'rules', input.mode === 'free' && input.free ? json.str(input.free) : null, nowIso(now), nowIso(now),
     );
   });
   return getSessionView(db, userId, id);
@@ -397,8 +405,9 @@ export function swapStep(db: Db, userId: string, id: string, index: number, maxN
     const step = s.steps[index];
     if (!step || step.kind === 'intro' || step.kind === 'lesson_complete') throw new HttpError(400, 'Dieser Schritt kann nicht getauscht werden.');
     // 0.28.0: shared rules (domain/swap-core.ts) – same as the HTML version
+    const free = freeOf(s);
     const other = chooseSwap(s.steps, index, opts, {
-      plannerInput: () => buildPlannerInput(db, userId, { minutes: 5, mode: 'mixed', maxNewCards, excludeExerciseIds: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }, new Date()),
+      plannerInput: () => buildPlannerInput(db, userId, { minutes: 5, ...(free ? { mode: 'free' as const, free } : { mode: 'mixed' as const }), maxNewCards, excludeExerciseIds: new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : []))) }, new Date()),
       exerciseInfo: (ids) => (ids.length ? noAudioCandidates(db, userId, `id IN (${ids.map(() => '?').join(',')})`, ...ids) : []),
       lessonExercises: (lessonId) => noAudioCandidates(db, userId, 'lesson_id = ?', lessonId).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })), // content order: .2 before .10
     });
@@ -464,7 +473,9 @@ export function extendSession(db: Db, userId: string, id: string, minutes: numbe
     if (s.row.status === 'abandoned') throw new HttpError(409, 'Diese Sitzung ist bereits beendet.', 'session_closed');
     const usedEx = new Set(s.steps.flatMap((x) => (x.kind === 'exercise' ? [x.exerciseId] : [])));
     const usedCards = new Set(s.steps.flatMap((x) => (x.kind === 'review' ? [x.cardId] : [])));
-    const input = buildPlannerInput(db, userId, { minutes, mode: s.row.mode === 'lesson' || s.row.mode === 'practice' ? 'mixed' : (s.row.mode as PlanRequest['mode']), maxNewCards, excludeExerciseIds: usedEx, excludeCardIds: usedCards }, new Date());
+    const free = freeOf(s);
+    const mode: PlanRequest['mode'] = free ? 'free' : s.row.mode === 'lesson' || s.row.mode === 'practice' || s.row.mode === 'free' ? 'mixed' : s.row.mode;
+    const input = buildPlannerInput(db, userId, { minutes, mode, ...(free ? { free } : {}), maxNewCards, excludeExerciseIds: usedEx, excludeCardIds: usedCards }, new Date());
     const plan = planSession(input);
     if (plan.steps.length === 0) throw new HttpError(422, 'Es gibt gerade keine weiteren passenden Inhalte.', 'empty_plan');
     const wasDone = s.row.status === 'completed';

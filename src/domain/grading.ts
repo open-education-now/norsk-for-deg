@@ -31,6 +31,7 @@ import {
 } from './exercise-schema.ts';
 import { course } from '../course/current.ts';
 import { levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
+import { otherNumbers, writeLike } from './written-forms.ts';
 
 export interface CellFeedback {
   label: string;
@@ -205,14 +206,16 @@ function lcsWords(a: string[], b: string[]): number {
  * order? This is NOT a pronunciation score – only an indication of intelligibility.
  */
 export function speechMatch(recognized: string, target: string): { ratio: number; missing: string[] } {
-  const t = normalizeAnswer(target).split(' ').filter(Boolean);
-  const r = normalizeAnswer(recognized).split(' ').filter(Boolean);
+  // speech recognition writes „50 kr“ for „femti kroner“
+  const same = writeLike(target, recognized, course().answerLangs.learned, true);
+  const t = same.expected.split(' ').filter(Boolean);
+  const r = same.given.split(' ').filter(Boolean);
   if (!t.length) return { ratio: 0, missing: [] };
   const rs = new Set(r);
   return { ratio: lcsWords(t, r) / t.length, missing: t.filter((w) => !rs.has(w)) };
 }
 
-type MatchKind = 'exact' | 'typo' | 'special' | 'none';
+type MatchKind = 'exact' | 'typo' | 'special' | 'written' | 'none';
 
 /**
  * Typo tolerance (0.27.0, owner's request „weis“ → right, show „weiß“):
@@ -270,8 +273,32 @@ function germanTypo(expected: string, given: string): boolean {
  * - exact: identical after normalisation
  * - typo: small slip within the tolerance (see `Tolerance`) – counts as correct, the right spelling is shown
  * - special: identical only after folding æ/ø/å (NOT counted as correct)
+ * - written: the whole answer is only a number or an abbreviation where the word is being learned („50“ for „femti“)
+ * `rewritten`: right, but numbers, times or abbreviations are written differently from the solution („50 kr“, 1.5.0)
  */
-export function matchAgainst(given: string, accepted: string[], allowTypo: boolean | Tolerance): { kind: MatchKind; best: string } {
+export function matchAgainst(given: string, accepted: string[], allowTypo: boolean | Tolerance): { kind: MatchKind; best: string; rewritten?: boolean } {
+  const plain = compareTexts(given, accepted, allowTypo);
+  if (plain.kind === 'exact' || !normalizeAnswer(given)) return plain;
+  const { learned, explained } = course().answerLangs;
+  const meaning = allowTypo === 'de';
+  const langs = meaning ? explained : [learned];
+  let near: { kind: MatchKind; best: string } | null = null;
+  for (const lang of langs) {
+    for (const a of accepted) {
+      for (const form of /\(/.test(a) ? [a, a.replace(/\([^)]*\)/g, ' ')] : [a]) {
+        const w = writeLike(form, given, lang);
+        if (!w.changed) continue;
+        const m = compareTexts(w.given, [w.expected], allowTypo);
+        if (m.kind === 'exact') return w.single && !meaning ? { kind: 'written', best: a } : { kind: 'exact', best: a, rewritten: true };
+        if (m.kind !== 'none' && !near) near = { kind: m.kind, best: a };
+      }
+    }
+  }
+  if (plain.kind === 'typo' && langs.some((lang) => otherNumbers(plain.best, given, lang))) return near ?? { kind: 'none', best: accepted[0] ?? '' };
+  return plain.kind === 'none' && near ? near : plain;
+}
+
+function compareTexts(given: string, accepted: string[], allowTypo: boolean | Tolerance): { kind: MatchKind; best: string } {
   const tolerance: Tolerance = allowTypo === true ? 'no' : allowTypo;
   const g = normalizeAnswer(given);
   if (!g) return { kind: 'none', best: accepted[0] ?? '' };
@@ -369,19 +396,28 @@ function build(result: GradeResult, score: number, ex: Exercise, extra: Partial<
 function gradeCells(ex: Exercise, given: string[], cells: { label: string; accepted: string[] }[]): GradeFeedback {
   let ok = 0;
   let special = 0;
+  let written = '';
+  let digits = 0;
   const details: CellFeedback[] = cells.map((c, i) => {
     const m = matchAgainst(given[i] ?? '', c.accepted, false);
     if (m.kind === 'exact') ok++;
     else if (m.kind === 'special') special++;
+    else if (m.kind === 'written') {
+      digits++;
+      written ||= m.best;
+    }
     return { label: c.label, given: given[i] ?? '', expected: c.accepted.join(' / '), ok: m.kind === 'exact' };
   });
   const score = ok / cells.length;
-  const result: GradeResult = score === 1 ? 'correct' : special > 0 && ok + special === cells.length ? 'almost' : 'incorrect';
+  const result: GradeResult = score === 1 ? 'correct' : special + digits > 0 && ok + special + digits === cells.length ? 'almost' : 'incorrect';
   return build(result, score, ex, {
     details,
-    ...(special > 0 ? { note: course().spelling.note, errorCategory: 'special_letters' as ErrorCategory } : {}),
+    ...(special > 0 ? { note: course().spelling.note, errorCategory: 'special_letters' as ErrorCategory } : digits > 0 ? asWord(written) : {}),
   });
 }
+
+const otherWriting = (best: string): Partial<GradeFeedback> => ({ note: `Richtig – in der Lösung steht: „${best}“.` });
+const asWord = (best: string): Partial<GradeFeedback> => ({ note: `Das stimmt – schreib es hier aber als Wort: „${best}“.`, reviewable: false });
 
 /** Right answer with a remark of the course on the spelling (German: nouns with a capital letter). */
 function spellingNote(expected: string, given: string): Partial<GradeFeedback> {
@@ -402,7 +438,8 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
       // 0.27.0: German answers (no → de) more tolerant than Norwegian ones
       const direction = translationPayload.safeParse(ex.payload).data?.direction;
       const m = matchAgainst(a.text, translationSolution.parse(ex.solution).accepted, direction === 'no_de' ? 'de' : 'no');
-      if (m.kind === 'exact') return build('correct', 1, ex, direction === 'no_de' ? {} : spellingNote(m.best, a.text));
+      if (m.kind === 'exact') return build('correct', 1, ex, m.rewritten ? otherWriting(m.best) : direction === 'no_de' ? {} : spellingNote(m.best, a.text));
+      if (m.kind === 'written') return build('almost', 0.5, ex, asWord(m.best));
       if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Richtig – so schreibt man es: „${m.best}“.` });
       if (m.kind === 'special') return build('almost', 0.5, ex, { note: course().spelling.note, errorCategory: 'special_letters', reviewable: false });
       // Open translation: other correct wordings are possible → can be re-graded
@@ -466,7 +503,8 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
     case 'dictation': {
       const a = answerSchemas.dictation.parse(rawAnswer);
       const m = matchAgainst(a.text, dictationSolution.parse(ex.solution).accepted, true);
-      if (m.kind === 'exact') return build('correct', 1, ex, spellingNote(m.best, a.text));
+      if (m.kind === 'exact') return build('correct', 1, ex, m.rewritten ? otherWriting(m.best) : spellingNote(m.best, a.text));
+      if (m.kind === 'written') return build('almost', 0.5, ex, asWord(m.best));
       if (m.kind === 'typo') return build('correct_with_typo', 1, ex, { note: `Fast perfekt – richtig geschrieben: „${m.best}“.` });
       if (m.kind === 'special') return build('almost', 0.5, ex, { note: course().spelling.note, errorCategory: 'special_letters', reviewable: false });
       return build('incorrect', 0, ex);

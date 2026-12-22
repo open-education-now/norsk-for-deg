@@ -1,6 +1,7 @@
 /** Time choice and start of a study session (LP-01): 5/15/30/60/90 minutes or custom. */
 import { useState } from 'react';
 import { LuPlay } from 'react-icons/lu';
+import type { FreeSelection } from '../../domain/free-practice.ts';
 import { ApiError, errorMessage, get, post } from '../lib/api.ts';
 import { navigate } from '../lib/router.tsx';
 import { cx } from '../lib/format.ts';
@@ -10,7 +11,7 @@ import { t } from '../i18n/index.ts';
 const OPTIONS = [5, 15, 30, 60, 90];
 
 export interface StartOptions {
-  mode?: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes';
+  mode?: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'practice' | 'mistakes' | 'free';
   lessonId?: string;
   grammarTopicId?: string;
   practiceId?: string;
@@ -20,6 +21,8 @@ export interface StartOptions {
   lessonScope?: 'open' | 'all';
   /** Skip the introduction (already read on the lesson page) */
   skipIntro?: boolean;
+  /** 1.5.0 „Freies Üben“: chosen completed lessons and kind of exercise */
+  free?: FreeSelection;
   /** 0.16.1: AI creates 10 new exercises (grammar topic, lesson or topic from the tutor) */
   aiGenerate?: boolean;
   aiTopic?: string;

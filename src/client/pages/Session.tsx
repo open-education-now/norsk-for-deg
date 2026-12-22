@@ -440,7 +440,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
               {back.answer}
             </p>
             {back.check ? (
-              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : t("falsch")}
+              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : back.check.kind === 'written' ? t('fast – hier ist das Wort gefragt') : t("falsch")}
               </p>
             ) : (
               <p className="mt-1 text-sm text-danger">{t("Keine Antwort eingegeben – zählt als nicht gewusst.")}</p>

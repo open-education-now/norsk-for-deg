@@ -6,6 +6,7 @@
  * and the time budget are always decided by this planner.
  */
 import type { ErrorCategory, ExerciseType } from './exercise-schema.ts';
+import { takeTurns } from './free-practice.ts';
 
 export type PlanBlock = 'review' | 'new' | 'grammar' | 'application' | 'retry' | 'check' | 'mistake';
 
@@ -25,6 +26,9 @@ export interface CandidateExercise {
   attempts: number;
   /** exercise with the same content (domain/solution-text.ts `exerciseDupKey`) – never twice per session (0.15.4) */
   dupKey?: string | null;
+  lessonId?: string | null;
+  /** only works with sound (1.5.0, „Freies Üben“ → listening) */
+  listening?: boolean;
 }
 
 export interface LessonCandidate {
@@ -40,7 +44,9 @@ export interface PlannerInput {
   minutes: number;
   now: Date;
   /** 0.25.0: 'mistakes' = only the own mistakes (exercises answered wrongly, not yet learned) */
-  mode: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'mistakes';
+  mode: 'mixed' | 'reviews' | 'lesson' | 'grammar' | 'mistakes' | 'free';
+  /** 1.5.0: chosen exercises of completed lessons (mode 'free'); `mistakes` = own mistakes, already in order */
+  free?: { pool: CandidateExercise[]; lessons: number; mistakes: boolean };
   dueCardIds: string[];
   newCardIds: string[];
   /** 0.27.0: „Wiederholen“ with nothing due – cards that come up next (practice round, does not change the schedule) */
@@ -126,8 +132,29 @@ function pickExercises(pool: CandidateExercise[], budget: number, input: Planner
   return { ids, spent };
 }
 
+/** „Freies Üben“ (1.5.0): only the chosen exercises – no cards, nothing new. */
+function planFree(input: PlannerInput, total: number): PlanResult {
+  const { pool, lessons, mistakes } = input.free ?? { pool: [], lessons: 0, mistakes: false };
+  const byPriority = (): CandidateExercise[] =>
+    pool.map((e) => ({ e, p: exercisePriority(e, input) })).sort((a, b) => b.p - a.p || a.e.id.localeCompare(b.e.id)).map((x) => x.e);
+  const steps: PlanStep[] = [];
+  const keys = new Set<string>();
+  let spent = 0;
+  for (const e of mistakes ? pool : takeTurns(byPriority())) {
+    const cost = SECONDS_BY_TYPE[e.type];
+    if (spent + cost > total || (e.dupKey && keys.has(e.dupKey))) continue;
+    if (e.dupKey) keys.add(e.dupKey);
+    steps.push({ kind: 'exercise', exerciseId: e.id, block: mistakes ? 'mistake' : 'application' });
+    spent += cost;
+  }
+  const reasons = steps.length ? [lessons === 1 ? 'Freies Üben: Aufgaben aus einer Lektion.' : `Freies Üben: Aufgaben aus ${lessons} Lektionen.`] : ['Für diese Auswahl gibt es gerade keine passenden Inhalte.'];
+  if (steps.length && spent < total * 0.6) reasons.push('Deine Auswahl hat weniger Aufgaben, als in die gewählte Zeit passen.');
+  return { steps, budgetSeconds: { review: 0, new: 0, grammar: 0, application: spent }, estimatedSeconds: spent, reasons };
+}
+
 export function planSession(input: PlannerInput): PlanResult {
   const total = Math.max(60, Math.round(input.minutes * 60));
+  if (input.mode === 'free') return planFree(input, total);
   const reasons: string[] = [];
   const steps: PlanStep[] = [];
   const used = new Set<string>();

@@ -129,7 +129,7 @@ export function cardBack(db: Db, userId: string, cardId: string, typed: string |
   let check: { kind: string; suggestion: Rating } | null = null;
   if (typed && typed.trim()) {
     const m = matchAgainst(typed, acceptedAnswers(c.direction, v, lang), c.direction === 'no_de' ? 'de' : 'no');
-    check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' ? 2 : 1 };
+    check = { kind: m.kind, suggestion: m.kind === 'exact' ? 3 : m.kind === 'typo' || m.kind === 'special' || m.kind === 'written' ? 2 : 1 };
   }
   return {
     cardId: c.id,
