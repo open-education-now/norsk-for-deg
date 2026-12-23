@@ -25,6 +25,10 @@ See the latest entry in `CHANGELOG.md`. Automatic checks of the German course (`
 languages and accepts its own solution; options, pairs and word lists are unambiguous; every explanation and every interface text exists in English
 and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser tests: 25 pages in both languages, switching, offline use.
 
+Phone tests by the owner (marked as done in the owner's dashboard by 2026-12-23; only the check marks are known, no details or problems were reported):
+real iPhone and Android phone with the fused app; 1.8.0 week review looked at on the phone, also in the German course and with English interface,
+„Als Bild teilen“ tried; 1.7.0–1.7.2 on a real iPhone: „Nach Updates suchen“, the returning update notice and taking over the existing data.
+
 1.8.0 (2026-12-22): typecheck, lint, 467 unit/integration tests, 74 browser tests, build passed. The picture was checked as a downloaded PNG
 (1080 × 1350) in Chromium and looked at; the share menu of a phone was not tried.
 
@@ -56,14 +60,10 @@ Edge 159 on the page of the PC server.
 
 ## Not tested
 
-- 1.8.0: „Als Bild teilen“ with the share menu on a real phone (iPhone/Android); the week review in the German course and with English/Norwegian interface only through the automatic checks, not looked at; the Norwegian texts of the week review by a native speaker
-- 1.7.2: „Nach Updates suchen“ on a real iPhone
-- 1.7.1: the returning update notice on a real iPhone
-- 1.7.0: taking over the existing data on a real phone (Safari/iPhone)
-- 1.6.0: on a real phone; the example sentences, the Norwegian questions and the hints for writing by a native speaker or teacher; the new recordings (pronunciation of single words)
-- 1.5.1: on a real phone; the added word orders and commas by a native speaker; the two new recordings were checked for length, not listened to
+- 1.8.0: the week review with Norwegian interface only through the automatic checks, not looked at; the Norwegian texts of the week review by a native speaker
+- 1.6.0: the example sentences, the Norwegian questions and the hints for writing by a native speaker or teacher; the new recordings (pronunciation of single words)
+- 1.5.1: the added word orders and commas by a native speaker; the two new recordings were checked for length, not listened to
 - radio (AAC streams, 1.4.2) in Safari/on the iPhone and in Firefox
-- real iPhone and Android phone with the fused app (a virtual Android phone was fine)
 - AI tutor in the German course with a real provider
 - the content by a teacher of German; the explanations by a native Norwegian speaker; the voices by a native listener
 - `netzwerk.bat` and `start.bat` on the owner's PC with the copied data
