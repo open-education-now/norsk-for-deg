@@ -60,6 +60,8 @@
 }
 
 /* ── opening of „Vennskap“ at every start (client/opening.ts; length: OPENING_MS there) ───────────────────────── */
+.first-steps { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; padding-top: env(safe-area-inset-top); }
+.first-steps-nav { position: sticky; bottom: 0; padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 .opening { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; overflow: hidden; cursor: pointer; user-select: none; transition: opacity 400ms ease; }
 .opening-day { background: radial-gradient(120% 80% at 50% 38%, #FFFDF6 0%, #FAF6EC 45%, #E9EEFA 100%); color: #24365C; }
 .opening-night { background: radial-gradient(120% 80% at 50% 38%, #2B3F6B 0%, #18254A 50%, #0E1630 100%); color: #F4F0E6; }

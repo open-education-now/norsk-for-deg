@@ -3,7 +3,8 @@ import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, type Page } from 'playwright';
+import type { Page } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 import { unpack } from '../../src/client/local/archive.ts';
 import { emptyData, LocalBackend, type LocalData } from '../../src/client/local/backend.ts';
@@ -36,7 +37,7 @@ test('long history: put away without loss, both tabs see everything, deleting re
   be.data.profile.welcomeDoneAt = be.data.createdAt;
   const before = JSON.parse(JSON.stringify(be.data)) as LocalData;
   const app = await serveApp(path.resolve('dist/public/app'));
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const ctx = await browser.newContext({ locale: 'de-DE', reducedMotion: 'reduce', serviceWorkers: 'block' });
     ctx.setDefaultTimeout(8000);

@@ -10,7 +10,8 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
+import { launch } from './launch.ts';
 import { throughIntro, toOverview } from './flow.ts';
 import { startTestApp } from '../server-helpers.ts';
 
@@ -26,7 +27,7 @@ before(async () => {
   fs.mkdirSync(shots, { recursive: true });
   // A (fake) key is set so that we can check that it is never delivered.
   app = await startTestApp({ staticDir: dist, env: { ANTHROPIC_API_KEY: FAKE_KEY } });
-  browser = await chromium.launch();
+  browser = await launch();
   page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' }); // without splash animation
 });
 after(async () => {

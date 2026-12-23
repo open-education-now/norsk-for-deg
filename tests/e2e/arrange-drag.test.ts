@@ -4,14 +4,15 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, devices, type Browser, type Page } from 'playwright';
+import { devices, type Browser, type Page } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 
 const shots = path.resolve('test-results');
 let browser: Browser;
 before(async () => {
   fs.mkdirSync(shots, { recursive: true });
-  browser = await chromium.launch();
+  browser = await launch();
 });
 after(() => browser?.close());
 

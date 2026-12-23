@@ -2,12 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, type Page } from 'playwright';
+import type { Page } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 
 test('two tabs of the phone app keep each other’s learning data', async () => {
   const app = await serveApp(path.resolve('dist/public/app'));
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const ctx = await browser.newContext({ locale: 'de-DE', reducedMotion: 'reduce', serviceWorkers: 'block' });
     ctx.setDefaultTimeout(8000);

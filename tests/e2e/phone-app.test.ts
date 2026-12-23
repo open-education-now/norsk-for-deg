@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { launch } from './launch.ts';
 import { toOverview } from './flow.ts';
 
 const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
@@ -31,7 +32,7 @@ test('Phone app: privacy notice, English on demand, chunks stored for offline us
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const port = (server.address() as { port: number }).port;
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
     const errors: string[] = [];
@@ -83,7 +84,7 @@ test('Phone app: a page file missing after an update → the new version is load
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const url = `http://localhost:${(server.address() as { port: number }).port}/`;
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await (await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
     await page.goto(`${url}?kurs=no`);
@@ -116,7 +117,7 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://localhost:${(server.address() as { port: number }).port}/`;
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await (await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: true })).newPage();
     const errors: string[] = [];

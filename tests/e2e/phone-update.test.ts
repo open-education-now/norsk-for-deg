@@ -9,7 +9,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chromium, type Page } from 'playwright';
+import type { Page } from 'playwright';
+import { launch } from './launch.ts';
 
 const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
@@ -39,7 +40,7 @@ test('Phone app: after „Neu starten“ the new version runs, even with cached 
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const port = (server.address() as { port: number }).port;
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -109,7 +110,7 @@ test('1.7.2: „Nach Updates suchen“ in the settings – newest version, no co
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://localhost:${(server.address() as { port: number }).port}/`;
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const context = await browser.newContext({ locale: 'de-DE', reducedMotion: 'reduce', viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
     context.setDefaultTimeout(15_000);

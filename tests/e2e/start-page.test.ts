@@ -2,14 +2,15 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, devices, type Browser, type Page } from 'playwright';
+import { devices, type Browser, type Page } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 
 let browser: Browser;
 let app: Awaited<ReturnType<typeof serveApp>>;
 before(async () => {
   app = await serveApp(path.resolve('dist/public/app'));
-  browser = await chromium.launch();
+  browser = await launch();
 });
 after(async () => {
   await browser.close();

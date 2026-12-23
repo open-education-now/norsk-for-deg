@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.0 – 2026-12-23
+
+- **Guide „first steps“** (owner's wish) at the first opening, in both versions: home screen (phone only), language and course, introducing yourself, first
+  lesson, every day. „Später“ closes it; it comes back at every opening, at the step where it stopped, until the last step is confirmed. People who
+  already learn do not get it by themselves; „Einstellungen → Über die App → Erste Schritte noch einmal ansehen“ shows it to everybody. The short app tour stays.
+- **Guide „Zum Home-Bildschirm“** (owner's wish) in the phone app: four steps with pictograms. iPhone/iPad or Android is recognised and preselected, the other
+  one is a tap away. On the start page (before the first lesson, because the installed app on the iPhone has its own, empty storage), in the settings and
+  linked from the notice on the overview, which replaces its one-line hint.
+- **„Jetzt installieren“** on Android: appears only when the browser offers it (`beforeinstallprompt`) and opens the browser's own install window.
+- Special cases: opened inside another app such as Instagram (open in the browser first, copy the address), other browsers on the iPhone, Samsung Internet,
+  already installed.
+
 ## 1.8.0 – 2026-12-22
 
 - **Week review „Deine letzten 7 Tage“** on the progress page (idea from the owner's Claude-Cloud): learning minutes and active days, new words,

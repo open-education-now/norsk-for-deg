@@ -2,12 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 
 test('phone: design of the device, start button in view, own choice stays', async () => {
   const app = await serveApp(path.resolve('dist/public/app'));
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await (await browser.newContext({ ...devices['iPhone 13'], locale: 'de-DE', colorScheme: 'dark', reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
     page.setDefaultTimeout(8000);

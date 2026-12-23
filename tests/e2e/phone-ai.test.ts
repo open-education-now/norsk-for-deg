@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, devices, type Browser, type BrowserContext, type Page } from 'playwright';
+import { devices, type Browser, type BrowserContext, type Page } from 'playwright';
+import { launch } from './launch.ts';
 
 const TYPES: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const KEY = 'test-schluessel-abcd-1234';
@@ -39,7 +40,7 @@ before(async () => {
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   url = `http://localhost:${(server.address() as { port: number }).port}/?kurs=no`;
-  browser = await chromium.launch();
+  browser = await launch();
   const { defaultBrowserType: _unused, ...phone } = devices['iPhone 14'];
   ctx = await browser.newContext({ ...phone, reducedMotion: 'reduce', locale: 'de-DE', permissions: ['notifications'] });
   await ctx.route('https://api.anthropic.com/**', async (route) => {

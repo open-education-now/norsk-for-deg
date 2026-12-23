@@ -7,7 +7,9 @@ browser, `src/client/local/`) and the PC version (Node.js server with accounts, 
 src/client/main.tsx        start: choose the course (address ?kurs=, stored choice, existing Norwegian learners) → setCourse → cookie
                            `vennskap_course` → main-server.tsx (PC page, data-app="server") or main-local.tsx (phone app, HTML file)
 src/client/opening.ts          opening of „Vennskap“ at every start (plain DOM, before any course is known)
+src/client/pages/FirstSteps.tsx guide at every opening until finished, before the start page (state: lib/first-steps.ts; browser tests use tests/e2e/launch.ts, where it is already finished)
 src/client/pages/Start.tsx     start page: language spoken and course (nothing of a course is loaded yet; texts and rules: lib/start-choice.ts)
+src/client/components/InstallGuide.tsx „add to the home screen“ (device, browser, install offer: lib/install.ts)
 src/course/                types.ts = everything a course has to provide; norwegian.ts, german.ts; current.ts = course of this start
 src/course/text.ts         T('English', 'Norsk'): a text that carries both explanation languages (German course)
 src/content/               Norwegian content

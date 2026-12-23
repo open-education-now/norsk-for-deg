@@ -7,6 +7,7 @@ import type { IconType } from 'react-icons';
 import { LuBell, LuBookOpen, LuChevronRight, LuDatabase, LuInfo, LuPalette, LuSmartphone, LuSparkles, LuUser, LuUsers, LuVolume2 } from 'react-icons/lu';
 import type { ReactElement } from 'react';
 import { useApp, type Me } from '../app-context.ts';
+import { InstallGuide } from '../components/InstallGuide.tsx';
 import { PhoneAppCard } from '../components/PhoneAppCard.tsx';
 import { AiSection } from '../components/settings/AiSection.tsx';
 import { AboutSection, LearningSection, LookSection, ProfileSection } from '../components/settings/BasicSections.tsx';
@@ -17,7 +18,7 @@ import { UserAdmin } from '../components/UserAdmin.tsx';
 import { VoiceSettings } from '../components/VoiceSettings.tsx';
 import { useDocumentTitle, useWideScreen } from '../lib/hooks.ts';
 import { Link } from '../lib/router.tsx';
-import { t } from '../i18n/index.ts';
+import { getLang, t } from '../i18n/index.ts';
 
 interface Area {
   id: string;
@@ -40,6 +41,8 @@ export const AREAS: Area[] = [
   { id: 'ki', label: 'KI-Tutor', hint: 'Einrichten, Sprache, Korrekturen, Nutzung', icon: LuSparkles, color: '#5B4B8A', render: () => <AiSection /> },
   // PC version (1.1.0 again): the phone app from this PC and the accounts on it
   { id: 'handy', label: 'Handy-App', hint: 'Die App aufs Handy holen', icon: LuSmartphone, color: '#3F6B52', render: () => <PhoneAppCard />, shown: (me) => me.mode !== 'local' },
+  // phone app in the browser (1.9.0): how to get it onto the home screen
+  { id: 'installieren', label: 'Zum Home-Bildschirm', hint: 'Anleitung für iPhone und Android', icon: LuSmartphone, color: '#3F6B52', render: () => <Card><InstallGuide lang={getLang()} /></Card>, shown: (me) => me.mode === 'local' && document.documentElement.dataset.app === 'mobile' },
   { id: 'daten', label: 'Daten & Sicherung', hint: 'Backup, Wiederherstellen, Löschen', icon: LuDatabase, color: '#4B5A54', render: () => <DataSection /> },
   { id: 'benutzer', label: 'Benutzerverwaltung', hint: 'Konten auf diesem PC', icon: LuUsers, color: '#6B4A3A', render: () => <UserAdmin />, shown: (me) => Boolean(me.user.isAdmin) && me.mode !== 'local' },
   { id: 'info', label: 'Über die App', hint: 'Tour, Version, Datenschutz', icon: LuInfo, color: '#283B34', render: () => <AboutSection /> },

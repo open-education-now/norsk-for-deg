@@ -1,14 +1,16 @@
 /** Settings areas „Profil“, „Lernen“, „Aussehen & Sprache“ and „Über die App“ (0.31.0, taken out of the long settings page). */
 import { course } from '../../../course/current.ts';
 import { useState, type FormEvent } from 'react';
-import { LuCompass, LuRefreshCw, LuSave } from 'react-icons/lu';
+import { createPortal } from 'react-dom';
+import { LuCompass, LuListChecks, LuRefreshCw, LuSave } from 'react-icons/lu';
 import { useApp } from '../../app-context.ts';
 import { errorMessage, post, put } from '../../lib/api.ts';
 import { APP_VERSION, searchForUpdate } from '../../lib/app-update.ts';
 import { instantCheck, setInstantCheck } from '../../lib/exercise-prefs.ts';
 import { navigate } from '../../lib/router.tsx';
 import { setWinterDesign, winterDesignEnabled } from '../../lib/season.ts';
-import { LANG_LABELS, t } from '../../i18n/index.ts';
+import { getLang, LANG_LABELS, t } from '../../i18n/index.ts';
+import { FirstSteps } from '../../pages/FirstSteps.tsx';
 import { PrivacyLink, REPO_URL } from '../../pages/Privacy.tsx';
 import { useLang } from '../LanguageSwitch.tsx';
 import { PlacementSettings } from '../PlacementSettings.tsx';
@@ -159,6 +161,7 @@ function UpdateSearch() {
 export function AboutSection() {
   const { me, refreshMe } = useApp();
   const newVersion = useUpdateReady();
+  const [firstSteps, setFirstSteps] = useState(false);
   const [msg, setMsg] = useState<Message>(null);
   const restartTour = (): void => {
     void post('/api/tour', { done: false })
@@ -173,6 +176,8 @@ export function AboutSection() {
     <>
       <Group title={t('Hilfe')} hint={t('Die kurze Tour zeigt dir noch einmal, wo du was findest.')}>
         <Button variant="secondary" icon={LuCompass} onClick={restartTour}>{t('App-Tour noch einmal ansehen')}</Button>
+        <Button variant="secondary" icon={LuListChecks} onClick={() => setFirstSteps(true)}>{t('Erste Schritte noch einmal ansehen')}</Button>
+        {firstSteps ? createPortal(<FirstSteps first={getLang()} again onClose={() => setFirstSteps(false)} />, document.body) : null}
         <Saved msg={msg} />
       </Group>
       <Group title={t('Version und Rechtliches')}>

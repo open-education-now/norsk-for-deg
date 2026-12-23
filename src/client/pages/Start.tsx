@@ -4,11 +4,13 @@
  */
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { LuArrowRight } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuSmartphone } from 'react-icons/lu';
 import type { CourseId, UiLang } from '../../course/types.ts';
 import { FjordScene } from '../components/FjordScene.tsx';
 import { RhineScene } from '../components/RhineScene.tsx';
+import { InstallGuide } from '../components/InstallGuide.tsx';
 import { cx } from '../lib/format.ts';
+import { installPossible } from '../lib/install.ts';
 import { sceneTime, type SceneSeason } from '../lib/scene.ts';
 import { adventCandles, isWinter } from '../lib/season.ts';
 import { COURSES_IN, deviceLang, LESSONS } from '../lib/start-choice.ts';
@@ -28,6 +30,9 @@ interface Texts {
   /** people who speak this language but want to learn it better: the other course exists in English */
   other?: [string, string];
   privacy: string;
+  /** guide „add to the home screen“ (1.9.0) and the way back */
+  install: string;
+  back: string;
 }
 const TEXTS: Record<UiLang, Texts> = {
   en: {
@@ -39,6 +44,8 @@ const TEXTS: Record<UiLang, Texts> = {
     start: 'Start',
     later: 'You can switch at any time. Each course keeps its own progress.',
     privacy: 'Privacy',
+    install: 'Add to home screen',
+    back: 'Back',
   },
   no: {
     what: 'Lær tysk. Gratis og uten reklame.',
@@ -50,6 +57,8 @@ const TEXTS: Record<UiLang, Texts> = {
     later: 'Du kan bytte språk og kurs når som helst.',
     other: ['Vil du heller lære norsk? Norskkurset finnes på engelsk og tysk.', 'Vis kursene på engelsk'],
     privacy: 'Personvern',
+    install: 'Legg på hjemskjermen',
+    back: 'Tilbake',
   },
   de: {
     what: 'Lerne Norwegisch. Kostenlos und ohne Werbung.',
@@ -61,6 +70,8 @@ const TEXTS: Record<UiLang, Texts> = {
     later: 'Du kannst Sprache und Kurs jederzeit wechseln.',
     other: ['Du möchtest lieber Deutsch lernen? Den Deutschkurs gibt es auf Englisch und Norwegisch.', 'Kurse auf Englisch zeigen'],
     privacy: 'Datenschutz',
+    install: 'Zum Home-Bildschirm',
+    back: 'Zurück',
   },
 };
 
@@ -92,12 +103,24 @@ function Mark({ className }: { className?: string }) {
 
 export function StartPage({ first, onChoose, onPrivacy }: { first: UiLang; onChoose: (id: CourseId, lang: UiLang) => void; onPrivacy: (lang: UiLang) => void }) {
   const [lang, setLang] = useState(first);
+  const [guide, setGuide] = useState(false);
   const x = TEXTS[lang];
   const courses = COURSES_IN[lang];
   const scene = { time: sceneTime(), season: startSeason() };
   useEffect(() => {
     document.documentElement.lang = htmlLang(lang);
   }, [lang]);
+  if (guide) {
+    return (
+      <main className="mx-auto w-full max-w-lg space-y-4 px-5 py-6" data-testid="start-install">
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 font-medium" onClick={() => setGuide(false)}>
+          <LuArrowLeft className="h-4 w-4" aria-hidden /> {x.back}
+        </button>
+        <h1 className="font-display text-2xl font-semibold">{x.install}</h1>
+        <InstallGuide lang={lang} />
+      </main>
+    );
+  }
   return (
     <main className="start-page mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-3.5 px-5 py-4 sm:gap-7 sm:py-6" data-testid="start-page">
       <header className="flex items-center gap-4 sm:flex-col sm:text-center">
@@ -156,6 +179,21 @@ export function StartPage({ first, onChoose, onPrivacy }: { first: UiLang; onCho
           ))}
         </ul>
       </div>
+
+      {/* before the first lesson: on the iPhone the app on the home screen has its own, empty storage */}
+      {installPossible() ? (
+        <button
+          type="button"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-sm font-medium dark:border-night-line-strong"
+          onClick={() => {
+            setGuide(true);
+            window.scrollTo(0, 0);
+          }}
+          data-testid="start-install-open"
+        >
+          <LuSmartphone className="h-4 w-4" aria-hidden /> {x.install}
+        </button>
+      ) : null}
 
       <footer className="space-y-2 text-sm text-forest-soft sm:text-center dark:text-night-muted">
         {x.other ? (

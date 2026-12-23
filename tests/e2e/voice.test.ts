@@ -10,7 +10,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chromium, type Browser } from 'playwright';
+import type { Browser } from 'playwright';
+import { launch } from './launch.ts';
 import { toOverview } from './flow.ts';
 import { startTestApp } from '../server-helpers.ts';
 
@@ -33,7 +34,7 @@ before(async () => {
     staticDir: path.resolve('dist/public'),
     env: { PIPER_PATH: path.resolve('tests/fixtures/fake-piper.mjs'), PIPER_VOICES_DIR: path.join(dir, 'voices'), TTS_CACHE_DIR: path.join(dir, 'cache') },
   });
-  browser = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
+  browser = await launch({ args: ['--autoplay-policy=user-gesture-required'] });
 });
 after(async () => {
   await browser?.close();

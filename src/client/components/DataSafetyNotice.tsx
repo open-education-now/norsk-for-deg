@@ -6,7 +6,9 @@ import { course } from '../../course/current.ts';
 import { useState } from 'react';
 import { LuDownload, LuShieldAlert, LuSmartphone } from 'react-icons/lu';
 import { downloadFile, errorMessage } from '../lib/api.ts';
-import { backupDue, daysSince, isAppleDevice, isMobileDevice, isStandalone, lastBackup, markBackup, safetySnoozed, snoozeSafety } from '../lib/data-safety.ts';
+import { installPossible } from '../lib/install.ts';
+import { Link } from '../lib/router.tsx';
+import { backupDue, daysSince, lastBackup, markBackup, safetySnoozed, snoozeSafety } from '../lib/data-safety.ts';
 import { t } from '../i18n/index.ts';
 import { cx } from '../lib/format.ts';
 import { Alert, Button, Card } from './ui.tsx';
@@ -16,7 +18,7 @@ export function DataSafetyNotice({ hasProgress, phoneApp, className = 'mb-6' }: 
   const [last, setLast] = useState(lastBackup);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const install = phoneApp && isMobileDevice() && !isStandalone();
+  const install = phoneApp && installPossible();
   const backup = backupDue(hasProgress, last);
   if (hidden || (!install && !backup)) return null;
   const days = daysSince(last);
@@ -47,7 +49,7 @@ export function DataSafetyNotice({ hasProgress, phoneApp, className = 'mb-6' }: 
               <p className="text-forest-soft dark:text-night-muted">
                 {t('Im Browser kann dein Lernstand gelöscht werden, wenn du die Seite eine Weile nicht öffnest. Als App auf dem Home-Bildschirm ist er deutlich sicherer.')}
               </p>
-              <p>{isAppleDevice() ? t('iPhone/iPad: In Safari auf „Teilen“ (Quadrat mit Pfeil) tippen → „Zum Home-Bildschirm“.') : t('Android: Im Browser-Menü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.')}</p>
+              <Link to="/einstellungen/installieren" className="inline-flex min-h-11 items-center font-medium text-fjord-strong underline underline-offset-2 dark:text-sage">{t('Anleitung Schritt für Schritt')}</Link>
             </div>
           ) : null}
           {backup ? (

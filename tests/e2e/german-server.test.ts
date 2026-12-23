@@ -7,7 +7,8 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
+import { launch } from './launch.ts';
 import { startTestApp } from '../server-helpers.ts';
 
 const dist = path.resolve('dist/public');
@@ -20,7 +21,7 @@ before(async () => {
   assert.ok(fs.existsSync(path.join(dist, 'app.js')), 'Bitte zuerst npm run build ausführen');
   fs.mkdirSync(shots, { recursive: true });
   app = await startTestApp({ staticDir: dist });
-  browser = await chromium.launch();
+  browser = await launch();
   page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
 });
 after(async () => {

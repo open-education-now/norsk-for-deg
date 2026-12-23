@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { launch } from './launch.ts';
 import { audioFile } from '../../src/domain/prerender.ts';
 
 test('Phone app: a new recording replaces the stored one, offline the stored one is played', async () => {
@@ -30,7 +30,7 @@ test('Phone app: a new recording replaces the stored one, offline the stored one
     res.writeHead(404).end();
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${(server.address() as { port: number }).port}/`);

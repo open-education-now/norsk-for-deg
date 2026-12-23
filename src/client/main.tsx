@@ -6,6 +6,8 @@ import { course, COURSE_KEY, isCourseId, setCourse } from '../course/current.ts'
 import type { CourseId, UiLang } from '../course/types.ts';
 import { playOpening } from './opening.ts';
 import { UPDATE_READY_EVENT, watchFromStart } from './lib/app-update.ts';
+import { keepFirstStepsLang } from './lib/first-steps.ts';
+import { watchInstall } from './lib/install.ts';
 import { COURSES_IN, isRestart, passOn, readPassedOn, setStartLang, startLang } from './lib/start-choice.ts';
 
 const read = (key: string): string | null => {
@@ -83,16 +85,31 @@ async function ask(root: HTMLElement): Promise<CourseId> {
     /* then the question comes again next time */
   }
   setStartLang(choice.lang);
+  keepFirstStepsLang(choice.lang);
   return choice.id;
 }
 
 async function start(): Promise<void> {
   if (document.documentElement.dataset.app === 'mobile' && 'serviceWorker' in navigator) watchFromStart();
+  if (document.documentElement.dataset.app === 'mobile') watchInstall();
   const root = document.getElementById('root');
   if (!root) return;
   readPassedOn();
   if (!isRestart()) playOpening();
-  const id = known() ?? (await ask(root));
+  const already = known();
+  // 1.9.0: guide „first steps“ – at every opening until it is finished; not after a restart of the app itself or on the privacy notice
+  if (!isRestart() && !window.location.href.includes(PRIVACY)) {
+    const { showFirstSteps } = await import('./pages/FirstSteps.tsx');
+    const lang = await showFirstSteps(root, already !== null);
+    if (lang) {
+      try {
+        window.sessionStorage.setItem(START_LANG, lang);
+      } catch {
+        /* then the language of the device */
+      }
+    }
+  }
+  const id = already ?? (await ask(root));
   document.documentElement.dataset.course = id;
   setCourse(id === 'de' ? (await import('../course/german.ts')).german : (await import('../course/norwegian.ts')).norwegian);
   const spoken = startLang();

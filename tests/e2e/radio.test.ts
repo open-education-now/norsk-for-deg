@@ -6,7 +6,8 @@ import '../../src/course/use-german.ts';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
+import { launch } from './launch.ts';
 import { startTestApp } from '../server-helpers.ts';
 
 let app: Awaited<ReturnType<typeof startTestApp>>;
@@ -37,7 +38,7 @@ function silence(): Buffer {
 
 before(async () => {
   app = await startTestApp({ staticDir: path.resolve('dist/public') });
-  browser = await chromium.launch();
+  browser = await launch();
   page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
   await page.route(/sslstream\.dlf\.de/, (r) => {
     const kind = /aac/.test(r.request().url()) ? 'aac' : 'mp3';

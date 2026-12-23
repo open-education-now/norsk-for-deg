@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.8.0 (2026-12-22)
+## Status of 1.9.0 (2026-12-23)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -9,6 +9,8 @@
 | Practice tests A2/B1/B2, culture, topic worlds, Advent calendar, radio | done | done |
 | Free practice (own choice of completed lessons, kind, time) | done | done |
 | Week review of the last 7 days, picture to share (1.8.0) | done | done |
+| Guide „first steps“ at every opening until finished (1.9.0) | done | done |
+| Guide „add to the home screen“ with device recognition (1.9.0) | done | done |
 | Numbers, times and abbreviations in answers (50 kr = femti kroner) | done | done |
 | Arrange the overview by drag and drop | done | done |
 | Example sentence for every lesson word, flashcards with a gap | done | done |
@@ -28,6 +30,10 @@ and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser 
 Phone tests by the owner (marked as done in the owner's dashboard by 2026-12-23; only the check marks are known, no details or problems were reported):
 real iPhone and Android phone with the fused app; 1.8.0 week review looked at on the phone, also in the German course and with English interface,
 „Als Bild teilen“ tried; 1.7.0–1.7.2 on a real iPhone: „Nach Updates suchen“, the returning update notice and taking over the existing data.
+
+1.9.0 (2026-12-23): typecheck, lint, 482 unit/integration tests, 82 browser tests, build passed. The guide was looked at in Chromium with the
+identification of an iPhone, an Android phone and Instagram; the install offer of the browser was imitated. The guide „first steps“ was looked at in Chromium (phone, German; PC, first step in Norwegian). Not tried: a real iPhone or Android
+phone, Samsung Internet and Firefox (the names of their menu items were not confirmed by a source).
 
 1.8.0 (2026-12-22): typecheck, lint, 467 unit/integration tests, 74 browser tests, build passed. The picture was checked as a downloaded PNG
 (1080 × 1350) in Chromium and looked at; the share menu of a phone was not tried.

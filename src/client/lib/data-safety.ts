@@ -59,23 +59,3 @@ export function backupDue(hasProgress: boolean, last: number | null, now = Date.
   const d = daysSince(last, now);
   return d === null || d >= BACKUP_INTERVAL_DAYS;
 }
-
-/** Started from the home screen (installed web app)? */
-export function isStandalone(): boolean {
-  try {
-    return window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-  } catch {
-    return false;
-  }
-}
-
-/** Phone or tablet (touch, small or Apple mobile) – the home-screen notice only makes sense there. */
-export function isMobileDevice(): boolean {
-  const ua = navigator.userAgent;
-  return /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-}
-
-export function isAppleDevice(): boolean {
-  const ua = navigator.userAgent;
-  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-}

@@ -76,12 +76,13 @@ chosen provider and is not part of backups. No key = no AI, everything else work
 **👉 [https://open-education-now.github.io/norsk-for-deg/](https://open-education-now.github.io/norsk-for-deg/)**
 
 1. Open the link above **on your phone** – on the iPhone in **Safari**, on Android in **Chrome**.
-2. Check „I speak“, tap the language you want to learn and go through the short welcome. When you start the
-   second course later, it already knows your name.
-3. Add it to your home screen:
+2. Add it to your home screen. The button **„Add to home screen“** on the start page shows the steps for your phone (iPhone or Android is
+   recognised automatically):
    - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.
-   - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“).
-4. Open the app once from the home screen while you are online and wait a few seconds – after that it also works **offline**, like a
+   - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“); if the button „Install now“ appears, simply tap that.
+3. Open the app from the home screen. A short guide explains the first steps (it comes back until you have finished it). Then check „I speak“, tap the language you want to learn and go through the short welcome. When you start
+   the second course later, it already knows your name.
+4. Stay online for a few seconds the first time – after that it also works **offline**, like a
    normal app. The recordings of the course are loaded the first time they are played; to have all of them offline, tap „Store all
    recordings“ in the settings for reading aloud.
 

@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 import { audioFile, audioKey, type PrerenderManifest } from '../../src/domain/prerender.ts';
 
@@ -13,7 +14,7 @@ test('German dialogues: every person has their own voice, also sentence by sente
   const m = JSON.parse(fs.readFileSync(path.join(src, 'audio-de/index.json'), 'utf8')) as PrerenderManifest;
   const voiceOf = (file: string, text: string): string => m.voices.find((v) => audioFile(audioKey(v.id, text), m.revisions) === file)?.label[0] ?? '?';
   const app = await serveApp(src);
-  const browser = await chromium.launch();
+  const browser = await launch();
   try {
     const page = await (await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'en-GB' })).newPage();
     await page.addInitScript(`window.played = []; HTMLMediaElement.prototype.play = function () { window.played.push(this.src.split('/').pop()); return Promise.resolve(); };`);

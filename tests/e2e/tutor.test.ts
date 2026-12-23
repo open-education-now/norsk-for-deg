@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
+import { launch } from './launch.ts';
 import { toOverview } from './flow.ts';
 import { startTestApp } from '../server-helpers.ts';
 
@@ -52,7 +53,7 @@ before(async () => {
   await new Promise<void>((r) => mock.listen(0, '127.0.0.1', r));
   const baseUrl = `http://127.0.0.1:${(mock.address() as AddressInfo).port}/v1`;
   app = await startTestApp({ staticDir: path.resolve('dist/public'), env: { AI_PROVIDER: 'ollama', AI_BASE_URL: baseUrl }, aiProvider: undefined });
-  browser = await chromium.launch();
+  browser = await launch();
   page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' }); // without splash animation
   page.on('pageerror', (e) => pageErrors.push(e.message));
 });

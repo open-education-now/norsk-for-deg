@@ -6,7 +6,8 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, devices, type Browser, type BrowserContext, type Page } from 'playwright';
+import { devices, type Browser, type BrowserContext, type Page } from 'playwright';
+import { launch } from './launch.ts';
 import { serveApp } from '../../scripts/serve.ts';
 
 const src = path.resolve('dist/public/app');
@@ -17,7 +18,7 @@ before(async () => {
   assert.ok(fs.existsSync(path.join(src, 'app.js')), 'Bitte zuerst npm run build ausführen');
   fs.mkdirSync(shots, { recursive: true });
   app = await serveApp(src);
-  browser = await chromium.launch();
+  browser = await launch();
 });
 after(async () => {
   await browser.close();

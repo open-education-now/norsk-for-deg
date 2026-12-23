@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { STORIES } from '../../src/content/stories.ts';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import type { Browser, BrowserContext, Page } from 'playwright';
+import { launch } from './launch.ts';
 import { throughIntro, toOverview } from './flow.ts';
 
 const file = path.resolve('dist/vennskap.html');
@@ -22,7 +23,7 @@ let page: Page;
 before(async () => {
   assert.ok(fs.existsSync(file), 'Bitte zuerst npm run build ausführen');
   fs.mkdirSync(shots, { recursive: true });
-  browser = await chromium.launch();
+  browser = await launch();
   ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true, reducedMotion: 'reduce' }); // without splash animation
   page = await ctx.newPage();
 });

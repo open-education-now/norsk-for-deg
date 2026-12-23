@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { chromium, type Browser } from 'playwright';
+import type { Browser } from 'playwright';
+import { launch } from './launch.ts';
 
 const server = path.resolve('dist/server.mjs');
 let proc: ChildProcess;
@@ -61,7 +62,7 @@ before(async () => {
   });
   assert.match(out, /Norsk for Deg: Datenbank .*norsk\.db/);
   assert.match(out, /Deutsch für Dich: Datenbank .*deutsch\.db/);
-  browser = await chromium.launch();
+  browser = await launch();
 });
 
 after(async () => {
