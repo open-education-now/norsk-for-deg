@@ -23,19 +23,19 @@ async function fresh(options: BrowserContextOptions): Promise<{ page: Page; erro
 }
 const stepOf = async (page: Page): Promise<string | null> => page.getByTestId('first-steps').getAttribute('data-step');
 
-test('phone: every step once, home screen included; „later“ brings it back at the same step – also after choosing a course – until it is finished', async () => {
+test('phone: welcome and home screen, nothing more; „later“ brings it back at the same step – also after choosing a course – until it is finished', async () => {
   const { page, errors } = await fresh(devices['iPhone 13']);
   const guide = page.getByTestId('first-steps');
   const next = page.getByTestId('first-steps-next');
   await page.goto(app.url);
   await guide.waitFor();
   assert.equal(await page.getByTestId('start-page').count(), 0, 'before the start page');
-  assert.match(await guide.innerText(), /Willkommen bei Vennskap[\s\S]*bis du sie abgeschlossen hast/);
+  assert.match(await guide.innerText(), /Willkommen bei Vennskap[\s\S]*Wähle deine Sprache/);
+  await page.screenshot({ path: 'test-results/first-steps-welcome.png' });
   await next.click();
   assert.equal(await stepOf(page), 'install');
   await page.getByTestId('install-guide').waitFor();
-  await next.click();
-  assert.equal(await stepOf(page), 'course');
+  assert.match(await guide.innerText(), /bis du sie abgeschlossen hast/);
   // closed → start page → course chosen; opened again → the guide goes on where it stopped
   await page.getByTestId('first-steps-later').click();
   await page.getByTestId('choose-course-no').click();
@@ -44,7 +44,7 @@ test('phone: every step once, home screen included; „later“ brings it back a
   await page.goto('about:blank');
   await page.goto(app.url);
   await guide.waitFor();
-  assert.equal(await stepOf(page), 'course');
+  assert.equal(await stepOf(page), 'install');
   const seen: string[] = [];
   for (;;) {
     seen.push((await stepOf(page))!);
@@ -54,7 +54,7 @@ test('phone: every step once, home screen included; „later“ brings it back a
     await next.click();
     if (last) break;
   }
-  assert.deepEqual(seen, ['course', 'about-you', 'practise', 'daily']);
+  assert.deepEqual(seen, ['install']);
   await guide.waitFor({ state: 'detached' });
   await page.goto('about:blank');
   await page.goto(app.url);
@@ -63,18 +63,15 @@ test('phone: every step once, home screen included; „later“ brings it back a
   assert.deepEqual(errors, []);
 });
 
-test('computer: no home-screen step; the language chosen in the guide is kept on the start page', async () => {
+test('computer: one page; the language chosen in the guide is kept on the start page', async () => {
   const { page, errors } = await fresh({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
   await page.goto(app.url);
   await page.getByTestId('first-steps-lang-no').click();
   assert.equal(await page.getByTestId('first-steps-lang-no').getAttribute('aria-pressed'), 'true');
   await page.waitForTimeout(400); // colours fade
   await page.screenshot({ path: 'test-results/first-steps-pc.png' });
-  assert.match(await page.getByTestId('first-steps-part').innerText(), /Del 1 av 5/);
+  assert.equal(await page.getByTestId('first-steps-later').count(), 0, 'nothing left for later');
   await page.getByTestId('first-steps-next').click();
-  assert.equal(await stepOf(page), 'course');
-  await page.getByTestId('first-steps-back').click();
-  await page.getByTestId('first-steps-later').click();
   assert.equal(await page.getByTestId('start-lang-no').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(errors, []);
 });
@@ -90,7 +87,9 @@ test('people who already learn do not get it by itself, but find it in the setti
   await page.getByTestId('app-tour').getByRole('button', { name: 'Skip', exact: true }).click();
   await page.evaluate(`location.hash = '#/einstellungen/info'`);
   await page.getByRole('button', { name: 'Show the first steps again' }).click();
-  assert.equal(await stepOf(page), 'welcome');
+  const whole: (string | null)[] = [];
+  for (let i = 0; i < 6 && (whole.push(await stepOf(page)), whole.at(-1) !== 'daily'); i++) await page.getByTestId('first-steps-next').click();
+  assert.deepEqual(whole.filter((x) => x !== 'install'), ['welcome', 'course', 'about-you', 'practise', 'daily'], 'the whole guide');
   await page.getByTestId('first-steps-later').click();
   await page.getByTestId('first-steps').waitFor({ state: 'detached' });
   assert.equal(await page.evaluate(`localStorage.getItem('fordeg.firstSteps')`), null);

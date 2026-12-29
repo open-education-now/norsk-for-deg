@@ -7,6 +7,38 @@
 import { EN_CONTENT } from './en-content.ts';
 
 export const EN: Record<string, string> = {
+  // 1.11.0
+  "Fehler in der Aufgabe melden": "Report a mistake in this task",
+  "Was stimmt nicht?": "What is wrong?",
+  "Schreib auch deine Antwort dazu, wenn sie richtig sein müsste.": "Add your answer if you think it should be right.",
+  "Das steht in der Meldung – sonst nichts:": "This is in the report – nothing else:",
+  "Die App verschickt nichts von selbst. Auf GitHub ist deine Meldung öffentlich, und du brauchst dort ein Konto.": "The app sends nothing by itself. On GitHub your report is public, and you need an account there.",
+  "Per E-Mail": "By email",
+  "Auf GitHub öffnen": "Open on GitHub",
+  "Text kopieren": "Copy text",
+  "Kopiert": "Copied",
+  "Kopieren ging nicht. Markiere den Text oben und kopiere ihn von Hand.": "Copying did not work. Select the text above and copy it by hand.",
+  "Fehler melden": "Reporting mistakes",
+  "Meldest du einen Fehler in einer Aufgabe, bereitet die App nur einen Text vor (Kurs, Nummer der Aufgabe, Version, Sprache und deine Notiz) und zeigt ihn dir. Verschickt wird er erst, wenn du ihn selbst auf GitHub oder per E-Mail abschickst. Auf GitHub ist er öffentlich und mit deinem Konto dort verbunden.": "If you report a mistake in a task, the app only prepares a text (course, number of the task, version, language and your note) and shows it to you. It is sent only when you submit it yourself on GitHub or by email. On GitHub it is public and linked to your account there.",
+  "Wörter prüfen": "Check words",
+  "Welche Wörter kennst du noch nicht?": "Which words don’t you know yet?",
+  "Der Test hat nur wenige Aufgaben. Sieh dir die Wörter der übersprungenen Lektionen an und tippe auf jedes, das du nicht kennst. Nur diese werden zu Karteikarten.": "The test has only a few tasks. Look through the words of the skipped lessons and tap each one you don’t know. Only these become flashcards.",
+  "Keine übersprungenen Lektionen": "No skipped lessons",
+  "Du musst nicht alles auf einmal ansehen. Du findest diese Liste in den Einstellungen unter „Einstufung“.": "You don’t have to look at everything at once. You will find this list in the settings under “Placement”.",
+  "Weiter zum Lernpfad": "Go to the learning path",
+  "{0} übernommen": "{0} added",
+  "1 Wort in die Karteikarten": "Add 1 word to the flashcards",
+  "{0} Wörter in die Karteikarten": "Add {0} words to the flashcards",
+  "Alle 5 richtig: Es geht zum nächsten Niveau. Bei 3 oder 4 folgen fünf weitere Aufgaben, und du brauchst 8 von 10. Sonst ist der Test zu Ende.": "All 5 correct: you go on to the next level. With 3 or 4, five more tasks follow and you need 8 out of 10. Otherwise the test ends.",
+  "Dauer: etwa 5–25 Minuten. Am Ende entscheidest du, ob Lektionen übersprungen werden. Das lässt sich in den Einstellungen zurücknehmen.": "Duration: about 5–25 minutes. At the end you decide whether lessons are skipped. This can be undone in the settings.",
+  "Übersprungene Lektionen kannst du jederzeit öffnen und üben. Ihre Wörter kommen nicht automatisch in die Wiederholung. Nach dem Übernehmen kannst du sie durchsehen und die unbekannten zu Karteikarten machen.": "You can open and practise skipped lessons at any time. Their words are not added to your reviews automatically. After applying the result you can look through them and turn the unknown ones into flashcards.",
+  "Knappes Ergebnis: Fünf weitere Aufgaben machen es sicherer.": "Close result: five more tasks make it more reliable.",
+  "Kurzer Einstufungstest (5–25 Min.), danach werden passende Lektionen freigeschaltet.": "Short placement test (5–25 min), after which suitable lessons are unlocked.",
+  "Satz noch einmal zeigen": "Show the sentence again",
+  "Getippt statt gesprochen: Die Aufgabe zählt als erledigt, aber nicht für „Sprechen“.": "Typed instead of spoken: the task counts as done, but not towards “Speaking”.",
+  "Sicher sitzt eine Lektion erst ab etwa 80 % – übe die offenen Aufgaben am besten noch einmal, bevor du weitergehst.": "A lesson is only really firm from about 80% – it is best to practise the open tasks once more before you go on.",
+  "Ziel, Niveau und Zeit pro Tag festlegen (freiwillig)": "Set goal, level and time per day (optional)",
+  "Du kannst das auch später in den Einstellungen festlegen.": "You can also do this later in the settings.",
   // 1.5.0 „Freies Üben“
   "Freies Üben": "Free practice",
   "Stell dir eine Übungsrunde aus Lektionen zusammen, die du schon abgeschlossen hast.": "Put together a practice round from lessons you have already completed.",
@@ -210,8 +242,6 @@ export const EN: Record<string, string> = {
   'Das hat nicht geklappt': 'That didn’t work',
   'Das lokale Modell braucht für längere Texte etwas Zeit …': 'The local model needs some time for longer texts …',
   'Daten löschen': 'Delete data',
-  'Dauer: etwa 5–15 Minuten. Am Ende entscheidest du, ob Lektionen übersprungen werden. Das lässt sich in den Einstellungen zurücknehmen.':
-    'Duration: about 5–15 minutes. At the end you decide whether lessons are skipped. This can be undone in the settings.',
   'davon {0} per Einstufung übersprungen': 'of which {0} skipped via placement',
   'Dein Browser bietet keine Spracherkennung an (z. B. Firefox). Nutze Chrome oder Edge – oder tippe deine Antwort.':
     'Your browser offers no speech recognition (e.g. Firefox). Use Chrome or Edge – or type your answer.',
@@ -236,8 +266,8 @@ export const EN: Record<string, string> = {
   'Deine Übersetzung': 'Your translation',
   'Der Einstieg (A0) ist noch nicht ganz sicher. Kein Problem: Die ersten Lektionen sind kurz, und was du schon kannst, geht dort schnell.':
     'The basics (A0) are not quite solid yet. No problem: the first lessons are short, and what you already know goes quickly there.',
-  'Der Einstufungstest (5–15 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.':
-    'The placement test (5–15 minutes) unlocks suitable lessons so you don’t have to start at “Hei!”.',
+  'Der Einstufungstest (5–25 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.':
+    'The placement test (5–25 minutes) unlocks suitable lessons so you don’t have to start at “Hei!”.',
   'Der Einstufungstest prüft Niveau für Niveau, was du schon kannst, und schaltet passende Lektionen frei. Das Ergebnis ist eine Lernschätzung, kein Zertifikat.':
     'The placement test checks level by level what you already know and unlocks suitable lessons. The result is a learning estimate, not a certificate.',
   'Der KI-Tutor stellt dir 10 Fachwörter für deinen Beruf': 'The AI tutor puts together 10 technical terms for your job',
@@ -283,7 +313,6 @@ export const EN: Record<string, string> = {
   "Tippe auf die richtige Antwort und dann auf „Prüfen“.": "Tap the correct answer and then “Check”.",
   "Tastatur: Ziffern 1–4, dann Enter.": "Keyboard: digits 1–4, then Enter.",
   "So geht's": "How it works",
-  "Ein paar kurze Fragen, dann beginnt deine erste Lektion. Du kannst alles später in den Einstellungen ändern.": "A few short questions, then your first lesson begins. You can change everything later in the settings.",
   "Deine erste Lektion beginnt sofort: begrüßen, danken, dich vorstellen.": "Your first lesson starts right away: greeting, thanking, introducing yourself.",
   "Deine erste Lektion: „{0}“ – {1}.": "Your first lesson: “{0}” – {1}.",
   "Tagesziel, Wiederholungen und Fortschritt erscheinen hier, sobald du geübt hast.": "Daily goal, reviews and progress appear here once you have practised.",
@@ -592,8 +621,6 @@ export const EN: Record<string, string> = {
   'Diese Seite gibt es nicht.': 'This page does not exist.',
   'Diesen Hörtext gibt es nicht': 'This listening text does not exist',
   'Doch als falsch werten': 'Count as wrong after all',
-  'Drei kurze Fragen, dann geht es los. Der Lernplan und der KI-Tutor richten sich nach deinen Angaben – du kannst alles später in den Einstellungen ändern.':
-    'Three short questions, then off you go. The study plan and the AI tutor adapt to your answers – you can change everything later in the settings.',
   Du: 'You',
   'Du kannst sie fortsetzen oder eine neue Sitzung beginnen. Bereits gespeicherte Antworten bleiben erhalten.':
     'You can continue it or start a new session. Answers already saved are kept.',
@@ -669,7 +696,6 @@ export const EN: Record<string, string> = {
   'Formen (kommagetrennt, optional)': 'Forms (comma-separated, optional)',
   'Formen:': 'Forms:',
   Fortschritt: 'Progress',
-  'Fortschritt der Einrichtung': 'Setup progress',
   'Fortschritt der offenen Sitzung': 'Progress of the open session',
   'Fortschritt der Sitzung': 'Session progress',
   'Fortschritt des Einstufungstests': 'Placement test progress',
@@ -797,7 +823,6 @@ export const EN: Record<string, string> = {
   'Korrigiert:': 'Corrected:',
   'Korrigierte Fassung': 'Corrected version',
   'kostenlos · lokal': 'free · local',
-  'Kurzer Einstufungstest (5–15 Min.), danach werden passende Lektionen freigeschaltet.': 'Short placement test (5–15 min), after which suitable lessons are unlocked.',
   'Lädt …': 'Loading …',
   'Längste Serie bisher:': 'Longest streak so far:',
   'Läuft auf deinem eigenen Rechner – keine Kosten, keine Datenübertragung an Dritte. Open-Source-Modelle machen im Norwegischen mehr Fehler als große kommerzielle Modelle; KI-Bewertungen sind gekennzeichnet und korrigierbar.':
@@ -857,8 +882,6 @@ export const EN: Record<string, string> = {
   Minuten: 'minutes',
   'Mit A0 starten': 'Start with A0',
   'Mit KI erklären': 'Explain with AI',
-  'Mit mindestens 4 von 5 richtigen Antworten geht es zum nächsten Niveau, sonst ist der Test zu Ende.':
-    'With at least 4 of 5 correct answers you move on to the next level; otherwise the test ends.',
   Modalverben: 'Modal verbs',
   'Modelle:': 'Models:',
   'Mögliche Lösungen:': 'Possible solutions:',
@@ -1082,8 +1105,6 @@ export const EN: Record<string, string> = {
   Überspringen: 'Skip',
   übersprungen: 'skipped',
   'Übersprungen – die Aufgabe bleibt für später offen.': 'Skipped – the task stays open for later.',
-  'Übersprungene Lektionen kannst du jederzeit öffnen und üben. Ihre Wörter kommen nicht automatisch in die Wiederholung – das passiert erst, wenn du eine Lektion selbst abschließt.':
-    'You can open and practise skipped lessons at any time. Their words are not automatically added to reviews – that only happens when you complete a lesson yourself.',
   'übersprungenen Lektionen werden wieder gesperrt bzw. offen. Deine Antworten, Karten und selbst abgeschlossenen Lektionen bleiben erhalten.':
     'skipped lessons will be locked or open again. Your answers, cards and lessons you completed yourself are kept.',
   Übung: 'Exercise',

@@ -59,7 +59,8 @@ After every development step run typecheck, lint, test, build (and e2e for UI ch
 10. zod: `import * as z from 'zod'`; error texts via `domain/zod-messages.ts`.
 11. Tailwind: the class scanner does not know bracket values – use plain CSS classes instead.
 12. Long shell commands are rejected on Windows: write bigger files with the Write tool. Git Bash changes arguments that start with `/`.
-13. Recordings are not in Git (`public/app-audio*`, release package). Attributions (CC BY, CC BY-NC) stay visible in the settings and the README.
+13. Recordings are not in Git (`public/app-audio*`, release package). The settings name origin and licence of the current recordings; all attributions,
+    also of older versions (CC BY, CC BY-NC), stay in the README.
 
 ## Design
 

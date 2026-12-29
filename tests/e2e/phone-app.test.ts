@@ -49,7 +49,7 @@ test('Phone app: privacy notice, English on demand, chunks stored for offline us
     // only what the chosen course needs: nothing of the German course
     assert.ok(!(await pageLoaded()).some((r) => /\/chunks\/(german|no-pack|en-de-pack)/.test(r)), 'German course not loaded by a Norwegian start');
     await page.getByTestId('choose-lang-en').click();
-    await page.getByRole('button', { name: 'Next' }).first().waitFor();
+    await page.getByRole('button', { name: /complete beginner/ }).waitFor();
     assert.ok((await pageLoaded()).some((r) => r.includes('/chunks/en-pack')), 'English pack loaded by the page');
     assert.ok(requested.length > 0);
     // the service worker stores every chunk (offline)
@@ -89,7 +89,6 @@ test('Phone app: a page file missing after an update → the new version is load
     const page = await (await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
     await page.goto(`${url}?kurs=no`);
     await page.getByTestId('choose-lang-de').click();
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await toOverview(page);
     missing = 1;
@@ -125,10 +124,9 @@ test('0.29.0: phone – beginner without AI: short way into the first lesson, co
     const go = (hash: string): Promise<unknown> => page.evaluate(`location.hash = '#${hash}'`);
     await page.goto(`${base}?kurs=no`);
     await page.getByTestId('choose-lang-de').click();
-    for (let i = 0; i < 3; i++) {
-      assert.doesNotMatch(await page.locator('main').innerText(), /KI-Tutor|Was interessiert dich/, 'no questions that only matter with AI');
-      await page.getByRole('button', { name: 'Weiter' }).click();
-    }
+    await page.getByTestId('ob-more').locator('summary').click();
+    await page.getByRole('button', { name: '15 Min.' }).waitFor();
+    assert.doesNotMatch(await page.locator('main').innerText(), /KI-Tutor|Was interessiert dich/, 'no questions that only matter with AI');
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     // the first example sentence has sound (fixed name)
     await page.getByTestId('intro-part').waitFor();

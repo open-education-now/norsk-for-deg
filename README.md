@@ -39,7 +39,7 @@ There are three ways to use it:
 
 ## What you can do with it
 
-- **Getting started**: choice of course and language, a short welcome flow (goal, interests, daily goal), a one-minute app tour and a
+- **Getting started**: choice of course and language, a welcome of one page (goal, interests and daily goal are voluntary), a one-minute app tour and a
   placement test that skips known levels – can be undone in the settings.
 - **Daily goal and streak** on the overview, only from real learning data; a notice when vocabulary is due.
 - **Study sessions** with a time choice (5/15/30/60/90 min or custom): the planner combines due reviews, the next lesson, grammar and
@@ -80,7 +80,7 @@ chosen provider and is not part of backups. No key = no AI, everything else work
    recognised automatically):
    - **iPhone (Safari):** tap the share icon (square with an arrow) → **„Add to Home Screen“**.
    - **Android (Chrome):** menu **⋮** → **„Install app“** (or „Add to Home screen“); if the button „Install now“ appears, simply tap that.
-3. Open the app from the home screen. A short guide explains the first steps (it comes back until you have finished it). Then check „I speak“, tap the language you want to learn and go through the short welcome. When you start
+3. Open the app from the home screen. A short guide explains the start (it comes back until you have finished it; the longer one is in the settings). Then check „I speak“, tap the language you want to learn and go through the short welcome. When you start
    the second course later, it already knows your name.
 4. Stay online for a few seconds the first time – after that it also works **offline**, like a
    normal app. The recordings of the course are loaded the first time they are played; to have all of them offline, tap „Store all

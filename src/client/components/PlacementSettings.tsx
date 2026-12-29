@@ -1,6 +1,6 @@
 /** Settings → placement: take the test (again) or undo the placement (DID-05). */
 import { useState } from 'react';
-import { LuGauge, LuUndo2 } from 'react-icons/lu';
+import { LuGauge, LuListChecks, LuUndo2 } from 'react-icons/lu';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
@@ -33,6 +33,7 @@ export function PlacementSettings() {
         <Button variant="secondary" icon={LuGauge} onClick={() => navigate('/einstufung')}>
           {data?.test?.status === 'active' ? t("Einstufungstest fortsetzen") : t("Einstufungstest machen")}
         </Button>
+        {placed > 0 ? <Button variant="secondary" icon={LuListChecks} onClick={() => navigate('/einstufung/woerter')}>{t('Wörter prüfen')}</Button> : null}
         {placed > 0 && !confirm ? (
           <Button variant="ghost" icon={LuUndo2} onClick={() => setConfirm(true)}>{t("Einstufung zurücknehmen")}</Button>
         ) : null}

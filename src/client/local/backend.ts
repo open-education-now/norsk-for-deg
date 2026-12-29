@@ -17,6 +17,7 @@ import { displayLemma } from '../../domain/display-lemma.ts';
 import type { UiLang } from '../../course/types.ts';
 import { FORMS_PRACTICE } from '../../domain/forms.ts';
 import { isOptionalExercise } from '../../domain/optional-exercise.ts';
+import { firmNote, LESSON_PASS_ACCURACY } from '../../domain/lesson-pass.ts';
 import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
 import type { Lesson, VocabItem } from '../../content/schema.ts';
@@ -25,7 +26,7 @@ import { fsrsScheduler, RATING_LABELS, type FsrsCard, type Rating } from '../../
 import { checkCard, gapForCard, type CardCheck } from '../../domain/gap-cards.ts';
 import { grade, isCorrect, needsLessonReading, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
 import { lookupWord } from '../../domain/lookup.ts';
-import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type MasteryState } from '../../domain/mastery.ts';
+import { evidenceWeight, masteryLabel, masteryScore, typedInstead, updateMastery, type MasteryState } from '../../domain/mastery.ts';
 import { estimateStepSeconds, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
 import { ApiError } from '../lib/api.ts';
 import { dailyProgress, localDay } from '../../domain/streak.ts';
@@ -341,7 +342,7 @@ export class LocalBackend {
     let m: MasteryState | null = null;
     for (const a of [...this.data.attempts].sort((x, y) => x.createdAt.localeCompare(y.createdAt))) {
       const ex = exerciseById.get(a.exerciseId);
-      if (!ex || ex.skillId !== skill || ex.area !== area) continue;
+      if (!ex || ex.skillId !== skill || ex.area !== area || typedInstead(ex.type, a.answer)) continue;
       m = updateMastery(m, a.score, evidenceWeight(ex.type, a.gradedBy) * (a.result === 'revealed' ? 0.5 : 1));
     }
     const k = this.masteryKey(skill, area);
@@ -391,7 +392,7 @@ export class LocalBackend {
     const attempt: Attempt = { id: newId(), sessionId, exerciseId, requestId, answer, result: fb.result, score: fb.score, feedback: { ...fb, explanation: ex.explanation, solution: solutionWithTranslation(ex, this.learnerName()) }, gradedBy: 'rules', overridden: false, durationMs: Math.max(0, Math.min(durationMs, 3_600_000)), createdAt: now };
     this.data.attempts.push(attempt);
     const k = this.masteryKey(ex.skillId, ex.area);
-    this.data.mastery[k] = updateMastery(this.data.mastery[k] ?? null, fb.score, evidenceWeight(ex.type, 'rules'));
+    if (!typedInstead(ex.type, answer)) this.data.mastery[k] = updateMastery(this.data.mastery[k] ?? null, fb.score, evidenceWeight(ex.type, 'rules'));
     this.markLessonStarted(ex.lessonId);
     if (isCorrect(fb.result)) {
       const ids = new Set(this.data.attempts.filter((a) => a.exerciseId === ex.id).map((a) => a.id));
@@ -459,7 +460,7 @@ export class LocalBackend {
     });
     const counted = ids.filter((id) => latest.has(id) || !isOptionalExercise(id));
     const accuracy = latest.size === 0 ? null : counted.map((id) => latest.get(id)?.score ?? 0).reduce((a, b) => a + b, 0) / counted.length;
-    const passed = missing.length === 0 && accuracy !== null && accuracy >= 0.6;
+    const passed = missing.length === 0 && accuracy !== null && accuracy >= LESSON_PASS_ACCURACY;
     const alreadyCompleted = prev?.status === 'completed';
     let newCards = 0;
     if (passed || alreadyCompleted) {
@@ -478,10 +479,10 @@ export class LocalBackend {
     const pct = accuracy === null ? '–' : `${Math.round(accuracy * 100)} %`;
     const summary =
       passed || alreadyCompleted
-        ? `${lesson.summary} Ergebnis: ${pct}.${newCards > 0 ? ` ${newCards} neue Karteikarten wurden angelegt.` : ''}`
+        ? `${lesson.summary} Ergebnis: ${pct}.${newCards > 0 ? ` ${newCards} neue Karteikarten wurden angelegt.` : ''}${firmNote(accuracy, weak.length)}`
         : missing.length > 0
           ? `Lektion noch nicht abgeschlossen: ${missing.length} Übung(en) fehlen noch. Mit „Wiederholen“ übst du nur die offenen und falschen Aufgaben.`
-          : `Ergebnis ${pct} – zum Abschluss sind 60 % nötig. Mit „Wiederholen“ übst du nur die offenen und falschen Aufgaben. Keine Sorge: Fehler gehören zum Lernen.`;
+          : `Ergebnis ${pct} – zum Abschluss sind ${Math.round(LESSON_PASS_ACCURACY * 100)} % nötig. Mit „Wiederholen“ übst du nur die offenen und falschen Aufgaben. Keine Sorge: Fehler gehören zum Lernen.`;
     const nextGrammar = grammarList.filter((g) => g.unlockLessonId === lessonId || lesson.grammarTopicIds.includes(g.id)).map((g) => ({ id: g.id, title: g.title }));
     return { lessonId, status: passed || alreadyCompleted ? 'completed' : 'in_progress', accuracy, missingExerciseIds: missing, weakExerciseIds: weak, newCards, alreadyCompleted, summary, nextGrammar };
   }

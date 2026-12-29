@@ -49,14 +49,12 @@ test('First start: registration and empty dashboard without invented data', asyn
   await page.getByLabel('Benutzername').fill('maxim');
   await page.getByLabel('Passwort').fill('geheim123');
   await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
-  // Welcome flow: name, goal, interests/daily goal, prior knowledge
+  // Welcome (one page since 1.11.0): name and prior knowledge, the rest is voluntary
   await page.getByRole('heading', { name: 'Schön, dass du da bist' }).waitFor();
   await shot('01b-welcome');
-  await page.getByRole('button', { name: 'Weiter' }).click();
+  await page.getByTestId('ob-more').locator('summary').click();
   await page.getByRole('button', { name: 'Arbeit in Norwegen' }).click();
-  await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: '15 Min.' }).click();
-  await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   // 0.29.0: straight into the first lesson, no tour in between
   await page.getByRole('heading', { name: 'Hei!' }).waitFor();

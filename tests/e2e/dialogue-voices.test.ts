@@ -21,7 +21,6 @@ test('German dialogues: every person has their own voice, also sentence by sente
     await page.goto(app.url);
     await page.getByTestId('choose-course-de').click();
     const fresh = page.getByRole('button', { name: /complete beginner/ });
-    for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: /^Next$/ }).first().click();
     await fresh.click();
     await page.getByTestId('intro-part').waitFor();
 

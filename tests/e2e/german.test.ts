@@ -42,7 +42,6 @@ async function begin(page: Page, lang: 'en' | 'no', until: 'lesson' | 'overview'
   await page.getByTestId(`start-lang-${lang}`).click();
   await page.getByTestId('choose-course-de').click();
   const fresh = page.getByRole('button', { name: W.fresh });
-  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: new RegExp(`^(${W.next})$`) }).first().click();
   await fresh.click();
   await page.getByTestId('intro-part').waitFor();
   if (until === 'lesson') return;
@@ -148,7 +147,6 @@ test('1.2.0: the second course takes over the name of the first one – nothing 
   await page.getByTestId('choose-course-de').click();
   await page.locator('#ob-name').fill('Ingrid');
   const fresh = page.getByRole('button', { name: /complete beginner/ });
-  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
   await fresh.click();
   await page.getByTestId('intro-part').waitFor();
   await go(page, '/einstellungen/aussehen');

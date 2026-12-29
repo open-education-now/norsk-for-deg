@@ -10,8 +10,9 @@ import { Card, PageHeader } from '../components/ui.tsx';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { t } from '../i18n/index.ts';
 import { IMPRINT } from '../lib/imprint.ts';
+import { REPO_URL } from '../lib/links.ts';
 
-export const REPO_URL = 'https://github.com/open-education-now/norsk-for-deg';
+export { REPO_URL };
 const GITHUB_PRIVACY = 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement';
 
 type Variant = 'phone' | 'html' | 'server';
@@ -93,6 +94,9 @@ export function PrivacyPage({ mode, standalone = false }: { mode?: 'local' | 'se
             </p>
           </Section>
         ) : null}
+        <Section title={t('Fehler melden')}>
+          <p>{t('Meldest du einen Fehler in einer Aufgabe, bereitet die App nur einen Text vor (Kurs, Nummer der Aufgabe, Version, Sprache und deine Notiz) und zeigt ihn dir. Verschickt wird er erst, wenn du ihn selbst auf GitHub oder per E-Mail abschickst. Auf GitHub ist er öffentlich und mit deinem Konto dort verbunden.')}</p>
+        </Section>
         <Section title={t('Spracherkennung und Diktieren')}>
           <p>{t('Die Spracherkennung beim Sprechen ist freiwillig und startet erst nach deiner Zustimmung. Sie läuft über deinen Browser: Die Aufnahme geht dabei in der Regel an den Hersteller (Apple, Google oder Microsoft) und wird nach dessen Datenschutzbedingungen verarbeitet. Die App speichert keine Aufnahmen – nur den erkannten Text deiner Antwort.')}</p>
           <p>{t('Diktierst du mit der Tastatur deines Handys, verarbeitet der Anbieter der Tastatur die Aufnahme (zum Beispiel Apple oder Google).')}</p>

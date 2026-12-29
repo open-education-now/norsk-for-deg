@@ -4,7 +4,9 @@
  * Flow: level by level (A0 → C1) 5 exercises each: grammar/vocabulary from the lessons,
  * plus – if available – a reading exercise (with the lesson's reading text) and a listening exercise
  * (with listening text, situation and speakers). Each exercise thus contains everything needed to answer.
- * Anyone with at least 4 of 5 correct gets the next level; otherwise the test ends.
+ * All 5 correct: next level. 3 or 4 correct is too close to decide (1.11.0): five more exercises of the same level follow, and
+ * 8 of 10 are needed. Fewer: the test ends. Somebody who knows 60–70 % of a level now passes it in about 19–41 % of the
+ * cases instead of 34–53 %; somebody who knows 85 % passes as often as before (83 %).
  * Listening exercises may be skipped (e.g. without a Norwegian voice). 0.21.0: a suitable exercise of the same level
  * without listening takes their place (reading or grammar/vocabulary); only if there is none left, they do not count.
  * The result is the highest level passed. Deliberately no solutions during the test.
@@ -18,6 +20,8 @@ export const PLACEMENT_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export const PLACEMENT_TYPES: ReadonlySet<string> = new Set(['multiple_choice', 'cloze', 'word_order', 'error_detection']);
 export const ITEMS_PER_LEVEL = 5;
 export const PASS_SHARE = 0.8;
+/** From this share on (and below 100 %) the first round of a level is too close to decide. */
+export const CLOSE_SHARE = 0.6;
 
 /** Additional information shown with the exercise. */
 export type PlacementContext =
@@ -77,6 +81,8 @@ export interface PlacementBlock {
   /** Number of graded exercises (without skipped listening exercises). */
   counted?: number;
   passed?: boolean;
+  /** Second round added because the first one was too close (1.11.0). */
+  extended?: boolean;
 }
 
 export interface PlacementState {
@@ -142,6 +148,19 @@ export function replacementFor(state: PlacementState, src: PlacementSources, lev
   return [...mixed].sort((a, b) => rank(a) - rank(b))[0]!.id;
 }
 
+/** Second round of a level: grammar/vocabulary exercises that were not in the test yet, one per lesson as long as possible. */
+export function moreItems(state: PlacementState, src: PlacementSources, level: string, count = ITEMS_PER_LEVEL): string[] {
+  const used = new Set(state.blocks.flatMap((b) => b.exerciseIds));
+  const mixed = shuffle(src.exercises.filter((e) => e.level === level && !used.has(e.id) && kindOf(e, src) === 'core'), `${state.seed}:${level}:mehr`);
+  const perLesson = new Map<string, number>();
+  const round = new Map(mixed.map((e) => {
+    const n = perLesson.get(e.lessonId as string) ?? 0;
+    perLesson.set(e.lessonId as string, n + 1);
+    return [e.id, n] as const;
+  }));
+  return [...mixed].sort((a, b) => round.get(a.id)! - round.get(b.id)!).slice(0, count).map((e) => e.id);
+}
+
 export function startPlacement(src: PlacementSources, seed: string): PlacementState {
   for (const level of PLACEMENT_LEVELS) {
     const ids = pickPlacementItems(src, level, seed);
@@ -195,6 +214,14 @@ export function answerPlacement(state: PlacementState, src: PlacementSources, ex
       // an answer in the wrong format counts as wrong
     }
   }
+  const close = correct < counted && correct >= CLOSE_SHARE * counted;
+  if (close && !block.extended) {
+    const more = moreItems(state, src, block.level);
+    if (more.length === ITEMS_PER_LEVEL) {
+      blocks[blocks.length - 1] = { ...block, answers, exerciseIds: [...block.exerciseIds, ...more], extended: true };
+      return { ...state, blocks };
+    }
+  }
   const passed = counted > 0 && correct >= Math.ceil(PASS_SHARE * counted);
   blocks[blocks.length - 1] = { ...block, answers, correct, counted, passed };
 
@@ -213,8 +240,10 @@ export interface PlacementView {
   /** Number of the current exercise in the level (1-based) and the count in the level. */
   position: number;
   total: number;
-  /** Exercises answered so far in total (for the progress display). */
+  /** Exercises answered so far in total. */
   answeredTotal: number;
+  /** Second round of a level because the first one was close (1.11.0). */
+  extended: boolean;
   current: PublicExercise | null;
   /** Reading text or listening situation for the current exercise. */
   context: PlacementContext | null;
@@ -236,6 +265,7 @@ export function placementView(state: PlacementState, src: PlacementSources): Pla
     position: block ? Object.keys(block.answers).length + 1 : 0,
     total: block?.exerciseIds.length ?? 0,
     answeredTotal: state.blocks.reduce((n, b) => n + Object.keys(b.answers).length, 0),
+    extended: Boolean(block?.extended),
     current: ex ? publicView(ex) : null,
     context: ex ? placementContext(ex, src) : null,
     canSkip: ex?.area === 'listening',

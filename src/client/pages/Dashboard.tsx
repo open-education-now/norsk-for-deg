@@ -471,7 +471,7 @@ export function DashboardPage() {
               <LuGauge className="mt-0.5 h-5 w-5 shrink-0 text-fjord-strong dark:text-sage" aria-hidden />
               <div>
                 <p className="font-semibold">{t("Kannst du schon etwas Norwegisch?")}</p>
-                <p className="text-sm text-forest-soft dark:text-night-muted">{t("Der Einstufungstest (5–15 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.")}</p>
+                <p className="text-sm text-forest-soft dark:text-night-muted">{t("Der Einstufungstest (5–25 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.")}</p>
               </div>
             </div>
             <Button variant="secondary" onClick={() => navigate('/einstufung')}>{t("Einstufungstest")}</Button>

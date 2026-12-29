@@ -21,6 +21,7 @@ interface PlacementTest {
   position: number;
   total: number;
   answeredTotal: number;
+  extended: boolean;
   current: PublicExercise | null;
   context: { kind: 'reading'; title: string; text: string } | { kind: 'listening'; title: string; situation: string; speakers: string[] } | null;
   canSkip: boolean;
@@ -28,7 +29,9 @@ interface PlacementTest {
   unlockCount: number;
 }
 
-const MAX_ITEMS = 30; // 6 levels × 5 exercises
+const LEVELS = 6;
+/** Progress by level: a second round of 5 (1.11.0) takes up the second half of its level, so the bar never goes back. */
+const progress = (test: PlacementTest): number => (test.blocks.length - 1 + (test.position - 1) / Math.max(10, test.total)) / LEVELS;
 
 export function PlacementPage() {
   useDocumentTitle('Einstufungstest');
@@ -75,7 +78,7 @@ export function PlacementPage() {
   const apply = (): Promise<void> =>
     run(async () => {
       await post(`/api/placement/${test!.id}/apply`);
-      navigate(test!.resultLevel ? '/pfad' : '/');
+      navigate(test!.resultLevel ? '/einstufung/woerter' : '/');
     });
 
   if (error) return <ErrorBlock error={error} onRetry={() => void load()} />;
@@ -97,10 +100,10 @@ export function PlacementPage() {
             <LuGauge className="h-7 w-7 text-fjord-strong dark:text-sage" aria-hidden />{t(" Was kannst du schon?")}</h1>
           <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
             <li>{t("Der Test beginnt ganz leicht (A0) und wird Niveau für Niveau schwerer – je 5 Aufgaben.")}</li>
-            <li>{t("Mit mindestens 4 von 5 richtigen Antworten geht es zum nächsten Niveau, sonst ist der Test zu Ende.")}</li>
+            <li>{t("Alle 5 richtig: Es geht zum nächsten Niveau. Bei 3 oder 4 folgen fünf weitere Aufgaben, und du brauchst 8 von 10. Sonst ist der Test zu Ende.")}</li>
             <li>{t("Während des Tests siehst du keine Lösungen. Wenn du etwas nicht weißt, wähle „Weiß ich nicht“ – raten verfälscht das Ergebnis.")}</li>
             <li>{t("Je Niveau ist eine Höraufgabe dabei, ab A1 auch eine Leseaufgabe (der Text steht direkt dabei). Kannst du gerade nichts anhören, bekommst du stattdessen eine Aufgabe ohne Hören.")}</li>
-            <li>{t("Dauer: etwa 5–15 Minuten. Am Ende entscheidest du, ob Lektionen übersprungen werden. Das lässt sich in den Einstellungen zurücknehmen.")}</li>
+            <li>{t("Dauer: etwa 5–25 Minuten. Am Ende entscheidest du, ob Lektionen übersprungen werden. Das lässt sich in den Einstellungen zurücknehmen.")}</li>
           </ul>
         </Card>
         <div className="flex flex-wrap justify-end gap-2">
@@ -122,7 +125,7 @@ export function PlacementPage() {
             <>
               <h1 className="mb-2 text-3xl font-semibold">{t("Niveau {0} sitzt", { 0: test.resultLevel })}</h1>
               <p className="text-sm leading-relaxed"><Emph text={test.unlockCount === 1 ? t("Wenn du das Ergebnis übernimmst, wird **1 Lektion** bis einschließlich {1} als „per Einstufung übersprungen“ markiert und die nächste Lektion wird freigeschaltet.", { 1: test.resultLevel }) : t("Wenn du das Ergebnis übernimmst, werden **{0} Lektionen** bis einschließlich {1} als „per Einstufung übersprungen“ markiert und die nächste Lektion wird freigeschaltet.", { 0: test.unlockCount, 1: test.resultLevel })} /></p>
-              <p className="mt-2 text-sm text-forest-soft dark:text-night-muted">{t("Übersprungene Lektionen kannst du jederzeit öffnen und üben. Ihre Wörter kommen nicht automatisch in die Wiederholung – das passiert erst, wenn du eine Lektion selbst abschließt.")}</p>
+              <p className="mt-2 text-sm text-forest-soft dark:text-night-muted">{t("Übersprungene Lektionen kannst du jederzeit öffnen und üben. Ihre Wörter kommen nicht automatisch in die Wiederholung. Nach dem Übernehmen kannst du sie durchsehen und die unbekannten zu Karteikarten machen.")}</p>
             </>
           ) : (
             <>
@@ -179,13 +182,14 @@ export function PlacementPage() {
           </div>
           <Button variant="ghost" size="sm" icon={LuX} onClick={() => void cancel()} disabled={busy}>{t("Test abbrechen")}</Button>
         </div>
-        <ProgressBar value={test.answeredTotal / MAX_ITEMS} label={t("Fortschritt des Einstufungstests")} />
+        <ProgressBar value={progress(test)} label={t("Fortschritt des Einstufungstests")} />
       </div>
       {justPassed ? (
         <Alert tone="success" className="mb-4">
           {justPassed.level}{t(" bestanden (")}{justPassed.correct}{t(" von ")}{justPassed.total}{t("). Weiter mit ")}{test.level}.
         </Alert>
       ) : null}
+      {test.extended && test.position === 6 ? <Alert tone="info" className="mb-4">{t('Knappes Ergebnis: Fünf weitere Aufgaben machen es sicherer.')}</Alert> : null}
       {ex ? (
         <Card key={ex.id} className="animate-fade-in p-6">
           <p className="mb-1 text-xs text-forest-soft dark:text-night-muted">{t(ex.objective)}</p>

@@ -24,7 +24,6 @@ async function openPanel(page: Page, url: string, course: 'no' | 'de', lang: 'de
   await page.getByTestId(`start-lang-${lang}`).click();
   await page.getByTestId(`choose-course-${course}`).click();
   const fresh = page.getByRole('button', { name: /Ich fange ganz neu an|complete beginner/ });
-  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: /^(Weiter|Next)$/ }).first().click();
   await fresh.click();
   await page.getByTestId('intro-part').waitFor();
   await page.waitForTimeout(500);

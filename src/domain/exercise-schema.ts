@@ -239,7 +239,8 @@ export const answerSchemas = {
   conjugation: z.object({ cells: z.array(z.string().max(60)).max(10) }),
   noun_inflection: z.object({ cells: z.array(z.string().max(60)).max(10) }),
   dictation: z.object({ text: z.string().max(500) }),
-  speak: z.object({ text: z.string().max(500) }),
+  /** typed: written from memory instead of spoken (1.11.0) */
+  speak: z.object({ text: z.string().max(500), typed: z.boolean().optional() }),
 } as const;
 
 export type GradeResult = 'correct' | 'correct_with_typo' | 'almost' | 'incorrect' | 'revealed';

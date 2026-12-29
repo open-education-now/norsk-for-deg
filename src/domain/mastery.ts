@@ -41,6 +41,12 @@ export function masteryLabel(m: MasteryState | null): MasteryLabel {
   return s >= 0.5 ? 'im Aufbau' : 'beginnend';
 }
 
+/**
+ * Repeat-aloud exercise answered by typing (1.11.0): says nothing about speaking, so it leaves the sub-skills alone.
+ * The exercise itself still counts as done.
+ */
+export const typedInstead = (exerciseType: string, answer: unknown): boolean => exerciseType === 'speak' && typeof answer === 'object' && answer !== null && (answer as { typed?: unknown }).typed === true;
+
 /** Weighting per exercise type: self-assessment counts less than checked answers. */
 export function evidenceWeight(exerciseType: string, gradedBy: string): number {
   if (exerciseType === 'flashcard') return 0.4;

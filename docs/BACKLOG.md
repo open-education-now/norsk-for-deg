@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.10.0 (2026-12-29)
+## Status of 1.11.0 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -9,7 +9,8 @@
 | Practice tests A2/B1/B2, culture, topic worlds, Advent calendar, radio | done | done |
 | Free practice (own choice of completed lessons, kind, time) | done | done |
 | Week review of the last 7 days, picture to share (1.8.0) | done | done |
-| Guide „first steps“ at every opening until finished (1.9.0) | done | done |
+| Guide „first steps“ at the opening (one or two pages since 1.11.0), whole guide in the settings | done | done |
+| Report a mistake, typed speaking exercises, words of skipped lessons (1.11.0) | done | done |
 | Guide „add to the home screen“ with device recognition (1.9.0) | done | done |
 | Numbers, times and abbreviations in answers (50 kr = femti kroner) | done | done |
 | Arrange the overview by drag and drop | done | done |
@@ -42,12 +43,15 @@ the detailed report, kept on the owner's PC and not in the repository (217 findi
 127.0.0.2 to the built PC server with http, https and its own certificate; the pages were looked at in screenshots (light). Not run: `netzwerk.bat`
 (syntax and text checked; it changes the firewall), a real phone in the Wi-Fi, installing the certificate on iPhone or Android.
 
-Open after 1.10.0:
+1.11.0 (2026-12-29): typecheck, lint, 634 unit/integration tests, 86 browser tests, build passed (Chromium as for 1.9.1). New pages looked at in
+screenshots (phone size, light, Norwegian course in German; welcome and report also in the German course in English, dark). Not tried: a real phone, sending a report on GitHub or by mail, a real microphone.
+
+Open after 1.11.0:
 - **Recordings**: 16 are missing for corrected sentences (9 German, 7 Norwegian, about 5,200 characters); the ElevenLabs credit was used up on
   2026-12-29 (the script reported 2,215 characters spent without a finished file). Then `npm run vertonen -- de|no`, `--check`, `audio:paket`.
 - **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package; the two changed scenes (role
-  play at the authority, phrase at the checkout); the stricter typing tolerance; number of steps at the first start; typed answers in speaking exercises; placement test; pass mark; British or American
-  English; CLAUDE.md rule 13 (attributions in the settings); a way to report mistakes.
+  play at the authority, phrase at the checkout).
+- **To watch**: the stricter typing tolerance (1.9.1) and the second round of the placement test – change them when learners complain.
 - **Projects**: card „da = als“ (needs a recording), more listening texts, Norwegian grammar from B2, longer German reading texts, exam
   training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
   in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.

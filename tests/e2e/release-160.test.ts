@@ -31,7 +31,6 @@ test('PC version: gap card and Norwegian question with translation', async () =>
     await page.getByLabel('Benutzername').fill('kari');
     await page.getByLabel('Passwort').fill('geheim123');
     await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await toOverview(page);
     const { id } = app.db.get<{ id: string }>('SELECT id FROM users')!;

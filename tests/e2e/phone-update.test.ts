@@ -118,7 +118,6 @@ test('1.7.2: „Nach Updates suchen“ in the settings – newest version, no co
     await page.goto(base);
     await page.getByTestId('choose-course-no').click();
     await page.locator('#ob-name').fill('Kari');
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await page.getByTestId('intro-part').waitFor();
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

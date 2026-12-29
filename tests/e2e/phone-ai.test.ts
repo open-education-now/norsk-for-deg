@@ -65,10 +65,6 @@ before(async () => {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
   await page.getByTestId('choose-lang-de').click();
-  for (let i = 0; i < 4 && (await page.getByRole('button', { name: /Ich fange ganz neu an/ }).count()) === 0; i++) {
-    await page.getByRole('button', { name: 'Weiter' }).first().click();
-    await page.waitForTimeout(250);
-  }
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await page.getByTestId('intro-part').waitFor();
 });

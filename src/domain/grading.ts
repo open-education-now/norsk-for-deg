@@ -31,6 +31,7 @@ import {
 } from './exercise-schema.ts';
 import { course } from '../course/current.ts';
 import { correctedSentence, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
+import { toBritish } from './english-spelling.ts';
 import { otherNumbers, writeLike } from './written-forms.ts';
 
 export interface CellFeedback {
@@ -325,6 +326,11 @@ export function matchAgainst(given: string, accepted: string[], allowTypo: boole
   const { learned, explained } = course().answerLangs;
   const meaning = allowTypo === 'de';
   const langs = meaning ? explained : [learned];
+  if (meaning && explained.includes('en')) {
+    const g = normalizeAnswer(toBritish(given));
+    const same = accepted.find((a) => normalizeAnswer(toBritish(a)) === g);
+    if (same !== undefined) return { kind: 'exact', best: same };
+  }
   let near: { kind: MatchKind; best: string } | null = null;
   for (const lang of langs) {
     for (const a of accepted) {
@@ -557,6 +563,15 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
     case 'speak': {
       const a = answerSchemas.speak.parse(rawAnswer);
       const targets = speakSolution.parse(ex.solution).accepted;
+      if (a.typed) {
+        // 1.11.0: written from memory – checked like a dictation, and no words about speech recognition
+        const w = matchAgainst(a.text, targets, true);
+        const note = 'Getippt statt gesprochen: Die Aufgabe zählt als erledigt, aber nicht für „Sprechen“.';
+        if (w.kind === 'exact') return build('correct', 1, ex, { note });
+        if (w.kind === 'typo') return build('correct_with_typo', 1, ex, { note });
+        const almost = w.kind !== 'none' || Math.max(...targets.map((x) => speechMatch(a.text, x).ratio)) >= 0.5;
+        return almost ? build('almost', 0.5, ex, { note, reviewable: false }) : build('incorrect', 0, ex, { note, reviewable: false });
+      }
       const best = targets.map((t) => ({ t, ...speechMatch(a.text, t) })).sort((x, y) => y.ratio - x.ratio)[0]!;
       const heard = a.text.trim() ? `Erkannt: „${a.text.trim()}“.` : 'Es wurde nichts erkannt.';
       const miss = best.missing.length ? ` Nicht erkannt: ${best.missing.map((w) => `„${w}“`).join(', ')}.` : '';

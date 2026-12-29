@@ -84,7 +84,6 @@ test('1.3.1: welcome skipped → the start page comes again, also to change the 
   await page.getByRole('heading', { name: 'Schön, dass du da bist' }).waitFor();
   assert.equal(await page.evaluate('document.documentElement.dataset.course'), 'no');
   const fresh = page.getByRole('button', { name: /Ich fange ganz neu an/ });
-  for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: 'Weiter', exact: true }).click();
   await fresh.click();
   await page.getByTestId('intro-part').waitFor();
   await page.reload();

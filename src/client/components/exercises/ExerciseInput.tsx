@@ -580,9 +580,13 @@ function Dictation({ ex, disabled, onSubmit }: Props) {
 function Speak({ ex, disabled, onSubmit }: Props) {
   const v = ex.view as { text: string; translation: string };
   const [heard, setHeard] = useState('');
-  const [typed, setTyped] = useState(false);
   const [dictation, setDictation] = useDictation();
   const canMic = sttAvailability() === 'ok';
+  // 1.11.0: whoever types writes the sentence from memory (it is hidden) – otherwise it would only be copying
+  const [typed, setTyped] = useState(!canMic && !dictation);
+  const [peek, setPeek] = useState(false);
+  const hidden = typed && !peek && !disabled;
+  const typeInstead = <Button variant="ghost" size="sm" className="-ml-2" disabled={disabled} onClick={() => { setTyped(true); setHeard(''); }}>{tr("Lieber tippen")}</Button>;
   // iPhone (0.16.6): keyboard dictation instead of the app's microphone (Safari bug); also works without https
   if (dictation && !typed) {
     return (
@@ -604,6 +608,7 @@ function Speak({ ex, disabled, onSubmit }: Props) {
         <Input id={`s-${ex.id}`} lang={course().tag} autoComplete="off" value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} placeholder={tr("Hier erscheint, was du sagst")} />
         {disabled ? null : <DictationHint onUseApp={() => setDictation('app')} />}
         <SubmitRow disabled={disabled} canSubmit={heard.trim().length > 0} />
+        {disabled ? null : typeInstead}
       </form>
     );
   }
@@ -612,11 +617,15 @@ function Speak({ ex, disabled, onSubmit }: Props) {
       <div className="flex items-center gap-2 rounded-xl bg-sage-soft px-4 py-3 dark:bg-night-line">
         <SpeakButton text={v.text} auto={!disabled} />
         <div>
-          <No className="block text-lg font-medium">{v.text}</No>
+          {hidden ? (
+            <button type="button" className="min-h-11 text-sm underline underline-offset-2" onClick={() => setPeek(true)} data-testid="speak-peek">{tr("Satz noch einmal zeigen")}</button>
+          ) : (
+            <No className="block text-lg font-medium">{v.text}</No>
+          )}
           <p className="text-sm text-forest-soft dark:text-night-muted">{v.translation}</p>
         </div>
       </div>
-      {!typed ? (
+      {!typed || !canMic ? (
         <MicButton
           disabled={disabled}
           label={tr("Jetzt sprechen")}
@@ -632,20 +641,21 @@ function Speak({ ex, disabled, onSubmit }: Props) {
         <p className="text-sm">{tr("Erkannt: ")}<No className="font-medium">„{heard}“</No>
         </p>
       ) : null}
-      {typed || !canMic ? (
+      {typed ? (
         <form
           className="space-y-2"
           onSubmit={(e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
-            if (heard.trim()) onSubmit({ text: heard });
+            if (heard.trim()) onSubmit({ text: heard, typed: true });
           }}
         >
           <label htmlFor={`s-${ex.id}`} className="block text-sm font-medium">{tr("Ohne Mikrofon: Sprich den Satz laut und tippe ihn dann aus dem Gedächtnis")}</label>
-          <Input id={`s-${ex.id}`} lang={course().tag} value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => setHeard(e.target.value)} />
+          <Input id={`s-${ex.id}`} lang={course().tag} autoComplete="off" spellCheck={false} value={heard} disabled={disabled} onChange={(e: { target: { value: string } }) => { setHeard(e.target.value); setPeek(false); }} />
+          {disabled ? null : <SpecialChars onInsert={(ch) => setHeard(heard + ch)} />}
           <SubmitRow disabled={disabled} canSubmit={heard.trim().length > 0} />
         </form>
       ) : (
-        <Button variant="ghost" size="sm" className="-ml-2" disabled={disabled} onClick={() => { setTyped(true); setHeard(''); }}>{tr("Lieber tippen")}</Button>
+        typeInstead
       )}
     </div>
   );

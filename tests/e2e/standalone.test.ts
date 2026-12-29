@@ -53,7 +53,6 @@ test('0.21.0: welcome skipped → language page and welcome flow again on the ne
   // skipped = not completed: the language page comes again, then the welcome flow
   await p.getByTestId('choose-lang-en').click();
   await p.getByRole('heading', { name: 'Great to have you here' }).waitFor();
-  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Next' }).click();
   await p.getByRole('button', { name: /I’m a complete beginner/ }).click();
   await toOverview(p, 'keep');
   await p.getByText('Learn today').first().waitFor();
@@ -68,7 +67,6 @@ test('0.23.3: flashcard – rating only after a correct answer; „Wiederholen�
   const p = await c.newPage();
   await p.goto(url);
   await p.getByTestId('choose-lang-de').click();
-  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
   // own word → two new flashcards
@@ -115,7 +113,6 @@ test('0.25.0: Norskprøve practice test A2 from start to result; story with ques
   p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(url);
   await p.getByTestId('choose-lang-de').click();
-  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
   await p.getByTestId('menu-all').click();
@@ -166,7 +163,6 @@ test('0.26.0: „Kultur & Geschichte“ – timeline, flip card, quiz checked vi
   p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(url);
   await p.getByTestId('choose-lang-de').click();
-  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
   await p.getByTestId('menu-all').click();
@@ -217,7 +213,6 @@ test('0.27.0: grammar „Personalpronomen“ with the pronoun table; dictionary 
   p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(url);
   await p.getByTestId('choose-lang-de').click();
-  for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Weiter' }).click();
   await p.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(p);
   await p.goto(`${url}#/grammatik/g-pronomen`);
@@ -241,7 +236,6 @@ test('HTML version starts without server and without sign-in', async () => {
   // 0.17.0: first start – choose the language, then the welcome flow
   await page.getByTestId('choose-lang-de').click();
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(page);
   await page.getByTestId('more-later').waitFor();

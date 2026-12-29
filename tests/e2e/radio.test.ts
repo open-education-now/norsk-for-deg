@@ -52,7 +52,6 @@ before(async () => {
   await page.getByLabel('Username').fill('ingrid');
   await page.getByLabel('Password').fill('geheim123');
   await page.getByRole('button', { name: /Create account and start/ }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByRole('button', { name: /from the very beginning|beginner/i }).click();
   await page.getByTestId('intro-part').waitFor();
   await page.goto(`${app.base}/`);

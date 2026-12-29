@@ -5,10 +5,11 @@
 import { defaultUiLang } from '../../course/current.ts';
 import type { UiLang } from '../../course/types.ts';
 import { isOptionalExercise } from '../../domain/optional-exercise.ts';
+import { firmNote, LESSON_PASS_ACCURACY } from '../../domain/lesson-pass.ts';
 import { course } from '../../course/current.ts';
 import type { Exercise, GradeResult } from '../../domain/exercise-schema.ts';
 import { grade, isCorrect, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';
-import { evidenceWeight, updateMastery, type MasteryState } from '../../domain/mastery.ts';
+import { evidenceWeight, typedInstead, updateMastery, type MasteryState } from '../../domain/mastery.ts';
 import { seededPermutation } from '../../domain/text.ts';
 import { checkDueAfterCompletion } from '../../domain/check.ts';
 import { type Db, json } from '../db/database.ts';
@@ -102,13 +103,13 @@ function saveMastery(db: Db, userId: string, skillId: string, area: string, m: M
 
 /** Recomputes the mastery of a skill/area from the history (after corrections). */
 export function recomputeMastery(db: Db, userId: string, skillId: string, area: string): void {
-  const rows = db.all<{ score: number; type: string; graded_by: string; result: string }>(
-    `SELECT a.score, e.type, a.graded_by, a.result FROM attempts a JOIN exercises e ON e.id = a.exercise_id
+  const rows = db.all<{ score: number; type: string; graded_by: string; result: string; answer: string }>(
+    `SELECT a.score, e.type, a.graded_by, a.result, a.answer FROM attempts a JOIN exercises e ON e.id = a.exercise_id
      WHERE a.user_id = ? AND e.skill_id = ? AND e.area = ? ORDER BY a.created_at, a.rowid`,
     userId, skillId, area,
   );
   let m: MasteryState | null = null;
-  for (const r of rows) m = updateMastery(m, r.score, evidenceWeight(r.type, r.graded_by) * (r.result === 'revealed' ? 0.5 : 1));
+  for (const r of rows) if (r.type !== 'speak' || !typedInstead(r.type, json.parse<unknown>(r.answer, null))) m = updateMastery(m, r.score, evidenceWeight(r.type, r.graded_by) * (r.result === 'revealed' ? 0.5 : 1));
   if (m) saveMastery(db, userId, skillId, area, m);
   else db.run('DELETE FROM mastery WHERE user_id = ? AND skill_id = ? AND area = ?', userId, skillId, area);
 }
@@ -151,7 +152,7 @@ export function recordAttempt(db: Db, userId: string, input: AttemptInput, lang?
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'rules', 0, ?, ?)`,
       id, userId, input.sessionId, ex.id, input.requestId, json.str(input.answer), fb.result, fb.score, json.str(feedback), Math.max(0, Math.min(input.durationMs, 3_600_000)), now,
     );
-    saveMastery(db, userId, ex.skillId, ex.area, updateMastery(loadMastery(db, userId, ex.skillId, ex.area), fb.score, evidenceWeight(ex.type, 'rules')));
+    if (!typedInstead(ex.type, input.answer)) saveMastery(db, userId, ex.skillId, ex.area, updateMastery(loadMastery(db, userId, ex.skillId, ex.area), fb.score, evidenceWeight(ex.type, 'rules')));
     markLessonStarted(db, userId, ex.lessonId);
     if (isCorrect(fb.result)) {
       // A correct solution of the same exercise resolves its open journal entries
@@ -223,8 +224,6 @@ export function latestAttempts(db: Db, userId: string, exerciseIds: string[]): M
   return out;
 }
 
-export const LESSON_PASS_ACCURACY = 0.6;
-
 export interface LessonEvaluation {
   lessonId: string;
   status: 'completed' | 'in_progress';
@@ -275,7 +274,7 @@ export function evaluateLesson(db: Db, userId: string, lessonId: string): Lesson
   });
   const pct = accuracy === null ? '–' : `${Math.round(accuracy * 100)} %`;
   const summary = passed || alreadyCompleted
-    ? `${lesson.summary} Ergebnis: ${pct}.${newCards > 0 ? ` ${newCards} neue Karteikarten wurden angelegt.` : ''}`
+    ? `${lesson.summary} Ergebnis: ${pct}.${newCards > 0 ? ` ${newCards} neue Karteikarten wurden angelegt.` : ''}${firmNote(accuracy, weak.length)}`
     : missing.length > 0
       ? `Lektion noch nicht abgeschlossen: ${missing.length} Übung(en) fehlen noch. Mit „Wiederholen“ übst du nur die offenen und falschen Aufgaben.`
       : `Ergebnis ${pct} – zum Abschluss sind ${Math.round(LESSON_PASS_ACCURACY * 100)} % nötig. Mit „Wiederholen“ übst du nur die offenen und falschen Aufgaben. Keine Sorge: Fehler gehören zum Lernen.`;

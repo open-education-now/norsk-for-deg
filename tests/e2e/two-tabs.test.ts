@@ -17,7 +17,6 @@ test('two tabs of the phone app keep each other’s learning data', async () => 
     await a.goto(app.url);
     await a.getByTestId('choose-course-no').click();
     await a.locator('#ob-name').fill('Kari');
-    for (let i = 0; i < 3; i++) await a.getByRole('button', { name: 'Weiter' }).click();
     await a.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await a.getByTestId('intro-part').waitFor();
     const b = await ctx.newPage();

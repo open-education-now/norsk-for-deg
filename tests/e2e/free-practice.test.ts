@@ -30,7 +30,6 @@ test('PC version, Norwegian course: choose lessons and kind, practise, page is e
     await page.getByLabel('Benutzername').fill('kari');
     await page.getByLabel('Passwort').fill('geheim123');
     await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
     await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
     await toOverview(page);
     await page.goto(`${app.base}/pfad`);
@@ -85,7 +84,6 @@ test('Phone app, German course, English and Norwegian: fits the screen, starts a
       await page.getByTestId(`start-lang-${lang}`).click();
       await page.getByTestId('choose-course-de').click();
       const fresh = page.getByRole('button', { name: w.fresh });
-      for (let i = 0; i < 4 && !(await fresh.isVisible().catch(() => false)); i++) await page.getByRole('button', { name: w.next }).first().click();
       await fresh.click();
       await page.getByTestId('intro-part').waitFor();
       await page.waitForTimeout(500); // the first state is stored

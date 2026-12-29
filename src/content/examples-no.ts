@@ -129,7 +129,7 @@ gift.adj | Er du [gift]?
 bil.subst | Vinduet er stort, og jeg ser gata og mange [biler]. | The window is large, and I see the street and many cars. | Das Fenster ist groß, und ich sehe die Straße und viele Autos.
 jente.subst | [Jenta] heter Sara. | The girl's name is Sara. | Das Mädchen heißt Sara.
 bok.subst | Jeg har mange [bøker]. | I have many books. | Ich habe viele Bücher.
-leilighet.subst | Jeg bor i en liten [leilighet] i byen. | I live in a small apartment in the city. | Ich wohne in einer kleinen Wohnung in der Stadt.
+leilighet.subst | Jeg bor i en liten [leilighet] i byen. | I live in a small flat in the city. | Ich wohne in einer kleinen Wohnung in der Stadt.
 dør.subst | [Døra] er gammel. | The door is old. | Die Tür ist alt.
 vindu.subst | Vi sitter ved [vinduet]. | We are sitting by the window. | Wir sitzen am Fenster.
 stol.subst | I stua står det en sofa, et bord og to [stoler]. | In the living room, there is a sofa, a table, and two chairs. | Im Wohnzimmer stehen ein Sofa, ein Tisch und zwei Stühle.
@@ -141,7 +141,7 @@ liten.adj | Jeg bor i et [lite] hus. | I live in a small house. | Ich wohne in e
 ny.adj | Bilen er [ny]. | The car is new. | Das Auto ist neu.
 seng.subst | Soverommet er lite, men [senga] er stor og ny. | The bedroom is small, but the bed is large and new. | Das Schlafzimmer ist klein, aber das Bett ist groß und neu.
 sofa.subst | I stua står det en [sofa], et bord og to stoler. | In the living room, there is a sofa, a table, and two chairs. | Im Wohnzimmer stehen ein Sofa, ein Tisch und zwei Stühle.
-rom.subst | Leiligheten har to [rom] og et lite kjøkken. | The apartment has two rooms and a small kitchen. | Die Wohnung hat zwei Zimmer und eine kleine Küche.
+rom.subst | Leiligheten har to [rom] og et lite kjøkken. | The flat has two rooms and a small kitchen. | Die Wohnung hat zwei Zimmer und eine kleine Küche.
 gate.subst | Husene i [gata] er gamle. | The houses in the street are old. | Die Häuser in der Straße sind alt.
 gutt.subst | [Gutten] leker i hagen. | The boy is playing in the garden. | Der Junge spielt im Garten.
 lampe.subst | [Lampen] står på bordet. | The lamp is on the table. | Die Lampe steht auf dem Tisch.
@@ -165,7 +165,7 @@ uke.subst | Har dere noe ledig i neste [uke]? | Do you have anything available n
 måned.subst | Hver [måned] overfører Ingrid penger til sparekontoen. | Every month, Ingrid transfers money to the savings account. | Jeden Monat überweist Ingrid Geld auf das Sparkonto.
 helg.subst | I [helgen] jobber jeg ikke. | I don't work at the weekend. | Am Wochenende arbeite ich nicht.
 minutt.subst | Jeg kommer ti [minutter] senere. | I am coming ten minutes later. | Ich komme zehn Minuten später.
-tidlig.adj | Broren hennes kjørte flyttebilen, og de dro [tidlig] om morgenen. | Her brother drove the moving truck, and they left early in the morning. | Ihr Bruder hat den Umzugswagen gefahren, und sie sind früh am Morgen losgefahren.
+tidlig.adj | Broren hennes kjørte flyttebilen, og de dro [tidlig] om morgenen. | Her brother drove the removal van, and they left early in the morning. | Ihr Bruder hat den Umzugswagen gefahren, und sie sind früh am Morgen losgefahren.
 butikk.subst | Neste dag gikk han tilbake til [butikken] med kvitteringen. | The next day, he went back to the shop with the receipt. | Am nächsten Tag ging er mit dem Kassenzettel zurück ins Geschäft.
 brød.subst | Hun trenger [brød], melk, ost og egg. | She needs bread, milk, cheese, and eggs. | Sie braucht Brot, Milch, Käse und Eier.
 melk.subst | [Melka] koster tjueto kroner, og brødet koster førtini. | The milk costs twenty-two kroner, and the bread costs forty-nine. | Die Milch kostet zweiundzwanzig Kronen, und das Brot kostet neunundvierzig.
@@ -195,7 +195,7 @@ gjøre.verb | Hva liker du å [gjøre]? | What do you like to do? | Was machst d
 lese.verb | Etter frokost [leser] jeg. | I read after breakfast. | Nach dem Frühstück lese ich.
 trene.verb | Om kvelden [trener] jeg. | In the evening, I train. | Abends trainiere ich.
 frokost.subst | Etter [frokost] går jeg på jobb. | After breakfast, I go to work. | Nach dem Frühstück gehe ich zur Arbeit.
-middag.subst | Om kvelden lager vi [middag] sammen og ser en film. | In the evening we cook together and watch a movie. | Am Abend kochen wir zusammen und sehen einen Film.
+middag.subst | Om kvelden lager vi [middag] sammen og ser en film. | In the evening we cook together and watch a film. | Am Abend kochen wir zusammen und sehen einen Film.
 jobb.subst | Klokka åtte går jeg på [jobb]. | At eight I go to work. | Um acht gehe ich zur Arbeit.
 morgen.subst | Det var en kald [morgen]. | It was a cold morning. | Es war ein kalter Morgen.
 kveld.subst | Etter jobb trener jeg, og om [kvelden] leser jeg en bok. | After work I train, and in the evening I read a book. | Nach der Arbeit trainiere ich, und abends lese ich ein Buch.
@@ -258,7 +258,7 @@ lex.subst.vaffel | [Vaffelen] smaker godt. | The waffle tastes good. | Die Waffe
 lex.subst.syltetøy | Med [syltetøy] og rømme? | With jam and sour cream? | Mit Marmelade und Sauerrahm?
 lex.subst.toalett | Hvor er [toalettet]? | Where is the toilet? | Wo ist die Toilette?
 god.adj | Vaffelen smaker veldig [godt]. | The waffle tastes very good. | Die Waffel schmeckt sehr gut.
-lex.adj.koselig | Det er kaldt ute, men her er det varmt og [koselig]. | It's cold outside, but it's warm and cozy here. | Draußen ist es kalt, aber hier ist es warm und gemütlich.
+lex.adj.koselig | Det er kaldt ute, men her er det varmt og [koselig]. | It's cold outside, but it's warm and cosy here. | Draußen ist es kalt, aber hier ist es warm und gemütlich.
 lex.verb.sitte | Vi [sitter] ved vinduet. | We are sitting by the window. | Wir sitzen am Fenster.
 lex.verb.vente | Jeg vil ikke [vente]. | I don’t want to wait. | Ich will nicht warten.
 det_er_alt.phrase | Nei takk, [det er alt]. | No thank you, that’s all. | Nein danke, das ist alles.
@@ -293,7 +293,7 @@ sang.subst | Barna synger en norsk [sang]. | The children are singing a Norwegia
 danse.verb | Vi liker å [danse] på fest. | We like to dance at parties. | Wir tanzen gern auf Partys.
 lex.verb.like | Jeg [liker] å lese.
 lex.subst.mars | Jeg skal begynne på en ny jobb i [mars]. | I start a new job in March. | Ich fange im März eine neue Stelle an.
-lex.subst.april | Leiligheten er ledig fra første [april]. | The apartment is available from the first of April. | Die Wohnung ist ab dem ersten April frei.
+lex.subst.april | Leiligheten er ledig fra første [april]. | The flat is available from the first of April. | Die Wohnung ist ab dem ersten April frei.
 lex.subst.mai | I dag er det den tredje [mai]. | Today is the third of May. | Heute ist der dritte Mai.
 lex.subst.juni | I dag er det den andre [juni], og Nora har bursdag. | Today is the second of June, and it is Nora’s birthday. | Heute ist der zweite Juni, und Nora hat Geburtstag.
 lex.subst.august | Jeg har bursdag i [august]. | My birthday is in August. | Ich habe im August Geburtstag.
@@ -325,7 +325,7 @@ museum.subst | Unnskyld, hvor ligger [museet]? | Excuse me, where is the museum?
 torg.subst | Han står på [torget] med et kart, men han finner ikke hotellet. | He’s standing on the marketplace with a city map, but he can’t find the hotel. | Er steht mit einem Stadtplan auf dem Marktplatz, aber er findet das Hotel nicht.
 lex.subst.restaurant | Er det en [restaurant] i nærheten? | Is there a restaurant nearby? | Gibt es ein Restaurant in der Nähe?
 lex.subst.hotell | [Hotellet] ligger ved siden av kirka. | The hotel is next to the church. | Das Hotel liegt neben der Kirche.
-havn.subst | Dere har rom 412 med utsikt over [havna]. | You have room 412 with a view of the harbor. | Ihr habt Zimmer 412 mit Aussicht auf den Hafen.
+havn.subst | Dere har rom 412 med utsikt over [havna]. | You have room 412 with a view of the harbour. | Ihr habt Zimmer 412 mit Aussicht auf den Hafen.
 bygning.subst | Ser du den høye [bygningen] der? | Do you see the tall building over there? | Siehst du das hohe Gebäude dort?
 lex.subst.kart | Han står på torget med et [kart], men han finner ikke hotellet. | He’s standing on the marketplace with a city map, but he can’t find the hotel. | Er steht mit einem Stadtplan auf dem Marktplatz, aber er findet das Hotel nicht.
 lex.subst.turist | Lukas er [turist] i Bergen. | Lukas is a tourist in Bergen. | Lukas ist Tourist in Bergen.
@@ -341,22 +341,22 @@ bro.subst | Gå over [broa] og ta til venstre. | Cross the bridge and turn left.
 hjørne.subst | Butikken ligger på [hjørnet]. | The shop is on the corner. | Das Geschäft liegt an der Ecke.
 lex.prep.mellom | Kiosken ligger [mellom] banken og kirka. | The kiosk is between the bank and the church. | Der Kiosk liegt zwischen der Bank und der Kirche.
 lex.verb.ligge | Hotellet [ligger] ved havna.
-leie.verb | Hei, jeg [leier] leiligheten i Fjellveien 8. | Hello, I am renting the apartment at Fjellveien 8. | Hallo, ich miete die Wohnung im Fjellveien 8.
+leie.verb | Hei, jeg [leier] leiligheten i Fjellveien 8. | Hello, I am renting the flat at Fjellveien 8. | Hallo, ich miete die Wohnung im Fjellveien 8.
 husleie.subst | Hvor mye er [husleia]? | How high is the rent? | Wie hoch ist die Miete?
 depositum.subst | Hvor stort er [depositumet]? | How high is the deposit? | Wie hoch ist die Kaution?
-soverom.subst | Leiligheten har to [soverom] og et stort bad. | The apartment has two bedrooms and a large bathroom. | Die Wohnung hat zwei Schlafzimmer und ein großes Bad.
-stue.subst | Leiligheten har to soverom, en stor [stue] og et nytt kjøkken. | The apartment has two bedrooms, a large living room, and a new kitchen. | Die Wohnung hat zwei Schlafzimmer, ein großes Wohnzimmer und eine neue Küche.
-bad.subst | Leiligheten har to soverom og et stort [bad]. | The apartment has two bedrooms and a large bathroom. | Die Wohnung hat zwei Schlafzimmer und ein großes Bad.
+soverom.subst | Leiligheten har to [soverom] og et stort bad. | The flat has two bedrooms and a large bathroom. | Die Wohnung hat zwei Schlafzimmer und ein großes Bad.
+stue.subst | Leiligheten har to soverom, en stor [stue] og et nytt kjøkken. | The flat has two bedrooms, a large living room, and a new kitchen. | Die Wohnung hat zwei Schlafzimmer, ein großes Wohnzimmer und eine neue Küche.
+bad.subst | Leiligheten har to soverom og et stort [bad]. | The flat has two bedrooms and a large bathroom. | Die Wohnung hat zwei Schlafzimmer und ein großes Bad.
 visning.subst | Når er det [visning]? | When is the viewing? | Wann ist die Besichtigung?
 utleier.subst | Send en kort melding om deg selv til [utleier] Hilde Berg. | Send a short message about yourself to the landlady Hilde Berg. | Schick eine kurze Nachricht über dich an die Vermieterin Hilde Berg.
-lete_etter.verb | Jeg [leter etter] en leilighet i sentrum. | I am looking for an apartment in the center. | Ich suche eine Wohnung im Zentrum.
+lete_etter.verb | Jeg [leter etter] en leilighet i sentrum. | I am looking for a flat in the centre. | Ich suche eine Wohnung im Zentrum.
 inkludert.adj | Er strøm [inkludert]? | Is electricity included? | Ist Strom inklusive?
-sentrum.subst | Leiligheten ligger i [sentrum]. | The apartment is located in the center. | Die Wohnung liegt im Zentrum.
+sentrum.subst | Leiligheten ligger i [sentrum]. | The flat is located in the centre. | Die Wohnung liegt im Zentrum.
 leiekontrakt.subst | [Leiekontrakten] gjelder i tre år. | The lease runs for three years. | Der Mietvertrag gilt drei Jahre.
-etasje.subst | Leiligheten ligger i tredje [etasje], og det er heis i bygget. | The apartment is on the third floor, and there is an elevator in the building. | Die Wohnung liegt im zweiten Stock, und es gibt einen Aufzug im Gebäude.
+etasje.subst | Leiligheten ligger i tredje [etasje], og det er heis i bygget. | The flat is on the second floor, and there is a lift in the building. | Die Wohnung liegt im zweiten Stock, und es gibt einen Aufzug im Gebäude.
 balkong.subst | Fra [balkongen] ser du byfjellet Fløyen. | From the balcony, you can see the mountain Fløyen. | Vom Balkon siehst du den Hausberg Fløyen.
-heis.subst | Leiligheten ligger i tredje etasje, og det er [heis] i bygget. | The apartment is on the third floor, and there is an elevator in the building. | Die Wohnung liegt im zweiten Stock, und es gibt einen Aufzug im Gebäude.
-lys.adj | Pen og [lys] 3-roms leilighet på Møhlenpris. | Beautiful, bright 3-room apartment in Møhlenpris. | Schöne, helle 3-Zimmer-Wohnung in Møhlenpris.
+heis.subst | Leiligheten ligger i tredje etasje, og det er [heis] i bygget. | The flat is on the second floor, and there is a lift in the building. | Die Wohnung liegt im zweiten Stock, und es gibt einen Aufzug im Gebäude.
+lys.adj | Pen og [lys] 3-roms leilighet på Møhlenpris. | Beautiful, bright 3-room flat in Møhlenpris. | Schöne, helle 3-Zimmer-Wohnung in Møhlenpris.
 hybel.subst | Studenten leier en liten [hybel]. | The student rents a small bedsit. | Der Student mietet ein kleines Zimmer.
 møblert.adj | Er leiligheten [møblert]? | Is the flat furnished? | Ist die Wohnung möbliert?
 rekkehus.subst | Vi har kjøpt et [rekkehus] med liten hage. | We have bought a terraced house with a small garden. | Wir haben ein Reihenhaus mit kleinem Garten gekauft.
@@ -364,24 +364,24 @@ enebolig.subst | Foreldrene mine bor i en [enebolig]. | My parents live in a det
 ledig.adj | Leiligheten er [ledig] fra 1. mars.
 dele.verb | Vi [deler] kjøkken og bad.
 flytte.verb | I fjor [flyttet] vi til Tromsø. | Last year we moved to Tromsø. | Letztes Jahr sind wir nach Tromsø gezogen.
-flyttebil.subst | Naboen hjalp oss med [flyttebilen]. | The neighbor helped us with the moving truck. | Der Nachbar hat uns mit dem Umzugswagen geholfen.
+flyttebil.subst | Naboen hjalp oss med [flyttebilen]. | The neighbour helped us with the removal van. | Der Nachbar hat uns mit dem Umzugswagen geholfen.
 eske.subst | Vi pakket alt i [esker]. | We packed everything into boxes. | Wir haben alles in Kartons gepackt.
 pakke.verb | Hun [pakket] alt i tjue esker. | She packed everything into twenty boxes. | Sie hat alles in zwanzig Kartons gepackt.
-nabo.subst | Den andre dagen kom [naboen], en eldre mann som heter Arne. | On the second day, the neighbor, an older man named Arne, arrived. | Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne.
+nabo.subst | Den andre dagen kom [naboen], en eldre mann som heter Arne. | On the second day, the neighbour, an older man named Arne, arrived. | Am zweiten Tag kam der Nachbar, ein älterer Mann namens Arne.
 i_fjor.phrase | [I fjor] flyttet vi til Norge. | Last year we moved to Norway. | Letztes Jahr sind wir nach Norwegen gezogen.
 i_går.phrase | Været er bedre i dag enn [i går]. | The weather is better today than yesterday. | Das Wetter ist heute besser als gestern.
 kjøpe.verb.a2 | Mehmet tenker nå på å [kjøpe] en elsykkel. | Mehmet is now thinking about buying an e-bike. | Mehmet denkt jetzt darüber nach, ein E-Bike zu kaufen.
 få.verb | Jeg [fikk] nøkkelen på fredag. | I received the key on Friday. | Ich habe den Schlüssel am Freitag bekommen.
 dra.verb | Vi [drar] til Bergen med toget. | We are going to Bergen by train. | Wir fahren mit dem Zug nach Bergen.
 nøkkel.subst | I Trondheim fikk hun [nøkkelen] av utleieren. | In Trondheim, she received the key from the landlord. | In Trondheim hat sie den Schlüssel vom Vermieter bekommen.
-hjelpe.verb | Naboen [hjalp] oss med flyttebilen. | The neighbor helped us with the moving truck. | Der Nachbar hat uns mit dem Umzugswagen geholfen.
-bære.verb | Han hjalp henne med å [bære] de tunge møblene opp til tredje etasje. | He helped her carry the heavy furniture to the third floor. | Er half ihr, die schweren Möbel in den zweiten Stock zu tragen.
+hjelpe.verb | Naboen [hjalp] oss med flyttebilen. | The neighbour helped us with the removal van. | Der Nachbar hat uns mit dem Umzugswagen geholfen.
+bære.verb | Han hjalp henne med å [bære] de tunge møblene opp til tredje etasje. | He helped her carry the heavy furniture to the second floor. | Er half ihr, die schweren Möbel in den zweiten Stock zu tragen.
 tung.adj | Har du løftet noe [tungt]? | Have you been lifting anything heavy? | Hast du etwas Schweres gehoben?
-møbel.subst | Han hjalp henne med å bære de tunge [møblene] opp til tredje etasje. | He helped her carry the heavy furniture to the third floor. | Er half ihr, die schweren Möbel in den zweiten Stock zu tragen.
+møbel.subst | Han hjalp henne med å bære de tunge [møblene] opp til tredje etasje. | He helped her carry the heavy furniture to the second floor. | Er half ihr, die schweren Möbel in den zweiten Stock zu tragen.
 bli.verb | Hvis det regner, [blir] vi hjemme. | If it rains, we will stay at home. | Falls es regnet, bleiben wir zu Hause.
 prøve.verb | Denne gangen [prøvde] han begge ermene først. | This time, he tried on both sleeves first. | Diesmal probierte er zuerst beide Ärmel an.
 glemme.verb | Jeg [glemte] nøkkelen. | I forgot the key. | Ich habe den Schlüssel vergessen.
-endelig.adv | Mora hennes sendte den med posten, og den kom [endelig] etter to uker. | Her mother sent it by mail, and it finally arrived after two weeks. | Ihre Mutter schickte ihn mit der Post, und er kam endlich nach zwei Wochen an.
+endelig.adv | Mora hennes sendte den med posten, og den kom [endelig] etter to uker. | Her mother sent it by post, and it finally arrived after two weeks. | Ihre Mutter schickte ihn mit der Post, und er kam endlich nach zwei Wochen an.
 lett.adj | Denne esken er [lett]. | This box is light. | Diese Kiste ist leicht.
 adresse.subst | Hva er den nye [adressen] din? | What is your new address? | Wie ist deine neue Adresse?
 buss.subst | Ta [buss] nummer 31 og gå av på Torget. | Take bus number 31 and get off at the market. | Nimm Bus Nummer 31 und steig am Markt aus.
@@ -396,7 +396,7 @@ til_venstre.phrase | Gå rett fram og ta [til venstre]. | Go straight ahead and 
 til_høyre.phrase | Gå rett fram og ta [til høyre]. | Go straight ahead and then right. | Geh geradeaus und dann rechts.
 forsinket.adj | I dag var toget [forsinket] med tjue minutter. | Today the train was twenty minutes late. | Heute hatte der Zug zwanzig Minuten Verspätung.
 gå_på.verb | Du kan [gå på] bussen her. | You can get on the bus here. | Du kannst hier in den Bus einsteigen.
-innstilt.adj | Toget ble [innstilt] på grunn av snø. | The train was canceled because of snow. | Der Zug wurde wegen Schnee gestrichen.
+innstilt.adj | Toget ble [innstilt] på grunn av snø. | The train was cancelled because of snow. | Der Zug wurde wegen Schnee gestrichen.
 reise.verb | Jeg har lyst til å [reise]. | I feel like travelling. | Ich habe Lust zu verreisen.
 sjåfør.subst | Bussen venter vanligvis på toget. Du kan spørre [sjåføren]. | The bus normally waits for the train. You can ask the driver. | Der Bus wartet normalerweise auf den Zug. Du kannst den Fahrer fragen.
 holdeplass.subst | Vi møtes på [holdeplassen]. | We’ll meet at the stop. | Wir treffen uns an der Haltestelle.
@@ -572,17 +572,17 @@ rød.adj | Jeg liker den [røde] genseren. | I like the red sweater. | Ich mag d
 blå.adj | Hun har på seg en [blå] kjole. | She is wearing a blue dress. | Sie trägt ein blaues Kleid.
 gul.adj | Huset vårt er [gult]. | Our house is yellow. | Unser Haus ist gelb.
 svart.adj | Har dere denne i [svart]? | Do you have this in black? | Habt ihr den in Schwarz?
-grå.adj | I en butikk i sentrum så han en fin, [grå] genser. | In a shop in the center of town, he saw a nice gray sweater. | In einem Geschäft im Zentrum sah er einen schönen grauen Pullover.
+grå.adj | I en butikk i sentrum så han en fin, [grå] genser. | In a shop in the centre of town, he saw a nice grey sweater. | In einem Geschäft im Zentrum sah er einen schönen grauen Pullover.
 genser.subst | Jeg liker den røde [genseren]. | I like the red sweater. | Ich mag den roten Pullover.
-bukse.subst | [Buksa] er for trang. | The pants are too tight. | Die Hose ist zu eng.
+bukse.subst | [Buksa] er for trang. | The trousers are too tight. | Die Hose ist zu eng.
 kjole.subst | Hun har på seg en blå [kjole]. | She is wearing a blue dress. | Sie trägt ein blaues Kleid.
 lex.subst.sko | Jeg tar de svarte [skoene]. | I’m taking the black shoes. | Ich nehme die schwarzen Schuhe.
 lex.subst.størrelse | Har dere den i en større [størrelse]? | Do you have them in a larger size? | Habt ihr sie in einer größeren Größe?
-prøverom.subst | Han tok den med til [prøverommet] sammen med ei svart bukse. | He took it with him to the changing room along with a pair of black pants. | Er nahm ihn zusammen mit einer schwarzen Hose mit in die Umkleidekabine.
+prøverom.subst | Han tok den med til [prøverommet] sammen med ei svart bukse. | He took it with him to the changing room along with a pair of black trousers. | Er nahm ihn zusammen mit einer schwarzen Hose mit in die Umkleidekabine.
 rabatt.subst | Den var på salg med tretti prosent [rabatt]. | It was on sale with a thirty percent discount. | Er war mit dreißig Prozent Rabatt im Angebot.
-trang.adj | Buksa er for [trang]. | The pants are too tight. | Die Hose ist zu eng.
+trang.adj | Buksa er for [trang]. | The trousers are too tight. | Die Hose ist zu eng.
 lex.adj.lang | Hvor [lang] tid tar det? | How long does it take? | Wie lange dauert es?
-lex.adj.pen | [Pen] og lys 3-roms leilighet på Møhlenpris. | Beautiful, bright 3-room apartment in Møhlenpris. | Schöne, helle 3-Zimmer-Wohnung in Møhlenpris.
+lex.adj.pen | [Pen] og lys 3-roms leilighet på Møhlenpris. | Beautiful, bright 3-room flat in Møhlenpris. | Schöne, helle 3-Zimmer-Wohnung in Møhlenpris.
 lex.verb.velge | David [valgte] den svarte. | David chose the black one. | David wählte die schwarze.
 farge.subst | Hvilken [farge] liker du best? | Which colour do you like best? | Welche Farbe magst du am liebsten?
 lex.adj.grønn | Gresset er [grønt]. | The grass is green. | Das Gras ist grün.
@@ -594,7 +594,7 @@ salg.subst | Buksa er på [salg].
 skjema.subst | Jeg har et spørsmål om [skjemaet]. | I have a question about the form. | Ich habe eine Frage zum Formular.
 søknad.subst | Vi gjør oppmerksom på at ufullstendige [søknader] ikke blir behandlet. | We point out that incomplete applications will not be processed. | Wir weisen darauf hin, dass unvollständige Anträge nicht bearbeitet werden.
 frist.subst | [Fristen] er 15. mai. | The deadline is May 15th. | Die Frist ist der 15. Mai.
-vedtak.subst | Du får et [vedtak] i posten. | You will receive a decision by mail. | Du bekommst einen Bescheid per Post.
+vedtak.subst | Du får et [vedtak] i posten. | You will receive a decision by post. | Du bekommst einen Bescheid per Post.
 kommune.subst | Etter min mening bør [kommunen] satse mer på barnehager. | In my opinion, the municipality should invest more in kindergartens. | Meiner Meinung nach sollte die Kommune mehr auf Kitas setzen.
 dokumentasjon.subst | Hvilken [dokumentasjon] må jeg legge ved? | Which documents do I need to attach? | Welche Nachweise muss ich beilegen?
 legge_ved.verb | Hvilken dokumentasjon må jeg [legge ved]? | Which documents do I need to attach? | Welche Nachweise muss ich beilegen?
@@ -668,7 +668,7 @@ invitere.verb | På lørdag [inviterte] Maria tre venner på middag. | On Saturd
 dugnad.subst | Vi har [dugnad] i borettslaget på lørdag. | We have a community work day at the housing complex on Saturday. | Wir haben am Samstag einen Arbeitseinsatz in der Wohnanlage.
 hyggelig.adj | Takk for sist! Det var veldig [hyggelig]. | Thanks for last time! It was very nice. | Danke für das letzte Mal! Es war sehr schön.
 borettslag.subst | Vi har dugnad i [borettslaget] på lørdag. | We have a community work day at the housing complex on Saturday. | Wir haben am Samstag einen Arbeitseinsatz in der Wohnanlage.
-kor.subst | Gjennom [koret] har hun blitt kjent med mange mennesker i nabolaget. | Through the choir, she has met many people in the neighborhood. | Durch den Chor hat sie viele Menschen in der Nachbarschaft kennengelernt.
+kor.subst | Gjennom [koret] har hun blitt kjent med mange mennesker i nabolaget. | Through the choir, she has met many people in the neighbourhood. | Durch den Chor hat sie viele Menschen in der Nachbarschaft kennengelernt.
 hage.subst | De spiser kake og leker i [hagen]. | They eat cake and play in the garden. | Sie essen Kuchen und spielen im Garten.
 grille.verb | Etterpå [griller] man pølser sammen. | Afterwards, people grill sausages together. | Danach grillt man zusammen Würstchen.
 pølse.subst | Etterpå griller man [pølser] sammen. | Afterwards, people grill sausages together. | Danach grillt man zusammen Würstchen.
@@ -981,9 +981,9 @@ fiber.subst | Huset har fått [fiber].
 påstand.subst | Det er en [påstand], ikke et faktum. | That is a claim, not a fact. | Das ist eine Behauptung, keine Tatsache.
 hevde.verb | Jeg vil [hevde] at forslaget er for dyrt. | I would argue that the proposal is too expensive. | Ich würde behaupten, dass der Vorschlag zu teuer ist.
 standpunkt.subst | La meg nyansere [standpunktet] mitt litt. | Let me qualify my position a little. | Lass mich meinen Standpunkt etwas differenzieren.
-vektlegge.verb | Lise Mo [vektla] på sin side kostnadene. | Lise Mo, for her part, emphasized the costs. | Lise Mo betonte ihrerseits die Kosten.
+vektlegge.verb | Lise Mo [vektla] på sin side kostnadene. | Lise Mo, for her part, emphasised the costs. | Lise Mo betonte ihrerseits die Kosten.
 nyansere.verb | Henrik Berg fikk en replikk og [nyanserte] sitt eget standpunkt. | Henrik Berg was given a reply and qualified his own position. | Henrik Berg bekam eine Erwiderung und differenzierte seinen eigenen Standpunkt.
-polarisert.adj | Mot slutten av møtet var debatten mindre [polarisert] enn i starten. | At the end of the meeting, the debate was less polarized than at the beginning. | Gegen Ende der Versammlung war die Debatte weniger polarisiert als zu Beginn.
+polarisert.adj | Mot slutten av møtet var debatten mindre [polarisert] enn i starten. | At the end of the meeting, the debate was less polarised than at the beginning. | Gegen Ende der Versammlung war die Debatte weniger polarisiert als zu Beginn.
 innlegg.subst | Første [innlegg] kom fra Henrik Berg, som representerte de ansatte. | The first contribution came from Henrik Berg, who represented the employees. | Der erste Beitrag kam von Henrik Berg, der die Beschäftigten vertrat.
 replikk.subst | Henrik Berg fikk en [replikk] og nyanserte sitt eget standpunkt. | Henrik Berg was given a reply and qualified his own position. | Henrik Berg bekam eine Erwiderung und differenzierte seinen eigenen Standpunkt.
 følgelig.adv | [Følgelig] var det for tidlig å trekke bastante konklusjoner. | Consequently, it was too early to draw firm conclusions. | Folglich sei es zu früh, feste Schlüsse zu ziehen.

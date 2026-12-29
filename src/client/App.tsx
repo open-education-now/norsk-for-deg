@@ -74,6 +74,7 @@ function PageLoadError() {
 const CulturePage = lazyPage(() => import('./pages/Culture.tsx'), 'CulturePage');
 const NorskproveExamPage = lazyPage(() => import('./pages/Norskprove.tsx'), 'NorskproveExamPage');
 const NorskproveOverviewPage = lazyPage(() => import('./pages/Norskprove.tsx'), 'NorskproveOverviewPage');
+const PlacedWordsPage = lazyPage(() => import('./pages/PlacedWords.tsx'), 'PlacedWordsPage');
 const StoryPage = lazyPage(() => import('./pages/Story.tsx'), 'StoryPage');
 const TutorPage = lazyPage(() => import('./pages/Tutor.tsx'), 'TutorPage');
 const GrammarListPage = lazyPage(() => import('./pages/Grammar.tsx'), 'GrammarListPage');
@@ -119,6 +120,7 @@ const ROUTES: [string, (p: Record<string, string>) => ReactElement][] = [
   ['/einstellungen/:bereich', (p) => <SettingsPage section={p.bereich as string} />],
   ['/willkommen', () => <OnboardingPage />],
   ['/einstufung', () => <PlacementPage />],
+  ['/einstufung/woerter', () => <PlacedWordsPage />],
 ];
 
 export function App() {

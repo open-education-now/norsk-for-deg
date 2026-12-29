@@ -19,6 +19,8 @@ import { Alert, Badge, Button, Card, ErrorBlock, Input, insertAtCursor, Kbd, No,
 import { IntroStep, type IntroLesson } from '../components/IntroStep.tsx';
 import { ExerciseInput, type PublicExercise } from '../components/exercises/ExerciseInput.tsx';
 import { Feedback, type Attempt } from '../components/exercises/Feedback.tsx';
+import { ReportMistake } from '../components/exercises/ReportMistake.tsx';
+import { isShaky } from '../../domain/lesson-pass.ts';
 import { ReadingText } from '../components/ReadingText.tsx';
 import { getLang, t, tText } from '../i18n/index.ts';
 import { needsListening } from '../../domain/no-audio.ts';
@@ -344,6 +346,8 @@ function ExerciseStep({ sessionId, cur, busy, act, onNext, elapsed, reload, read
           <Button ref={nextRef} size="lg" icon={LuArrowRight} onClick={onNext} loading={busy} data-session={sessionId}>{t("Weiter")}</Button>
         </div>
       ) : null}
+      {/* 1.11.0: not for exercises made by the AI – nobody else has them */}
+      {done && ex.source !== 'ai' ? <ReportMistake key={ex.id} exerciseId={ex.id} type={ex.type} /> : null}
     </div>
   );
 }
@@ -585,8 +589,10 @@ function GrammarHint({ topics, action }: { topics: { id: string; title: string }
 function LessonNextActions({ evaluation: e }: { evaluation: Evaluation }) {
   const starter = useStarter();
   const open = new Set([...e.missingExerciseIds, ...e.weakExerciseIds]).size;
-  if (e.status !== 'completed' && open > 0) {
+  const grammar = e.status === 'completed' && e.nextGrammar?.length ? <GrammarNext topics={e.nextGrammar} /> : null;
+  if (open > 0 && (e.status !== 'completed' || isShaky(e.accuracy, open))) {
     return (
+      <>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" icon={LuRotateCcw} loading={starter.busy} onClick={() => void starter.start(Math.max(5, Math.ceil(open * 1.5)), { mode: 'lesson', lessonId: e.lessonId, lessonScope: 'open', skipIntro: true })}>
           {t('Wiederholen ({0})', { 0: open })}
@@ -597,13 +603,19 @@ function LessonNextActions({ evaluation: e }: { evaluation: Evaluation }) {
         {starter.error ? <Alert tone="danger">{starter.error}</Alert> : null}
         {starter.conflictUi}
       </div>
+      {grammar}
+      </>
     );
   }
-  if (e.status === 'completed' && e.nextGrammar?.length) {
-    const first = e.nextGrammar[0]!;
+  return grammar;
+}
+
+function GrammarNext({ topics }: { topics: { id: string; title: string }[] }) {
+  const starter = useStarter();
+  const first = topics[0]!;
     return (
       <GrammarHint
-        topics={e.nextGrammar}
+        topics={topics}
         action={
           <>
             <Button size="sm" icon={LuPlay} loading={starter.busy} onClick={() => void starter.start(10, { mode: 'grammar', grammarTopicId: first.id })}>
@@ -618,8 +630,6 @@ function LessonNextActions({ evaluation: e }: { evaluation: Evaluation }) {
         }
       />
     );
-  }
-  return null;
 }
 
 interface Summary {

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.11.0 – 2026-12-29
+
+The decisions that were open after the review:
+
+- **Report a mistake**: below every answered exercise (not for tasks written by the AI). The page shows the exact text of the report – the note, the
+  exercise, version, course and language, no name and no answer. Nothing is sent by the app: people open GitHub (public, account needed), copy the
+  text or, once an e-mail address is in the imprint, write a mail. Explained in the privacy notice.
+- **Shorter first start**: the guide opens with one page (two on phones, with „add to the home screen“) instead of five or six; the whole guide stays in the
+  settings. The welcome is one page: name, then „I am new“ or „I know some“. Goal, level, interests and daily goal are voluntary; no goal is assumed.
+- **Speaking exercises can be typed**, also with a microphone. The sentence is hidden while typing. The exercise is done, but does not count towards
+  „speaking“. Text typed into the field for keyboard dictation cannot be told apart from dictated text.
+- **Placement test**: 5 of 5 opens the next level; 3 or 4 of 5 bring five more exercises, and 8 of 10 are needed (before: 4 of 5 were enough). It takes 5 to 25
+  minutes. Afterwards the words of the skipped lessons can be looked through; the unknown ones become flashcards.
+- **Pass mark** of a lesson stays at 60 %. Below 80 % the summary advises to repeat it.
+- **British English** in the whole Norwegian course (about 170 texts; interface and German course were British already), including „tredje etasje“ =
+  „second floor“. American answers still count as correct (`domain/english-spelling.ts`). A test watches the spelling. `CONTENT_VERSION` 23.
+- The typing tolerance of 1.9.1 stays as it is.
+
 ## 1.10.0 – 2026-12-29
 
 PC version, safer sharing in the Wi-Fi (three points from the review that needed the owner's decision):

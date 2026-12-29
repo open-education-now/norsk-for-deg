@@ -7,7 +7,7 @@ export const EN_DE: Record<string, string> = {
   "Daraus entstehen unter „Norwegen“ Fachwortschatz und Übungssituationen. Keine Arbeitgeberdaten nötig.": "This creates job-specific vocabulary and practice situations under “Germany”. No employer details needed.",
   "Dein persönlicher Norwegischlehrer – erklärt, korrigiert und übt mit dir.": "Your personal German teacher – explains, corrects and practises with you.",
   "Dein Text (Norwegisch)": "Your text (German)",
-  "Der Einstufungstest (5–15 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.": "The placement test (5–15 minutes) unlocks suitable lessons so you don’t have to start at “Hallo!”.",
+  "Der Einstufungstest (5–25 Minuten) schaltet passende Lektionen frei, damit du nicht bei „Hei!“ anfangen musst.": "The placement test (5–25 minutes) unlocks suitable lessons so you don’t have to start at “Hallo!”.",
   "Deutsch": "German",
   "Deutsch – Erklärungen auf Deutsch, Norwegisch in Beispielen (Standard)": "English – explanations in English, German in examples (default)",
   "Deutsch → Norwegisch": "English → German",

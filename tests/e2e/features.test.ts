@@ -30,7 +30,6 @@ before(async () => {
   await page.getByLabel('Passwort').fill('geheim123');
   await page.getByRole('button', { name: /Konto anlegen und starten/ }).click();
   // 0.21.0: complete the welcome flow (skipping it brings back the language page on every start)
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Weiter' }).click();
   await page.getByRole('button', { name: /Ich fange ganz neu an/ }).click();
   await toOverview(page);
 });

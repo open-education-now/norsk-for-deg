@@ -2,8 +2,9 @@ import '../../src/course/use-norwegian.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dailyProgress, localDay } from '../../src/domain/streak.ts';
-import { answerPlacement, buildPlacementSources, lessonsToPlace, pickPlacementItems, placementContext, placementView, startPlacement, PLACEMENT_TYPES } from '../../src/domain/placement.ts';
+import { answerPlacement, buildPlacementSources, lessonsToPlace, moreItems, pickPlacementItems, placementContext, placementView, startPlacement, PLACEMENT_TYPES } from '../../src/domain/placement.ts';
 import { loadContent } from '../../src/content/index.ts';
+import { correctAnswer } from '../helpers.ts';
 
 const at = (y: number, m: number, d: number, h = 12): string => new Date(y, m - 1, d, h).toISOString();
 
@@ -105,7 +106,7 @@ test('Placement (0.21.0): a skipped listening exercise is replaced by one withou
   // „skip“ on a non-listening exercise counts as wrong
   s = answerPlacement(s, src, other, null, { skipped: true });
   let replacement = '';
-  for (let guard = 0; guard < 10 && !placementView(s, src).done && placementView(s, src).level === 'A0'; guard++) {
+  for (let guard = 0; guard < 6 && Object.keys(s.blocks[0]!.answers).length < 5; guard++) {
     const view = placementView(s, src);
     const id = view.current!.id;
     if (id === listenId) {
@@ -125,7 +126,7 @@ test('Placement (0.21.0): a skipped listening exercise is replaced by one withou
   assert.ok(replacement, 'the listening exercise was replaced');
   const b = placementView(s, src).blocks[0]!;
   assert.equal(b.skipped, 0);
-  assert.equal(b.total, 5);
+  assert.equal(b.total, s.blocks[0]!.exerciseIds.length, 'the replacement counts');
   assert.ok(!(listenId in s.blocks[0]!.answers), 'the skipped exercise is not in the answers');
 });
 
@@ -138,4 +139,39 @@ test('Placement: without a replacement left, a skipped listening exercise does n
   const b = placementView(s, small).blocks[0]!;
   assert.equal(b.skipped, 1);
   assert.equal(b.total, ids.length - 1);
+});
+
+/** Answers `n` exercises of the current level, the first `good` of them correctly. */
+const play = (s: ReturnType<typeof startPlacement>, n: number, good: number) => {
+  for (let i = 0; i < n; i++) {
+    const cur = placementView(s, src).current!;
+    s = answerPlacement(s, src, cur.id, i < good ? correctAnswer(byId.get(cur.id)!, cur) : null);
+  }
+  return s;
+};
+
+test('Placement (1.11.0): 5 of 5 passes, 2 of 5 ends, 3 or 4 of 5 bring a second round that needs 8 of 10', () => {
+  for (const seed of ['a', 'b', 'c']) {
+    assert.equal(placementView(play(startPlacement(src, seed), 5, 5), src).level, 'A1');
+    assert.equal(play(startPlacement(src, seed), 5, 2).done, true);
+    for (const [first, second, passed] of [[4, 4, true], [4, 3, false], [3, 5, true], [3, 4, false]] as const) {
+      let s = play(startPlacement(src, seed), 5, first);
+      const v = placementView(s, src);
+      assert.deepEqual([v.level, v.position, v.total, v.extended, v.done], ['A0', 6, 10, true, false]);
+      const ids = s.blocks[0]!.exerciseIds;
+      assert.equal(new Set(ids).size, 10, 'no exercise twice');
+      assert.ok(ids.every((id) => byId.get(id)!.level === 'A0'));
+      s = play(s, 5, second);
+      assert.equal(s.blocks[0]!.passed, passed, `${first} + ${second}`);
+      assert.equal(s.blocks[0]!.counted, 10);
+      assert.equal(s.done, !passed, 'no third round');
+    }
+  }
+});
+
+test('Placement (1.11.0): every level of both rounds has enough exercises', () => {
+  for (const level of ['A0', 'A1', 'A2', 'B1', 'B2', 'C1']) {
+    const ids = pickPlacementItems(src, level, 'x');
+    assert.equal(moreItems({ seed: 'x', blocks: [{ level, exerciseIds: ids, answers: {} }], done: false, resultLevel: null }, src, level).length, 5, level);
+  }
 });

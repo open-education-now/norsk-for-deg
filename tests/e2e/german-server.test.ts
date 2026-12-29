@@ -43,7 +43,6 @@ test('PC version, German course: Norwegian interface, own account, welcome flow,
   await page.getByLabel('Passord').fill('geheim123');
   await page.getByRole('button', { name: /Opprett konto og start/ }).click();
   // welcome flow in Norwegian, then straight into the first German lesson
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Neste', exact: true }).click();
   await page.getByRole('button', { name: /helt fra begynnelsen|nybegynner/i }).click();
   await page.getByTestId('intro-part').waitFor();
   await page.getByRole('heading', { name: 'Hallo!' }).waitFor();
