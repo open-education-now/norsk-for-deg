@@ -102,6 +102,14 @@ export function correctedTokens(tokens: string[], index: number, correction: str
   return tokens.map((t, i) => (i === index ? (t.endsWith(',') && !correction.endsWith(',') ? `${correction},` : correction) : t));
 }
 
+/**
+ * The whole right sentence of a „find the mistake“ exercise: the one the content names, otherwise the sentence with the
+ * wrong word replaced. Without it a fix such as „snakker ikke“ for „ikke“ gave „Jeg snakker ikke snakker norsk“.
+ */
+export function correctedSentence(tokens: string[], solution: { errorIndex: number; correction: string; sentence?: string | undefined }): string {
+  return solution.sentence ?? correctedTokens(tokens, solution.errorIndex, solution.correction).join(' ');
+}
+
 /** Shuffles deterministically; returns the permutation (new position → old index). */
 export function seededPermutation(n: number, seed: string): number[] {
   const idx = Array.from({ length: n }, (_, i) => i);

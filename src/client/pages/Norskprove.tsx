@@ -345,7 +345,7 @@ export function NorskproveExamPage({ level }: { level: string }) {
           <p className="text-xs text-forest-soft dark:text-night-muted">{t('„sicher“ ab 70 % richtig, „knapp“ ab 50 %. Übungsprüfung dieser App – kein offizielles Ergebnis.')}</p>
           <div className="flex flex-wrap gap-2">
             <Button icon={LuRotateCcw} variant="secondary" onClick={() => window.location.reload()}>{t('Noch einmal')}</Button>
-            <Link to="/norskprove" className="inline-flex items-center gap-1 px-2 text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage">{t('Zur Übersicht')}</Link>
+            <Link to="/norskprove" className="tap-link inline-flex items-center gap-1 px-2 text-sm font-medium text-fjord-strong underline-offset-2 hover:underline dark:text-sage">{t('Zur Übersicht')}</Link>
           </div>
         </Card>
       </>

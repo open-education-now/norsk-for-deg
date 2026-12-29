@@ -1,265 +1,265 @@
 /** Second round of hand-written exercises per grammar topic (format: dsl.ts). Appended, so the ids of the first round stay. */
 export const GRAMMAR_MORE = String.raw`
 @ g-sein
-conj: sein = {to be|å være} : ich=bin ; du=bist ; er/sie/es=ist ; wir=sind ; ihr=seid ; sie/Sie=sind
-gap: Meine Eltern ___ im Urlaub. = sind & bin, ist, sind, seid
-gap: Wo ___ du gerade? = bist & bin, bist, ist, seid
-gap: ___ ihr müde? = Seid & Sind, Seid, Ist, Bist
+conj: sein = {to be|å være} : ich=bin ; du=bist ; er/sie/es=ist ; wir=sind ; ihr=seid ; sie/Sie=sind :: {„sein“ is irregular: „bin, bist, ist“ in the singular, „sind, seid, sind“ in the plural.|„sein“ er uregelrett: „bin, bist, ist“ i entall, „sind, seid, sind“ i flertall.}
+gap: Meine Eltern ___ im Urlaub. = sind & bin, ist, sind, seid :: {„Meine Eltern“ is plural (= „sie“) → „sind“.|„Meine Eltern“ er flertall (= „sie“) → „sind“.}
+gap: Wo ___ du gerade? = bist & bin, bist, ist, seid :: {The subject is „du“ → „bist“.|Subjektet er „du“ → „bist“.}
+gap: ___ ihr müde? = Seid & Sind, Seid, Ist, Bist :: {The subject is „ihr“ → „seid“; in a yes/no question the verb comes first.|Subjektet er „ihr“ → „seid“; i ja/nei-spørsmål står verbet først.}
 @ g-haben
-conj: haben = {to have|å ha} : ich=habe ; du=hast ; er/sie/es=hat ; wir=haben ; ihr=habt ; sie/Sie=haben
-gap: ___ ihr Kinder? = Habt & Haben, Habt, Hat, Hast
-gap: Meine Schwester ___ ein Auto. = hat & habe, hast, hat, haben
-gap: Wir ___ heute keine Zeit. = haben & haben, habt, hat, habe
+conj: haben = {to have|å ha} : ich=habe ; du=hast ; er/sie/es=hat ; wir=haben ; ihr=habt ; sie/Sie=haben :: {„du hast“ and „er/sie/es hat“ lose the „b“; the other forms are regular.|„du hast“ og „er/sie/es hat“ mister „b“; de andre formene er regelrette.}
+gap: ___ ihr Kinder? = Habt & Haben, Habt, Hat, Hast :: {„ihr“ takes the ending -t → „habt“.|„ihr“ har endingen -t → „habt“.}
+gap: Meine Schwester ___ ein Auto. = hat & habe, hast, hat, haben :: {„Meine Schwester“ is one person (= „sie“) → „hat“, without „b“.|„Meine Schwester“ er én person (= „sie“) → „hat“, uten „b“.}
+gap: Wir ___ heute keine Zeit. = haben & haben, habt, hat, habe :: {With „wir“ the form of „haben“ is the same as the infinitive → „haben“.|Med „wir“ er formen av „haben“ lik infinitiven → „haben“.}
 @ g-nicht
-gap: Ich trinke ___ Kaffee. = keinen & nicht, keinen, kein
-gap: Ich komme heute ___. = nicht & nicht, kein, keine
-gap: Das ist ___ Bahnhof, das ist ein Museum. = kein & nicht, kein, keine
-gap: Er wohnt ___ in Berlin. = nicht & nicht, kein, keine
-gap: Wir haben ___ Milch mehr. = keine & nicht, kein, keine
+gap: Ich trinke ___ Kaffee. = keinen & nicht, keinen, kein :: {„Kaffee“ has no article here → „kein“; „der Kaffee“ is masculine, accusative → „keinen“.|„Kaffee“ står uten artikkel her → „kein“; „der Kaffee“ er hankjønn, akkusativ → „keinen“.}
+gap: Ich komme heute ___. = nicht & nicht, kein, keine :: {Here the verb is negated, there is no noun to negate → „nicht“, at the end of the sentence.|Her nektes verbet, det finnes ikke noe substantiv å nekte → „nicht“, sist i setningen.}
+gap: Das ist ___ Bahnhof, das ist ein Museum. = kein & nicht, kein, keine :: {„ein Bahnhof“ becomes „kein Bahnhof“: masculine, nominative after „ist“ → „kein“.|„ein Bahnhof“ blir „kein Bahnhof“: hankjønn, nominativ etter „ist“ → „kein“.}
+gap: Er wohnt ___ in Berlin. = nicht & nicht, kein, keine :: {The place „in Berlin“ is negated, not a noun with „ein“ → „nicht“ directly before it.|Stedet „in Berlin“ nektes, ikke et substantiv med „ein“ → „nicht“ rett foran.}
+gap: Wir haben ___ Milch mehr. = keine & nicht, kein, keine :: {„Milch“ has no article here → „kein“; „die Milch“ is feminine, accusative → „keine“.|„Milch“ står uten artikkel her → „kein“; „die Milch“ er hunkjønn, akkusativ → „keine“.}
 @ g-v2
-gap: Am Samstag ___ wir ins Kino. (gehen) = gehen
-gap: Morgen ___ er nicht. (arbeiten) = arbeitet
-mc: {What is correct?|Hva er riktig?} = Manchmal koche ich abends. ; Manchmal ich koche abends. ; Manchmal abends ich koche. ; Koche manchmal ich abends.
-ord: Nach der Arbeit trinkt sie einen Tee = {After work she drinks a tea.|Etter jobben drikker hun en te.} ; Sie trinkt nach der Arbeit einen Tee ; Einen Tee trinkt sie nach der Arbeit ; Sie trinkt einen Tee nach der Arbeit
-ord: Im Sommer fahren wir nach Norwegen = {In summer we go to Norway.|Om sommeren reiser vi til Norge.} ; Wir fahren im Sommer nach Norwegen ; Nach Norwegen fahren wir im Sommer
-mc: {What is correct?|Hva er riktig?} = Heute habe ich Geburtstag. ; Heute ich habe Geburtstag. ; Ich heute habe Geburtstag. ; Heute Geburtstag ich habe.
+gap: Am Samstag ___ wir ins Kino. (gehen) = gehen :: {„Am Samstag“ is in first position, so the verb is second and „wir“ follows it → „gehen“.|„Am Samstag“ står på første plass, så verbet står på andre plass og „wir“ etter det → „gehen“.}
+gap: Morgen ___ er nicht. (arbeiten) = arbeitet :: {„Morgen“ takes first position, the verb comes second; with „er“ the form is „arbeitet“ (-et after the „t“ of the stem).|„Morgen“ står først, verbet på andre plass; med „er“ heter det „arbeitet“ (-et etter „t“ i stammen).}
+mc: {What is correct?|Hva er riktig?} = Manchmal koche ich abends. ; Manchmal ich koche abends. ; Manchmal abends ich koche. ; Koche manchmal ich abends. :: {„Manchmal“ is first, so the verb „koche“ must be second and the subject „ich“ comes after it.|„Manchmal“ står først, så verbet „koche“ må stå på andre plass og subjektet „ich“ etter det.}
+ord: Nach der Arbeit trinkt sie einen Tee = {After work she drinks a tea.|Etter jobben drikker hun en te.} ; Sie trinkt nach der Arbeit einen Tee ; Einen Tee trinkt sie nach der Arbeit ; Sie trinkt einen Tee nach der Arbeit :: {The verb „trinkt“ is always in second position; when „Nach der Arbeit“ comes first, „sie“ follows the verb.|Verbet „trinkt“ står alltid på andre plass; når „Nach der Arbeit“ står først, kommer „sie“ etter verbet.}
+ord: Im Sommer fahren wir nach Norwegen = {In summer we go to Norway.|Om sommeren reiser vi til Norge.} ; Wir fahren im Sommer nach Norwegen ; Nach Norwegen fahren wir im Sommer :: {„Im Sommer“ fills the first position, so „fahren“ comes second and „wir“ third.|„Im Sommer“ fyller første plass, så „fahren“ kommer på andre og „wir“ på tredje plass.}
+mc: {What is correct?|Hva er riktig?} = Heute habe ich Geburtstag. ; Heute ich habe Geburtstag. ; Ich heute habe Geburtstag. ; Heute Geburtstag ich habe. :: {After „Heute“ the verb „habe“ comes straight away, then the subject „ich“.|Etter „Heute“ kommer verbet „habe“ med en gang, deretter subjektet „ich“.}
 @ g-zeit
-gap: Der Film beginnt ___ 20 Uhr. = um & um, am, im
-gap: ___ Montag habe ich frei. = Am & Um, Am, Im
-gap: Ich habe ___ Mai Geburtstag. = im & um, am, im
-gap: ___ Herbst werden die Blätter bunt. = Im & Um, Am, Im
-gap: Wir arbeiten ___ neun bis fünf. = von & von, um, ab
-mc: „Es ist halb acht.“ = 7:30 ; 8:30 ; 7:15 ; 8:15
+gap: Der Film beginnt ___ 20 Uhr. = um & um, am, im :: {Clock times take „um“: „um 20 Uhr“.|Klokkeslett står med „um“: „um 20 Uhr“.}
+gap: ___ Montag habe ich frei. = Am & Um, Am, Im :: {Days of the week take „am“ (= „an dem“): „am Montag“.|Ukedager står med „am“ (= „an dem“): „am Montag“.}
+gap: Ich habe ___ Mai Geburtstag. = im & um, am, im :: {Months take „im“ (= „in dem“): „im Mai“.|Måneder står med „im“ (= „in dem“): „im Mai“.}
+gap: ___ Herbst werden die Blätter bunt. = Im & Um, Am, Im :: {Seasons take „im“: „im Herbst“.|Årstider står med „im“: „im Herbst“.}
+gap: Wir arbeiten ___ neun bis fünf. = von & von, um, ab :: {A time span is „von … bis …“; „um“ names one point in time, „ab“ only the start.|Et tidsrom er „von … bis …“; „um“ angir ett tidspunkt, „ab“ bare starten.}
+mc: „Es ist halb acht.“ = 7:30 ; 8:30 ; 7:15 ; 8:15 :: {„halb acht“ counts towards eight: half an hour before eight, so 7:30.|„halb acht“ regnes mot åtte: en halv time før åtte, altså 7:30.}
 @ g-trennbar
-gap: Ich rufe dich morgen ___. (anrufen) = an
-gap: Der Zug kommt um zehn ___. (ankommen) = an
-gap: Wann ___ du auf? (aufstehen) = stehst
-gap: Sie ___ im Supermarkt ein. (einkaufen) = kauft
-ord: Ich räume heute mein Zimmer auf = {I’m tidying my room today.|Jeg rydder rommet mitt i dag.} ; Heute räume ich mein Zimmer auf ; Mein Zimmer räume ich heute auf ; Ich räume mein Zimmer heute auf
-mc: {Which verb is separable?|Hvilket verb er løst sammensatt?} = einkaufen ; verkaufen ; bezahlen ; verstehen
+gap: Ich rufe dich morgen ___. (anrufen) = an :: {„anrufen“ is separable: „rufe“ is in second position, the prefix „an“ goes to the end.|„anrufen“ er løst sammensatt: „rufe“ står på andre plass, forstavelsen „an“ helt til slutt.}
+gap: Der Zug kommt um zehn ___. (ankommen) = an :: {„ankommen“ splits: „kommt“ stays second, „an“ closes the sentence after the time.|„ankommen“ deles: „kommt“ blir på andre plass, „an“ avslutter setningen etter klokkeslettet.}
+gap: Wann ___ du auf? (aufstehen) = stehst :: {„aufstehen“ splits: the verb part follows the question word with the „du“ ending → „stehst“; „auf“ is at the end.|„aufstehen“ deles: verbdelen står etter spørreordet med „du“-ending → „stehst“; „auf“ står sist.}
+gap: Sie ___ im Supermarkt ein. (einkaufen) = kauft :: {„ein“ is already at the end, so only the verb part is missing; with „sie“ → „kauft“.|„ein“ står allerede sist, så bare verbdelen mangler; med „sie“ → „kauft“.}
+ord: Ich räume heute mein Zimmer auf = {I’m tidying my room today.|Jeg rydder rommet mitt i dag.} ; Heute räume ich mein Zimmer auf ; Mein Zimmer räume ich heute auf ; Ich räume mein Zimmer heute auf :: {„aufräumen“ is separable: „räume“ is in second position, „auf“ comes last, after „mein Zimmer“.|„aufräumen“ er løst sammensatt: „räume“ står på andre plass, „auf“ helt sist, etter „mein Zimmer“.}
+mc: {Which verb is separable?|Hvilket verb er løst sammensatt?} = einkaufen ; verkaufen ; bezahlen ; verstehen :: {„ein-“ is a stressed, separable prefix („ich kaufe ein“); „ver-“ and „be-“ never separate.|„ein-“ er en trykksterk, løs forstavelse („ich kaufe ein“); „ver-“ og „be-“ skilles aldri fra verbet.}
 @ g-fragen
-gap: ___ heißt du? = Wie & Wie, Wer, Was, Wo
-gap: ___ kommst du? – Aus Irland. = Woher & Wohin, Woher, Wo, Wie
-gap: ___ gehst du? – Nach Hause. = Wohin & Wohin, Woher, Wo, Wann
-gap: ___ kostet das? = Wie viel / Was & Wie viel, Wie, Wer, Wo
-ord: Sprichst du auch Englisch = {Do you speak English too?|Snakker du engelsk også?}
-mc: {Question for „Sie kommt **morgen**.“|Spørsmål til „Sie kommt **morgen**.“} = Wann kommt sie? ; Wo kommt sie? ; Wer kommt? ; Wie kommt sie?
+gap: ___ heißt du? = Wie & Wie, Wer, Was, Wo :: {German asks for a name with „wie“ (how), not with „was“.|Tysk spør etter navn med „wie“ (hvordan), ikke med „was“.}
+gap: ___ kommst du? – Aus Irland. = Woher & Wohin, Woher, Wo, Wie :: {The answer „Aus Irland“ names an origin → „woher“ (where from).|Svaret „Aus Irland“ angir opprinnelse → „woher“ (hvorfra).}
+gap: ___ gehst du? – Nach Hause. = Wohin & Wohin, Woher, Wo, Wann :: {The answer „Nach Hause“ names a destination → „wohin“ (where to); „wo“ asks for a place without movement.|Svaret „Nach Hause“ angir et mål → „wohin“ (hvorhen); „wo“ spør etter et sted uten bevegelse.}
+gap: ___ kostet das? = Wie viel / Was & Wie viel, Wie, Wer, Wo :: {You ask for a price with „wie viel“ (or „was“): „Wie viel kostet das?“|Man spør etter pris med „wie viel“ (eller „was“): „Wie viel kostet das?“}
+ord: Sprichst du auch Englisch = {Do you speak English too?|Snakker du engelsk også?} :: {A yes/no question has no question word: the verb „Sprichst“ comes first, then „du“.|Et ja/nei-spørsmål har ikke spørreord: verbet „Sprichst“ står først, deretter „du“.}
+mc: {Question for „Sie kommt **morgen**.“|Spørsmål til „Sie kommt **morgen**.“} = Wann kommt sie? ; Wo kommt sie? ; Wer kommt? ; Wie kommt sie? :: {„morgen“ is a time, so the question word is „wann“ (when).|„morgen“ er en tidsangivelse, så spørreordet er „wann“ (når).}
 @ g-modal
-conj: können = {can, to be able to|å kunne} : ich=kann ; du=kannst ; er/sie/es=kann ; wir=können ; ihr=könnt ; sie/Sie=können
-conj: müssen = {must, to have to|å måtte} : ich=muss ; du=musst ; er/sie/es=muss ; wir=müssen ; ihr=müsst ; sie/Sie=müssen
-conj: wollen = {to want to|å ville} : ich=will ; du=willst ; er/sie/es=will ; wir=wollen ; ihr=wollt ; sie/Sie=wollen
-gap: Hier ___ man nicht rauchen. (verboten) = darf & darf, muss, will
-gap: Der Arzt sagt, ich ___ viel trinken. (sein Rat) = soll & soll, will, darf
-ord: Kannst du mir bitte helfen = {Can you help me, please?|Kan du hjelpe meg, er du snill?} ; Kannst du bitte mir helfen ; Kannst du mir helfen, bitte
+conj: können = {can, to be able to|å kunne} : ich=kann ; du=kannst ; er/sie/es=kann ; wir=können ; ihr=könnt ; sie/Sie=können :: {Singular with „a“ and no ending for „ich“ and „er/sie/es“: „kann“; plural with „ö“.|Entall med „a“ og uten ending for „ich“ og „er/sie/es“: „kann“; flertall med „ö“.}
+conj: müssen = {must, to have to|å måtte} : ich=muss ; du=musst ; er/sie/es=muss ; wir=müssen ; ihr=müsst ; sie/Sie=müssen :: {Singular with „u“: „muss, musst, muss“; „ich“ and „er/sie/es“ have no ending; plural with „ü“.|Entall med „u“: „muss, musst, muss“; „ich“ og „er/sie/es“ har ingen ending; flertall med „ü“.}
+conj: wollen = {to want to|å ville} : ich=will ; du=willst ; er/sie/es=will ; wir=wollen ; ihr=wollt ; sie/Sie=wollen :: {Singular with „i“: „will, willst, will“; „ich“ and „er/sie/es“ are the same; plural with „o“.|Entall med „i“: „will, willst, will“; „ich“ og „er/sie/es“ er like; flertall med „o“.}
+gap: Hier ___ man nicht rauchen. (verboten) = darf & darf, muss, will :: {A ban is „nicht dürfen“; „man“ takes the form without ending → „darf“.|Et forbud er „nicht dürfen“; „man“ har formen uten ending → „darf“.}
+gap: Der Arzt sagt, ich ___ viel trinken. (sein Rat) = soll & soll, will, darf :: {Advice or an instruction from someone else (here the doctor) is expressed with „sollen“ → „ich soll“.|Råd eller beskjed fra en annen (her legen) uttrykkes med „sollen“ → „ich soll“.}
+ord: Kannst du mir bitte helfen = {Can you help me, please?|Kan du hjelpe meg, er du snill?} ; Kannst du bitte mir helfen ; Kannst du mir helfen, bitte :: {The modal verb „Kannst“ opens the question, the infinitive „helfen“ goes to the end of the clause.|Modalverbet „Kannst“ innleder spørsmålet, infinitiven „helfen“ står sist i setningen.}
 @ g-pronomen-akk
-gap: Der Film ist gut. Kennst du ___? = ihn & er, ihn, es, sie
-gap: Die Tasche ist schön. Ich nehme ___. = sie & ihn, es, sie, er
-gap: Das Buch ist neu. Ich lese ___ gerade. = es & ihn, es, sie, er
-gap: Wir sind hier! Siehst du ___? = uns & wir, uns, euch, sie
-gap: Ich rufe ___ heute Abend an, Paul. = dich & du, dich, ihn, euch
+gap: Der Film ist gut. Kennst du ___? = ihn & er, ihn, es, sie :: {„der Film“ is masculine and the object of „kennen“ (accusative) → „ihn“.|„der Film“ er hankjønn og objekt for „kennen“ (akkusativ) → „ihn“.}
+gap: Die Tasche ist schön. Ich nehme ___. = sie & ihn, es, sie, er :: {„die Tasche“ is feminine; in the accusative the pronoun stays „sie“.|„die Tasche“ er hunkjønn; i akkusativ heter pronomenet fortsatt „sie“.}
+gap: Das Buch ist neu. Ich lese ___ gerade. = es & ihn, es, sie, er :: {„das Buch“ is neuter; in the accusative the pronoun stays „es“.|„das Buch“ er intetkjønn; i akkusativ heter pronomenet fortsatt „es“.}
+gap: Wir sind hier! Siehst du ___? = uns & wir, uns, euch, sie :: {„sehen“ takes the accusative; the accusative of „wir“ is „uns“.|„sehen“ styrer akkusativ; akkusativ av „wir“ er „uns“.}
+gap: Ich rufe ___ heute Abend an, Paul. = dich & du, dich, ihn, euch :: {You say „du“ to Paul; „anrufen“ takes the accusative → „dich“.|Til Paul sier man „du“; „anrufen“ styrer akkusativ → „dich“.}
 @ g-imperativ
-gap: ___ vorsichtig, Kinder! (sein) = Seid
-gap: ___ doch Platz, Frau Roth! (nehmen) = Nehmen Sie
-gap: Paul, ___ mir bitte! (helfen) = hilf
-gap: ___ das Fenster zu, Lea! (machen) = Mach / Mache
-mc: {Polite to a stranger:|Høflig til en fremmed:} = Warten Sie bitte! ; Wart bitte! ; Wartet bitte! ; Warte bitte!
+gap: ___ vorsichtig, Kinder! (sein) = Seid :: {Imperative to several people („Kinder“) = the „ihr“ form without „ihr“; for „sein“ that is „seid“.|Imperativ til flere („Kinder“) = „ihr“-formen uten „ihr“; av „sein“ er det „seid“.}
+gap: ___ doch Platz, Frau Roth! (nehmen) = Nehmen Sie :: {You say „Sie“ to „Frau Roth“: the formal imperative is the infinitive form + „Sie“.|Til „Frau Roth“ sier man „Sie“: høflig imperativ er infinitivsformen + „Sie“.}
+gap: Paul, ___ mir bitte! (helfen) = hilf :: {„helfen“ changes e → i in the „du“ form („du hilfst“); the „du“ imperative keeps the „i“ and has no ending → „hilf“.|„helfen“ skifter e → i i „du“-formen („du hilfst“); imperativen til „du“ beholder „i“ og har ingen ending → „hilf“.}
+gap: ___ das Fenster zu, Lea! (machen) = Mach / Mache :: {Imperative to one person you call „du“ (Lea): the verb stem → „Mach“ (also „Mache“).|Imperativ til én person du sier „du“ til (Lea): verbstammen → „Mach“ (også „Mache“).}
+mc: {Polite to a stranger:|Høflig til en fremmed:} = Warten Sie bitte! ; Wart bitte! ; Wartet bitte! ; Warte bitte! :: {You say „Sie“ to a stranger: the verb in the „Sie“ form first, then „Sie“ → „Warten Sie“.|Til en fremmed sier man „Sie“: verbet i „Sie“-form først, deretter „Sie“ → „Warten Sie“.}
 @ g-dativ-pron
-gap: Ich helfe ___, Anna. = dir & dich, dir, du
-gap: Wie geht es ___, Frau Berger? = Ihnen & Sie, Ihnen, Ihr
-gap: Die Jacke gefällt ___. (ich) = mir
-gap: Paul hat Geburtstag. Ich schenke ___ ein Buch. = ihm & ihn, ihm, ihr
-gap: Meine Oma ist krank. Ich bringe ___ Suppe. = ihr & sie, ihm, ihr
-gap: Könnt ihr ___ helfen? (wir) = uns
+gap: Ich helfe ___, Anna. = dir & dich, dir, du :: {„helfen“ always takes the dative; the dative of „du“ is „dir“.|„helfen“ styrer alltid dativ; dativ av „du“ er „dir“.}
+gap: Wie geht es ___, Frau Berger? = Ihnen & Sie, Ihnen, Ihr :: {„Wie geht es …?“ takes the dative; you say „Sie“ to „Frau Berger“ → „Ihnen“.|„Wie geht es …?“ står med dativ; til „Frau Berger“ sier man „Sie“ → „Ihnen“.}
+gap: Die Jacke gefällt ___. (ich) = mir :: {With „gefallen“ the person who likes something is in the dative; „ich“ → „mir“.|Ved „gefallen“ står personen som liker noe, i dativ; „ich“ → „mir“.}
+gap: Paul hat Geburtstag. Ich schenke ___ ein Buch. = ihm & ihn, ihm, ihr :: {With „schenken“ the receiver is in the dative; Paul is masculine → „ihm“.|Ved „schenken“ står mottakeren i dativ; Paul er hankjønn → „ihm“.}
+gap: Meine Oma ist krank. Ich bringe ___ Suppe. = ihr & sie, ihm, ihr :: {„Meine Oma“ is feminine; the person you bring something to is in the dative → „ihr“.|„Meine Oma“ er hunkjønn; personen man bringer noe til, står i dativ → „ihr“.}
+gap: Könnt ihr ___ helfen? (wir) = uns :: {„helfen“ takes the dative; the dative of „wir“ is „uns“ (the same as the accusative).|„helfen“ styrer dativ; dativ av „wir“ er „uns“ (likt med akkusativ).}
 @ g-weil-dass
-gap: Ich komme nicht, weil ich krank ___. (sein) = bin
-gap: Er sagt, dass er keine Zeit ___. (haben) = hat / habe
-gap: Wir bleiben hier, ___ es regnet. = weil & weil, dass, denn
-gap: Ich glaube, ___ sie recht hat. = dass & weil, dass, denn
-ord: Ich lerne Deutsch, weil ich in Wien wohne = {I’m learning German because I live in Vienna.|Jeg lærer tysk fordi jeg bor i Wien.} ; Weil ich in Wien wohne, lerne ich Deutsch
-mc: {What is correct?|Hva er riktig?} = Ich bin müde, weil ich viel gearbeitet habe. ; Ich bin müde, weil ich habe viel gearbeitet. ; Ich bin müde, weil habe ich viel gearbeitet. ; Ich bin müde, weil viel gearbeitet ich habe.
+gap: Ich komme nicht, weil ich krank ___. (sein) = bin :: {„weil“ starts a subordinate clause: the conjugated verb „bin“ goes to the end.|„weil“ innleder en leddsetning: det bøyde verbet „bin“ står helt til slutt.}
+gap: Er sagt, dass er keine Zeit ___. (haben) = hat / habe :: {„dass“ sends the conjugated verb to the end; the subject is „er“ → „hat“ („habe“ is the form of reported speech).|„dass“ sender det bøyde verbet til slutten; subjektet er „er“ → „hat“ („habe“ er formen i indirekte tale).}
+gap: Wir bleiben hier, ___ es draußen kalt ist. = weil & weil, dass, denn :: {A reason with the verb „ist“ at the end → „weil“; after „denn“ the verb would be in second position.|En grunn med verbet „ist“ til slutt → „weil“; etter „denn“ ville verbet stått på andre plass.}
+gap: Ich glaube, ___ sie recht hat. = dass & weil, dass, denn :: {After „Ich glaube“ comes what you believe, not a reason → „dass“ (that).|Etter „Ich glaube“ kommer det man tror, ikke en grunn → „dass“ (at).}
+ord: Ich lerne Deutsch, weil ich in Wien wohne = {I’m learning German because I live in Vienna.|Jeg lærer tysk fordi jeg bor i Wien.} ; Weil ich in Wien wohne, lerne ich Deutsch :: {Comma before „weil“; in the „weil“ clause the verb „wohne“ comes last.|Komma foran „weil“; i „weil“-setningen står verbet „wohne“ sist.}
+mc: {What is correct?|Hva er riktig?} = Ich bin müde, weil ich viel gearbeitet habe. ; Ich bin müde, weil ich habe viel gearbeitet. ; Ich bin müde, weil habe ich viel gearbeitet. ; Ich bin müde, weil viel gearbeitet ich habe. :: {In the „weil“ clause the conjugated verb „habe“ comes last, after the participle „gearbeitet“.|I „weil“-setningen står det bøyde verbet „habe“ sist, etter partisippet „gearbeitet“.}
 @ g-wenn-als
-gap: ___ ich acht war, zogen wir um. = Als & Als, Wenn, Wann
-gap: ___ es regnet, nehme ich den Bus. = Wenn & Als, Wenn, Wann
-gap: Weißt du, ___ der Zug fährt? = wann & als, wenn, wann
-gap: Immer ___ sie lachte, lachten alle. = wenn & als, wenn, wann
-ord: Wenn du Zeit hast, rufe mich an = {If you have time, call me.|Ring meg hvis du har tid.} ; Rufe mich an, wenn du Zeit hast
-mc: {Once in the past → …|Én gang i fortiden → …} = als ; wenn ; wann ; ob
+gap: ___ ich acht war, zogen wir um. = Als & Als, Wenn, Wann :: {One single period in the past („ich war acht“) → „als“.|Én enkelt periode i fortiden („ich war acht“) → „als“.}
+gap: ___ es regnet, nehme ich den Bus. = Wenn & Als, Wenn, Wann :: {A condition in the present („es regnet“) → „wenn“; „als“ is only for the past.|En betingelse i nåtid („es regnet“) → „wenn“; „als“ brukes bare om fortiden.}
+gap: Weißt du, ___ der Zug fährt? = wann & als, wenn, wann :: {This is an indirect question about a point in time → the question word „wann“.|Dette er et indirekte spørsmål om et tidspunkt → spørreordet „wann“.}
+gap: Immer ___ sie lachte, lachten alle. = wenn & als, wenn, wann :: {„Immer“ shows that it happened again and again; repeated events in the past take „wenn“, not „als“.|„Immer“ viser at det skjedde gang på gang; gjentatte hendelser i fortiden har „wenn“, ikke „als“.}
+ord: Wenn du Zeit hast, rufe mich an = {If you have time, call me.|Ring meg hvis du har tid.} ; Rufe mich an, wenn du Zeit hast :: {In the „wenn“ clause the verb „hast“ is last; then a comma and the main clause.|I „wenn“-setningen står verbet „hast“ sist; deretter komma og helsetningen.}
+mc: {Once in the past → …|Én gang i fortiden → …} = als ; wenn ; wann ; ob :: {A single event in the past takes „als“; „wenn“ is for repeated events, the present and the future.|En enkelt hendelse i fortiden har „als“; „wenn“ brukes om gjentatte hendelser, nåtid og framtid.}
 @ g-reflexiv
-conj: sich freuen = {to be pleased|å glede seg} : ich=freue mich ; du=freust dich ; er/sie=freut sich ; wir=freuen uns ; ihr=freut euch ; sie/Sie=freuen sich
-gap: Wir treffen ___ um acht. = uns & sich, uns, euch, wir
-gap: Beeil ___! = dich & dir, dich, sich, du
-gap: Ich wasche ___ die Hände. = mir & mich, mir, sich, ich
-gap: Kinder, habt ihr ___ ausgeruht? = euch & sich, uns, euch, ihr
+conj: sich freuen = {to be pleased|å glede seg} : ich=freue mich ; du=freust dich ; er/sie=freut sich ; wir=freuen uns ; ihr=freut euch ; sie/Sie=freuen sich :: {The reflexive pronoun follows the person: „mich, dich, sich, uns, euch, sich“.|Refleksivpronomenet retter seg etter personen: „mich, dich, sich, uns, euch, sich“.}
+gap: Wir treffen ___ um acht. = uns & sich, uns, mich, wir :: {The reflexive pronoun matches the subject „wir“ → „uns“.|Refleksivpronomenet retter seg etter subjektet „wir“ → „uns“.}
+gap: Beeil ___! = dich & dir, dich, sich, du :: {„sich beeilen“: the imperative speaks to „du“, the reflexive pronoun is in the accusative → „dich“.|„sich beeilen“: imperativen er rettet til „du“, refleksivpronomenet står i akkusativ → „dich“.}
+gap: Ich wasche ___ die Hände. = mir & mich, mir, sich, ich :: {There is already an accusative object („die Hände“), so the reflexive pronoun is in the dative → „mir“.|Det finnes allerede et akkusativobjekt („die Hände“), så refleksivpronomenet står i dativ → „mir“.}
+gap: Kinder, habt ihr ___ ausgeruht? = euch & sich, uns, euch, ihr :: {The subject is „ihr“ → the reflexive pronoun of „sich ausruhen“ is „euch“.|Subjektet er „ihr“ → refleksivpronomenet til „sich ausruhen“ er „euch“.}
 @ g-satzbau
-ord: Ich fahre morgen mit dem Zug nach Bonn = {I’m going to Bonn by train tomorrow.|Jeg tar toget til Bonn i morgen.} ; Morgen fahre ich mit dem Zug nach Bonn ; Nach Bonn fahre ich morgen mit dem Zug
-ord: Sie arbeitet heute allein zu Hause = {She’s working at home alone today.|Hun jobber alene hjemme i dag.} ; Heute arbeitet sie allein zu Hause ; Zu Hause arbeitet sie heute allein ; Allein arbeitet sie heute zu Hause
-ord: Er gibt dem Kind einen Apfel = {He gives the child an apple.|Han gir barnet et eple.} ; Dem Kind gibt er einen Apfel ; Einen Apfel gibt er dem Kind
-mc: {Best word order?|Best ordstilling?} = Wir gehen am Freitag zusammen ins Theater. ; Wir gehen ins Theater zusammen am Freitag. ; Wir am Freitag gehen zusammen ins Theater. ; Wir gehen zusammen am Freitag Theater ins.
-mc: „Ich gebe dem Mann das Buch.“ → {with pronouns|med pronomen} = Ich gebe es ihm. ; Ich gebe ihm es das. ; Ich gebe ihn es. ; Ich es gebe ihm.
-gap: Kannst du ___ es erklären? (ich: mir/mich) = mir
+ord: Ich fahre morgen mit dem Zug nach Bonn = {I’m going to Bonn by train tomorrow.|Jeg tar toget til Bonn i morgen.} ; Morgen fahre ich mit dem Zug nach Bonn ; Nach Bonn fahre ich morgen mit dem Zug :: {Order in the middle of the sentence: time („morgen“) – manner („mit dem Zug“) – place („nach Bonn“).|Rekkefølge midt i setningen: tid („morgen“) – måte („mit dem Zug“) – sted („nach Bonn“).}
+ord: Sie arbeitet heute allein zu Hause = {She’s working at home alone today.|Hun jobber alene hjemme i dag.} ; Heute arbeitet sie allein zu Hause ; Zu Hause arbeitet sie heute allein ; Allein arbeitet sie heute zu Hause :: {Time („heute“) comes before manner („allein“) and place („zu Hause“); the verb stays in second position.|Tid („heute“) kommer før måte („allein“) og sted („zu Hause“); verbet blir på andre plass.}
+ord: Er gibt dem Kind einen Apfel = {He gives the child an apple.|Han gir barnet et eple.} ; Dem Kind gibt er einen Apfel ; Einen Apfel gibt er dem Kind :: {With two nouns the dative („dem Kind“) comes before the accusative („einen Apfel“).|Med to substantiver kommer dativ („dem Kind“) før akkusativ („einen Apfel“).}
+mc: {Best word order?|Best ordstilling?} = Wir gehen am Freitag zusammen ins Theater. ; Wir gehen ins Theater zusammen am Freitag. ; Wir am Freitag gehen zusammen ins Theater. ; Wir gehen zusammen am Freitag Theater ins. :: {Verb second („gehen“), then time („am Freitag“), manner („zusammen“), place („ins Theater“).|Verbet på andre plass („gehen“), deretter tid („am Freitag“), måte („zusammen“), sted („ins Theater“).}
+mc: „Ich gebe dem Mann das Buch.“ → {with pronouns|med pronomen} = Ich gebe es ihm. ; Ich gebe ihm es das. ; Ich gebe ihn es. ; Ich es gebe ihm. :: {With two pronouns the accusative („es“ = „das Buch“) comes before the dative („ihm“ = „dem Mann“).|Med to pronomen kommer akkusativ („es“ = „das Buch“) før dativ („ihm“ = „dem Mann“).}
+gap: Kannst du es ___ erklären? (ich: mir/mich) = mir :: {With „erklären“ the thing („es“) is in the accusative and the person in the dative → „mir“.|Ved „erklären“ står tingen („es“) i akkusativ og personen i dativ → „mir“.}
 @ g-indir-fragen
-gap: Weißt du, ___ sie kommt? (ja oder nein?) = ob & ob, wenn, dass
-gap: Können Sie mir sagen, ___ der Bahnhof ist? = wo & wo, ob, dass
-gap: Ich frage mich, wie das ___. (funktionieren) = funktioniert
-ord: Ich weiß nicht, ob er heute arbeitet = {I don’t know whether he’s working today.|Jeg vet ikke om han jobber i dag.} ; Ob er heute arbeitet, weiß ich nicht
-mc: {What is correct?|Hva er riktig?} = Weißt du, wo mein Schlüssel ist? ; Weißt du, wo ist mein Schlüssel? ; Weißt du, mein Schlüssel wo ist? ; Weißt du, ist wo mein Schlüssel?
-mc: {Indirect question for „Wann beginnt der Film?“|Indirekte spørsmål til „Wann beginnt der Film?“} = Weißt du, wann der Film beginnt? ; Weißt du, wann beginnt der Film? ; Weißt du, wenn der Film beginnt? ; Weißt du, ob der Film beginnt wann?
+gap: Weißt du, ___ sie kommt? (ja oder nein?) = ob & ob, wenn, dass :: {A yes/no question without a question word becomes indirect with „ob“ (whether).|Et ja/nei-spørsmål uten spørreord blir indirekte med „ob“ (om).}
+gap: Können Sie mir sagen, ___ der Bahnhof ist? = wo & wo, ob, dass :: {The direct question is „Wo ist der Bahnhof?“; the question word „wo“ stays, the verb „ist“ goes to the end.|Det direkte spørsmålet er „Wo ist der Bahnhof?“; spørreordet „wo“ blir stående, verbet „ist“ går til slutten.}
+gap: Ich frage mich, wie das ___. (funktionieren) = funktioniert :: {In the indirect question the conjugated verb is last; „das“ is third person singular → „funktioniert“.|I det indirekte spørsmålet står det bøyde verbet sist; „das“ er tredje person entall → „funktioniert“.}
+ord: Ich weiß nicht, ob er heute arbeitet = {I don’t know whether he’s working today.|Jeg vet ikke om han jobber i dag.} ; Ob er heute arbeitet, weiß ich nicht :: {Comma before „ob“; after „ob“ the verb „arbeitet“ goes to the end of the clause.|Komma foran „ob“; etter „ob“ står verbet „arbeitet“ sist i leddsetningen.}
+mc: {What is correct?|Hva er riktig?} = Weißt du, wo mein Schlüssel ist? ; Weißt du, wo ist mein Schlüssel? ; Weißt du, mein Schlüssel wo ist? ; Weißt du, ist wo mein Schlüssel? :: {After the question word „wo“ the indirect question ends with the verb: „… wo mein Schlüssel ist“.|Etter spørreordet „wo“ ender det indirekte spørsmålet med verbet: „… wo mein Schlüssel ist“.}
+mc: {Indirect question for „Wann beginnt der Film?“|Indirekte spørsmål til „Wann beginnt der Film?“} = Weißt du, wann der Film beginnt? ; Weißt du, wann beginnt der Film? ; Weißt du, wenn der Film beginnt? ; Weißt du, ob der Film beginnt wann? :: {The question word „wann“ stays and the verb „beginnt“ moves to the end; „wenn“ is not a question word.|Spørreordet „wann“ blir stående, og verbet „beginnt“ flyttes til slutten; „wenn“ er ikke et spørreord.}
 @ g-dieser
-gap: ___ Mann dort ist mein Lehrer. = Dieser & Dieser, Diese, Dieses, Diesen
-gap: ___ Tag lerne ich zehn Wörter. = Jeden & Jeder, Jeden, Jedes, Jede
-gap: ___ Bus fährt zum Zoo? = Welcher & Welcher, Welche, Welches, Welchen
-gap: Kaufst du ___ Jacke hier? = diese & dieser, diese, dieses, diesen
-gap: Ich kenne ___ Wort nicht. = dieses & dieser, diese, dieses, diesen
-gap: Mit ___ Zug fahren wir? = welchem & welcher, welchen, welchem, welches
+gap: ___ Mann dort ist mein Lehrer. = Dieser & Dieser, Diese, Dieses, Diesen :: {„der Mann“ is masculine and the subject (nominative) → „dieser“, with the ending of „der“.|„der Mann“ er hankjønn og subjekt (nominativ) → „dieser“, med samme ending som „der“.}
+gap: ___ Tag lerne ich zehn Wörter. = Jeden & Jeder, Jeden, Jedes, Jede :: {The time expression „jeden Tag“ has no preposition and is in the accusative; „der Tag“ is masculine → „jeden“.|Tidsuttrykket „jeden Tag“ står uten preposisjon og i akkusativ; „der Tag“ er hankjønn → „jeden“.}
+gap: ___ Bus fährt zum Zoo? = Welcher & Welcher, Welche, Welches, Welchen :: {„der Bus“ is masculine and the subject of „fährt“ (nominative) → „welcher“.|„der Bus“ er hankjønn og subjekt for „fährt“ (nominativ) → „welcher“.}
+gap: Kaufst du ___ Jacke hier? = diese & dieser, diese, dieses, diesen :: {„die Jacke“ is feminine; as the object of „kaufen“ (accusative) it takes „diese“, like „die“.|„die Jacke“ er hunkjønn; som objekt for „kaufen“ (akkusativ) får den „diese“, som „die“.}
+gap: Ich kenne ___ Wort nicht. = dieses & dieser, diese, dieses, diesen :: {„das Wort“ is neuter; in the accusative after „kennen“ → „dieses“, like „das“.|„das Wort“ er intetkjønn; i akkusativ etter „kennen“ → „dieses“, som „das“.}
+gap: Mit ___ Zug fahren wir? = welchem & welcher, welchen, welchem, welches :: {„mit“ always takes the dative; „der Zug“ is masculine → „welchem“, like „dem“.|„mit“ styrer alltid dativ; „der Zug“ er hankjønn → „welchem“, som „dem“.}
 @ g-war-hatte
-conj: sein = {to be (simple past)|å være (preteritum)} : ich=war ; du=warst ; er/sie/es=war ; wir=waren ; ihr=wart ; sie/Sie=waren
-conj: haben = {to have (simple past)|å ha (preteritum)} : ich=hatte ; du=hattest ; er/sie/es=hatte ; wir=hatten ; ihr=hattet ; sie/Sie=hatten
-gap: Gestern ___ ich krank. = war & war, hatte, bin
-gap: Früher ___ wir einen Hund. = hatten & waren, hatten, haben
-gap: Ich ___ gestern nicht kommen. (können) = konnte
+conj: sein = {to be (simple past)|å være (preteritum)} : ich=war ; du=warst ; er/sie/es=war ; wir=waren ; ihr=wart ; sie/Sie=waren :: {Simple past of „sein“: stem „war“; „ich“ and „er/sie/es“ have no ending.|Preteritum av „sein“: stammen „war“; „ich“ og „er/sie/es“ har ingen ending.}
+conj: haben = {to have (simple past)|å ha (preteritum)} : ich=hatte ; du=hattest ; er/sie/es=hatte ; wir=hatten ; ihr=hattet ; sie/Sie=hatten :: {Simple past of „haben“: stem „hatte“ with double „t“; „ich“ and „er/sie/es“ are the same.|Preteritum av „haben“: stammen „hatte“ med dobbel „t“; „ich“ og „er/sie/es“ er like.}
+gap: Gestern ___ ich krank. = war & war, hatte, bin :: {„krank“ is an adjective → „sein“; „gestern“ calls for the past → „ich war“.|„krank“ er et adjektiv → „sein“; „gestern“ krever fortid → „ich war“.}
+gap: Früher ___ wir einen Hund. = hatten & waren, hatten, haben :: {You have a dog → „haben“; „Früher“ calls for the past and the subject is „wir“ → „hatten“.|Man har en hund → „haben“; „Früher“ krever fortid, og subjektet er „wir“ → „hatten“.}
+gap: Ich ___ gestern nicht kommen. (können) = konnte :: {Simple past of „können“: no umlaut, stem „konnte“; „ich“ gets no further ending.|Preteritum av „können“: uten omlyd, stammen „konnte“; „ich“ får ingen ending i tillegg.}
 @ g-infinitiv-zu
-gap: Es ist wichtig, genug ___ schlafen. = zu
+gap: Es ist wichtig, genug ___ schlafen. = zu :: {After „Es ist wichtig, …“ the infinitive takes „zu“, placed directly before it.|Etter „Es ist wichtig, …“ står infinitiven med „zu“, rett foran den.}
 gap: Sie möchte Ärztin ___. (werden) = werden :: {No „zu“ after „möchte“.|Ikke „zu“ etter „möchte“.}
-gap: Hast du Lust, ___? (mitkommen) = mitzukommen
-gap: Er hat versprochen, pünktlich ___ sein. = zu
-mc: {What is correct?|Hva er riktig?} = Ich hoffe, dich bald zu sehen. ; Ich hoffe dich bald sehen. ; Ich hoffe, zu dich bald sehen. ; Ich hoffe, dich zu bald sehen.
+gap: Hast du Lust, ___? (mitkommen) = mitzukommen :: {After „Lust haben“ the infinitive takes „zu“; in the separable verb „mitkommen“ it goes between prefix and verb.|Etter „Lust haben“ står infinitiven med „zu“; i det løst sammensatte verbet „mitkommen“ står „zu“ mellom forstavelse og verb.}
+gap: Er hat versprochen, pünktlich ___ sein. = zu :: {„versprechen“ is followed by an infinitive with „zu“: „pünktlich zu sein“.|Etter „versprechen“ følger infinitiv med „zu“: „pünktlich zu sein“.}
+mc: {What is correct?|Hva er riktig?} = Ich hoffe, dich bald zu sehen. ; Ich hoffe dich bald sehen. ; Ich hoffe, zu dich bald sehen. ; Ich hoffe, dich zu bald sehen. :: {After „hoffen“: comma, then the object, and „zu“ directly before the infinitive at the end: „dich bald zu sehen“.|Etter „hoffen“: komma, så objektet, og „zu“ rett foran infinitiven til slutt: „dich bald zu sehen“.}
 @ g-verben-praep
-gap: Ich warte schon lange ___ deine Antwort. = auf & auf, für, an
-gap: Er erinnert sich nicht ___ mich. = an & an, auf, von
-gap: ___ habt ihr gesprochen? – Über Politik. = Worüber & Worüber, Über wen, Wofür
-gap: Interessierst du dich ___ Geschichte? = für & für, auf, an
-gap: Nimmst du ___ dem Kurs teil? = an & an, in, bei
+gap: Ich warte schon lange ___ deine Antwort. = auf & auf, für, an :: {The verb is „warten auf“ + accusative: „auf deine Antwort“.|Verbet heter „warten auf“ + akkusativ: „auf deine Antwort“.}
+gap: Er erinnert sich nicht ___ mich. = an & an, auf, von :: {The verb is „sich erinnern an“ + accusative: „an mich“.|Verbet heter „sich erinnern an“ + akkusativ: „an mich“.}
+gap: ___ habt ihr gesprochen? – Über Politik. = Worüber & Worüber, Über wen, Wofür :: {„sprechen über“: about a thing you ask with „wo(r)“ + preposition → „worüber“; „über wen“ asks about a person.|„sprechen über“: om en ting spør man med „wo(r)“ + preposisjon → „worüber“; „über wen“ spør om en person.}
+gap: Interessierst du dich ___ Geschichte? = für & für, auf, an :: {The verb is „sich interessieren für“ + accusative: „für Geschichte“.|Verbet heter „sich interessieren für“ + akkusativ: „für Geschichte“.}
+gap: Nimmst du ___ dem Kurs teil? = an & an, in, bei :: {The verb is „teilnehmen an“ + dative: „an dem Kurs“; the prefix „teil“ goes to the end.|Verbet heter „teilnehmen an“ + dativ: „an dem Kurs“; forstavelsen „teil“ står til slutt.}
 @ g-passiv
-gap: In Österreich ___ Deutsch gesprochen. = wird & wird, ist, hat
-gap: Die Briefe ___ gestern geschrieben. = wurden & wurden, wurde, worden
-gap: Das Fenster muss geputzt ___. = werden & werden, wird, worden
-gap: Von wem ___ das Telefon erfunden? = wurde & wurde, hat, worden
-mc: {Process, not result:|Prosess, ikke resultat:} = Das Brot wird gebacken. ; Das Brot ist gebacken. ; Das Brot bäckt. ; Das Brot hat gebacken.
+gap: In Österreich ___ Deutsch gesprochen. = wird & wird, ist, hat :: {Present passive = „werden“ + past participle; „Deutsch“ is singular → „wird gesprochen“.|Passiv presens = „werden“ + perfektum partisipp; „Deutsch“ er entall → „wird gesprochen“.}
+gap: Die Briefe ___ gestern geschrieben. = wurden & wurden, wurde, worden :: {„gestern“ calls for the past passive; „Die Briefe“ is plural → „wurden“ + participle.|„gestern“ krever passiv i preteritum; „Die Briefe“ er flertall → „wurden“ + partisipp.}
+gap: Das Fenster muss geputzt ___. = werden & werden, wird, worden :: {After a modal verb („muss“) the passive is participle + infinitive „werden“ at the end.|Etter et modalverb („muss“) er passiv partisipp + infinitiven „werden“ til slutt.}
+gap: Von wem ___ das Telefon erfunden? = wurde & wurde, hat, worden :: {The invention lies in the past and „das Telefon“ is singular → „wurde erfunden“; „von wem“ asks for the agent.|Oppfinnelsen ligger i fortiden, og „das Telefon“ er entall → „wurde erfunden“; „von wem“ spør etter den som utførte handlingen.}
+mc: {Passive – process, not result:|Passiv – prosess, ikke resultat:} = Das Brot wird gebacken. ; Das Brot ist gebacken. ; Das Brot bäckt. ; Das Brot hat gebacken. :: {The process is „werden“ + participle („wird gebacken“); „ist gebacken“ describes the finished result.|Prosessen er „werden“ + partisipp („wird gebacken“); „ist gebacken“ beskriver det ferdige resultatet.}
 @ g-relativ
-gap: Die Frau, ___ dort steht, ist meine Chefin. = die & die, der, den
-gap: Der Mann, ___ ich gestern traf, ist Arzt. = den & der, den, dem
-gap: Die Kinder, ___ wir helfen, freuen sich. = denen & die, den, denen
-gap: Das Haus, in ___ ich wohne, ist alt. = dem & das, dem, den
-gap: Ein Nachbar, ___ Hund immer bellt, zieht um. = dessen & dessen, deren, dem
+gap: Die Frau, ___ dort steht, ist meine Chefin. = die & die, der, den :: {„die Frau“ is feminine and the relative pronoun is the subject of „steht“ (nominative) → „die“.|„die Frau“ er hunkjønn, og relativpronomenet er subjekt for „steht“ (nominativ) → „die“.}
+gap: Der Mann, ___ ich gestern traf, ist Arzt. = den & der, den, dem :: {„der Mann“ is masculine; in the relative clause he is the object of „treffen“ (accusative) → „den“.|„der Mann“ er hankjønn; i relativsetningen er han objekt for „treffen“ (akkusativ) → „den“.}
+gap: Die Kinder, ___ wir helfen, freuen sich. = denen & die, den, denen :: {„helfen“ takes the dative; the dative plural of the relative pronoun is „denen“, not „den“.|„helfen“ styrer dativ; dativ flertall av relativpronomenet er „denen“, ikke „den“.}
+gap: Das Haus, in ___ ich wohne, ist alt. = dem & das, dem, den :: {„wohnen in“ answers „wo?“ → dative; „das Haus“ is neuter → „in dem“.|„wohnen in“ svarer på „wo?“ → dativ; „das Haus“ er intetkjønn → „in dem“.}
+gap: Ein Nachbar, ___ Hund immer bellt, zieht um. = dessen & dessen, deren, dem :: {The dog belongs to the neighbour (genitive); „der Nachbar“ is masculine → „dessen“; „deren“ is feminine or plural.|Hunden tilhører naboen (genitiv); „der Nachbar“ er hankjønn → „dessen“; „deren“ er hunkjønn eller flertall.}
 @ g-plusquam
-gap: Ich ___ schon gegessen, als du kamst. = hatte & hatte, war, habe
-gap: Nachdem wir angekommen ___, aßen wir. = waren & waren, hatten, sind
-gap: ___ ich einschlief, las ich noch. = Bevor & Bevor, Nachdem, Seitdem
-gap: ___ er in Bonn wohnt, sehe ich ihn oft. = Seitdem & Seitdem, Bevor, Bis
-ord: Nachdem sie gegessen hatte, ging sie spazieren = {After she had eaten, she went for a walk.|Etter at hun hadde spist, gikk hun en tur.} ; Sie ging spazieren, nachdem sie gegessen hatte
+gap: Ich ___ schon gegessen, als du kamst. = hatte & hatte, war, habe :: {Eating was finished before „du kamst“ → past perfect; „essen“ forms it with „haben“ → „hatte gegessen“.|Spisingen var ferdig før „du kamst“ → pluskvamperfektum; „essen“ danner det med „haben“ → „hatte gegessen“.}
+gap: Nachdem wir angekommen ___, aßen wir. = waren & waren, hatten, sind :: {„nachdem“ + past perfect before a simple past („aßen“); „ankommen“ is movement → „sein“ → „waren“.|„nachdem“ + pluskvamperfektum foran preteritum („aßen“); „ankommen“ er bevegelse → „sein“ → „waren“.}
+gap: ___ ich einschlief, las ich noch. = Bevor & Bevor, Nachdem, Seitdem :: {Reading came first, falling asleep afterwards → „bevor“; after „nachdem“ the past perfect would be needed.|Lesingen kom først, innsovningen etterpå → „bevor“; etter „nachdem“ måtte det stått pluskvamperfektum.}
+gap: ___ er in Bonn wohnt, sehe ich ihn oft. = Seitdem & Seitdem, Bevor, Bis :: {Something began in the past and still goes on („wohnt“, „sehe“ in the present) → „seitdem“.|Noe begynte i fortiden og varer ennå („wohnt“, „sehe“ i presens) → „seitdem“.}
+ord: Nachdem sie gegessen hatte, ging sie spazieren = {After she had eaten, she went for a walk.|Etter at hun hadde spist, gikk hun en tur.} ; Sie ging spazieren, nachdem sie gegessen hatte :: {In the „nachdem“ clause „hatte“ is last; the clause fills first position, so „ging“ follows the comma directly.|I „nachdem“-setningen står „hatte“ sist; leddsetningen fyller første plass, så „ging“ kommer rett etter kommaet.}
 @ g-n-dekl
-gap: Guten Tag, ich möchte zu ___ Müller. (Herr) = Herrn
-gap: Der Artikel ist über einen ___. (Präsident) = Präsidenten
-gap: Ich schreibe dem ___ eine E-Mail. (Kollege) = Kollegen
-gap: Das Auto des ___ ist rot. (Nachbar) = Nachbarn
-mc: {What is correct?|Hva er riktig?} = Ich frage den Polizisten. ; Ich frage den Polizist. ; Ich frage dem Polizist. ; Ich frage der Polizisten.
+gap: Guten Tag, ich möchte zu ___ Müller. (Herr) = Herrn :: {„zu“ takes the dative; „Herr“ belongs to the n-declension and adds only -n in the singular → „Herrn“.|„zu“ styrer dativ; „Herr“ hører til n-bøyningen og får bare -n i entall → „Herrn“.}
+gap: Der Artikel ist über einen ___. (Präsident) = Präsidenten :: {„über einen“ is accusative; „der Präsident“ follows the n-declension and takes -en → „Präsidenten“.|„über einen“ er akkusativ; „der Präsident“ følger n-bøyningen og får -en → „Präsidenten“.}
+gap: Ich schreibe dem ___ eine E-Mail. (Kollege) = Kollegen :: {„dem“ shows the dative; „der Kollege“ ends in -e and follows the n-declension → „Kollegen“.|„dem“ viser dativ; „der Kollege“ ender på -e og følger n-bøyningen → „Kollegen“.}
+gap: Das Auto des ___ ist rot. (Nachbar) = Nachbarn :: {Genitive after „des“; „der Nachbar“ follows the n-declension and takes -n, not -s → „des Nachbarn“.|Genitiv etter „des“; „der Nachbar“ følger n-bøyningen og får -n, ikke -s → „des Nachbarn“.}
+mc: {What is correct?|Hva er riktig?} = Ich frage den Polizisten. ; Ich frage den Polizist. ; Ich frage dem Polizist. ; Ich frage der Polizisten. :: {„fragen“ takes the accusative → „den“; „der Polizist“ follows the n-declension and takes -en → „Polizisten“.|„fragen“ styrer akkusativ → „den“; „der Polizist“ følger n-bøyningen og får -en → „Polizisten“.}
 pair: der Junge=den Jungen ; der Herr=den Herrn ; der Student=den Studenten ; der Mann=den Mann ; der Löwe=den Löwen
 @ g-konj2
-conj: sein = {to be (Konjunktiv II)|å være (konjunktiv II)} : ich=wäre ; du=wärst / wärest ; er/sie/es=wäre ; wir=wären ; ihr=wärt / wäret ; sie/Sie=wären
-conj: haben = {to have (Konjunktiv II)|å ha (konjunktiv II)} : ich=hätte ; du=hättest ; er/sie/es=hätte ; wir=hätten ; ihr=hättet ; sie/Sie=hätten
-gap: An deiner Stelle ___ ich warten. = würde & würde, wäre, hätte
-gap: ___ du mir kurz helfen? (höflich: können) = Könntest
-gap: Wenn ich reich ___, hätte ich ein Boot. = wäre & wäre, war, würde
+conj: sein = {to be (Konjunktiv II)|å være (konjunktiv II)} : ich=wäre ; du=wärst / wärest ; er/sie/es=wäre ; wir=wären ; ihr=wärt / wäret ; sie/Sie=wären :: {Konjunktiv II of „sein“ comes from „war“ + umlaut: „wäre“; „ich“ and „er/sie/es“ are the same.|Konjunktiv II av „sein“ dannes av „war“ + omlyd: „wäre“; „ich“ og „er/sie/es“ er like.}
+conj: haben = {to have (Konjunktiv II)|å ha (konjunktiv II)} : ich=hätte ; du=hättest ; er/sie/es=hätte ; wir=hätten ; ihr=hättet ; sie/Sie=hätten :: {Konjunktiv II of „haben“ comes from „hatte“ + umlaut: „hätte“; the endings are those of the simple past.|Konjunktiv II av „haben“ dannes av „hatte“ + omlyd: „hätte“; endingene er de samme som i preteritum.}
+gap: An deiner Stelle ___ ich warten. = würde & würde, wäre, hätte :: {Advice with „An deiner Stelle“ is unreal; with the infinitive „warten“ at the end you need „würde“.|Et råd med „An deiner Stelle“ er uvirkelig; med infinitiven „warten“ til slutt trengs „würde“.}
+gap: ___ du mir kurz helfen? (höflich: können) = Könntest :: {A polite request uses Konjunktiv II: „können“ → „konnte“ + umlaut, with the „du“ ending → „Könntest“.|En høflig forespørsel står i konjunktiv II: „können“ → „konnte“ + omlyd, med „du“-ending → „Könntest“.}
+gap: Wenn ich reich ___, hätte ich ein Boot. = wäre & wäre, war, würde :: {An unreal condition („ich bin nicht reich“) takes Konjunktiv II; with the adjective „reich“ the verb is „sein“ → „wäre“.|En uvirkelig betingelse („ich bin nicht reich“) står i konjunktiv II; med adjektivet „reich“ er verbet „sein“ → „wäre“.}
 @ g-futur
-conj: werden = {will (future)|kommer til å (framtid)} : ich=werde ; du=wirst ; er/sie/es=wird ; wir=werden ; ihr=werdet ; sie/Sie=werden
-gap: Wann ___ du mich besuchen? = wirst & wirst, bist, hast
-gap: Ihr ___ das schon schaffen! = werdet & werdet, werden, wird
-gap: Sie ist nicht da. Sie ___ wohl Urlaub haben. = wird & wird, ist, hat
-err: Wir werden morgen *kommt* = kommen
+conj: werden = {will (future)|kommer til å (framtid)} : ich=werde ; du=wirst ; er/sie/es=wird ; wir=werden ; ihr=werdet ; sie/Sie=werden :: {„werden“ changes e → i in „du wirst“ (which also loses the „d“) and „er/sie/es wird“ (no ending -t); the other forms are regular.|„werden“ skifter e → i i „du wirst“ (som også mister „d“) og „er/sie/es wird“ (uten endingen -t); de andre formene er regelrette.}
+gap: Wann ___ du mich besuchen? = wirst & wirst, bist, hast :: {The infinitive „besuchen“ at the end shows the future: „werden“ + infinitive; with „du“ → „wirst“.|Infinitiven „besuchen“ til slutt viser futurum: „werden“ + infinitiv; med „du“ → „wirst“.}
+gap: Ihr ___ das schon schaffen! = werdet & werdet, werden, wird :: {Future = „werden“ + infinitive („schaffen“); the subject „ihr“ takes -et → „werdet“.|Futurum = „werden“ + infinitiv („schaffen“); subjektet „ihr“ har -et → „werdet“.}
+gap: Sie ist nicht da. Sie ___ wohl Urlaub haben. = wird & wird, ist, hat :: {„werden“ + „wohl“ + infinitive („haben“) expresses a guess about the present; with „sie“ (singular) → „wird“.|„werden“ + „wohl“ + infinitiv („haben“) uttrykker en antakelse om nåtiden; med „sie“ (entall) → „wird“.}
+err: Wir werden morgen *kommt* = kommen :: {After „werden“ the main verb is an infinitive at the end, not a conjugated form → „kommen“.|Etter „werden“ står hovedverbet i infinitiv til slutt, ikke i bøyd form → „kommen“.}
 @ g-umzu
-gap: Er spart Geld, um ein Haus ___ kaufen. = zu
-gap: Ich gebe dir den Schlüssel, ___ du reinkommst. = damit & damit, um, ohne
-gap: Sie ging, ohne etwas ___ sagen. = zu
-gap: ___ zu Fuß zu gehen, nahm er ein Taxi. = Statt / Anstatt & Statt, Damit, Um
-mc: {Why? „Wir fahren früh los, um nicht im Stau zu stehen.“|Hvorfor? „Wir fahren früh los, um nicht im Stau zu stehen.“} = {to avoid the traffic jam|for å unngå køen} ; {because of the traffic jam|på grunn av køen} ; {in spite of the traffic jam|til tross for køen}
+gap: Er spart Geld, um ein Haus ___ kaufen. = zu :: {Purpose with the same subject („er“): „um … zu“ + infinitive; „zu“ stands directly before „kaufen“.|Hensikt med samme subjekt („er“): „um … zu“ + infinitiv; „zu“ står rett foran „kaufen“.}
+gap: Ich gebe dir den Schlüssel, ___ du reinkommst. = damit & damit, um, ohne :: {The subjects differ („ich“ and „du“) and a conjugated verb follows („reinkommst“) → „damit“; „um“ needs „zu“ + infinitive.|Subjektene er ulike („ich“ og „du“), og et bøyd verb følger („reinkommst“) → „damit“; „um“ krever „zu“ + infinitiv.}
+gap: Sie ging, ohne etwas ___ sagen. = zu :: {„ohne … zu“ + infinitive says what did not happen; „zu“ stands directly before „sagen“.|„ohne … zu“ + infinitiv sier hva som ikke skjedde; „zu“ står rett foran „sagen“.}
+gap: ___ zu Fuß zu gehen, nahm er ein Taxi. = Statt / Anstatt & Statt, Damit, Um :: {He took a taxi instead of walking: „(an)statt … zu“ + infinitive; „um … zu“ would be a purpose.|Han tok taxi i stedet for å gå: „(an)statt … zu“ + infinitiv; „um … zu“ ville vært en hensikt.}
+mc: {Why? „Wir fahren früh los, um nicht im Stau zu stehen.“|Hvorfor? „Wir fahren früh los, um nicht im Stau zu stehen.“} = {to avoid the traffic jam|for å unngå køen} ; {because of the traffic jam|på grunn av køen} ; {in spite of the traffic jam|til tross for køen} :: {„um … zu“ gives the purpose; with „nicht“ it is what you want to avoid: standing in the traffic jam.|„um … zu“ angir hensikten; med „nicht“ er det noe man vil unngå: å stå i kø.}
 @ g-konnektoren
-gap: Wir gehen spazieren, ___ es regnet. = obwohl & obwohl, trotzdem, deshalb
-gap: Es regnet. ___ gehen wir spazieren. = Trotzdem & Obwohl, Trotzdem, Weil
-gap: Ich habe kein Auto, ___ fahre ich Bus. = deshalb & deshalb, weil, obwohl
-gap: Sie kommt nicht am Montag, ___ am Dienstag. = sondern & oder, sondern, denn
-ord: Er war krank, trotzdem kam er = {He was ill but came anyway.|Han var syk, likevel kom han.} ; Er war krank, er kam trotzdem
+gap: Wir gehen spazieren, ___ es regnet. = obwohl & obwohl, trotzdem, deshalb :: {A contrast with the verb „regnet“ at the end is a subordinate clause → „obwohl“; after „trotzdem“ the verb comes next.|En motsetning med verbet „regnet“ til slutt er en leddsetning → „obwohl“; etter „trotzdem“ kommer verbet rett etter.}
+gap: Es regnet. ___ gehen wir spazieren. = Trotzdem & Obwohl, Trotzdem, Weil :: {New main clause with the verb „gehen“ right after the gap → the adverb „Trotzdem“; „obwohl“ and „weil“ send the verb to the end.|Ny helsetning med verbet „gehen“ rett etter luken → adverbet „Trotzdem“; „obwohl“ og „weil“ sender verbet til slutten.}
+gap: Ich habe kein Auto, ___ fahre ich Bus. = deshalb & deshalb, weil, obwohl :: {The second clause is the consequence and its verb „fahre“ follows directly → „deshalb“; after „weil“ the verb would be last.|Den andre setningen er følgen, og verbet „fahre“ kommer rett etter → „deshalb“; etter „weil“ ville verbet stått sist.}
+gap: Sie kommt nicht am Montag, ___ am Dienstag. = sondern & oder, sondern, denn :: {After a negation („nicht am Montag“) the correction is introduced by „sondern“.|Etter en nektelse („nicht am Montag“) innledes rettelsen med „sondern“.}
+ord: Er war krank, trotzdem kam er = {He was ill but came anyway.|Han var syk, likevel kom han.} ; Er war krank, er kam trotzdem :: {„trotzdem“ takes first position in its clause, so the verb „kam“ follows and „er“ comes after it.|„trotzdem“ står på første plass i setningen sin, så verbet „kam“ følger, og „er“ kommer etter det.}
 @ g-adj-ohne
-gap: Ich trinke gern ___ Kaffee. (stark) = starken
-gap: ___ Milch ist gut fürs Müsli. (frisch) = Frische
-gap: Mit ___ Grüßen (freundlich) = freundlichen
-gap: ___ Paul, wie geht es dir? (lieb) = Lieber
-gap: Wir haben zwei ___ Katzen. (klein) = kleine
+gap: Ich trinke gern ___ Kaffee. (stark) = starken :: {No article, so the adjective shows the case: „der Kaffee“, accusative after „trinken“ → -en, like „den“.|Ingen artikkel, så adjektivet viser kasus: „der Kaffee“, akkusativ etter „trinken“ → -en, som „den“.}
+gap: ___ Milch ist gut fürs Müsli. (frisch) = Frische :: {No article: „die Milch“ is feminine and the subject (nominative) → ending -e, like „die“.|Ingen artikkel: „die Milch“ er hunkjønn og subjekt (nominativ) → endingen -e, som „die“.}
+gap: Mit ___ Grüßen (freundlich) = freundlichen :: {„mit“ takes the dative; „Grüße“ is plural and has no article → the adjective takes -en, like „den“.|„mit“ styrer dativ; „Grüße“ er flertall og står uten artikkel → adjektivet får -en, som „den“.}
+gap: ___ Paul, wie geht es dir? (lieb) = Lieber :: {A form of address is nominative without an article; Paul is masculine → -er, like „der“ („Liebe“ for a woman).|Tiltale står i nominativ uten artikkel; Paul er hankjønn → -er, som „der“ („Liebe“ til en kvinne).}
+gap: Wir haben zwei ___ Katzen. (klein) = kleine :: {A number is not an article: accusative plural after „haben“ → ending -e, like „die“.|Et tallord er ingen artikkel: akkusativ flertall etter „haben“ → endingen -e, som „die“.}
 @ g-zweiteilig
-gap: Ich spreche ___ Deutsch als auch Englisch. = sowohl & sowohl, weder, entweder
-gap: Er ist weder reich ___ berühmt. = noch & noch, oder, und
-gap: Je länger ich warte, ___ nervöser werde ich. = desto / umso & desto, je, als
-gap: Entweder Tee ___ Kaffee, beides geht nicht. = oder & oder, noch, und
-ord: Es ist zwar teuer, aber sehr gut = {It’s expensive but very good.|Det er riktignok dyrt, men veldig bra.} ; Zwar ist es teuer, aber sehr gut ; Teuer ist es zwar, aber sehr gut
+gap: Ich spreche ___ Deutsch als auch Englisch. = sowohl & sowohl, weder, entweder :: {„als auch“ later in the sentence belongs to „sowohl“: „sowohl … als auch“ = both … and.|„als auch“ senere i setningen hører sammen med „sowohl“: „sowohl … als auch“ = både … og.}
+gap: Er ist weder reich ___ berühmt. = noch & noch, oder, und :: {„weder“ is always continued with „noch“: „weder … noch“ = neither … nor.|„weder“ fortsetter alltid med „noch“: „weder … noch“ = verken … eller.}
+gap: Je länger ich warte, ___ nervöser werde ich. = desto / umso & desto, je, als :: {„je“ + comparative is answered by „desto“ (or „umso“) + comparative, followed directly by the verb.|„je“ + komparativ besvares med „desto“ (eller „umso“) + komparativ, og verbet kommer rett etter.}
+gap: Entweder Tee ___ Kaffee, beides geht nicht. = oder & oder, noch, und :: {„entweder“ is continued with „oder“: a choice between two things, only one is possible.|„entweder“ fortsetter med „oder“: et valg mellom to ting, bare én er mulig.}
+ord: Es ist zwar teuer, aber sehr gut = {It’s expensive but very good.|Det er riktignok dyrt, men veldig bra.} ; Zwar ist es teuer, aber sehr gut ; Teuer ist es zwar, aber sehr gut :: {„zwar“ stands in the first part and concedes something; the objection follows after the comma with „aber“.|„zwar“ står i første del og innrømmer noe; innvendingen følger etter kommaet med „aber“.}
 @ g-konj2-verg
-gap: Ich ___ beinahe den Zug verpasst. = hätte & hätte, wäre, würde
-gap: Wir ___ länger geblieben, wenn du gefragt hättest. = wären & wären, hätten, würden
-gap: Du hättest mich ___ sollen! (anrufen) = anrufen
-gap: Ohne Karte ___ wir uns verlaufen. = hätten & hätten, wären, würden
-mc: „Das wäre nicht passiert.“ {means|betyr} = {It happened, sadly.|Det skjedde, dessverre.} ; {It did not happen.|Det skjedde ikke.} ; {It will happen.|Det kommer til å skje.} ; {It may happen.|Det kan skje.}
+gap: Ich ___ beinahe den Zug verpasst. = hätte & hätte, wäre, würde :: {„beinahe“ + participle: it almost happened, but did not → past Konjunktiv II; „verpassen“ takes „haben“ → „hätte“.|„beinahe“ + partisipp: det skjedde nesten, men likevel ikke → konjunktiv II i fortid; „verpassen“ har „haben“ → „hätte“.}
+gap: Wir ___ länger geblieben, wenn du gefragt hättest. = wären & wären, hätten, würden :: {Unreal past: „bleiben“ forms the perfect with „sein“, so Konjunktiv II is „wären geblieben“.|Uvirkelig fortid: „bleiben“ danner perfektum med „sein“, så konjunktiv II blir „wären geblieben“.}
+gap: Du hättest mich ___ sollen! (anrufen) = anrufen :: {With a modal verb the unreal past is „hätte“ + infinitive + „sollen“; the main verb stays an infinitive → „anrufen“.|Med modalverb er uvirkelig fortid „hätte“ + infinitiv + „sollen“; hovedverbet står i infinitiv → „anrufen“.}
+gap: Ohne Karte ___ wir uns verlaufen. = hätten & hätten, wären, würden :: {„Ohne Karte“ is an unreal condition; reflexive verbs such as „sich verlaufen“ take „haben“ → „hätten“.|„Ohne Karte“ er en uvirkelig betingelse; refleksive verb som „sich verlaufen“ har „haben“ → „hätten“.}
+mc: „Das wäre nicht passiert.“ {means|betyr} = {It happened, sadly.|Det skjedde, dessverre.} ; {It did not happen.|Det skjedde ikke.} ; {It will happen.|Det kommer til å skje.} ; {It may happen.|Det kan skje.} :: {Past Konjunktiv II describes the opposite of reality: „wäre nicht passiert“ means that it did happen.|Konjunktiv II i fortid beskriver det motsatte av virkeligheten: „wäre nicht passiert“ betyr at det faktisk skjedde.}
 @ g-passiv-ersatz
-gap: Diese Pilze sind nicht ___. (essen) = essbar
-gap: Das ___ sich leicht ändern. = lässt & lässt, ist, wird
-gap: Der Brief ist heute noch ___ beantworten. = zu
-gap: ___ sagt, hier spukt es. (people) = Man & Man, Es, Wer
-mc: „Das Formular ist auszufüllen.“ = Man muss es ausfüllen. ; Man hat es ausgefüllt. ; Man darf es nicht ausfüllen. ; Es füllt sich aus.
+gap: Diese Pilze sind nicht ___. (essen) = essbar :: {Verb stem + „-bar“ means that something can be done: „ess-“ + „-bar“ → „essbar“ (= „man kann sie essen“).|Verbstamme + „-bar“ betyr at noe kan gjøres: „ess-“ + „-bar“ → „essbar“ (= „man kann sie essen“).}
+gap: Das ___ sich leicht ändern. = lässt & lässt, ist, wird :: {„sich lassen“ + infinitive replaces „kann … werden“: „Das lässt sich ändern“ = „Das kann geändert werden“.|„sich lassen“ + infinitiv erstatter „kann … werden“: „Das lässt sich ändern“ = „Das kann geändert werden“.}
+gap: Der Brief ist heute noch ___ beantworten. = zu :: {„sein“ + „zu“ + infinitive replaces a passive with a modal verb, here „müssen“: the letter must be answered.|„sein“ + „zu“ + infinitiv erstatter passiv med modalverb, her „müssen“: brevet må besvares.}
+gap: ___ sagt, hier spukt es. (people) = Man & Man, Es, Wer :: {People in general are „man“, with the verb in the third person singular („sagt“).|Folk flest uttrykkes med „man“, med verbet i tredje person entall („sagt“).}
+mc: „Das Formular ist auszufüllen.“ = Man muss es ausfüllen. ; Man hat es ausgefüllt. ; Man darf es nicht ausfüllen. ; Es füllt sich aus. :: {„ist“ + „zu“ + infinitive („auszufüllen“) expresses an obligation here: „man muss es ausfüllen“.|„ist“ + „zu“ + infinitiv („auszufüllen“) uttrykker her en plikt: „man muss es ausfüllen“.}
 @ g-nomen-verb
-gap: Darf ich Ihnen eine Frage ___? = stellen & stellen, machen, geben
-gap: Wir müssen eine Entscheidung ___. = treffen & treffen, machen, nehmen
-gap: Das kommt für mich nicht in ___. = Frage & Frage, Rolle, Verfügung
-gap: Sie nahm Abschied ___ ihren Freunden. = von & von, an, mit
-gap: Die Räume stehen ab Mai zur ___. = Verfügung & Verfügung, Frage, Rolle
+gap: Darf ich Ihnen eine Frage ___? = stellen & stellen, machen, geben :: {Fixed combination: „eine Frage stellen“ (to ask a question), not „machen“ or „geben“.|Fast forbindelse: „eine Frage stellen“ (å stille et spørsmål), ikke „machen“ eller „geben“.}
+gap: Wir müssen eine Entscheidung ___. = treffen & treffen, machen, nehmen :: {Fixed combination: „eine Entscheidung treffen“ (to make a decision); German does not use „machen“ here.|Fast forbindelse: „eine Entscheidung treffen“ (å ta en avgjørelse); tysk bruker ikke „machen“ her.}
+gap: Das kommt für mich nicht in ___. = Frage & Frage, Rolle, Verfügung :: {Fixed expression: „in Frage kommen“ (to be an option); „nicht in Frage kommen“ = to be out of the question.|Fast uttrykk: „in Frage kommen“ (å komme på tale); „nicht in Frage kommen“ = å være uaktuelt.}
+gap: Sie nahm Abschied ___ ihren Freunden. = von & von, an, mit :: {Fixed combination: „Abschied nehmen von“ + dative („ihren Freunden“) = „sich verabschieden von“.|Fast forbindelse: „Abschied nehmen von“ + dativ („ihren Freunden“) = „sich verabschieden von“.}
+gap: Die Räume stehen ab Mai zur ___. = Verfügung & Verfügung, Frage, Rolle :: {Fixed expression: „zur Verfügung stehen“ = to be available.|Fast uttrykk: „zur Verfügung stehen“ = å stå til disposisjon.}
 @ g-konj1
-gap: Er meint, er ___ kommen. (müssen) = müsse
-gap: Sie behauptet, sie ___ es nicht. (wissen) = wisse
-gap: Die Firma teilte mit, der Chef ___ krank. (sein) = sei
-gap: Er sagte, er ___ gestern gearbeitet. = habe & habe, sei, werde
-mc: „Sie sagt, sie seien müde.“ {Who is tired?|Hvem er trøtte?} = {several people|flere personer} ; {she alone|bare hun} ; {the speaker|den som snakker}
+gap: Er meint, er ___ kommen. (müssen) = müsse :: {Reported speech after „Er meint“ → Konjunktiv I: infinitive stem „müss-“ + -e → „er müsse“.|Indirekte tale etter „Er meint“ → konjunktiv I: infinitivstammen „müss-“ + -e → „er müsse“.}
+gap: Sie behauptet, sie ___ es nicht. (wissen) = wisse :: {Reported speech after „Sie behauptet“ → Konjunktiv I: stem „wiss-“ + -e → „sie wisse“, not „weiß“.|Indirekte tale etter „Sie behauptet“ → konjunktiv I: stammen „wiss-“ + -e → „sie wisse“, ikke „weiß“.}
+gap: Die Firma teilte mit, der Chef ___ krank. (sein) = sei :: {Reported speech after „teilte mit“; Konjunktiv I of „sein“ is irregular and has no ending: „er sei“.|Indirekte tale etter „teilte mit“; konjunktiv I av „sein“ er uregelrett og uten ending: „er sei“.}
+gap: Er sagte, er ___ gestern gearbeitet. = habe & habe, sei, werde :: {Past in reported speech = Konjunktiv I of the auxiliary + participle; „arbeiten“ takes „haben“ → „habe gearbeitet“.|Fortid i indirekte tale = konjunktiv I av hjelpeverbet + partisipp; „arbeiten“ har „haben“ → „habe gearbeitet“.}
+mc: „Sie sagt, sie seien müde.“ {Who is tired?|Hvem er trøtte?} = {several people|flere personer} ; {she alone|bare hun} ; {the speaker|den som snakker} :: {„seien“ is the plural form of Konjunktiv I, so the second „sie“ means „they“; for one woman it would be „sie sei“.|„seien“ er flertallsformen av konjunktiv I, så det andre „sie“ betyr „de“; om én kvinne ville det hett „sie sei“.}
 @ g-partizip-adj
-gap: die ___ Sonne (aufgehen, gerade jetzt) = aufgehende
-gap: ein gut ___ Auto (reparieren, fertig) = repariertes
-gap: die ___ Gäste (ankommen, schon da) = angekommenen
-mc: „das sinkende Schiff“ = das Schiff, das gerade sinkt ; das Schiff, das gesunken ist ; das Schiff, das versenkt wurde ; das Schiff, das sinken soll
-mc: „die gesunkenen Preise“ = die Preise, die gesunken sind ; die Preise, die gerade sinken ; die Preise, die jemand senkt ; die Preise, die sinken sollen
+gap: die ___ Sonne (aufgehen, gerade jetzt) = aufgehende :: {Happening right now → present participle: infinitive + -d („aufgehend“); after „die“ (feminine, nominative) + -e.|Skjer akkurat nå → presens partisipp: infinitiv + -d („aufgehend“); etter „die“ (hunkjønn, nominativ) + -e.}
+gap: ein gut ___ Auto (reparieren, fertig) = repariertes :: {Finished → past participle „repariert“; after „ein“ a neuter noun („das Auto“) needs the ending -es.|Avsluttet → perfektum partisipp „repariert“; etter „ein“ krever et intetkjønnsord („das Auto“) endingen -es.}
+gap: die ___ Gäste (ankommen, schon da) = angekommenen :: {Already there → past participle „angekommen“; after „die“ in the plural the ending is -en.|Allerede framme → perfektum partisipp „angekommen“; etter „die“ i flertall er endingen -en.}
+mc: „das sinkende Schiff“ = das Schiff, das gerade sinkt ; das Schiff, das gesunken ist ; das Schiff, das versenkt wurde ; das Schiff, das sinken soll :: {„sinkend“ is the present participle: the action is going on right now → „das gerade sinkt“.|„sinkend“ er presens partisipp: handlingen pågår akkurat nå → „das gerade sinkt“.}
+mc: „die gesunkenen Preise“ = die Preise, die gesunken sind ; die Preise, die gerade sinken ; die Preise, die jemand senkt ; die Preise, die sinken sollen :: {„gesunken“ is the past participle of „sinken“ (a verb with „sein“): the fall is already over → „gesunken sind“.|„gesunken“ er perfektum partisipp av „sinken“ (et verb med „sein“): fallet er allerede over → „gesunken sind“.}
 @ g-modal-subjektiv
-gap: Er hat nicht geantwortet. Er ___ die Mail übersehen haben. (50 %) = könnte & könnte, will, soll
-gap: Die Schauspielerin ___ heimlich geheiratet haben, heißt es. = soll & soll, will, darf
-gap: Sie ___ die Beste gewesen sein. Das sagt nur sie selbst. = will & will, soll, muss
-gap: Er muss es vergessen ___. = haben & haben, sein, werden
-mc: {What is most certain?|Hva er sikrest?} = Er muss es wissen. ; Er dürfte es wissen. ; Er könnte es wissen. ; Er soll es wissen.
+gap: Er hat nicht geantwortet. Er ___ die Mail übersehen haben. (50 %) = könnte & könnte, will, soll :: {A mere possibility (about 50 %) is „könnte“; „will“ and „soll“ report what somebody claims.|En ren mulighet (omtrent 50 %) er „könnte“; „will“ og „soll“ gjengir det noen påstår.}
+gap: Die Schauspielerin ___ heimlich geheiratet haben, heißt es. = soll & soll, will, darf :: {„heißt es“ shows that others say so: a rumour is expressed with „sollen“ → „soll … geheiratet haben“.|„heißt es“ viser at andre sier det: et rykte uttrykkes med „sollen“ → „soll … geheiratet haben“.}
+gap: Sie ___ die Beste gewesen sein. Das sagt nur sie selbst. = will & will, soll, muss :: {She claims it about herself („Das sagt nur sie selbst“) → „wollen“; „soll“ would be what others say.|Hun påstår det om seg selv („Das sagt nur sie selbst“) → „wollen“; „soll“ ville vært det andre sier.}
+gap: Er muss es vergessen ___. = haben & haben, sein, werden :: {A guess about the past: modal verb + participle + infinitive of the auxiliary; „vergessen“ takes „haben“.|En antakelse om fortiden: modalverb + partisipp + infinitiv av hjelpeverbet; „vergessen“ har „haben“.}
+mc: {What is most certain?|Hva er sikrest?} = Er muss es wissen. ; Er dürfte es wissen. ; Er könnte es wissen. ; Er soll es wissen. :: {„müssen“ expresses near certainty; „dürfte“ is probable, „könnte“ only possible, and „soll“ is hearsay.|„müssen“ uttrykker nesten full sikkerhet; „dürfte“ er sannsynlig, „könnte“ bare mulig, og „soll“ er noe man har hørt.}
 @ g-partikeln
-gap: Was ist ___ passiert? (besorgte Frage) = denn & denn, halt, bloß
-gap: Das ist ___ nicht wahr! (Überraschung, Protest) = doch & doch, denn, mal
-gap: Kannst du mir ___ das Salz geben? = mal & mal, ja, wohl
-mc: „Mach dir bloß keine Sorgen!“ – „bloß“ {makes the sentence|gjør setningen} = {more insistent|mer inntrengende} ; {a question|til et spørsmål} ; {negative|negativ} ; {more formal|mer formell}
-mc: {Reply to „Du kommst nicht mit, oder?“ if you are coming:|Svar på „Du kommst nicht mit, oder?“ hvis du blir med:} = Doch! ; Ja! ; Nein! ; Nicht!
+gap: Was ist ___ passiert? (besorgte Frage) = denn & denn, halt, bloß :: {In questions the particle „denn“ shows interest or concern and makes it sound natural: „Was ist denn passiert?“|I spørsmål viser partikkelen „denn“ interesse eller bekymring og gjør det naturlig: „Was ist denn passiert?“}
+gap: Das ist ___ nicht wahr! (Überraschung, Protest) = doch & doch, denn, mal :: {In a statement „doch“ expresses protest or surprise; „denn“ is used in questions, „mal“ in requests.|I et utsagn uttrykker „doch“ protest eller overraskelse; „denn“ brukes i spørsmål, „mal“ i oppfordringer.}
+gap: Kannst du mir ___ das Salz geben? = mal & mal, ja, wohl :: {In requests „mal“ makes the sentence casual and friendly: „Kannst du mir mal …?“|I forespørsler gjør „mal“ setningen uformell og vennlig: „Kannst du mir mal …?“}
+mc: „Mach dir bloß keine Sorgen!“ – „bloß“ {makes the sentence|gjør setningen} = {more insistent|mer inntrengende} ; {a question|til et spørsmål} ; {negative|negativ} ; {more formal|mer formell} :: {In an imperative „bloß“ strengthens the request or warning; it is not a negation.|I en imperativ forsterker „bloß“ oppfordringen eller advarselen; det er ingen nektelse.}
+mc: {Reply to „Du kommst nicht mit, oder?“ if you are coming:|Svar på „Du kommst nicht mit, oder?“ hvis du blir med:} = Doch! ; Ja! ; Nein! ; Nicht! :: {A negative question („nicht“) is contradicted with „Doch!“; „Ja“ is only the answer to positive questions.|Et nektende spørsmål („nicht“) motsies med „Doch!“; „Ja“ er bare svar på positive spørsmål.}
 @ g-konjunktionaladverbien
-gap: Das Konzert war ausverkauft, ___ gab es noch Karten an der Abendkasse. = allerdings / jedoch & allerdings, folglich, somit
-gap: Er ist Koch; sein Bruder ___ kann nicht einmal Eier kochen. = hingegen / jedoch & hingegen, folglich, zudem
-gap: Die Brücke ist gesperrt. ___ müssen wir einen Umweg fahren. = Infolgedessen / Folglich & Infolgedessen, Dennoch, Zudem
-gap: Es klingelte. ___ öffnete sie die Tür. = Daraufhin & Daraufhin, Dennoch, Andernfalls
-mc: {Which word adds information?|Hvilket ord legger til informasjon?} = darüber hinaus ; dennoch ; andernfalls ; folglich
+gap: Das Konzert war ausverkauft, ___ gab es noch Karten an der Abendkasse. = allerdings / jedoch & allerdings, folglich, somit :: {Tickets in spite of „ausverkauft“ is a restriction → „allerdings“ or „jedoch“; „folglich“ and „somit“ give a consequence.|Billetter til tross for „ausverkauft“ er en innskrenkning → „allerdings“ eller „jedoch“; „folglich“ og „somit“ angir en følge.}
+gap: Er ist Koch; sein Bruder ___ kann nicht einmal Eier kochen. = hingegen / jedoch & hingegen, folglich, zudem :: {The brother is contrasted with the cook → „hingegen“ or „jedoch“; here the adverb stands after the subject, before the verb.|Broren stilles opp mot kokken → „hingegen“ eller „jedoch“; her står adverbet etter subjektet, foran verbet.}
+gap: Die Brücke ist gesperrt. ___ müssen wir einen Umweg fahren. = Infolgedessen / Folglich & Infolgedessen, Dennoch, Zudem :: {The detour is the consequence of the closed bridge → „Infolgedessen“ or „Folglich“; the verb „müssen“ follows directly.|Omveien er følgen av den stengte brua → „Infolgedessen“ eller „Folglich“; verbet „müssen“ kommer rett etter.}
+gap: Es klingelte. ___ öffnete sie die Tür. = Daraufhin & Daraufhin, Dennoch, Andernfalls :: {Opening the door is the reaction to the ringing → „Daraufhin“ (thereupon); „dennoch“ would be a contrast.|Å åpne døra er reaksjonen på ringingen → „Daraufhin“ (deretter, som følge av det); „dennoch“ ville vært en motsetning.}
+mc: {Which word adds information?|Hvilket ord legger til informasjon?} = darüber hinaus ; dennoch ; andernfalls ; folglich :: {„darüber hinaus“ = in addition; „dennoch“ is a contrast, „andernfalls“ a condition, „folglich“ a consequence.|„darüber hinaus“ = i tillegg; „dennoch“ er en motsetning, „andernfalls“ en betingelse, „folglich“ en følge.}
 @ g-nominalstil
-gap: um die Kosten zu senken → ___ Senkung der Kosten = zur & zur, beim, wegen
-gap: während sie studierte → während ihres ___ = Studiums
-gap: als er ankam → bei seiner ___ = Ankunft
-mc: „nach dem Verlassen des Hauses“ = nachdem man das Haus verlassen hat ; bevor man das Haus verlässt ; weil man das Haus verlässt ; obwohl man das Haus verlässt
-mc: „Der Arzt untersucht den Patienten.“ → = die Untersuchung des Patienten durch den Arzt ; die Untersuchung des Arztes durch den Patienten ; der Patient der Untersuchung ; das Untersuchen dem Arzt
+gap: um die Kosten zu senken → ___ Senkung der Kosten = zur & zur, beim, wegen :: {The purpose clause „um … zu“ becomes „zu“ + noun: „die Senkung“ is feminine, dative → „zur“ (= „zu der“).|Hensiktssetningen „um … zu“ blir „zu“ + substantiv: „die Senkung“ er hunkjønn, dativ → „zur“ (= „zu der“).}
+gap: während sie studierte → während ihres ___ = Studiums :: {The preposition „während“ takes the genitive: „studieren“ → „das Studium“, after „ihres“ with -s → „Studiums“.|Preposisjonen „während“ styrer genitiv: „studieren“ → „das Studium“, etter „ihres“ med -s → „Studiums“.}
+gap: als er ankam → bei seiner ___ = Ankunft :: {The clause with „als“ becomes „bei“ + dative; the noun of „ankommen“ is „die Ankunft“ (feminine → „seiner“).|Setningen med „als“ blir „bei“ + dativ; substantivet til „ankommen“ er „die Ankunft“ (hunkjønn → „seiner“).}
+mc: „nach dem Verlassen des Hauses“ = nachdem man das Haus verlassen hat ; bevor man das Haus verlässt ; weil man das Haus verlässt ; obwohl man das Haus verlässt :: {The preposition „nach“ corresponds to the conjunction „nachdem“; the genitive „des Hauses“ becomes the object „das Haus“.|Preposisjonen „nach“ svarer til konjunksjonen „nachdem“; genitiven „des Hauses“ blir objektet „das Haus“.}
+mc: „Der Arzt untersucht den Patienten.“ → = die Untersuchung des Patienten durch den Arzt ; die Untersuchung des Arztes durch den Patienten ; der Patient der Untersuchung ; das Untersuchen dem Arzt :: {The object becomes a genitive („des Patienten“), the subject is added with „durch“ („durch den Arzt“).|Objektet blir genitiv („des Patienten“), subjektet tilføyes med „durch“ („durch den Arzt“).}
 @ g-konzessiv
-gap: So reich er ___ ist, glücklich ist er nicht. = auch & auch, zwar, obwohl
-gap: ___ auch immer anruft, ich bin nicht da. = Wer & Wer, Was, So
-gap: ___ du auch gehst, ich gehe mit. = Wohin & Wohin, Wer, So
-gap: Auch ___ es teuer ist, kaufe ich es. = wenn & wenn, zwar, obwohl
-mc: „So leid es mir tut, ich muss gehen.“ {means|betyr} = {I’m sorry, but I must go.|Jeg er lei for det, men jeg må gå.} ; {I’m sorry, so I’ll stay.|Jeg er lei for det, så jeg blir.} ; {I’m glad to go.|Jeg går gjerne.}
+gap: So reich er ___ ist, glücklich ist er nicht. = auch & auch, zwar, obwohl :: {„so“ + adjective + „auch“ = however …; the verb „ist“ is at the end of this clause.|„so“ + adjektiv + „auch“ = uansett hvor …; verbet „ist“ står sist i denne leddsetningen.}
+gap: ___ auch immer anruft, ich bin nicht da. = Wer & Wer, Was, So :: {The gap is the subject of „anruft“, a person → „Wer auch immer“ (whoever).|Luken er subjektet for „anruft“, en person → „Wer auch immer“ (hvem som enn).}
+gap: ___ du auch gehst, ich gehe mit. = Wohin & Wohin, Wer, So :: {„gehen“ needs a direction → „Wohin … auch“ (wherever … to); „wer“ cannot stand beside the subject „du“.|„gehen“ krever en retning → „Wohin … auch“ (hvor … enn); „wer“ kan ikke stå ved siden av subjektet „du“.}
+gap: Auch ___ es teuer ist, kaufe ich es. = wenn & wenn, zwar, obwohl :: {„auch wenn“ = even if; „obwohl“ is not combined with a preceding „auch“, and „zwar“ needs „aber“.|„auch wenn“ = selv om; „obwohl“ kombineres ikke med et foranstilt „auch“, og „zwar“ krever „aber“.}
+mc: „So leid es mir tut, ich muss gehen.“ {means|betyr} = {I’m sorry, but I must go.|Jeg er lei for det, men jeg må gå.} ; {I’m sorry, so I’ll stay.|Jeg er lei for det, så jeg blir.} ; {I’m glad to go.|Jeg går gjerne.} :: {„So leid es mir tut“ concedes the regret; the main clause says what happens all the same: „ich muss gehen“.|„So leid es mir tut“ innrømmer beklagelsen; helsetningen sier hva som skjer likevel: „ich muss gehen“.}
 @ g-varianten
-gap: In Bayern grüßt man mit „Grüß ___!“ = Gott & Gott, Tag, Moin
-gap: In Hamburg sagt man zu jeder Tageszeit ___. = Moin & Moin, Servus, Grüezi
-mc: {Where do people ride a „Velo“?|Hvor kjører man „Velo“?} = {in Switzerland|i Sveits} ; {in Berlin|i Berlin} ; {in Vienna|i Wien} ; {in Hamburg|i Hamburg}
-mc: „drei viertel neun“ = 8:45 ; 9:45 ; 9:15 ; 8:15
-mc: {„Paradeiser“ are …|„Paradeiser“ er …} = {tomatoes|tomater} ; {apples|epler} ; {potatoes|poteter} ; {bread rolls|rundstykker}
+gap: In Bayern grüßt man mit „Grüß ___!“ = Gott & Gott, Tag, Moin :: {„Grüß Gott!“ is the usual greeting in Bavaria and Austria; „Moin“ belongs to the north.|„Grüß Gott!“ er den vanlige hilsenen i Bayern og Østerrike; „Moin“ hører hjemme i nord.}
+gap: In Hamburg sagt man zu jeder Tageszeit ___. = Moin & Moin, Servus, Grüezi :: {„Moin“ is the northern German greeting, used all day; „Servus“ is southern and Austrian, „Grüezi“ Swiss.|„Moin“ er den nordtyske hilsenen, som brukes hele dagen; „Servus“ er sørtysk og østerriksk, „Grüezi“ sveitsisk.}
+mc: {Where do people ride a „Velo“?|Hvor kjører man „Velo“?} = {in Switzerland|i Sveits} ; {in Berlin|i Berlin} ; {in Vienna|i Wien} ; {in Hamburg|i Hamburg} :: {„das Velo“ is the Swiss word for „das Fahrrad“ (bicycle).|„das Velo“ er det sveitsiske ordet for „das Fahrrad“ (sykkel).}
+mc: „drei viertel neun“ = 8:45 ; 9:45 ; 9:15 ; 8:15 :: {This regional way of telling the time counts towards nine: three quarters of the ninth hour are over → 8:45.|Denne regionale måten å si klokkeslett på regnes mot ni: tre firedeler av den niende timen er gått → 8:45.}
+mc: {„Paradeiser“ are …|„Paradeiser“ er …} = {tomatoes|tomater} ; {apples|epler} ; {potatoes|poteter} ; {bread rolls|rundstykker} :: {„der Paradeiser“ is the Austrian word for „die Tomate“.|„der Paradeiser“ er det østerrikske ordet for „die Tomate“.}
 @ g-partizipialattribut
-gap: die Gäste, die zu spät gekommen sind → die zu spät ___ Gäste = gekommenen
-gap: ein Buch, das viel gelesen wird → ein viel ___ Buch = gelesenes
-gap: das Kind, das im Auto schläft → das im Auto ___ Kind = schlafende
-mc: „die noch zu bezahlende Rechnung“ = die Rechnung, die man noch bezahlen muss ; die Rechnung, die schon bezahlt ist ; die Rechnung, die jemand bezahlt hat ; die Rechnung, die nicht bezahlt wird
-mc: {Find the noun: „der seit drei Jahren in Rom lebende, aus Kiel stammende **…**“|Finn substantivet: „der seit drei Jahren in Rom lebende, aus Kiel stammende **…**“} = Architekt ; Architektin ; Architekten ; Haus
+gap: die Gäste, die zu spät gekommen sind → die zu spät ___ Gäste = gekommenen :: {„gekommen sind“ is completed → past participle „gekommen“; after „die“ in the plural it takes -en.|„gekommen sind“ er avsluttet → perfektum partisipp „gekommen“; etter „die“ i flertall får det -en.}
+gap: ein Buch, das viel gelesen wird → ein viel ___ Buch = gelesenes :: {Passive („gelesen wird“) → past participle „gelesen“; after „ein“ with the neuter „das Buch“ the ending is -es.|Passiv („gelesen wird“) → perfektum partisipp „gelesen“; etter „ein“ med intetkjønnsordet „das Buch“ er endingen -es.}
+gap: das Kind, das im Auto schläft → das im Auto ___ Kind = schlafende :: {Active and going on now („schläft“) → present participle „schlafend“; after „das“ the ending is -e.|Aktiv og pågående („schläft“) → presens partisipp „schlafend“; etter „das“ er endingen -e.}
+mc: „die noch zu bezahlende Rechnung“ = die Rechnung, die man noch bezahlen muss ; die Rechnung, die schon bezahlt ist ; die Rechnung, die jemand bezahlt hat ; die Rechnung, die nicht bezahlt wird :: {„zu“ + present participle before a noun has a passive meaning with „must“: the bill still has to be paid.|„zu“ + presens partisipp foran et substantiv har passiv betydning med „må“: regningen må fortsatt betales.}
+mc: {Find the noun: „der seit drei Jahren in Rom lebende, aus Kiel stammende **…**“|Finn substantivet: „der seit drei Jahren in Rom lebende, aus Kiel stammende **…**“} = Architekt ; Architektin ; Architekten ; Haus :: {„der“ with the adjective ending -e („lebende“, „stammende“) is masculine nominative singular → „Architekt“.|„der“ med adjektivendingen -e („lebende“, „stammende“) er hankjønn nominativ entall → „Architekt“.}
 `;

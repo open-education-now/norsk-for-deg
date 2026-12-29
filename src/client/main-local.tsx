@@ -8,8 +8,8 @@ import { App } from './App.tsx';
 import { getLang, initialLang, setLangValue } from './i18n/index.ts';
 import { loadPack } from './i18n/registry.ts';
 import { ApiError, setLocalHandler } from './lib/api.ts';
-import { emptyData, LocalBackend, validateBackup } from './local/backend.ts';
-import { onState, requestPersistence, StorageError } from './local/storage.ts';
+import { backupSummary, checkBackupFile, emptyData, LocalBackend, validateBackup, type LocalData } from './local/backend.ts';
+import { onState, requestPersistence, StorageError, UnreadableError } from './local/storage.ts';
 import { watchForUpdates } from './lib/app-update.ts';
 import { loadPrerender } from './lib/tts.ts';
 import { aiKeySettings } from './local/ai-settings.ts';
@@ -29,8 +29,22 @@ async function boot(): Promise<void> {
   try {
     await onState(adopt, () => ({ result: null, ...(stored ? {} : { save: backend.data }) }));
   } catch (e) {
+    if (e instanceof UnreadableError) {
+      // the data are there but cannot be read: say so and offer ways out – nothing is deleted or overwritten without a decision
+      setLangValue(initialLang());
+      await loadPack(initialLang()).catch(() => undefined);
+      const { Rescue } = await import('./local/Rescue.tsx');
+      createRoot(el).render(
+        <StrictMode>
+          <Rescue />
+        </StrictMode>,
+      );
+      return;
+    }
     if (stored) throw e;
-    el.textContent = 'Dein Browser erlaubt hier keinen lokalen Speicher (IndexedDB). Bitte öffne die Datei in Chrome, Edge oder Firefox und nicht im privaten Modus.';
+    // no storage at all – the texts of the interface are not loaded yet, so all three languages
+    el.textContent =
+      'This browser does not allow the app to store data here (IndexedDB). Please leave private mode or open the app in another browser. · Denne nettleseren lar ikke appen lagre data her (IndexedDB). Gå ut av privat modus eller åpne appen i en annen nettleser. · Dieser Browser erlaubt der App hier keinen lokalen Speicher (IndexedDB). Bitte verlasse den privaten Modus oder öffne die App in einem anderen Browser.';
     return;
   }
   // 1.2.0: learners from before have their name only in their learning data – from now on the other course knows it too
@@ -70,10 +84,16 @@ async function boot(): Promise<void> {
       if (answer) return JSON.parse(JSON.stringify(await answer)) as unknown;
     }
     const run = async (): Promise<unknown> => {
+      // restore a backup: checked completely before anything is replaced (outside the transaction, it takes a moment)
+      const restore = method === 'POST' && (path === '/api/local/import' || path === '/api/local/import/check') ? checkBackupFile(body) : null;
+      if (restore && path.endsWith('/check')) return backupSummary(restore);
+      // what was there before – it comes back if the browser cannot store the backup
+      const kept: { before: LocalData | null } = { before: null };
       try {
         const answer = await onState(adopt, () => {
-          if (method === 'POST' && path === '/api/local/import') {
-            backend.data = validateBackup(body);
+          if (restore) {
+            kept.before = backend.data;
+            backend.data = restore;
             return { result: { ok: true } as unknown, save: backend.data };
           }
           const { data, mutated } = backend.handle(method, path, body === undefined ? undefined : JSON.parse(JSON.stringify(body)));
@@ -81,6 +101,7 @@ async function boot(): Promise<void> {
         });
         return JSON.parse(JSON.stringify(answer)) as unknown;
       } catch (e) {
+        if (kept.before) backend.data = kept.before;
         if (e instanceof StorageError) throw new ApiError(500, 'Speichern im Browser fehlgeschlagen. Bitte exportiere ein Backup (Einstellungen).', 'storage');
         throw e;
       }

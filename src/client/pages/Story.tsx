@@ -34,7 +34,7 @@ export function StoryPage({ id }: { id: string }) {
   const right = results ? data.questions.filter((q) => results[q.id]?.correct).length : 0;
   return (
     <>
-      <Link to="/lesen" className="mb-4 inline-flex items-center gap-1 text-sm text-forest-soft hover:underline dark:text-night-muted">
+      <Link to="/lesen" className="tap-link mb-4 inline-flex items-center gap-1 text-sm text-forest-soft hover:underline dark:text-night-muted">
         <LuArrowLeft className="h-4 w-4" aria-hidden /> {t('Zurück zu „Lesen“')}
       </Link>
       <PageHeader eyebrow={t('Geschichte · {0}', { 0: data.level })} title={data.title} subtitle={s.teaser} />

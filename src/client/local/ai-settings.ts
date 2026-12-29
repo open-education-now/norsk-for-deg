@@ -82,6 +82,14 @@ export function aiUsage(): AiUsage {
   const v = read('localStorage', USAGE) as AiUsage | null;
   return v && v.month === thisMonth() ? v : { month: thisMonth(), requests: 0, inputTokens: 0, outputTokens: 0 };
 }
+/** „Delete everything“: the numbers of this month go too. */
+export function clearAiUsage(): void {
+  try {
+    window.localStorage.removeItem(USAGE);
+  } catch {
+    /* only a display */
+  }
+}
 export function countUsage(inputTokens: number, outputTokens: number): void {
   const u = aiUsage();
   try {

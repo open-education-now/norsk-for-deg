@@ -134,3 +134,16 @@ test('A large backup is accepted here, other routes keep the general limit', asy
   assert.equal(r.data.answers, 2500);
   assert.equal((await c.post('/api/tour', { x: 'y'.repeat(MAX_BODY_BYTES + 10) })).status, 413);
 });
+
+test('An own word that only has a plural (gender „pl“) does not make the whole backup fail', async () => {
+  const { c } = await account();
+  const d = copy(phone());
+  const own = d.ownVocab[0]!;
+  const createdAt = new Date().toISOString();
+  d.ownVocab.push({ ...own, id: 'own-plural', lemma: 'foreldre', gender: 'pl', meaningDe: 'Eltern' });
+  d.userVocab['own-plural'] = { note: '', addedFrom: 'user', createdAt };
+  const r = await c.post('/api/import/phone', d);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  const words = (await c.get('/api/vocabulary?q=foreldre')).data.items as { lemma: string; gender: string | null }[];
+  assert.deepEqual(words.map((w) => [w.lemma, w.gender]), [['foreldre', 'pl']]);
+});

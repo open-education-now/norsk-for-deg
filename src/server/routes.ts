@@ -15,7 +15,7 @@ import type { Config } from './config.ts';
 import { lanAddresses } from './certs.ts';
 import { type Db, json } from './db/database.ts';
 import { createSharedAccount, shareDisplayName, type Accounts } from './accounts.ts';
-import { clearCookie, clientAddress, createAuthSession, destroyAuthSession, hashPassword, RateLimiter, sessionCookie, verifyPassword } from './auth.ts';
+import { clearCookie, clientAddress, createAuthSession, destroyAllAuthSessions, destroyAuthSession, destroyOtherAuthSessions, hashPassword, RateLimiter, sessionCookie, verifyDummyPassword, verifyPassword, viaHttps } from './auth.ts';
 import { HttpError, type Router } from './http.ts';
 import { newId, nowIso } from './util.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -50,13 +50,15 @@ import { importPhoneBackup, PHONE_BACKUP_MAX_BYTES, phoneBackupSchema } from './
 import { deleteUser, listUsers, MIN_PASSWORD, resetPassword, setAdmin } from './services/users.ts';
 import { createUserText, deleteUserText, getUserText, listeningOverview, lookupVocabulary, readingOverview, speakingOverview } from './services/practice.ts';
 import { masteryLabel } from '../domain/mastery.ts';
-import { MAX_TTS_CHARS, sendAudio, type TtsService } from './tts.ts';
+import { MAX_TTS_CHARS, sendAudio, TtsBusyError, type TtsService } from './tts.ts';
 import { answerPlacementTest, applyPlacementTest, cancelPlacementTest, placementOverview, startPlacementTest, undoPlacement } from './services/placement.ts';
 import { DAILY_GOAL_OPTIONS } from '../domain/streak.ts';
 import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../domain/exam.ts';
 import { IMPORT_MAX_CHARS, parseVocabularyCsv, sameWord } from '../domain/csv-import.ts';
 
 const requestId = z.string().min(8).max(80);
+/** Word typed before deleting: one per interface language (no Ö on an English or Norwegian keyboard), upper or lower case – the same list as client/local/delete-word.ts. */
+const deleteWord = z.string().max(40).refine((v) => ['LÖSCHEN', 'DELETE', 'SLETT'].includes(v.trim().toUpperCase()), { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' });
 const minutes = z.number().int().min(1).max(240);
 
 /** Addresses under which phones find the app in the Wi-Fi (network mode), https preferred. */
@@ -72,10 +74,27 @@ function uiLang(v: unknown): UiLang {
   return course().uiLangs.includes(v as UiLang) ? (v as UiLang) : defaultUiLang();
 }
 
+/**
+ * Spreadsheet programs run a field that starts with = + - @ (or a tab/line break before it) as a formula. Such fields get
+ * a leading apostrophe in the CSV export: Excel and LibreOffice then show them as text.
+ */
+export function csvSafe(field: string): string {
+  return /^[=+\-@\t\r\n]/.test(field) ? `'${field}` : field;
+}
+
 export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService, tts?: TtsService, accounts: Accounts = { db, shared: false }): void {
   // 1.2.0: accounts and sign-ins are shared by both courses (src/server/accounts.ts); learning data stays in `db`
   const adb = accounts.db;
   const loginLimiter = new RateLimiter(10, 10 * 60_000);
+  // all sign-in attempts of one address, whatever the name: guessing with ever new names is slowed down as well
+  const addressLimiter = new RateLimiter(50, 10 * 60_000);
+  // new texts for Piper per account and minute (files from the cache do not count)
+  const ttsLimiter = new RateLimiter(60, 60_000);
+  // backups of the phone app: few per account, and only one is read and written at a time (up to 40 MB in memory)
+  const importLimiter = new RateLimiter(10, 60 * 60_000);
+  let importing = false;
+  /** „Secure“ for the sign-in cookie: set in .env or the request came over https (front door of the PC version). */
+  const secureCookie = (req: IncomingMessage): boolean => config.COOKIE_SECURE || viaHttps(req);
   const maxNew = (userId: string): number => db.get<{ max_new_cards: number }>('SELECT max_new_cards FROM user_settings WHERE user_id = ?', userId)?.max_new_cards ?? 15;
   /** Language in which the AI explains: current interface language (header), otherwise the account default. */
   const explainLang = (req: IncomingMessage, userId: string): ExplainLang => {
@@ -117,23 +136,26 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       db.run('INSERT INTO user_settings (user_id, updated_at, ui_language, theme) VALUES (?, ?, ?, \'system\')', id, now, uiLang(body.uiLanguage));
     });
     const s = createAuthSession(adb, id, config.SESSION_TTL_DAYS);
-    ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));
+    ctx.setCookie(sessionCookie(s.token, s.expires, secureCookie(ctx.req)));
     return { user: { id, username: body.username } };
   });
 
   r.public('POST', '/api/auth/login', async (ctx) => {
     const body = await ctx.body(z.object({ username: z.string().max(40), password: z.string().max(200) }));
+    addressLimiter.check(clientAddress(ctx.req), 'Zu viele Anmeldeversuche. Bitte warte einige Minuten.');
     loginLimiter.check(`login:${clientAddress(ctx.req)}:${body.username.toLowerCase()}`, 'Zu viele Anmeldeversuche. Bitte warte einige Minuten.');
     const u = adb.get<{ id: string; username: string; password_hash: string }>('SELECT id, username, password_hash FROM users WHERE username = ?', body.username);
+    // unknown name: compute a password check anyway, so that the time of the answer does not tell whether the account exists
+    if (!u) verifyDummyPassword(body.password);
     if (!u || !verifyPassword(body.password, u.password_hash)) throw new HttpError(401, 'Benutzername oder Passwort ist falsch.', 'bad_credentials');
     const s = createAuthSession(adb, u.id, config.SESSION_TTL_DAYS);
-    ctx.setCookie(sessionCookie(s.token, s.expires, config.COOKIE_SECURE));
+    ctx.setCookie(sessionCookie(s.token, s.expires, secureCookie(ctx.req)));
     return { user: { id: u.id, username: u.username } };
   });
 
   r.public('POST', '/api/auth/logout', (ctx) => {
     destroyAuthSession(adb, ctx.req);
-    ctx.setCookie(clearCookie(config.COOKIE_SECURE));
+    ctx.setCookie(clearCookie(secureCookie(ctx.req)));
     return { ok: true };
   });
 
@@ -173,15 +195,17 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   // ───────────── Speech output (Piper, local) ─────────────
   // GET so that <audio> can load the file directly (important for the iPhone: playing within the click).
   // The text is in the URL – the server logs contain no URLs/query parameters.
-  r.get('/api/tts', async ({ query, req, res }) => {
+  r.get('/api/tts', async ({ user, query, req, res }) => {
     if (!tts?.available) throw new HttpError(404, 'Die Sprachausgabe auf dem Server ist nicht eingerichtet.', 'tts_unavailable');
     const q = z
       .object({ text: z.string().trim().min(1).max(MAX_TTS_CHARS), voice: z.coerce.number().int().min(0).max(9).default(0), rate: z.coerce.number().min(0.5).max(1.3).default(0.9) })
       .parse({ text: query.get('text') ?? '', voice: query.get('voice') ?? undefined, rate: query.get('rate') ?? undefined });
+    if (!tts.cached(q.text, q.voice, q.rate)) ttsLimiter.check(user.id, 'Zu viele neue Texte für die Sprachausgabe. Bitte warte einen Moment.');
     let file: string;
     try {
       file = await tts.synthesize(q.text, q.voice, q.rate);
     } catch (e) {
+      if (e instanceof TtsBusyError) throw new HttpError(429, 'Die Sprachausgabe ist gerade ausgelastet. Bitte versuche es gleich noch einmal.', 'tts_busy');
       process.stderr.write(`[tts] ${e instanceof Error ? e.message : 'Fehler'}\n`);
       throw new HttpError(502, 'Die Sprachausgabe hat nicht funktioniert.', 'tts_failed');
     }
@@ -209,7 +233,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
         aiMode: z.enum(['economy', 'balanced', 'intensive']),
         correctionMode: z.enum(['immediate', 'end', 'on_request']),
         tutorLanguage: z.enum(['de', 'mixed', 'no', 'auto']).default('de'),
-        monthlyBudgetUsd: z.number().min(0).max(500),
+        // the upper limit is the owner's (AI_BUDGET_MAX_USD, default 500) and is checked below
+        monthlyBudgetUsd: z.number().min(0),
         defaultMinutes: minutes,
         maxNewCards: z.number().int().min(0).max(100),
         theme: z.enum(['light', 'dark', 'system']),
@@ -220,6 +245,12 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
         uiLanguage: z.enum(['de', 'en', 'no']).optional(),
       }),
     );
+    if (b.monthlyBudgetUsd > config.AI_BUDGET_MAX_USD) {
+      // a budget saved before the limit was lowered may stay as it is (the AI service only counts it up to the limit) –
+      // otherwise no other setting could be saved any more; choosing a new one above the limit is refused
+      const saved = db.get<{ monthly_budget_usd: number }>('SELECT monthly_budget_usd FROM user_settings WHERE user_id = ?', user.id)?.monthly_budget_usd;
+      if (saved !== b.monthlyBudgetUsd) throw new HttpError(400, `Das monatliche KI-Budget darf hier höchstens ${config.AI_BUDGET_MAX_USD.toFixed(2)} USD betragen.`, 'ai_budget_max');
+    }
     if (b.dailyGoalMinutes !== undefined) db.run('UPDATE user_settings SET daily_goal_minutes = ? WHERE user_id = ?', b.dailyGoalMinutes, user.id);
     if (b.uiLanguage !== undefined) db.run('UPDATE user_settings SET ui_language = ? WHERE user_id = ?', uiLang(b.uiLanguage), user.id);
     db.run(
@@ -274,12 +305,23 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   r.post('/api/placement/:id/apply', ({ user, params }) => applyPlacementTest(db, user.id, params.id as string));
   r.post('/api/placement/:id/cancel', ({ user, params }) => cancelPlacementTest(db, user.id, params.id as string));
 
-  r.post('/api/account/change-password', async ({ user, body }) => {
+  r.post('/api/account/change-password', async ({ user, body, req }) => {
     const b = await body(z.object({ current: z.string().max(200), next: z.string().min(8).max(200) }));
+    // the current password must not be guessable without limit (same limiter as the sign-in)
+    loginLimiter.check(`password:${user.id}`);
     const u = adb.get<{ password_hash: string }>('SELECT password_hash FROM users WHERE id = ?', user.id);
     if (!u || !verifyPassword(b.current, u.password_hash)) throw new HttpError(400, 'Das aktuelle Passwort stimmt nicht.');
     adb.run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(b.next), user.id);
+    // whoever else is signed in with the old password is signed out; this device stays signed in
+    destroyOtherAuthSessions(adb, req, user.id);
     return { ok: true };
+  });
+
+  // „Überall abmelden“: ends every sign-in of the account, this one included (a lost or borrowed device is out at once)
+  r.post('/api/account/sign-out-everywhere', (ctx) => {
+    const ended = destroyAllAuthSessions(adb, ctx.user.id);
+    ctx.setCookie(clearCookie(secureCookie(ctx.req)));
+    return { ok: true, ended };
   });
 
   // ───────────── Overview & learning path ─────────────
@@ -306,14 +348,8 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       checkDue: !progress.get(l.id)?.check_passed_at && Boolean(progress.get(l.id)?.check_due_at && progress.get(l.id)!.check_due_at! <= nowIsoStr),
       prerequisiteIds: l.prerequisiteIds,
     }));
-    const levels = [
-      { level: 'A0', title: 'Einstieg', description: 'Alphabet, æ/ø/å, Laute, Begrüßung, Zahlen, erste Sätze', available: true },
-      { level: 'A1', title: 'Grundlagen', description: 'Vorstellung, Familie, Uhrzeit, Einkaufen, Alltag, Wetter, Präsens, Artikel, Satzstellung', available: true },
-      { level: 'A2', title: 'Alltag sicher meistern', description: 'Wohnen, Verkehr, Gesundheit, Freizeit, Bank, Vergangenheit, Modalverben, Nebensätze', available: true },
-      { level: 'B1', title: 'Selbstständig kommunizieren', description: 'Behörden, Arbeit, Nachrichten, soziale Kontakte, Gesundheitswesen, Schule, zusammenhängende Texte', available: true },
-      { level: 'B2', title: 'Beruflich handlungsfähig', description: 'Bewerbung, Meetings, Präsentation, Diskussion, Politik, Arbeitsrecht, komplexe Texte', available: true },
-      { level: 'C1', title: 'Nuancen (optional)', description: 'Nuancen, Idiomatik, Fachsprache, Debatte und Dialekte', available: true },
-    ].map((lv) => ({ ...lv, available: lessons.some((l) => l.level === lv.level) }));
+    // texts of the levels belong to the course (rule 1), as in the phone app
+    const levels = course().levels.map((lv) => ({ ...lv, available: lessons.some((l) => l.level === lv.level) }));
     return { lessons, levels };
   });
 
@@ -623,7 +659,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
       'SELECT v.*, uv.note AS user_note FROM user_vocabulary uv JOIN vocabulary v ON v.id = uv.vocabulary_id WHERE uv.user_id = ? ORDER BY v.lemma',
       user.id,
     );
-    const esc = (s: string): string => `"${s.replace(/"/g, '""')}"`;
+    const esc = (s: string): string => `"${csvSafe(s).replace(/"/g, '""')}"`;
     const csv = ['lemma;wortart;genus;bedeutung;formen;notiz', ...rows.map((r) => [r.lemma, r.pos, r.gender ?? '', r.meaning_de, json.parse<string[]>(r.forms, []).join(' | '), r.user_note ?? ''].map((x) => esc(String(x))).join(';'))].join('\n');
     res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="${course().storage.prefix}-wortschatz.csv"` });
     res.end('﻿' + csv);
@@ -774,18 +810,34 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     return undefined;
   });
   // 0.29.0: take over the progress of the phone app (adds, never replaces)
-  r.post('/api/import/phone', async ({ user, body }) => importPhoneBackup(db, user.id, await body(phoneBackupSchema, PHONE_BACKUP_MAX_BYTES)));
+  r.post('/api/import/phone', async ({ user, body }) => {
+    importLimiter.check(user.id, 'Zu viele Importe in kurzer Zeit. Bitte versuche es später noch einmal.');
+    if (importing) throw new HttpError(429, 'Gerade wird eine andere Sicherung eingelesen. Bitte versuche es gleich noch einmal.', 'import_busy');
+    importing = true;
+    try {
+      return importPhoneBackup(db, user.id, await body(phoneBackupSchema, PHONE_BACKUP_MAX_BYTES));
+    } finally {
+      importing = false;
+    }
+  });
   r.post('/api/account/delete', async (ctx) => {
-    const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
+    const b = await ctx.body(z.object({ scope: z.enum(['learning', 'account']), confirm: deleteWord, password: z.string().max(200).optional() }));
     if (b.scope === 'account' && ctx.user.isAdmin) {
       const others = adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE id != ?', ctx.user.id)?.n ?? 0;
       const admins = adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1')?.n ?? 0;
       if (others > 0 && admins <= 1) throw new HttpError(400, 'Du bist der einzige Admin. Gib zuerst einem anderen Konto Admin-Rechte (Einstellungen → Benutzerverwaltung).', 'last_admin');
     }
+    if (b.scope === 'account') {
+      // deleting the account needs the password: a borrowed or stolen sign-in alone is not enough (same limiter as the sign-in)
+      if (!b.password) throw new HttpError(400, 'Bitte gib dein Passwort ein, um dein Konto zu löschen.', 'password_required');
+      loginLimiter.check(`password:${ctx.user.id}`);
+      const u = adb.get<{ password_hash: string }>('SELECT password_hash FROM users WHERE id = ?', ctx.user.id);
+      if (!u || !verifyPassword(b.password, u.password_hash)) throw new HttpError(400, 'Das aktuelle Passwort stimmt nicht.', 'bad_password');
+    }
     deleteData(db, ctx.user.id, b.scope);
     // the account itself (and with it the learning data of the other course) – the German course removes its data at its next start
     if (b.scope === 'account' && accounts.shared) deleteData(adb, ctx.user.id, 'account');
-    if (b.scope === 'account') ctx.setCookie(clearCookie(config.COOKIE_SECURE));
+    if (b.scope === 'account') ctx.setCookie(clearCookie(secureCookie(ctx.req)));
     return { ok: true };
   });
 
@@ -811,7 +863,7 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   });
   r.post('/api/admin/users/:id/delete', async ({ user, params, body }) => {
     requireAdmin(user);
-    await body(z.object({ confirm: z.literal('LÖSCHEN', { error: 'Bitte zur Bestätigung LÖSCHEN eingeben.' }) }));
+    await body(z.object({ confirm: deleteWord }));
     const u = deleteUser(adb, params.id as string, user.id);
     if (accounts.shared) deleteData(db, u.id, 'account');
     return { ok: true, username: u.username };

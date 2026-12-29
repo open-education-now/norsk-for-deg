@@ -21,18 +21,33 @@ $piperDir = Join-Path $tools 'piper'
 $voices = Join-Path $piperDir 'voices'
 $exe = Join-Path $piperDir 'piper.exe'
 
+# Fixed versions and SHA-256 checksums (review 2026-12-29): a download that is not exactly this file is refused.
+# Values taken on 2026-12-29: the voices agree with the checksums Hugging Face publishes for this commit and with the files
+# installed on the owner's PC since 2026-12-09; piper.exe inside the zip is the installed one. A new Piper or voice version
+# needs new values here.
 $piperUrl = 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip'
+$piperSha = 'f3c58906402b24f3a96d92145f58acba6d86c9b5db896d207f78dc80811efcea'
+$voicesCommit = 'b35e8d70c72a6e090b48d2886a80bce91d8a9593'
 $voiceFiles = @(
-  @{ Name = 'no_NO-talesyntese-medium'; Base = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium' },
-  @{ Name = 'no_NO-nvcc-medium'; Base = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/no/no_NO/nvcc/medium/no_NO-nvcc-medium' }
+  @{ Name = 'no_NO-talesyntese-medium'; Base = "https://huggingface.co/rhasspy/piper-voices/resolve/$voicesCommit/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium"
+     Sha = 'f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f'; JsonSha = '373bcab7364e99f8ab9d4ffc79dfb7599171000e62c010d4354a3268bd2d404c' },
+  @{ Name = 'no_NO-nvcc-medium'; Base = "https://huggingface.co/rhasspy/piper-voices/resolve/$voicesCommit/no/no_NO/nvcc/medium/no_NO-nvcc-medium"
+     Sha = '3f51702946d9544898440a1a66906155661a9d680ee103130ff68f73360b512e'; JsonSha = '98410e911e5a9076ac4677a79b08b20f98c54f550c4388e29978f6bafa32b83d' }
 )
 
-function Get-File($url, $target, $minBytes) {
-  if ((Test-Path $target) -and ((Get-Item $target).Length -ge $minBytes)) { Ok ("vorhanden: " + (Split-Path -Leaf $target)); return }
+function Test-Sha($file, $sha) { return (Get-FileHash -Algorithm SHA256 -Path $file).Hash.ToLower() -eq $sha }
+
+# $checkExisting: also check a file that is already there (not for the phoneme lists: they are adapted after the download).
+function Get-File($url, $target, $minBytes, $sha, [switch]$checkExisting) {
+  if ((Test-Path $target) -and ((Get-Item $target).Length -ge $minBytes)) {
+    if (-not $checkExisting -or (Test-Sha $target $sha)) { Ok ("vorhanden: " + (Split-Path -Leaf $target)); return }
+    Warn ((Split-Path -Leaf $target) + ' ist nicht die erwartete Datei (Pruefsumme stimmt nicht) - wird neu geladen.')
+  }
   $tmp = "$target.download"
   Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing
   $len = (Get-Item $tmp).Length
   if ($len -lt $minBytes) { Remove-Item $tmp -Force; throw "Download zu klein ($len Bytes): $url" }
+  if (-not (Test-Sha $tmp $sha)) { Remove-Item $tmp -Force; throw "Die geladene Datei ist nicht die erwartete (Pruefsumme stimmt nicht): $url - nichts wurde installiert. Bitte die Meldung an Claude schicken." }
   Move-Item $tmp $target -Force
   Ok ("geladen: " + (Split-Path -Leaf $target) + " (" + [math]::Round($len / 1MB, 1) + " MB)")
 }
@@ -42,7 +57,7 @@ Info 'Piper (Sprachausgabe-Programm) einrichten'
 New-Item -ItemType Directory -Force -Path $tools | Out-Null
 if (-not (Test-Path $exe)) {
   $zip = Join-Path $tools 'piper_windows_amd64.zip'
-  Get-File $piperUrl $zip 10MB
+  Get-File $piperUrl $zip 10MB $piperSha -checkExisting
   Expand-Archive -Path $zip -DestinationPath $tools -Force   # enthaelt den Ordner "piper"
   Remove-Item $zip -Force
 }
@@ -53,8 +68,8 @@ Ok "Piper: $exe"
 Info 'Norwegische Stimmen laden (je ca. 63-77 MB)'
 New-Item -ItemType Directory -Force -Path $voices | Out-Null
 foreach ($v in $voiceFiles) {
-  Get-File ($v.Base + '.onnx') (Join-Path $voices ($v.Name + '.onnx')) 30MB
-  Get-File ($v.Base + '.onnx.json') (Join-Path $voices ($v.Name + '.onnx.json')) 1KB
+  Get-File ($v.Base + '.onnx') (Join-Path $voices ($v.Name + '.onnx')) 30MB $v.Sha -checkExisting
+  Get-File ($v.Base + '.onnx.json') (Join-Path $voices ($v.Name + '.onnx.json')) 1KB $v.JsonSha
 }
 
 # Piper 2023.11.14-2 aborts if the phoneme list of a voice contains entries of several characters

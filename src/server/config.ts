@@ -39,6 +39,9 @@ const schema = z.object({
   SESSION_TTL_DAYS: num(30),
   ALLOW_REGISTRATION: bool(true),
   COOKIE_SECURE: bool(false),
+  // Further names under which the PC version may be opened (comma separated). Always allowed: localhost, IP addresses and
+  // the name of this PC – everything else is refused (protection against foreign websites, see hostAllowed in http.ts).
+  ALLOWED_HOSTS: z.string().default('').transform((v) => v.split(',').map((x) => x.trim()).filter(Boolean)),
   // Encrypted connection in the local network (for the microphone on phones): 'auto' = with HOST=0.0.0.0 create an own
   // local certificate and additionally offer https on HTTPS_PORT; 'on' = also only on the PC; 'off' = http only.
   HTTPS: z.enum(['auto', 'on', 'off']).default('auto'),
@@ -64,6 +67,10 @@ const schema = z.object({
   AI_PRICE_LIGHT_INPUT_PER_MTOK: z.coerce.number().optional(),
   AI_PRICE_LIGHT_OUTPUT_PER_MTOK: z.coerce.number().optional(),
   AI_RATE_LIMIT_PER_MINUTE: num(12),
+  // Highest monthly AI budget (USD) an account may choose for itself in the settings (500 = as before this setting existed)
+  AI_BUDGET_MAX_USD: z.coerce.number().min(0).default(500),
+  // Monthly AI budget (USD) of all accounts and both courses together; 0 = no limit for the whole PC (only the one per account)
+  AI_BUDGET_TOTAL_USD: z.coerce.number().min(0).default(0),
   // Speech output: 'auto' uses Piper (open source, local) if the program and voices
   // are available (scripts/setup-stimmen.ps1); otherwise the browser voices.
   TTS_PROVIDER: z.enum(['auto', 'piper', 'browser']).default('auto'),

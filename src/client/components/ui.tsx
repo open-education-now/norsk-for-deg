@@ -51,7 +51,7 @@ export function Button({
 export function Card({ children, className, as = 'section', ...rest }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'article' | 'li'; [k: string]: unknown }) {
   const Tag = as as 'section';
   return (
-    <Tag {...rest} className={cx('rounded-2xl border border-line bg-paper p-5 shadow-[var(--shadow-soft)] dark:border-night-line dark:bg-night-card', className)}>
+    <Tag {...rest} className={cx('rounded-2xl border border-line bg-paper p-5 shadow-soft dark:border-night-line dark:bg-night-card', className)}>
       {children}
     </Tag>
   );
@@ -154,8 +154,8 @@ export function EmptyState({ icon: Icon, title, children, action }: { icon: Icon
 export function ProgressBar({ value, label, className }: { value: number; label: string; className?: string }) {
   const v = Math.max(0, Math.min(1, value));
   return (
-    <div className={cx('h-2 w-full overflow-hidden rounded-full bg-sage-soft dark:bg-night-line', className)} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)}>
-      <div className="h-full rounded-full bg-fjord transition-[width] duration-500" style={{ width: `${v * 100}%` }} />
+    <div className={cx('h-2 w-full overflow-hidden rounded-full bg-sage-soft ring-1 ring-line-strong/70 dark:bg-night-line dark:ring-night-line-strong/70', className)} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)}>
+      <div className="h-full rounded-full bg-fjord transition-[width] duration-500 dark:bg-sage" style={{ width: `${v * 100}%` }} />
     </div>
   );
 }
@@ -271,6 +271,11 @@ export function SpeakButton({ text, className, auto = false, role }: { text: str
 
 export function Kbd({ children }: { children: ReactNode }) {
   return <kbd className="rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-xs dark:border-night-line dark:bg-night">{children}</kbd>;
+}
+
+/** A translated sentence whose **marked part** is shown bold – so that sentences are translated as a whole, not glued from fragments. */
+export function Emph({ text }: { text: string }) {
+  return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
 }
 
 /** Norwegian text with lang attribute (screen readers, hyphenation). */

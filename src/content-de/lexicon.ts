@@ -270,7 +270,7 @@ die Gesundheit #subst = health | helse
 das Glatteis #subst = black ice | glatt is, holke
 die Glocke, Glocken = bell | klokke
 die Glühbirne, Glühbirnen = light bulb | lyspære
-das Grad, Grade = degree | grad
+der Grad, Grade = degree | grad
 der Grund, Gründe = reason | grunn
 der Gutschein, Gutscheine = voucher | gavekort
 die Hälfte, Hälften = half | halvdel
@@ -619,7 +619,7 @@ der Mietvertrag, Mietverträge = rental contract | leiekontrakt
 das Militär #subst = military | militær
 die Million, Millionen = million | million
 der Minister, Minister = minister (politics) | minister
-die Mitbewohnerin, Mitbewohnerinnen = flatmate (woman) | samboer i kollektiv (kvinne)
+die Mitbewohnerin, Mitbewohnerinnen = flatmate (woman) | romkamerat, en man deler leilighet med (kvinne)
 der Motor, Motoren = engine | motor
 die Mühle, Mühlen = mill | mølle
 der Mut #subst = courage | mot
@@ -916,7 +916,9 @@ es nicht übers Herz bringen #phrase = not to have the heart to | ikke å få se
 `;
 
 export function lexiconVocabulary(lessonVocab: VocabItem[]): VocabItem[] {
-  const known = new Set(lessonVocab.map((v) => `${v.lemma}|${v.pos}`));
+  const taught = new Set(lessonVocab.map((v) => `${v.lemma}|${v.pos}`));
+  const seen = new Set<string>();
+  const ids = new Set<string>();
   const out: VocabItem[] = [];
   let level: Level = 'A0';
   for (const raw of DATA.split('\n')) {
@@ -933,9 +935,13 @@ export function lexiconVocabulary(lessonVocab: VocabItem[]): VocabItem[] {
     const bare = /^(der|die|das) (.+) #subst$/.exec(left);
     const v = word(`${bare ? `${bare[1]} ${bare[2]}` : left} = x`, { lessonId: null, level, topic: T('Basic vocabulary', 'Grunnordforråd') });
     v.meaningDe = T(en.trim(), no.trim());
-    const key = `${v.lemma}|${v.pos}`;
-    if (known.has(key)) continue;
-    known.add(key);
+    if (taught.has(`${v.lemma}|${v.pos}`)) continue;
+    // „das Band“ (ribbon) and „die Band“ (music): the same spelling with another article is a word of its own
+    const key = `${v.lemma}|${v.pos}|${v.gender ?? ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (ids.has(v.id)) v.id = `${v.id}_${v.forms[0]!.split(' ')[0]}`;
+    ids.add(v.id);
     out.push(v);
   }
   return out;

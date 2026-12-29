@@ -30,6 +30,8 @@ interface Dashboard {
   isFirstUse: boolean;
   dueCards: number;
   newCardsAvailable: number;
+  /** All cards never seen yet – more than today's limit lets through. */
+  newCardsWaiting: number;
   nextLesson: { id: string; title: string; subtitle: string; level: string; estimatedMinutes: number; started: boolean } | null;
   lessonsCompleted: number;
   lessonsPlaced: number;
@@ -61,6 +63,7 @@ function motivation(d: Dashboard): string {
   if (d.daily.goalReached) return t("Tagesziel geschafft – alles Weitere heute ist Bonus. Bra jobba!");
   if (d.daily.streak >= 2 && d.daily.activeToday) return t("Tag {0} deiner Lernserie – weiter so!", { 0: d.daily.streak });
   if (d.daily.streak >= 2) return t("Deine Lernserie steht bei {0} Tagen – ein paar Minuten heute halten sie am Leben.", { 0: d.daily.streak });
+  if (d.lessonsCompleted === 1) return t('Schon 1 Lektion geschafft. Jede kurze Einheit macht das Gelernte fester.');
   if (d.lessonsCompleted > 0) return t("Schon {0} Lektionen geschafft. Jede kurze Einheit macht das Gelernte fester.", { 0: d.lessonsCompleted });
   return t("Jeder Tag mit ein paar Minuten Norwegisch zählt. La oss begynne!");
 }
@@ -324,6 +327,9 @@ export function DashboardPage() {
             <p className="text-sm">
               <span className="font-display text-2xl font-semibold">{data.dueCards}</span>{t(" fällig")}{data.newCardsAvailable > 0 ? <span className="text-forest-soft dark:text-night-muted"> · {data.newCardsAvailable}{t(" neue verfügbar")}</span> : null}
             </p>
+            {data.newCardsWaiting > data.newCardsAvailable ? (
+              <p className="text-sm text-forest-soft dark:text-night-muted">{t('Insgesamt warten {0} neue Karten. Mit „Nur wiederholen“ kommst du schneller durch.', { 0: data.newCardsWaiting })}</p>
+            ) : null}
             <Button variant="secondary" size="sm" loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{t("Nur wiederholen (10 Min.)")}</Button>
             {starter.error ? <Alert tone="danger">{starter.error}</Alert> : null}
             {starter.conflictUi}
@@ -387,7 +393,7 @@ export function DashboardPage() {
           ))}
         </ul>
         {data.openErrors > 0 ? (
-          <Link to="/fehlerjournal" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">
+          <Link to="/fehlerjournal" className="tap-link mt-5 inline-flex items-center gap-1 text-sm font-medium text-fjord-strong hover:underline dark:text-sage">
             <LuNotebookPen className="h-4 w-4" aria-hidden />{t(" Fehlerjournal öffnen")}</Link>
         ) : null}
       </Card>
@@ -404,7 +410,7 @@ export function DashboardPage() {
   const hiddenCount = available.filter((id) => layout.hidden.includes(id)).length;
   // Wide screens: two balanced columns; phone/tablet: one column in exactly the chosen order
   const [left, right] = splitColumns(shown, cardWeight);
-  // 0.25.0: HTML version / phone app – progress only in the browser: home screen and backup (beginners: below the cards)
+  // 0.25.0: HTML version / phone app – progress only in the browser: home screen and backup – below the cards, the learning card stays first (review 2026-12-29)
   const notice = (className: string): ReactNode => (me.mode === 'local' ? <DataSafetyNotice className={className} hasProgress={data.totalActiveMinutes > 0 || data.lessonsCompleted > 0 || data.attempts30d > 0} phoneApp={document.documentElement.dataset.app === 'mobile'} /> : null);
   const item = (id: DashboardCardId) => (
     <div key={id} data-card={id}>
@@ -422,7 +428,6 @@ export function DashboardPage() {
 
       {/* Winter design (0.19.0): gentle snowfall – not at night (evening scene) */}
       {season.winter && !night ? <Snowfall /> : null}
-      {beginner ? null : notice('mb-6')}
       <ReviewNotice userId={me.user.id} due={data.dueCards} starter={starter} />
 
       {data.activeSession ? (
@@ -474,7 +479,7 @@ export function DashboardPage() {
         </Card>
       ) : null}
 
-      {beginner ? notice('mt-6') : null}
+      {notice('mt-6')}
       {waiting && !arranging ? (
         <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted" data-testid="more-later">
           {t('Tagesziel, Wiederholungen und Fortschritt erscheinen hier, sobald du geübt hast.')}{' '}

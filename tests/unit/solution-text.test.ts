@@ -45,6 +45,15 @@ test('personalised sentences („Maxim“ → display name) are translated, the 
   assert.doesNotMatch(s.de!, /Maxim/);
 });
 
+test('„find the mistake“: the solution is a real sentence, also when the fix is more than one new word', () => {
+  for (const e of c.exercises.filter((x) => x.type === 'error_detection')) {
+    const shown = solutionWithTranslation(e)?.no ?? '';
+    assert.ok(!/[()…]|streichen/.test(shown), `${e.id}: ${shown}`);
+  }
+  const neg = c.exercises.find((x) => x.id === 'g-negasjon.2');
+  assert.equal(neg && solutionWithTranslation(neg)?.no, 'Jeg snakker ikke norsk');
+});
+
 test('most sentence exercises now have a translation', () => {
   const withSentence = c.exercises.filter((e) => ['cloze', 'word_order', 'error_detection', 'translation', 'dictation', 'speak'].includes(e.type));
   const translated = withSentence.filter((e) => solutionWithTranslation(e)?.de).length;

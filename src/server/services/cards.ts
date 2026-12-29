@@ -73,11 +73,11 @@ export function upcomingCardIds(db: Db, userId: string, now: Date, limit = 60): 
     .map((r) => r.id);
 }
 
-/** New cards: first direction Norwegian→German (recognition), then active. */
+/** New cards: the words of the lesson finished last come first (while they are fresh); recognition before writing. */
 export function newCardIds(db: Db, userId: string, limit: number): string[] {
   return db
     .all<{ id: string }>(
-      "SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state = 'new' ORDER BY created_at, CASE direction WHEN 'no_de' THEN 0 ELSE 1 END, id LIMIT ?",
+      "SELECT id FROM cards WHERE user_id = ? AND suspended = 0 AND state = 'new' ORDER BY created_at DESC, CASE direction WHEN 'no_de' THEN 0 ELSE 1 END, id LIMIT ?",
       userId, limit,
     )
     .map((r) => r.id);

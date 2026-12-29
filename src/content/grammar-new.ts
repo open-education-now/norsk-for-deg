@@ -3,7 +3,7 @@
  * infinitive/imperative, coordinating conjunctions, indefinite pronouns, time expressions. Every German text carries
  * its English version via `tr` (grammar-more.ts). A review by a Norwegian teacher is recommended.
  */
-import { exercises } from './builders.ts';
+import { exercises, WORD_MISSING } from './builders.ts';
 import { tr } from './grammar-more.ts';
 import type { GrammarTopic } from './schema.ts';
 
@@ -197,7 +197,7 @@ export const grammarTopicsNew: RawTopic[] = [
       x.cloze('___ inn! (komme)', [['Kom']], { why: tr('Befehlsform = Infinitiv ohne -e: kom.', 'Imperative = infinitive without -e: kom.'), cat: 'verb_present' }),
       x.cloze('___ litt! (vente)', [['Vent']], { why: tr('Befehlsform von „vente“: vent.', 'Imperative of „vente“: vent.'), cat: 'verb_present' }),
       x.mc(ANY, ['Jeg kan svømme.', 'Jeg kan å svømme.', 'Jeg kan svømmer.', 'Jeg kan å svømmer.'], 0, { why: tr('Nach „kan“ steht der Infinitiv ohne „å“.', 'After „kan“ the infinitive comes without „å“.'), cat: 'modal_verb', area: 'grammar' }),
-      x.findError('Det er vanskelig forstå norsk', 3, 'å forstå', { why: tr('Nach „Det er vanskelig“ kommt „å“ + Infinitiv.', 'After „Det er vanskelig“ comes „å“ + infinitive.'), cat: 'verb_present' }),
+      x.findError('Det er vanskelig forstå norsk', 3, 'å forstå', { alsoAt: [2], why: tr('Nach „Det er vanskelig“ kommt „å“ + Infinitiv.', 'After „Det er vanskelig“ comes „å“ + infinitive.'), cat: 'verb_present' }, WORD_MISSING),
       x.toNo(tr('Denk an die Schlüssel!', 'Remember the keys!'), ['Husk nøklene!', 'Husk nøklene dine!'], { why: tr('Befehlsform von „huske“: husk.', 'Imperative of „huske“: husk.'), cat: 'verb_present', area: 'writing' }),
       x.order('La oss gå på kino', { translation: tr('Lass uns ins Kino gehen.', 'Let’s go to the cinema.'), why: tr('Nach „la oss“ steht der Infinitiv ohne „å“.', 'After „la oss“ the infinitive comes without „å“.'), cat: 'verb_present' }),
       x.cloze('Hun begynner ___ jobbe klokka åtte.', [['å']], { why: tr('„begynne“ + å + Infinitiv.', '„begynne“ + å + infinitive.'), cat: 'verb_present' }),
@@ -343,8 +343,8 @@ export const grammarTopicsNew: RawTopic[] = [
       ),
       explanation: [
         tr(
-          '| Ausdruck | Bedeutung | Beispiel |\n| i + Monat, Jahr, Jahreszeit | im … | i mai, i 2020, i sommer |\n| på + Wochentag | am … | på fredag |\n| i dag / i morgen / i går | heute / morgen / gestern | Jeg jobber i dag. |\n| om morgenen / om kvelden | morgens / abends (regelmäßig) | Om kvelden leser jeg. |\n| om + Zeitspanne | in (Zukunft) | Toget går om fem minutter. |\n| for … siden | vor (Vergangenheit) | Jeg kom for to år siden. |\n| i + Zeitspanne | seit, lang | Jeg har bodd her i tre år. |\n| siden + Zeitpunkt | seit | Jeg har bodd her siden 2022. |\n| til + Zeitpunkt | bis | Butikken er åpen til ni. |',
-          '| Expression | Meaning | Example |\n| i + month, year, season | in … | i mai, i 2020, i sommer |\n| på + day of the week | on … | på fredag |\n| i dag / i morgen / i går | today / tomorrow / yesterday | Jeg jobber i dag. |\n| om morgenen / om kvelden | in the morning / in the evening (regularly) | Om kvelden leser jeg. |\n| om + period | in (future) | Toget går om fem minutter. |\n| for … siden | … ago | Jeg kom for to år siden. |\n| i + period | for (duration) | Jeg har bodd her i tre år. |\n| siden + point in time | since | Jeg har bodd her siden 2022. |\n| til + point in time | until | Butikken er åpen til ni. |',
+          '| Ausdruck | Bedeutung | Beispiel |\n| i + Monat, Jahr | im … | i mai, i 2020 |\n| i + Jahreszeit | diesen … | i sommer (diesen Sommer) |\n| om + Jahreszeit | im … (allgemein) | om sommeren |\n| på + Wochentag | am … | på fredag |\n| i dag / i morgen / i går | heute / morgen / gestern | Jeg jobber i dag. |\n| om morgenen / om kvelden | morgens / abends (regelmäßig) | Om kvelden leser jeg. |\n| om + Zeitspanne | in (Zukunft) | Toget går om fem minutter. |\n| for … siden | vor (Vergangenheit) | Jeg kom for to år siden. |\n| i + Zeitspanne | seit, lang | Jeg har bodd her i tre år. |\n| siden + Zeitpunkt | seit | Jeg har bodd her siden 2022. |\n| til + Zeitpunkt | bis | Butikken er åpen til ni. |',
+          '| Expression | Meaning | Example |\n| i + month, year | in … | i mai, i 2020 |\n| i + season | this … | i sommer (this summer) |\n| om + season | in … (in general) | om sommeren |\n| på + day of the week | on … | på fredag |\n| i dag / i morgen / i går | today / tomorrow / yesterday | Jeg jobber i dag. |\n| om morgenen / om kvelden | in the morning / in the evening (regularly) | Om kvelden leser jeg. |\n| om + period | in (future) | Toget går om fem minutter. |\n| for … siden | … ago | Jeg kom for to år siden. |\n| i + period | for (duration) | Jeg har bodd her i tre år. |\n| siden + point in time | since | Jeg har bodd her siden 2022. |\n| til + point in time | until | Butikken er åpen til ni. |',
         ),
         tr(
           '„seit“ mit einer Dauer heißt „i“ + Perfekt: „Jeg har lært norsk **i** ett år.“ (Ich lerne seit einem Jahr Norwegisch.) Mit einem Zeitpunkt nimmt man „siden“: „Jeg har bodd her **siden** 2022.“',

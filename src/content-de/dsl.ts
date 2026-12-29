@@ -334,8 +334,8 @@ function fromTopic(t: RawTopic, make: Make, cat: string): RawExercise[] {
   return [...right, ...meaning];
 }
 
-/** `more` = second round of exercises („@ id“ + exercise lines, grammar-more.ts). */
-export function parseGrammar(source: string, extra: (id: string, make: Make) => RawExercise[], more = ''): RawTopic[] {
+/** `more` = second round of exercises („@ id“ + exercise lines, grammar-more.ts). `extra` also gets the lesson that unlocks the topic. */
+export function parseGrammar(source: string, extra: (id: string, make: Make, unlock: string) => RawExercise[], more = ''): RawTopic[] {
   const second = new Map(more.split(/^@ /m).slice(1).map((b) => {
     const [id, ...rest] = lines(b);
     return [id!, rest] as const;
@@ -373,7 +373,7 @@ export function parseGrammar(source: string, extra: (id: string, make: Make) => 
       }
       flush();
       const cat = SKILL_CAT[skill] ?? 'oth';
-      t.exercises = [...[...raw, ...(second.get(id) ?? [])].map((x, i) => exercise(x, make, `${id}.${i}`, { cat })), ...fromTopic(t, make, cat), ...extra(id, make)];
+      t.exercises = [...[...raw, ...(second.get(id) ?? [])].map((x, i) => exercise(x, make, `${id}.${i}`, { cat })), ...fromTopic(t, make, cat), ...extra(id, make, unlock)];
     } catch (e) {
       throw new ContentError(`Grammatik ${id}: ${e instanceof Error ? e.message : String(e)}`);
     }

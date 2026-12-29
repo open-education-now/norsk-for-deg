@@ -127,7 +127,7 @@ export function ListeningItemPage({ id }: { id: string }) {
   return (
     <>
       <PageHeader eyebrow={t(`Hören · ${item.level} · ${item.topic}`)} title={item.title} subtitle={t(item.situation)} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-6 cols-main-side cols-side-320">
         <Card>
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <Button icon={playing ? LuSquare : LuPlay} onClick={playAll} disabled={!voice}>

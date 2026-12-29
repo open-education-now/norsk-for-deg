@@ -191,6 +191,27 @@ export class Router {
   }
 }
 
+/** Endings home routers give to the names of devices (FRITZ!Box: „.fritz.box“). */
+const LOCAL_SUFFIXES = ['', '.local', '.lan', '.home', '.home.arpa', '.internal', '.fritz.box'];
+
+/**
+ * Protection against „DNS rebinding“: a foreign website whose name suddenly points to 127.0.0.1 (or the PC's address) reaches
+ * this server with its own name in the Host header. Accepted are therefore only: localhost, plain IP addresses (a name
+ * is needed for the trick), the name of this PC and names listed in ALLOWED_HOSTS. Requests without a Host header do not
+ * come from browsers and are let through.
+ */
+export function hostAllowed(header: string | undefined, pcName: string, extra: string[] = []): boolean {
+  if (!header) return true;
+  let host = header.trim().toLowerCase();
+  if (host.startsWith('[')) return /^\[[0-9a-f:.]+\](:\d+)?$/.test(host);
+  host = host.replace(/:\d+$/, '').replace(/\.$/, '');
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
+  if (host === 'localhost' || host.endsWith('.localhost')) return true;
+  const pc = pcName.trim().toLowerCase();
+  if (pc && LOCAL_SUFFIXES.some((s) => host === pc + s)) return true;
+  return extra.some((name) => host === name.trim().toLowerCase() && host !== '');
+}
+
 /** CSRF protection: state-changing requests must come from the own origin. */
 function assertSameOrigin(req: IncomingMessage): void {
   const origin = req.headers.origin;

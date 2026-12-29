@@ -1,6 +1,12 @@
-# Language review of all content (0.30.1)
+# Language review of the Norwegian course „Norsk for Deg“ (0.30.1)
 
 As of 2026-12-15. Goal of the owner: check all content at native-speaker level.
+
+**This document covers the Norwegian course only.** It was written before the German course existed; the column „German“ below means
+the German explanations and translations of the Norwegian course. **The German course „Deutsch für Dich“ (50 lessons, explanations in
+English and Norwegian) has had no such complete reading pass** – it is checked by the automatic tests only, and neither a teacher of German
+nor a native Norwegian speaker has read its content or the Norwegian interface (see „Not tested“ in `docs/BACKLOG.md` and „Honest notes“ in
+the README).
 
 **What this review is – and is not.** Every text was read completely once by the AI assistant that also helps to build the app, with a
 native speaker's standard in mind. **No native speaker was involved.** The review finds mistakes and unidiomatic wording, but it cannot

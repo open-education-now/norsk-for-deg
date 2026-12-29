@@ -107,7 +107,7 @@ const NORWEGIAN: NumberWords = {
   ],
 };
 
-const DE_ORDINALS: Record<string, string> = { erst: 'ein', dritt: 'drei', siebt: 'sieben', acht: 'acht' };
+const DE_ORDINALS: Record<string, string> = { erst: 'ein', dritt: 'drei', sechst: 'sechs', siebt: 'sieben', acht: 'acht' };
 
 const GERMAN: NumberWords = {
   fold: (s) => s.replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'),
@@ -125,7 +125,7 @@ const GERMAN: NumberWords = {
     const m = /^(.+t)e[nrsm]?$/.exec(w);
     if (!m) return null;
     const stem = m[1]!;
-    const irregular = /^(.*?)(erst|dritt|siebt|acht)$/.exec(stem);
+    const irregular = /^(.*?)(erst|dritt|sechst|siebt|acht)$/.exec(stem);
     if (irregular) return irregular[1]! + DE_ORDINALS[irregular[2]!]!;
     return stem.endsWith('st') ? stem.slice(0, -2) : stem.slice(0, -1);
   },

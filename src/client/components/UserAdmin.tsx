@@ -4,6 +4,7 @@ import { LuKeyRound, LuShield, LuShieldOff, LuTrash2 } from 'react-icons/lu';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi } from '../lib/hooks.ts';
 import { dateLabel } from '../lib/format.ts';
+import { isDeleteWord } from '../local/delete-word.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, Input, Spinner } from './ui.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -59,7 +60,7 @@ export function UserAdmin() {
   return (
     <Card className="lg:col-span-2">
       <h2 className="mb-1 font-semibold">{t("Benutzerverwaltung")}</h2>
-      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Nur für Admins sichtbar. Passwörter sind verschlüsselt gespeichert und können nicht angezeigt, nur neu gesetzt werden.")}</p>
+      <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Nur für Admins sichtbar. Passwörter werden nur als Prüfwert (Hash) gespeichert und können nicht angezeigt, nur neu gesetzt werden.")}</p>
       {msg ? <Alert tone={msg.tone} className="mb-3">{msg.text}</Alert> : null}
       {users.error ? <ErrorBlock error={users.error} onRetry={users.reload} /> : null}
       {users.loading && !users.data ? <Spinner /> : null}
@@ -106,7 +107,7 @@ export function UserAdmin() {
                 ) : (
                   <>
                     <Input value={value} onChange={(e: { target: { value: string } }) => setValue(e.target.value)} placeholder={t("Zur Bestätigung LÖSCHEN eingeben")} aria-label={t(`Löschen von ${u.username} bestätigen`)} className="max-w-xs" />
-                    <Button type="submit" size="sm" variant="danger" disabled={value !== 'LÖSCHEN'}>{t("Endgültig löschen")}</Button>
+                    <Button type="submit" size="sm" variant="danger" disabled={!isDeleteWord(value)}>{t("Endgültig löschen")}</Button>
                     <span className="w-full text-xs text-danger">{t("Löscht das Konto mit Lernfortschritt, Vokabeln und Gesprächen. Nicht rückgängig zu machen.")}</span>
                   </>
                 )}

@@ -8,6 +8,7 @@ import type { VocabItem } from '../content/schema.ts';
 import { seededPermutation } from '../domain/text.ts';
 import type { RawExercise } from '../content/builders.ts';
 import type { Make } from './dsl.ts';
+import { verbForms } from './form-drills.ts';
 
 type G = 'm' | 'f' | 'n' | 'pl';
 type Case = 'nom' | 'acc' | 'dat' | 'gen';
@@ -83,29 +84,77 @@ const TWO_WAY = [
   f('Wir sind in ✱.', 'dat', 'place', 'where? → dative', 'hvor? → dativ'),
   f('Wir gehen in ✱ hinein.', 'acc', 'place', 'where to? → accusative', 'hvor hen? → akkusativ'),
   f('Er steht vor ✱.', 'dat', 'place', 'where? → dative', 'hvor? → dativ'),
-  f('Sie läuft hinter ✱ und versteckt sich.', 'acc', 'place', 'where to? → accusative', 'hvor hen? → akkusativ'),
+  f('Er stellt das Fahrrad hinter ✱.', 'acc', 'place', 'where to? → accusative', 'hvor hen? → akkusativ'),
+];
+/** Genitive of the masculine and neuter words above; feminine ones do not change. */
+const GENITIVE: Record<string, string> = {
+  Mantel: 'Mantels', Buch: 'Buches', Schrank: 'Schrankes', Bild: 'Bildes', Stuhl: 'Stuhls', Handy: 'Handys', Teppich: 'Teppichs', Fahrrad: 'Fahrrads', Tisch: 'Tisches', Geschenk: 'Geschenks',
+  Mann: 'Mannes', Kind: 'Kindes', Arzt: 'Arztes', Freund: 'Freundes', Baby: 'Babys', Chef: 'Chefs',
+  Garten: 'Gartens', Haus: 'Hauses', Park: 'Parks', Büro: 'Büros', Zoo: 'Zoos', Museum: 'Museums', Wald: 'Waldes', Hotel: 'Hotels',
+};
+const GEN_FRAMES = [
+  f('Das ist das Auto ✱.', 'gen', 'person', 'whose? → genitive', 'hvem sin? → genitiv'),
+  f('Das ist die Adresse ✱.', 'gen', 'person', 'whose? → genitive', 'hvem sin? → genitiv'),
+  f('Die Farbe ✱ gefällt mir.', 'gen', 'thing', 'the colour of what? → genitive', 'fargen på hva? → genitiv'),
+  f('Wir treffen uns in der Nähe ✱.', 'gen', 'place', '„in der Nähe“ + genitive', '„in der Nähe“ + genitiv'),
 ];
 
 const listOf = (who: Frame['who']): [string, 'm' | 'f' | 'n'][] => (who === 'thing' ? THINGS : who === 'person' ? PEOPLE : PLACES);
-/** Combinations that nobody would say (running around a kitchen, hiding behind a town). */
+/** Combinations that nobody would say (running around a kitchen, a bike behind a town). */
 const odd = (fr: Frame, w: string): boolean =>
-  (fr.text.startsWith('Sie laufen um') && ['Küche', 'Büro'].includes(w)) || (fr.text.startsWith('Sie läuft hinter') && !['Haus', 'Schule', 'Museum', 'Kirche', 'Hotel'].includes(w));
+  (fr.text.startsWith('Sie laufen um') && ['Küche', 'Büro'].includes(w)) || (fr.text.includes('in der Nähe') && w === 'Küche') || (fr.text.startsWith('Er stellt das Fahrrad hinter') && !['Haus', 'Schule', 'Museum', 'Kirche', 'Hotel'].includes(w));
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 function pick<X>(items: X[], n: number, seed: string): X[] {
   return seededPermutation(items.length, seed).slice(0, n).map((i) => items[i]!);
 }
 
+interface Combo {
+  fr: Frame;
+  w: string;
+  g: 'm' | 'f' | 'n';
+}
+/**
+ * Words that do not fit a sentence: a baby that owns, gets or is shown something, a child with a car, standing „vor der Stadt“ –
+ * and „bei dem / von dem / in dem“, which are said as „beim / vom / im“ (so these sentences only come with feminine words).
+ */
+const unfit = (fr: Frame, w: string, g: G, article: 'der' | 'ein'): boolean =>
+  (w === 'Baby' && fr.c !== 'acc') ||
+  (w === 'Kind' && fr.text.includes('Auto')) ||
+  (fr.text.startsWith('Er steht vor') && ['Küche', 'Stadt'].includes(w)) ||
+  (article === 'der' && fr.c === 'dat' && g !== 'f' && /(^| )(bei|von|in) ✱/.test(fr.text));
+/**
+ * Replaces unfitting words after the draw, so that the draw itself – and with it every other exercise – stays as it was.
+ * The next fitting word of the list is taken: the same gender first, and no sentence twice.
+ */
+function settle(picked: Combo[], article: 'der' | 'ein'): Combo[] {
+  const key = (c: Combo): string => `${c.fr.text}|${c.w}`;
+  const used = new Set(picked.filter((c) => !unfit(c.fr, c.w, c.g, article)).map(key));
+  return picked.map((c) => {
+    if (!unfit(c.fr, c.w, c.g, article)) return c;
+    const list = listOf(c.fr.who);
+    const from = list.findIndex(([w]) => w === c.w);
+    const rest = [...list.slice(from + 1), ...list.slice(0, from)].filter(([w, g]) => !odd(c.fr, w) && !unfit(c.fr, w, g, article)).map(([w, g]) => ({ fr: c.fr, w, g }));
+    const ordered = [...rest.filter((x) => x.g === c.g), ...rest.filter((x) => x.g !== c.g)];
+    const next = ordered.find((x) => !used.has(key(x))) ?? ordered[0];
+    if (!next) return c;
+    used.add(key(next));
+    return next;
+  });
+}
+
 /** Article in a gap with a word list. */
 function articleGaps(make: Make, frames: Frame[], n: number, seed: string, article: 'der' | 'ein'): RawExercise[] {
-  const combos = frames.flatMap((fr) => listOf(fr.who).filter(([w]) => !odd(fr, w)).map(([w, g]) => ({ fr, w, g })));
-  return pick(combos, n, seed).map(({ fr, w, g }) => {
+  const combos: Combo[] = frames.flatMap((fr) => listOf(fr.who).filter(([w]) => !odd(fr, w)).map(([w, g]) => ({ fr, w, g })));
+  return settle(pick(combos, n, seed), article).map(({ fr, w: base, g }) => {
     const table = article === 'der' ? DER : EIN;
     const at = fr.text.startsWith('✱');
     const right = at ? cap(table[fr.c][g]) : table[fr.c][g];
-    const bank = (article === 'der' ? ['der', 'die', 'das', 'den', 'dem'] : ['ein', 'eine', 'einen', 'einem', 'einer']).map((x) => (at ? cap(x) : x));
+    const w = fr.c === 'gen' && g !== 'f' ? GENITIVE[base]! : base;
+    const forms = article === 'ein' ? ['ein', 'eine', 'einen', 'einem', 'einer'] : fr.c === 'gen' ? ['der', 'die', 'das', 'des', 'dem'] : ['der', 'die', 'das', 'den', 'dem'];
+    const bank = forms.map((x) => (at ? cap(x) : x));
     return make.cloze(fr.text.replace('✱', `___ ${w}`), [[right]], {
-      why: `${DER.nom[g]} ${w} · ${CASE_NAME[fr.c]}: ${T(fr.why[0], fr.why[1])} → „${table[fr.c][g]} ${w}“`,
+      why: `${DER.nom[g]} ${base} · ${CASE_NAME[fr.c]}: ${T(fr.why[0], fr.why[1])} → „${table[fr.c][g]} ${w}“`,
       cat: 'case', skill: 'g.case', area: 'grammar',
     }, bank);
   });
@@ -114,8 +163,8 @@ function articleGaps(make: Make, frames: Frame[], n: number, seed: string, artic
 /** Adjective ending to type, with the basic form given. */
 function adjectiveGaps(make: Make, kind: 'weak' | 'mixed', n: number, seed: string): RawExercise[] {
   const frames = [...ACC_FRAMES, ...DAT_FRAMES, ...PREP_DAT.filter((x) => x.who === 'person')];
-  const combos = frames.flatMap((fr) => listOf(fr.who).filter(([w]) => w !== 'Baby').map(([w, g]) => ({ fr, w, g })));
-  return pick(combos, n, seed).map(({ fr, w, g }, i) => {
+  const combos: Combo[] = frames.flatMap((fr) => listOf(fr.who).filter(([w]) => w !== 'Baby').map(([w, g]) => ({ fr, w, g })));
+  return settle(pick(combos, n, seed), kind === 'weak' ? 'der' : 'ein').map(({ fr, w, g }, i) => {
     const adjs = fr.who === 'person' ? ADJ_PEOPLE : ADJ_THINGS;
     const chosen = adjs[i % adjs.length]!;
     const a = w === 'Kind' && chosen === 'alt' ? 'nett' : chosen;
@@ -133,15 +182,41 @@ function adjectiveGaps(make: Make, kind: 'weak' | 'mixed', n: number, seed: stri
 
 const MORE = T('From the words of your lessons.', 'Fra ordene i leksjonene dine.');
 
-function articlesOfWords(make: Make, vocab: VocabItem[], levels: string[], n: number, seed: string): RawExercise[] {
+/** Where a topic sits on the learning path: the lessons in order and the lesson that unlocks the topic. */
+interface Path {
+  lessons: string[];
+  unlock: string;
+}
+/**
+ * Only words somebody has met when the topic opens (lessons up to the unlocking one). If these are fewer than the exercises
+ * need, the words of the next lessons fill up, nearest first – so the number of exercises (and with it their ids) stays the same.
+ * Without a known unlocking lesson nothing is filtered.
+ */
+function known(pool: VocabItem[], n: number, path: Path): VocabItem[] {
+  const at = (id: string | null): number => {
+    const i = id ? path.lessons.indexOf(id) : -1;
+    return i < 0 ? Infinity : i;
+  };
+  const limit = at(path.unlock);
+  const learned = pool.filter((v) => at(v.lessonId) <= limit);
+  if (learned.length >= n) return learned;
+  const later = pool.filter((v) => at(v.lessonId) > limit).sort((a, b) => at(a.lessonId) - at(b.lessonId));
+  return [...learned, ...later.slice(0, n - learned.length)];
+}
+/** Modal verbs follow their own pattern (own topic) and are not used in the spoken perfect. */
+const MODALS = ['können', 'müssen', 'dürfen', 'wollen', 'sollen', 'mögen', 'möchten'];
+/** Not „e → i/ie, a → ä“ either: wissen – weiß, werden – wird. */
+const NO_VOWEL_RULE = [...MODALS, 'wissen', 'werden'];
+
+function articlesOfWords(make: Make, vocab: VocabItem[], levels: string[], n: number, seed: string, path: Path): RawExercise[] {
   const nouns = vocab.filter((v) => v.pos === 'subst' && levels.includes(v.level) && v.forms[1] && v.forms[1] !== `die ${v.lemma}` && (v.gender === 'm' || v.gender === 'f' || v.gender === 'n'));
-  return pick(nouns, n, seed).map((v) =>
+  return pick(known(nouns, n, path), n, seed).map((v) =>
     make.cloze(`___ ${v.lemma}`, [[DER.nom[v.gender as 'm']]], { why: `„${v.forms[0]}“ – ${v.meaningDe}. ${MORE}`, cat: 'gender_article', skill: 'g.gender', area: 'grammar' }, ['der', 'die', 'das']),
   );
 }
-function plurals(make: Make, vocab: VocabItem[], n: number, seed: string): RawExercise[] {
+function plurals(make: Make, vocab: VocabItem[], n: number, seed: string, path: Path): RawExercise[] {
   const nouns = vocab.filter((v) => v.pos === 'subst' && ['A0', 'A1', 'A2'].includes(v.level) && v.forms.length === 2);
-  return pick(nouns, n, seed).map((v) => {
+  return pick(known(nouns, n, path), n, seed).map((v) => {
     const pl = v.forms[1]!.replace(/^die /, '');
     return make.cloze(`${v.forms[0]} – zwei ___`, [[pl]], { why: `„${v.forms[0]}, ${v.forms[1]}“ – ${v.meaningDe}`, cat: 'plural', skill: 'g.plural', area: 'grammar' });
   });
@@ -149,8 +224,8 @@ function plurals(make: Make, vocab: VocabItem[], n: number, seed: string): RawEx
 const REFLEXIVE_OR_ODD = /[ /]/;
 const verbs = (vocab: VocabItem[], levels: string[]): VocabItem[] => vocab.filter((v) => v.pos === 'verb' && v.forms.length === 4 && levels.includes(v.level) && !REFLEXIVE_OR_ODD.test(v.lemma));
 
-function participles(make: Make, vocab: VocabItem[], n: number, seed: string, aux: boolean): RawExercise[] {
-  return pick(verbs(vocab, ['A1', 'A2']), n, seed).map((v) => {
+function participles(make: Make, vocab: VocabItem[], n: number, seed: string, aux: boolean, path: Path): RawExercise[] {
+  return pick(known(verbs(vocab, ['A1', 'A2']).filter((v) => !MODALS.includes(v.lemma)), n, path), n, seed).map((v) => {
     const [a, ...p] = v.forms[3]!.split(' ');
     const part = p.join(' ');
     return aux
@@ -158,20 +233,21 @@ function participles(make: Make, vocab: VocabItem[], n: number, seed: string, au
       : make.cloze(`${v.lemma} – er ${a} ___`, [[part]], { why: `„${v.lemma} – ${v.forms[2]} – ${v.forms[3]}“ (${v.meaningDe})`, cat: 'verb_past', skill: 'g.past', area: 'grammar' });
   });
 }
-function simplePast(make: Make, vocab: VocabItem[], n: number, seed: string): RawExercise[] {
-  return pick(verbs(vocab, ['A1', 'A2', 'B1']).filter((v) => !v.forms[2]!.includes(' ')), n, seed).map((v) =>
-    make.cloze(`${v.lemma} – er ___ (Präteritum)`, [[v.forms[2]!]], { why: `„${v.lemma} – ${v.forms[2]} – ${v.forms[3]}“ (${v.meaningDe})`, cat: 'verb_past', skill: 'g.past', area: 'grammar' }),
+function simplePast(make: Make, vocab: VocabItem[], n: number, seed: string, path: Path): RawExercise[] {
+  return pick(known(verbs(vocab, ['A1', 'A2', 'B1']).filter((v) => !v.forms[2]!.includes(' ')), n, path), n, seed).map((v) =>
+    make.cloze(`${v.lemma} – er ___ (Präteritum)`, [verbForms(v, 2)], { why: `„${v.lemma} – ${v.forms[2]} – ${v.forms[3]}“ (${v.meaningDe})`, cat: 'verb_past', skill: 'g.past', area: 'grammar' }),
   );
 }
-function thirdPerson(make: Make, vocab: VocabItem[], levels: string[], n: number, seed: string, changing: boolean): RawExercise[] {
+function thirdPerson(make: Make, vocab: VocabItem[], levels: string[], n: number, seed: string, changing: boolean, path: Path): RawExercise[] {
   const all = verbs(vocab, levels).filter((v) => !v.forms[1]!.includes(' '));
   const regular = (v: VocabItem): boolean => v.forms[1] === v.lemma.replace(/e?n$/, '') + 't' || v.forms[1] === v.lemma.replace(/e?n$/, '') + 'et';
-  return pick(all.filter((v) => regular(v) !== changing && !['sein', 'haben'].includes(v.lemma)), n, seed).map((v) =>
-    make.cloze(`${v.lemma} – er ___ (Präsens)`, [[v.forms[1]!]], { why: `„${v.lemma}, er ${v.forms[1]}“ – ${v.meaningDe}`, cat: 'verb_present', skill: 'g.verb_present', area: 'grammar' }),
+  const pool = all.filter((v) => regular(v) !== changing && !['sein', 'haben'].includes(v.lemma) && !(changing && NO_VOWEL_RULE.includes(v.lemma)));
+  return pick(known(pool, n, path), n, seed).map((v) =>
+    make.cloze(`${v.lemma} – er ___ (Präsens)`, [verbForms(v, 1)], { why: `„${v.lemma}, er ${v.forms[1]}“ – ${v.meaningDe}`, cat: 'verb_present', skill: 'g.verb_present', area: 'grammar' }),
   );
 }
-function comparatives(make: Make, vocab: VocabItem[], n: number, seed: string): RawExercise[] {
-  return pick(vocab.filter((v) => v.pos === 'adj' && v.forms.length === 3 && ['A0', 'A1', 'A2'].includes(v.level)), n, seed).map((v, i) =>
+function comparatives(make: Make, vocab: VocabItem[], n: number, seed: string, path: Path): RawExercise[] {
+  return pick(known(vocab.filter((v) => v.pos === 'adj' && v.forms.length === 3 && ['A0', 'A1', 'A2'].includes(v.level)), n, path), n, seed).map((v, i) =>
     i % 2
       ? make.cloze(`${v.lemma} – ___ – ${v.forms[2]}`, [[v.forms[1]!]], { why: `„${v.forms.join(' – ')}“ (${v.meaningDe})`, cat: 'adjective', skill: 'g.adjectives', area: 'grammar' })
       : make.cloze(`${v.lemma} – ${v.forms[1]} – am ___`, [[v.forms[2]!.replace(/^am /, '')]], { why: `„${v.forms.join(' – ')}“ (${v.meaningDe})`, cat: 'adjective', skill: 'g.adjectives', area: 'grammar' }),
@@ -191,27 +267,28 @@ function possessives(make: Make, n: number, seed: string): RawExercise[] {
   });
 }
 
-/** Extra exercises per grammar topic. */
-export function grammarDrills(id: string, make: Make, vocab: VocabItem[]): RawExercise[] {
+/** Extra exercises per grammar topic. `lessons` (ids in order) and `unlock` limit the words to those known when the topic opens. */
+export function grammarDrills(id: string, make: Make, vocab: VocabItem[], lessons: string[] = [], unlock = ''): RawExercise[] {
+  const path: Path = { lessons, unlock };
   switch (id) {
-    case 'g-praesens': return thirdPerson(make, vocab, ['A0', 'A1'], 8, id, false);
-    case 'g-vokalwechsel': return thirdPerson(make, vocab, ['A0', 'A1', 'A2'], 10, id, true);
-    case 'g-genus': return articlesOfWords(make, vocab, ['A0', 'A1'], 16, id);
+    case 'g-praesens': return thirdPerson(make, vocab, ['A0', 'A1'], 8, id, false, path);
+    case 'g-vokalwechsel': return thirdPerson(make, vocab, ['A0', 'A1', 'A2'], 10, id, true, path);
+    case 'g-genus': return articlesOfWords(make, vocab, ['A0', 'A1'], 16, id, path);
     case 'g-ein-kein': return articleGaps(make, ACC_FRAMES.filter((x) => x.c === 'nom'), 6, id, 'ein');
-    case 'g-plural': return plurals(make, vocab, 16, id);
+    case 'g-plural': return plurals(make, vocab, 16, id, path);
     case 'g-possessiv': return possessives(make, 14, id);
     case 'g-akkusativ': return [...articleGaps(make, ACC_FRAMES, 10, id, 'der'), ...articleGaps(make, ACC_FRAMES.filter((x) => x.c === 'acc'), 8, `${id}e`, 'ein')];
     case 'g-praep-akk': return articleGaps(make, PREP_ACC, 12, id, 'der');
     case 'g-wechsel': return articleGaps(make, TWO_WAY, 16, id, 'der');
     case 'g-praep-dat': return articleGaps(make, PREP_DAT, 12, id, 'der');
     case 'g-dativ': return [...articleGaps(make, DAT_FRAMES, 10, id, 'der'), ...articleGaps(make, DAT_FRAMES, 8, `${id}e`, 'ein')];
-    case 'g-genitiv': return articleGaps(make, [...ACC_FRAMES, ...DAT_FRAMES, ...PREP_ACC, ...PREP_DAT], 12, id, 'der');
-    case 'g-perfekt': return participles(make, vocab, 12, id, true);
-    case 'g-partizip': return participles(make, vocab, 16, id, false);
-    case 'g-praeteritum': return simplePast(make, vocab, 16, id);
+    case 'g-genitiv': return articleGaps(make, GEN_FRAMES, 12, id, 'der');
+    case 'g-perfekt': return participles(make, vocab, 12, id, true, path);
+    case 'g-partizip': return participles(make, vocab, 16, id, false, path);
+    case 'g-praeteritum': return simplePast(make, vocab, 16, id, path);
     case 'g-adj-best': return adjectiveGaps(make, 'weak', 16, id);
     case 'g-adj-unbest': return adjectiveGaps(make, 'mixed', 16, id);
-    case 'g-komparativ': return comparatives(make, vocab, 12, id);
+    case 'g-komparativ': return comparatives(make, vocab, 12, id, path);
     default: return [];
   }
 }

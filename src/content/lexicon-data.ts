@@ -964,7 +964,7 @@ vennlig|adj||freundlich|friendly|vennlig;vennlige|B1
 venterom|subst|n|Wartezimmer|waiting room|et venterom;venterommet|A2
 ventetid|subst|m|Wartezeit|waiting time|en ventetid;ventetiden|B1
 verdi|subst|m|Wert|value|en verdi;verdien;verdier;verdiene|B2
-vest|subst|m|Westen|west||B1
+vest|subst|n|Westen (i vest = im Westen)|west (i vest = in the west)||B1
 via|prep||über (via)|via||B2
 videre|adv||weiter|further||A2
 vikingskip|subst|n|Wikingerschiff|Viking ship|et vikingskip;vikingskipet|A2

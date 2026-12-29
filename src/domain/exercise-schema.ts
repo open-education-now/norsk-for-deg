@@ -127,7 +127,12 @@ export const flashcardPayload = z.object({ front: nonEmpty, back: nonEmpty });
 export const flashcardSolution = z.object({});
 
 export const errorDetectionPayload = z.object({ tokens: z.array(nonEmpty).min(2).max(16) });
-export const errorDetectionSolution = z.object({ errorIndex: z.number().int().min(0), correction: nonEmpty });
+/**
+ * `sentence`: the whole right sentence, needed when the fix is more than a new word in the same place (word order, a word too many).
+ * `also`: further positions that count as right – with two swapped words either one is in the wrong place, with a missing
+ * word both neighbours are fair to tap.
+ */
+export const errorDetectionSolution = z.object({ errorIndex: z.number().int().min(0), correction: nonEmpty, sentence: nonEmpty.optional(), also: z.array(z.number().int().min(0)).optional() });
 
 const cell = z.object({ label: nonEmpty, accepted });
 export const conjugationPayload = z.object({ verb: nonEmpty, meaning: nonEmpty, labels: z.array(nonEmpty).min(1) });
@@ -207,7 +212,11 @@ export const exerciseSchema = z
       }
       if (ex.type === 'error_detection') {
         const n = (p.data as z.infer<typeof errorDetectionPayload>).tokens.length;
-        if ((sol.data as z.infer<typeof errorDetectionSolution>).errorIndex >= n) ctx.addIssue({ code: 'custom', message: 'errorIndex außerhalb' });
+        const so = sol.data as z.infer<typeof errorDetectionSolution>;
+        if (so.errorIndex >= n) ctx.addIssue({ code: 'custom', message: 'errorIndex außerhalb' });
+        if (so.also?.some((i) => i >= n || i === so.errorIndex)) ctx.addIssue({ code: 'custom', message: 'also außerhalb oder gleich errorIndex' });
+        // at least one word must stay wrong to tap
+        if (new Set([so.errorIndex, ...(so.also ?? [])]).size >= n) ctx.addIssue({ code: 'custom', message: 'jedes Wort wäre richtig' });
       }
       if (ex.type === 'conjugation' || ex.type === 'noun_inflection') {
         const labels = (p.data as { labels: string[] }).labels;

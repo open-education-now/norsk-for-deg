@@ -65,6 +65,8 @@ const drafts: Draft[] = [
       ['Hun går på skolen.', 'Sie geht zur Schule.'],
       ['Det er kaldt i høst.', 'Es ist kalt diesen Herbst.'],
       ['Vi bor på Grünerløkka.', 'Wir wohnen in Grünerløkka.'],
+      ['Jeg lærer norsk.', 'Ich lerne Norwegisch.'],
+      ['Været er fint.', 'Das Wetter ist schön.'],
     ],
   },
   {

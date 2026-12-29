@@ -26,6 +26,22 @@ const PERF = T('perfect (with hat/ist)', 'perfektum (med hat/ist)');
 const COMP = T('comparative', 'komparativ');
 const SUP = T('superlative (am …)', 'superlativ (am …)');
 
+/**
+ * Second correct forms of verbs (Duden), accepted next to the form the lesson teaches: [er-form, simple past, perfect].
+ * „ist gestanden/gelegen/gehangen“ is the standard in the south, Austria and Switzerland; „hängte, hat gehängt“ is „hängen“ with an object.
+ */
+export const VERB_VARIANTS: Record<string, [string[], string[], string[]]> = {
+  backen: [['bäckt'], ['buk'], []],
+  schwimmen: [[], [], ['hat geschwommen']],
+  stehen: [[], [], ['ist gestanden']],
+  liegen: [[], [], ['ist gelegen']],
+  hängen: [[], ['hängte'], ['hat gehängt', 'ist gehangen']],
+  einwenden: [[], ['wandte ein'], ['hat eingewandt']],
+  abwägen: [[], ['wägte ab'], ['hat abgewägt']],
+};
+/** The taught form of a verb (1 = er-form, 2 = simple past, 3 = perfect) and its accepted variants. */
+export const verbForms = (v: VocabItem, i: 1 | 2 | 3): string[] => [v.forms[i]!, ...(VERB_VARIANTS[v.lemma]?.[i - 1] ?? [])];
+
 export function buildFormDrills(vocabulary: VocabItem[]): Exercise[] {
   const out: Exercise[] = [];
   for (const v of vocabulary) {
@@ -40,7 +56,7 @@ export function buildFormDrills(vocabulary: VocabItem[]): Exercise[] {
       const c = cells([[SG, [v.forms[0]!]], [PL, [pl, pl.replace(/^die /, '')]]]);
       out.push({ ...base, type: 'noun_inflection', skillId: 'g.plural', instruction: T('Write the noun with its article and in the plural.', 'Skriv substantivet med artikkel og i flertall.'), payload: { lemma: v.lemma, meaning: v.meaningDe, labels: c.labels }, solution: c.solution, errorCategory: 'plural' } as Exercise);
     } else if (v.pos === 'verb' && v.forms.length === 4) {
-      const c = cells([[ER, [v.forms[1]!]], [PAST, [v.forms[2]!]], [PERF, [v.forms[3]!]]]);
+      const c = cells([[ER, verbForms(v, 1)], [PAST, verbForms(v, 2)], [PERF, verbForms(v, 3)]]);
       out.push({ ...base, type: 'conjugation', skillId: 'g.past', instruction: T('Fill in the verb forms.', 'Fyll inn verbformene.'), payload: { verb: v.lemma, meaning: v.meaningDe, labels: c.labels }, solution: c.solution, errorCategory: 'verb_past' } as Exercise);
     } else if (v.pos === 'adj' && v.forms.length === 3) {
       const sup = v.forms[2]!;

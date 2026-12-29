@@ -10,10 +10,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The build job runs foreign code (npm packages, test browser): it may only read. Publishing rights belong to „deploy“ alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -26,6 +25,10 @@ jobs:
     env:
       # same time zone as on the PC (tests with evening/night)
       TZ: Europe/Berlin
+      # imprint of the public phone app: repository variables (Settings → Secrets and variables → Actions → Variables), not in the source code
+      IMPRESSUM_NAME: ${{ vars.IMPRESSUM_NAME }}
+      IMPRESSUM_ADDRESS: ${{ vars.IMPRESSUM_ADDRESS }}
+      IMPRESSUM_EMAIL: ${{ vars.IMPRESSUM_EMAIL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -66,6 +69,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

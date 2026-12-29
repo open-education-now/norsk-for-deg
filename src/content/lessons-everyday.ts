@@ -240,7 +240,7 @@ export const lessonA1_11 = {
   reading: {
     title: 'Bursdagen til Nora',
     text: 'I dag er det den andre juni, og Nora har bursdag. Hun er sju år. Klokka sju kommer mamma og pappa inn på rommet hennes og synger. «Gratulerer med dagen!» sier de. På bordet ligger tre gaver: en bok, en fotball og en rød lue fra bestemor. Klokka fire kommer gjestene. De spiser kake og leker i hagen. Været er fint, og det henger små flagg i vinduet. Om kvelden er Nora trøtt og glad. «Når har jeg bursdag igjen?» spør hun. «I juni neste år», svarer pappa.',
-    translation: 'Heute ist der zweite Juni, und Nora hat Geburtstag. Sie wird sieben Jahre alt. Um sieben Uhr kommen Mama und Papa in ihr Zimmer und singen. „Herzlichen Glückwunsch zum Geburtstag!“, sagen sie. Auf dem Tisch liegen drei Geschenke: ein Buch, ein Fußball und eine rote Mütze von Oma. Um vier Uhr kommen die Gäste. Sie essen Kuchen und spielen im Garten. Das Wetter ist schön, und im Fenster hängen kleine Flaggen. Am Abend ist Nora müde und froh. „Wann habe ich wieder Geburtstag?“, fragt sie. „Im Juni nächstes Jahr“, antwortet Papa.',
+    translation: 'Heute ist der zweite Juni, und Nora hat Geburtstag. Sie ist sieben Jahre alt. Um sieben Uhr kommen Mama und Papa in ihr Zimmer und singen. „Herzlichen Glückwunsch zum Geburtstag!“, sagen sie. Auf dem Tisch liegen drei Geschenke: ein Buch, ein Fußball und eine rote Mütze von Oma. Um vier Uhr kommen die Gäste. Sie essen Kuchen und spielen im Garten. Das Wetter ist schön, und im Fenster hängen kleine Flaggen. Am Abend ist Nora müde und froh. „Wann habe ich wieder Geburtstag?“, fragt sie. „Im Juni nächstes Jahr“, antwortet Papa.',
   },
   vocabularyIds: vocabA1_11.map((v) => v.id),
   grammarTopicIds: ['g-preposisjoner'],

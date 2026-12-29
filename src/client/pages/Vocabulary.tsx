@@ -79,7 +79,7 @@ function NoteEditor({ item, onSaved }: { item: Item; onSaved: () => void }) {
     >
       <Input value={note} onChange={(e: { target: { value: string } }) => setNote(e.target.value)} placeholder={tr("Eigene Notiz …")} aria-label={tr(`Notiz zu ${item.lemma}`)} className="py-1.5 text-sm" maxLength={500} />
       <Button type="submit" size="sm" variant="secondary">{tr("Speichern")}</Button>
-      {state ? <span className="self-center text-xs text-forest-soft">{state}</span> : null}
+      {state ? <span className="self-center text-xs text-forest-soft dark:text-night-muted">{state}</span> : null}
     </form>
   );
 }
@@ -154,7 +154,7 @@ function AddWord({ onAdded }: { onAdded: () => void }) {
         <Field label={tr("Beispielsatz (optional)")} htmlFor="w-ex">
           <div className="flex gap-2">
             <Input id="w-ex" lang={course().tag} value={f.exNo} onChange={set('exNo')} placeholder={course().id === 'de' ? 'Deutsch' : 'Norwegisch'} />
-            <Input value={f.exDe} onChange={set('exDe')} placeholder={tr("Deutsch")} aria-label={tr("Beispielsatz Deutsch")} />
+            <Input value={f.exDe} onChange={set('exDe')} placeholder={tr("Übersetzung")} aria-label={tr("Beispielsatz Deutsch")} />
           </div>
         </Field>
         <div className="flex flex-wrap gap-2 sm:col-span-2">
@@ -317,7 +317,7 @@ export function VocabularyPage() {
         </div>
         {data && !empty ? (
           <p className="mt-3 text-xs text-forest-soft dark:text-night-muted">
-            {items.length}{tr(" Einträge")}{scope === 'mine' && due ? tr(` · ${due} Karten fällig`) : ''}
+            {items.length}{tr(" Einträge")}{scope === 'mine' && due ? (due === 1 ? tr(' · 1 Karte fällig') : tr(` · ${due} Karten fällig`)) : ''}
           </p>
         ) : null}
       </Card>

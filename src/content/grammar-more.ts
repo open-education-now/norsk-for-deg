@@ -121,8 +121,8 @@ export const GRAMMAR_MORE: Record<string, GrammarMore> = {
         '| Gender | Article | Examples |\n| masculine | en | en bil, en stol, en gutt |\n| feminine | ei (or en) | ei bok, ei jente, ei seng |\n| neuter | et | et hus, et bord, et eple |',
       ),
       tr(
-        'Das Genus musst du mit jedem Wort mitlernen – es passt oft nicht zum Deutschen: „et bord“ (der Tisch), „ei jente“ (das Mädchen), „en avis“ (die Zeitung).',
-        'You have to learn the gender with every word – there is no reliable rule: „et bord“ (table), „ei jente“ (girl), „en avis“ (newspaper).',
+        'Das Genus musst du mit jedem Wort mitlernen – es passt oft nicht zum Deutschen: „et bord“ (der Tisch), „ei jente“ (das Mädchen), „en bil“ (das Auto).',
+        'You have to learn the gender with every word – there is no reliable rule: „et bord“ (table), „ei jente“ (girl), „en bil“ (car).',
       ),
       tr(
         'Tipp: Lerne Wörter immer mit Artikel, also nicht „bil“, sondern „en bil“. Wenn du unsicher bist, nimm „en“ – das ist am häufigsten und bei femininen Wörtern ebenfalls richtig.',
@@ -369,8 +369,8 @@ export const GRAMMAR_MORE: Record<string, GrammarMore> = {
   'g-leddsetning': {
     explanation: [
       tr(
-        '| Bindewort | Bedeutung | Beispiel |\n| at | dass | Jeg tror at hun kommer. |\n| fordi | weil | Jeg blir hjemme fordi jeg er syk. |\n| hvis | wenn, falls | Hvis det regner, tar vi bussen. |\n| når | wenn, als (Zeit) | Når jeg kommer hjem, lager jeg mat. |\n| selv om | obwohl | Hun jobber selv om hun er sliten. |\n| om | ob | Jeg vet ikke om han kommer. |',
-        '| Conjunction | Meaning | Example |\n| at | that | Jeg tror at hun kommer. |\n| fordi | because | Jeg blir hjemme fordi jeg er syk. |\n| hvis | if | Hvis det regner, tar vi bussen. |\n| når | when | Når jeg kommer hjem, lager jeg mat. |\n| selv om | although | Hun jobber selv om hun er sliten. |\n| om | whether | Jeg vet ikke om han kommer. |',
+        '| Bindewort | Bedeutung | Beispiel |\n| at | dass | Jeg tror at hun kommer. |\n| fordi | weil | Jeg blir hjemme fordi jeg er syk. |\n| hvis | wenn, falls | Hvis det regner, tar vi bussen. |\n| når | wenn (immer wenn, sobald) | Når jeg kommer hjem, lager jeg mat. |\n| da | als (einmal in der Vergangenheit) | Da jeg kom til Norge, snakket jeg ikke norsk. |\n| selv om | obwohl | Hun jobber selv om hun er sliten. |\n| om | ob | Jeg vet ikke om han kommer. |',
+        '| Conjunction | Meaning | Example |\n| at | that | Jeg tror at hun kommer. |\n| fordi | because | Jeg blir hjemme fordi jeg er syk. |\n| hvis | if | Hvis det regner, tar vi bussen. |\n| når | when (whenever, as soon as) | Når jeg kommer hjem, lager jeg mat. |\n| da | when (one event in the past) | Da jeg kom til Norge, snakket jeg ikke norsk. |\n| selv om | although | Hun jobber selv om hun er sliten. |\n| om | whether | Jeg vet ikke om han kommer. |',
       ),
       tr(
         'Im Nebensatz steht das Verb **nicht am Ende** wie im Deutschen, sondern direkt hinter dem Subjekt: „… fordi jeg **er** syk.“ (… weil ich krank **bin**.)',

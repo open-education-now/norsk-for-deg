@@ -28,7 +28,7 @@ import { listeningExercises, listeningItems, speakingExercises, speakingScenario
 import { RELATIONS } from './relations.ts';
 
 /** Increase on content changes – the app then updates the stored data. */
-export const CONTENT_VERSION = 4;
+export const CONTENT_VERSION = 5;
 export const CONTENT_SOURCE = T('Written editorially with Claude (Anthropic), December 2026; a review by a teacher of German is recommended.', 'Redaksjonelt laget med Claude (Anthropic), desember 2026; gjennomgang av en tysklærer anbefales.');
 
 /** Grammar and practice skills: id | level | area | title | needs */
@@ -88,9 +88,11 @@ export function loadContent(): Content {
   const vocabulary = all(vocabSchema, [...lessonVocab, ...lexiconVocabulary(lessonVocab)], 'Vokabel');
   // 1.6.0: one example sentence per lesson word
   issues.push(...attachExamples(vocabulary, parseExampleLines(EXAMPLES_DE, 'v.de.'), (l) => T(l.en!, l.other!)));
-  for (const [lemma, rel] of Object.entries(RELATIONS)) {
-    const hits = vocabulary.filter((v) => v.lemma === lemma);
-    if (!hits.length) issues.push(`Ähnliche Wörter: „${lemma}“ ist nicht im Wortschatz`);
+  for (const [key, rel] of Object.entries(RELATIONS)) {
+    // „laut#adj“: only that part of speech (the preposition „laut“ has no opposite)
+    const [lemma, pos] = key.split('#');
+    const hits = vocabulary.filter((v) => v.lemma === lemma && (!pos || v.pos === pos));
+    if (!hits.length) issues.push(`Ähnliche Wörter: „${key}“ ist nicht im Wortschatz`);
     for (const v of hits) {
       v.synonyms = rel.syn;
       v.antonyms = rel.ant;
@@ -99,7 +101,7 @@ export function loadContent(): Content {
 
   const lessons = all(lessonSchema, drafts.map((l, i) => withAudio({ ...l, order: i + 1 }, drafts[i === 0 ? 1 : i - 1]!.examples.filter(speakable))), 'Lektion');
   const order = new Map(lessons.map((l) => [l.id, l.order]));
-  const grammar = all(grammarTopicSchema, parseGrammar(`${GRAMMAR_A}\n${GRAMMAR_B}`, (id, make) => grammarDrills(id, make, lessonVocab), GRAMMAR_MORE), 'Grammatik')
+  const grammar = all(grammarTopicSchema, parseGrammar(`${GRAMMAR_A}\n${GRAMMAR_B}`, (id, make, unlock) => grammarDrills(id, make, lessonVocab, drafts.map((l) => l.id), unlock), GRAMMAR_MORE), 'Grammatik')
     .sort((a, b) => ORDER.indexOf(a.level) - ORDER.indexOf(b.level) || (order.get(a.unlockLessonId) ?? 0) - (order.get(b.unlockLessonId) ?? 0) || a.order - b.order);
   grammar.forEach((g, i) => (g.order = i + 1));
 

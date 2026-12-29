@@ -9,6 +9,7 @@ import { useApp } from '../app-context.ts';
 import { Card, PageHeader } from '../components/ui.tsx';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { t } from '../i18n/index.ts';
+import { IMPRINT } from '../lib/imprint.ts';
 
 export const REPO_URL = 'https://github.com/open-education-now/norsk-for-deg';
 const GITHUB_PRIVACY = 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement';
@@ -54,6 +55,16 @@ export function PrivacyPage({ mode, standalone = false }: { mode?: 'local' | 'se
             <li>{t('Daten verlassen dein Gerät nur, wenn du eine Funktion nutzt, die das braucht, zum Beispiel die Spracherkennung oder das Radio. Welche das sind, steht unten.')}</li>
           </ul>
         </Section>
+        {IMPRINT ? (
+          <Section title={t('Impressum')}>
+            <address className="not-italic" data-testid="imprint">
+              {IMPRINT.name}
+              {IMPRINT.address.map((line) => <span key={line} className="block">{line}</span>)}
+              <a href={`mailto:${IMPRINT.email}`} className="tap-link block text-fjord-strong underline underline-offset-2 dark:text-sage">{IMPRINT.email}</a>
+            </address>
+            <p>{t('Verantwortlich für diese Ausgabe der App und Ansprechperson für Fragen zum Datenschutz.')}</p>
+          </Section>
+        ) : null}
         <Section title={t('Wer ist verantwortlich?')}>
           <p>
             {t('„Norsk for Deg“ ist ein nicht-kommerzielles Projekt mit öffentlich einsehbarem Quellcode.')}{' '}
@@ -92,7 +103,7 @@ export function PrivacyPage({ mode, standalone = false }: { mode?: 'local' | 'se
           </Section>
         )}
         <Section title={t('Radio')}>
-          <p>{t('Das Radio wird erst geladen, wenn du auf „Abspielen“ tippst. Dann ruft dein Gerät den Sender direkt bei NRK (Norwegen) oder Deutschlandradio (Deutschland) ab; der Sender erhält dabei deine IP-Adresse.')}</p>
+          <p>{t('Das Radio wird erst geladen, wenn du auf „Abspielen“ tippst. Dann ruft dein Gerät den Sender direkt bei NRK (Norwegen) oder Deutschlandradio (Deutschland) und deren technischen Dienstleistern (Auslieferungsnetzen) ab; diese erhalten dabei deine IP-Adresse.')}</p>
         </Section>
         {v === 'server' ? (
           <Section title={t('KI-Tutor')}>
@@ -133,7 +144,7 @@ export function PrivacyRoutePage() {
 export function PrivacyLink({ className }: { className?: string }) {
   return (
     <Link to="/datenschutz" className={className ?? 'text-xs text-forest-soft underline underline-offset-2 hover:text-forest dark:text-night-muted'}>
-      {t('Datenschutz')}
+      {IMPRINT ? t('Datenschutz und Impressum') : t('Datenschutz')}
     </Link>
   );
 }

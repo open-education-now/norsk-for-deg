@@ -55,6 +55,14 @@ export function readPassedOn(): void {
   if (value === 'en' || value === 'no' || value === 'de') setStartLang(value);
 }
 
+/** Time in the background after which returning to the app counts as a new start (0.22.1). */
+export const RESUME_AS_START_MS = 10_000;
+/**
+ * Does coming back from the background count as a new start (language page and welcome flow again while the welcome flow is open)?
+ * Never in the middle of a study session: whoever looks something up in another app comes back to the same exercise.
+ */
+export const resumeIsStart = (hiddenMs: number, path: string): boolean => hiddenMs >= RESUME_AS_START_MS && !path.startsWith('/sitzung/');
+
 let chosen: UiLang | null = null;
 /** The language was just chosen on the start page: the app does not ask for it again in this start. */
 export const setStartLang = (lang: UiLang): void => {

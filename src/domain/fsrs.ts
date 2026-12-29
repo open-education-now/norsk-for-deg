@@ -2,12 +2,15 @@
  * FSRS-5 review scheduling (V-01).
  *
  * Implements the published FSRS-5 algorithm (open-spaced-repetition)
- * in „long-term“ mode (intervals in whole days, like ts-fsrs with
- * enable_short_term=false) with the official default parameters.
+ * with intervals in whole days (no learning steps of minutes) and the official default parameters.
+ * A second rating on the same calendar day uses the short-term formula of FSRS-5 (`nextShortTermStability`),
+ * every later one the recall or forgetting formula.
  * Own implementation instead of a library: small, the same in the PC version and the phone app, and stability,
  * difficulty and due date mean the same as in ts-fsrs, so a change would need no data migration.
  * Days are calendar days (1.5.1, domain/day.ts): a card learned in the evening is due the whole next day.
  * No fuzz (random spread) – intervals are deterministic and testable.
+ * Stability never falls below `MIN_STABILITY` (as in the reference): a card rated „Nochmal“ very often would
+ * otherwise sink to almost 0 and need many right answers before its intervals grow again.
  */
 
 import { daysBetween } from './day.ts';
@@ -20,6 +23,8 @@ export const FSRS5_DEFAULT_W = [
 const DECAY = -0.5;
 const FACTOR = 19 / 81; // = 0.9^(1/DECAY) - 1
 const DAY_MS = 86_400_000;
+/** Lower limit of the stability in days (ts-fsrs: S_MIN). */
+export const MIN_STABILITY = 0.01;
 
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
 export const RATING_LABELS: Record<Rating, string> = { 1: 'Nochmal', 2: 'Schwer', 3: 'Gut', 4: 'Leicht' };
@@ -132,6 +137,7 @@ export function previewAll(card: FsrsCard, now: Date, p: FsrsParams = DEFAULT_PA
     if (elapsed === 0) s = nextShortTermStability(p, card.stability, g);
     else if (g === 1) s = nextForgetStability(p, card.difficulty, card.stability, r);
     else s = nextRecallStability(p, card.difficulty, card.stability, r, g);
+    s = Math.max(s, MIN_STABILITY);
     out[g] = { s, d, ivl: nextInterval(p, s) };
   }
   out[2].ivl = Math.min(out[2].ivl, out[3].ivl);

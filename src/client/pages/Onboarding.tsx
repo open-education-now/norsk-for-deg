@@ -164,12 +164,12 @@ export function OnboardingPage() {
           <div className="space-y-4">
             <h1 className="text-2xl font-semibold">{t("Kannst du schon etwas Norwegisch?")}</h1>
             <div className="grid gap-4 sm:grid-cols-2">
-              <button type="button" disabled={busy} onClick={() => void save(firstLesson)} className="rounded-2xl border border-line bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line">
+              <button type="button" disabled={busy} onClick={() => void save(firstLesson)} className="rounded-2xl border border-line-strong bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line-strong dark:bg-night-card dark:hover:bg-night-line">
                 <LuSprout className="mb-3 h-7 w-7 text-fjord-strong dark:text-sage" aria-hidden />
                 <span className="block font-semibold">{t("Ich fange ganz neu an")}</span>
                 <span className="mt-1 block text-sm text-forest-soft dark:text-night-muted">{t("Deine erste Lektion beginnt sofort: begrüßen, danken, dich vorstellen.")}</span>
               </button>
-              <button type="button" disabled={busy} onClick={() => void save('/einstufung')} className="rounded-2xl border border-line bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line">
+              <button type="button" disabled={busy} onClick={() => void save('/einstufung')} className="rounded-2xl border border-line-strong bg-paper p-6 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line-strong dark:bg-night-card dark:hover:bg-night-line">
                 <LuGauge className="mb-3 h-7 w-7 text-fjord-strong dark:text-sage" aria-hidden />
                 <span className="block font-semibold">{t("Ich kann schon etwas")}</span>
                 <span className="mt-1 block text-sm text-forest-soft dark:text-night-muted">{t("Kurzer Einstufungstest (5–15 Min.), danach werden passende Lektionen freigeschaltet.")}</span>

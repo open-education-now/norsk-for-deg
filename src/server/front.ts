@@ -9,7 +9,7 @@ import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import { loadConfig } from './config.ts';
-import { CA_NAME, ensureCertificates, lanAddresses, watchCertificates, type Certificates } from './certs.ts';
+import { CA_NAME, caFingerprint, ensureCertificates, lanAddresses, watchCertificates, type Certificates } from './certs.ts';
 import { keepRunning } from './course-process.ts';
 import { parseCookies } from './http.ts';
 
@@ -168,6 +168,9 @@ try {
         process.stdout.write(`  Mit Mikrofon (https): ${lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}`).join('  ')}\n`);
         process.stdout.write(`  Handy-App (installierbar, offline): ${lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}/app/`).join('  ')}\n`);
         process.stdout.write(`  Einmalig aufs Handy: http://${lan[0]}:${config.PORT}/zertifikat.crt installieren und „${CA_NAME}“ vertrauen (Anleitung: README)\n`);
+        // the phone loads the certificate over plain http: comparing the fingerprint shows that nobody in the Wi-Fi swapped it
+        const print = caFingerprint(certs.caCert);
+        if (print) process.stdout.write(`    Fingerabdruck (SHA-256) – vor dem Vertrauen am Handy vergleichen: ${print}\n`);
         if (certs.created) process.stdout.write('  Zertifikat für die aktuellen Adressen neu erstellt (data/certs)\n');
       } else if (lan.length) {
         process.stdout.write(`  Mikrofon nur direkt am PC${httpsInfo ? ` – ${httpsInfo}` : ''}\n`);

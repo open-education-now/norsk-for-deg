@@ -66,7 +66,7 @@ export function CourseGroup() {
             type="button"
             aria-pressed={c.id === now}
             onClick={() => (c.id === now ? undefined : switchCourse(c.id))}
-            className={cx('flex min-h-16 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors', c.id === now ? 'border-fjord-strong bg-sage dark:border-sage dark:bg-fjord/30' : 'border-line hover:bg-sage-soft dark:border-night-line dark:hover:bg-night-line')}
+            className={cx('flex min-h-16 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors', c.id === now ? 'border-fjord-strong bg-sage dark:border-sage dark:bg-fjord/30' : 'border-line-strong hover:bg-sage-soft dark:border-night-line-strong dark:hover:bg-night-line')}
             data-testid={`course-${c.id}`}
           >
             <FlagIcon lang={c.id} className="h-6 w-9 shrink-0" />

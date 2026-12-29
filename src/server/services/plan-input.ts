@@ -16,6 +16,7 @@ import { dueCardIds, newCardIds, newCardsIntroducedToday, upcomingCardIds } from
 import { allGrammar, allLessons, completedLessonIds, isLessonUnlocked, type LessonDto } from './content.ts';
 import { latestAttempts } from './progress.ts';
 import { pickCheckExercises } from '../../domain/check.ts';
+import { localDay } from '../../domain/streak.ts';
 import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import type { GradeResult } from '../../domain/exercise-schema.ts';
 
@@ -145,7 +146,7 @@ export function dueCheck(db: Db, userId: string, now: Date, exclude: Set<string>
   const lesson = allLessons(db).find((l) => l.id === row.lesson_id);
   if (!lesson) return null;
   const rows = db.all<{ id: string; type: string }>('SELECT id, type FROM exercises WHERE lesson_id = ? AND active = 1', lesson.id).filter((r) => !exclude.has(r.id));
-  const ids = pickCheckExercises(rows.map((r) => ({ id: r.id, type: r.type as ExerciseType })), `${lesson.id}:${now.toISOString().slice(0, 10)}`);
+  const ids = pickCheckExercises(rows.map((r) => ({ id: r.id, type: r.type as ExerciseType })), `${lesson.id}:${localDay(now)}`);
   if (ids.length === 0) return null;
   const types = new Map(rows.map((r) => [r.id, r.type as ExerciseType]));
   return { lessonId: lesson.id, title: lesson.title, exerciseIds: ids, types: ids.map((id) => types.get(id) ?? 'cloze') };

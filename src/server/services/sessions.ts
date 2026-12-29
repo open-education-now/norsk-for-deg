@@ -175,8 +175,29 @@ function stepDetail(db: Db, userId: string, s: Session, index: number) {
   }
 }
 
+/**
+ * A card step whose card is gone (its word was deleted from the dictionary while the session was open) is stepped over –
+ * before, the session stopped with „Karte nicht gefunden“ and could not be continued.
+ */
+function skipLostCards(db: Db, userId: string, s: Session): void {
+  if (s.row.status === 'completed' || s.row.status === 'abandoned') return;
+  const lost = (index: number): boolean => {
+    const step = s.steps[index];
+    return step?.kind === 'review' && !db.get('SELECT 1 AS x FROM cards WHERE id = ? AND user_id = ?', step.cardId, userId);
+  };
+  let cursor = s.row.cursor;
+  while (lost(cursor)) {
+    s.results[String(cursor)] ??= { status: 'skipped' };
+    cursor++;
+  }
+  if (cursor === s.row.cursor) return;
+  const done = cursor >= s.steps.length;
+  save(db, s, { cursor, ...(done ? { status: 'completed' as const, completed_at: nowIso() } : {}) });
+}
+
 export function getSessionView(db: Db, userId: string, id: string) {
   const s = load(db, userId, id);
+  skipLostCards(db, userId, s);
   // Evaluate lesson completion when it is reached (idempotent)
   const cur = s.steps[s.row.cursor];
   if (cur?.kind === 'lesson_complete' && !s.results[String(s.row.cursor)] && s.row.status !== 'completed') {
@@ -479,9 +500,8 @@ export function extendSession(db: Db, userId: string, id: string, minutes: numbe
     const input = buildPlannerInput(db, userId, { minutes, mode, ...(free ? { free } : {}), maxNewCards, excludeExerciseIds: usedEx, excludeCardIds: usedCards }, new Date());
     const plan = planSession(input);
     if (plan.steps.length === 0) throw new HttpError(422, 'Es gibt gerade keine weiteren passenden Inhalte.', 'empty_plan');
-    const wasDone = s.row.status === 'completed';
     s.steps.push(...plan.steps);
-    save(db, s, { planned_minutes: s.row.planned_minutes + minutes, status: 'active', completed_at: null, cursor: wasDone ? s.row.cursor : s.row.cursor });
+    save(db, s, { planned_minutes: s.row.planned_minutes + minutes, status: 'active', completed_at: null });
     return getSessionView(db, userId, id);
   });
 }

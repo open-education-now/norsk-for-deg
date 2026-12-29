@@ -1,7 +1,8 @@
 /** Shared parts of the settings areas (0.31.0): saving at once, switches, choices, groups. */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useApp, type Settings } from '../../app-context.ts';
 import { errorMessage, put } from '../../lib/api.ts';
+import { arrowTarget } from '../exercises/ExerciseInput.tsx';
 import { Alert, Card, Select } from '../ui.tsx';
 import { t } from '../../i18n/index.ts';
 
@@ -92,12 +93,24 @@ export function Choice<T extends string | number>({ id, label, hint, value, opti
   );
 }
 
+/**
+ * Arrow keys, Home and End in a group with role="radiogroup" (review 2026-12-29, ux-design-16) – the same rule as for the
+ * options of an exercise: only the focus moves, choosing stays with Enter/Space/click (a choice is saved at once).
+ */
+export function onRadioGroupKey(e: KeyboardEvent<HTMLElement>): void {
+  const options = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]:not(:disabled)')];
+  const next = arrowTarget(e.key, options.indexOf(document.activeElement as HTMLElement), options.length);
+  if (next === null) return;
+  e.preventDefault();
+  options[next]?.focus();
+}
+
 /** Row of buttons for few, short choices (e.g. light/dark). */
 export function Segmented<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void }) {
   return (
     <fieldset>
       <legend className="mb-1.5 text-sm font-medium">{label}</legend>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label}>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label} onKeyDown={onRadioGroupKey}>
         {options.map(([v, text]) => (
           <button
             key={String(v)}

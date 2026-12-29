@@ -89,7 +89,7 @@ export const lessonB2_01 = {
     e1.mc('Lies die Anzeige. Was bietet der Arbeitgeber?', ['Homeoffice', 'Eine Festanstellung und Entwicklungsmöglichkeiten', 'Ein Firmenauto', 'Einen Umzugszuschuss'], 1, { why: '„Vi tilbyr fast stilling og gode utviklingsmuligheter.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e1.mc('Lies die Anzeige „Servicetekniker“. Wie lange dauert das Einarbeitungsprogramm?', ['zwei Wochen', 'sechs Wochen', 'ein halbes Jahr', 'ein Jahr'], 1, { why: '„… et grundig opplæringsprogram de første seks ukene.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e1.pairs([['arbeidsoppgave', 'Arbeitsaufgabe'], ['førerkort', 'Führerschein'], ['krav', 'Anforderung'], ['arbeidsmiljø', 'Arbeitsumfeld'], ['videreutdanning', 'Weiterbildung']], { why: 'Wörter aus Stellenanzeigen.' }),
-    e1.toNo('Gute Norwegischkenntnisse sind eine Voraussetzung.', ['Gode norskkunnskaper er et krav.'], { why: 'Voraussetzung (Pflicht) = „et krav“.' }),
+    e1.toNo('Gute Norwegischkenntnisse sind eine Voraussetzung.', ['Gode norskkunnskaper er et krav.', 'Gode norskkunnskaper er en forutsetning.'], { why: 'Voraussetzung (Pflicht) = „et krav“.' }),
     e1.mc('Was bedeutet „fagbrev som elektriker eller tilsvarende“?', ['… oder Vergleichbares', '… oder besser', '… oder später', '… oder ohne Abschluss'], 0, { why: '„tilsvarende“ = entsprechend, vergleichbar.' }),
   ],
   summary: 'Du kannst jetzt Stellenanzeigen gezielt lesen und eine norwegische Bewerbung sinnvoll aufbauen. Im Schreibtraining kannst du dein eigenes Anschreiben prüfen lassen.',

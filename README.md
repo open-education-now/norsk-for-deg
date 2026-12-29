@@ -144,6 +144,7 @@ All settings are in `.env` (template: [`.env.example`](.env.example)).
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | `HOST`, `PORT` | Server address. `127.0.0.1` = only this computer, `0.0.0.0` = also other devices in the same Wi-Fi/hotspot (on Windows simply use `netzwerk.bat`) | `127.0.0.1`, `3000` |
+| `ALLOWED_HOSTS` | The PC version answers only under `localhost`, an IP address or the name of this PC. Other names you use for it (own entry in the router), separated by commas | empty |
 | `HTTPS`, `HTTPS_PORT` | `auto` = in network mode additionally https with an own local certificate on `HTTPS_PORT` (for the microphone and the phone app), `on` = also on the PC only, `off` = http only | `auto`, `3443` |
 | `DATABASE_PATH` / `DATABASE_PATH_DE` | SQLite file of „Norsk for Deg“ / of „Deutsch für Dich“ | `./data/norsk.db` / `./data/deutsch.db` |
 | `BACKUP_KEEP` | number of automatic daily backups in `data/backups/` (0 = off) | `7` |
@@ -228,7 +229,8 @@ fell into the wrong hands, no real internet site could be forged with it.
 Once on the iPhone:
 
 1. In **Safari** open `http://<PC address>:3000/zertifikat.crt` and allow the download.
-2. **Settings → Profile Downloaded → Install.**
+2. **Settings → Profile Downloaded → Install.** In network mode the server window shows the SHA-256 fingerprint of this certificate –
+   compare it with the one the iPhone shows before you install it. Never pass on or sync the folder `data/certs`.
 3. **Settings → General → About → Certificate Trust Settings** → switch on „Norsk for Deg lokal“.
 4. Open the app via the **https address with :3443** – now the microphone works too.
 
@@ -286,6 +288,11 @@ tests/         unit/, integration/, e2e/
 - The API key of the server is never delivered to the browser (tested); an own key in the phone app stays on the device and out of backups
   (tested); AI output is never rendered as HTML.
 - Only specifically selected learning data goes to the AI (level, current lesson, a few open mistakes, word sample).
+- The phone app carries the same browser rules (Content Security Policy) as the PC version sends: own scripts only, connections only to
+  the app itself and the four AI providers, media only from the app and the radio stations. The single HTML file has none.
+- Browser storage belongs to the host name, not to the folder: every page under the same `<owner>.github.io` could read the learning data
+  and an own AI key of the phone app. **Rule: publish no other GitHub Pages site under the organisation that hosts the phone app**
+  (or give the app its own domain – a move means new storage, so offer the backup first).
 
 ## Honest notes
 
@@ -300,11 +307,20 @@ tests/         unit/, integration/, e2e/
 **noncommercial** purpose (personal learning, teaching, research, non-profit organisations). Selling it or using it commercially is not
 permitted.
 
-Third-party components keep their own licences: npm dependencies (see `package.json`), Piper (MIT) and the Piper voices (MIT / CC0,
+The **learning content** (lessons, exercises, explanations, texts, dictionary) is part of this software and stands under the same licence
+(owner's decision, 2026-12-29). The **recordings** do not: see below.
+
+Third-party components keep their own licences: npm dependencies (see `package.json`; the phone app delivers their licence texts as
+`THIRD-PARTY-NOTICES.txt`), Piper (MIT) and the Piper voices (MIT / CC0,
 downloaded separately), the radio streams (property of NRK and Deutschlandradio, only linked).
 
 **Recordings** (GitHub release, not in Git; details: [`docs/VERTONUNG.md`](docs/VERTONUNG.md)):
 
 - Both courses (from 1.6.0): made with [ElevenLabs](https://elevenlabs.io), model Eleven v4, during a paid plan; voices of its voice library.
-  Using the recordings to train or improve AI models is not permitted by the ElevenLabs [use policy](https://elevenlabs.io/use-policy).
+  They are **not** covered by the PolyForm licence and are not released under any open or Creative Commons licence. They may be used and
+  passed on together with this app for noncommercial learning. They must not be used to develop, train, fine-tune or improve AI or voice
+  models, must not be put into datasets for that, and must not be used to build competing speech products (ElevenLabs
+  [terms](https://elevenlabs.io/terms-of-use-eu) and [use policy](https://elevenlabs.io/use-policy), read on 2026-12-29; whoever passes
+  recordings on may not grant more than these terms allow). All other rights reserved. Not legal advice; ElevenLabs has not confirmed the
+  public download package in writing.
 - Up to 1.5.1: CosyVoice 3 (Apache-2.0) with cosy-norwegian by AlexKjes (CC BY-NC 4.0); reference speakers from LibriVox (CC BY 4.0) and NST (CC0).

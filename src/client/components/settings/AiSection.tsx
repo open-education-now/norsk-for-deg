@@ -12,7 +12,7 @@ import { AI_PROVIDERS, aiKeySettings, aiUsage, cleanKey, maskKey, providerInfo, 
 import { AiUnavailableError } from '../../../ai/provider.ts';
 import { locale, t, translated } from '../../i18n/index.ts';
 import { Alert, Badge, Button, Card, Field, Input } from '../ui.tsx';
-import { Choice, Group, Toggle, useSettings } from './common.tsx';
+import { Choice, Group, onRadioGroupKey, Toggle, useSettings } from './common.tsx';
 
 const PROVIDER_LABELS: Record<string, string> = translated({ ollama: 'Ollama', openai_compatible: 'Lokaler Modellserver', anthropic: 'Claude API' });
 
@@ -77,7 +77,7 @@ function ConnectKey({ onDone, onCancel }: { onDone: () => void; onCancel?: () =>
     <form className="space-y-5" onSubmit={(e: FormEvent<HTMLFormElement>) => void connect(e)} data-testid="ai-connect">
       <fieldset>
         <legend className="mb-2 text-sm font-medium">{t('1. Anbieter wählen')}</legend>
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('Anbieter')}>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('Anbieter')} onKeyDown={onRadioGroupKey}>
           {AI_PROVIDERS.map((p) => (
             <button
               key={p.id}

@@ -213,10 +213,13 @@ export function planSession(input: PlannerInput): PlanResult {
     }
   }
 
-  // 1) Reviews: due cards first, then new cards (limited)
+  // 1) Reviews: due cards first, then new cards (limited). When more is due than fits, a third of the places stays free for
+  // new cards: otherwise the words of a finished lesson never came up, because the due cards alone filled every session.
+  const places = Math.floor(budget.review / SECONDS_PER_REVIEW);
+  const keptForNew = Math.min(input.newCardIds.length, input.maxNewCards, Math.ceil(places / 3));
   let reviewSpent = 0;
   for (const id of input.dueCardIds) {
-    if (reviewSpent + SECONDS_PER_REVIEW > budget.review) break;
+    if (reviewSpent + SECONDS_PER_REVIEW > budget.review - keptForNew * SECONDS_PER_REVIEW) break;
     steps.push({ kind: 'review', cardId: id, block: 'review' });
     reviewSpent += SECONDS_PER_REVIEW;
   }

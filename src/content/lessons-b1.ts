@@ -4,7 +4,7 @@
  * The authority scenarios are deliberately fictional and not legal or procedural advice (NO-04).
  * Created editorially; a review by a Norwegian teacher is recommended.
  */
-import { exercises, vocab } from './builders.ts';
+import { exercises, vocab, WRONG_PLACE } from './builders.ts';
 import type { VocabItem } from './schema.ts';
 
 // ───────────────────────── b1-01 Authorities ─────────────────────────
@@ -405,7 +405,7 @@ export const lessonB1_05 = {
   grammarTopicIds: ['g-indirekte-tale'],
   exercises: [
     e5.order('Derfor lærer jeg norsk', { also: ['Jeg lærer derfor norsk'], translation: 'Deshalb lerne ich Norwegisch.', why: '„Derfor“ auf Position 1 → Verb „lærer“ auf Position 2.', cat: 'word_order_v2', skill: 'g.v2' }),
-    e5.findError('Likevel jeg vil bo i Oslo', 1, 'vil (Likevel vil jeg …)', { why: 'Nach „Likevel“ (Position 1) kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.v2' }),
+    e5.findError('Likevel jeg vil bo i Oslo', 1, 'vil (Likevel vil jeg …)', { fixed: 'Likevel vil jeg bo i Oslo', alsoAt: [2], why: 'Nach „Likevel“ (Position 1) kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.v2' }, WRONG_PLACE),
     e5.cloze('Han spurte ___ jeg ville bli med.', [['om']], { why: 'Indirekte Ja/Nein-Frage mit „om“ (= ob).', cat: 'subordinate_clause', skill: 'g.indirect' }, ['om', 'hvis', 'at']),
     e5.order('Hun sa at hun ikke hadde tid', { also: ['At hun ikke hadde tid, sa hun'], translation: 'Sie sagte, sie habe keine Zeit.', why: 'Nebensatz: „ikke“ vor dem finiten Verb „hadde“.', cat: 'subordinate_clause', skill: 'g.indirect', diff: 3 }),
     e5.pairs(
@@ -423,7 +423,7 @@ export const lessonB1_05 = {
     e5.mc('Lies den Text. Welche Meinung hat der Autor?', ['Nur Büro ist gut.', 'Nur Homeoffice ist gut.', 'Eine Mischung ist am besten.', 'Er hat keine Meinung.'], 2, { why: '„… en blanding av kontor og hjemmekontor den beste løsningen.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.mc('Lies den Text „Hjemmekontor – ja eller nei?“. Wie oft geht der Autor heute ins Büro?', ['nie', 'zwei Tage pro Woche', 'fünf Tage pro Woche', 'einmal im Monat'], 1, { why: '„Deretter begynte jeg å dra på kontoret to dager i uka.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.pairs([['å pendle', 'pendeln'], ['å spare', 'sparen'], ['ensom', 'einsam'], ['å savne', 'vermissen'], ['løsning', 'Lösung']], { why: 'Wörter zum Argumentieren über Arbeit und Alltag.' }),
-    e5.findError('Hun sa at hun hadde ikke tid', 5, 'ikke vor „hadde“ (… at hun ikke hadde tid)', { why: 'Im Nebensatz steht „ikke“ vor dem finiten Verb.', cat: 'subordinate_clause', skill: 'g.indirect' }),
+    e5.findError('Hun sa at hun hadde ikke tid', 5, 'ikke vor „hadde“ (… at hun ikke hadde tid)', { fixed: 'Hun sa at hun ikke hadde tid', alsoAt: [4], why: 'Im Nebensatz steht „ikke“ vor dem finiten Verb.', cat: 'subordinate_clause', skill: 'g.indirect' }, WRONG_PLACE),
     e5.toNo('Trotzdem arbeite ich gern im Büro.', ['Likevel jobber jeg gjerne på kontoret.', 'Likevel arbeider jeg gjerne på kontoret.', 'Likevel liker jeg å jobbe på kontoret.'], { why: '„Likevel“ auf Position 1 → Verb auf Position 2.', cat: 'word_order_v2', skill: 'g.v2', diff: 3 }),
   ],
   summary: 'Du kannst jetzt zusammenhängend erzählen, eine Meinung begründen und wiedergeben, was andere gesagt haben – das Kernstück von B1.',

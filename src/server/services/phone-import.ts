@@ -45,7 +45,7 @@ export const phoneBackupSchema = z.object({
         id,
         lemma: text(120).min(1),
         pos: z.enum(POS),
-        gender: z.enum(['m', 'f', 'n']).nullable(),
+        gender: z.enum(['m', 'f', 'n', 'pl']).nullable(),
         meaningDe: text(400),
         forms: z.array(text(120)).max(20),
         examples: z.array(z.object({ no: text(500), de: text(500) })).max(20),

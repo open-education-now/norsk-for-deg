@@ -3,7 +3,7 @@
  * kindergarten & school (B1), working life & rights (B2), dialects & written languages (C1).
  * Facts deliberately kept general (as of 2026); a review by a Norwegian teacher is recommended.
  */
-import { exercises, vocab } from './builders.ts';
+import { exercises, vocab, WRONG_PLACE } from './builders.ts';
 import type { VocabItem } from './schema.ts';
 
 const READ = 'Leseverstehen: Wähle die richtige Antwort.';
@@ -82,8 +82,8 @@ export const lessonB1_07 = {
       { why: 'Wörter aus Elternbriefen und Gesprächen mit der Schule.' },
     ),
     es.mc('Wann kommen Kinder in Norwegen in die Schule?', ['mit fünf Jahren', 'in dem Jahr, in dem sie sechs werden', 'mit sieben Jahren', 'wenn die Eltern es wünschen'], 1, { why: '„I Norge begynner barna på barneskolen det året de fyller seks.“' }),
-    es.cloze('Jonas ___ Nora i barnehagen klokka fire.', [['henter']], { why: 'Am Nachmittag holt man das Kind ab: å hente → henter.', cat: 'verb_present' }, ['henter', 'leverer', 'melder']),
-    es.cloze('Om morgenen ___ han henne i barnehagen.', [['leverer']], { why: 'Morgens bringt man das Kind hin: å levere → leverer.', cat: 'verb_present' }, ['leverer', 'henter', 'lærer']),
+    es.cloze('Jonas ___ Nora i barnehagen klokka fire.', [['henter']], { why: 'Am Nachmittag holt man das Kind ab: å hente → henter.', cat: 'verb_present' }, ['henter', 'leverer', 'melder'], 'Es ist Nachmittag, der Kindergartentag ist zu Ende. Wähle das passende Wort aus der Wortliste für die Lücke.'),
+    es.cloze('Om morgenen ___ han henne i barnehagen.', [['leverer']], { why: 'Morgens bringt man das Kind hin: å levere → leverer.', cat: 'verb_present' }, ['leverer', 'henter', 'lærer'], 'Der Kindergartentag beginnt. Wähle das passende Wort aus der Wortliste für die Lücke.'),
     es.toNo('Mein Sohn ist heute krank.', ['Sønnen min er syk i dag.', 'Min sønn er syk i dag.', 'I dag er sønnen min syk.'], { why: 'mein Sohn = sønnen min (oder: min sønn).', cat: 'possessive' }),
     es.toDe('Elevene får en ukeplan med lekser hver mandag.', ['Die Schüler bekommen jeden Montag einen Wochenplan mit Hausaufgaben.', 'Die Schülerinnen und Schüler bekommen jeden Montag einen Wochenplan mit Hausaufgaben.', 'Die Schüler erhalten jeden Montag einen Wochenplan mit Hausaufgaben.'], { why: 'ukeplan = Wochenplan, lekser = Hausaufgaben.' }),
     es.order('Kontaktlæreren er den som har ansvar for klassen', { also: ['Den som har ansvar for klassen, er kontaktlæreren'], translation: 'Die Klassenlehrerin ist diejenige, die für die Klasse verantwortlich ist.', why: 'Relativsatz mit „som“; „den som“ = derjenige, der.', skill: 'g.relative', cat: 'subordinate_clause' }),
@@ -179,7 +179,7 @@ export const lessonB2_06 = {
     ew.toNo('Ich möchte kündigen.', ['Jeg vil si opp.', 'Jeg ønsker å si opp.', 'Jeg vil gjerne si opp.', 'Jeg vil si opp stillingen min.'], { why: 'kündigen = å si opp.' }),
     ew.toDe('Arbeidsgiveren har ikke lov til å straffe den som varsler.', ['Der Arbeitgeber darf die Person, die meldet, nicht bestrafen.', 'Der Arbeitgeber darf denjenigen, der meldet, nicht bestrafen.', 'Der Arbeitgeber darf den Hinweisgeber nicht bestrafen.', 'Der Arbeitgeber darf niemanden bestrafen, der Missstände meldet.', 'Der Arbeitgeber darf die Person, die Missstände meldet, nicht bestrafen.'], { why: '„har ikke lov til“ = darf nicht; „den som varsler“ = wer meldet.' }),
     ew.order('Hadde jeg visst det, ville jeg ha sagt fra.', { also: ['Jeg ville ha sagt fra, hadde jeg visst det'], translation: 'Hätte ich das gewusst, hätte ich Bescheid gesagt.', why: 'Konditional ohne „hvis“: „Hadde jeg …, ville jeg ha …“ – das Verb steht vorne.', skill: 'g.hypothetical', cat: 'word_order_v2', diff: 3 }),
-    ew.findError('Hun meldte seg inn i fagforeningen fordi hun ville ikke stå alene', 8, 'ikke ville (fordi hun ikke ville stå alene)', { why: 'Im Nebensatz steht „ikke“ vor dem Verb: „fordi hun ikke ville …“.', cat: 'subordinate_clause' }),
+    ew.findError('Hun meldte seg inn i fagforeningen fordi hun ville ikke stå alene', 8, 'ikke ville (fordi hun ikke ville stå alene)', { fixed: 'Hun meldte seg inn i fagforeningen fordi hun ikke ville stå alene', alsoAt: [9], why: 'Im Nebensatz steht „ikke“ vor dem Verb: „fordi hun ikke ville …“.', cat: 'subordinate_clause' }, WRONG_PLACE),
     ew.mc('Was regelt eine „tariffavtale“?', ['Lohn und Arbeitsbedingungen zwischen Gewerkschaft und Arbeitgebern', 'die Steuern', 'den Mietvertrag', 'die Krankenversicherung'], 0, { why: 'Tarifvertrag = Vereinbarung über Lohn und Bedingungen.' }),
     ew.mc('Gibt es in Norwegen einen allgemeinen gesetzlichen Mindestlohn?', ['Ja, für alle Branchen', 'Nein, aber in einigen Branchen gelten Tarifverträge für alle', 'Nur für Jugendliche', 'Nur im öffentlichen Dienst'], 1, { why: '„Norge har ingen generell minstelønn, men i noen bransjer … gjelder tariffavtalen for alle.“' }),
     ew.pairs(
@@ -277,7 +277,7 @@ export const lessonC1_05 = {
     ed.cloze('Bokmål og nynorsk er ___ etter loven.', [['jamstilte', 'jamstilt', 'likestilte', 'likestilt']], { why: 'jamstilt = gleichgestellt; Plural nach „er“: jamstilte.', cat: 'adjective' }, ['jamstilte', 'forbudte', 'ukjente']),
     ed.toDe('Mange ser dialekten som en del av identiteten sin.', ['Viele sehen den Dialekt als Teil ihrer Identität.', 'Viele sehen ihren Dialekt als Teil ihrer Identität.', 'Viele betrachten den Dialekt als Teil ihrer Identität.', 'Viele betrachten ihren Dialekt als Teil ihrer Identität.'], { why: '„identiteten sin“ = ihre (eigene) Identität.' }),
     ed.toNo('Ich verstehe den Dialekt noch nicht so gut.', ['Jeg forstår ikke dialekten så godt ennå.', 'Jeg forstår ikke dialekten så godt enda.', 'Jeg skjønner ikke dialekten så godt ennå.', 'Jeg skjønner ikke dialekten så godt enda.', 'Jeg forstår dialekten ikke så godt ennå.'], { why: 'noch nicht = ikke … ennå/enda; „ikke“ steht nach dem Verb.', diff: 3, cat: 'negation' }),
-    ed.findError('Hun er stolt av dialekten hennes', 5, 'sin', { why: 'Gehört der Dialekt dem Subjekt selbst, steht das rückbezügliche „sin“: „Hun er stolt av dialekten sin.“ („hennes“ wäre der Dialekt einer anderen Frau.)', cat: 'possessive' }),
+    ed.findError('Hun er stolt av dialekten hennes', 5, 'sin', { why: 'Gehört der Dialekt dem Subjekt selbst, steht das rückbezügliche „sin“: „Hun er stolt av dialekten sin.“ („hennes“ wäre der Dialekt einer anderen Frau.)', cat: 'possessive' }, 'Sie ist stolz auf ihren eigenen Dialekt. Welches Wort ist falsch? Wähle es aus.'),
     ed.order('Det finnes ikke noe offisielt standardtalemål i Norge', { also: ['I Norge finnes det ikke noe offisielt standardtalemål'], translation: 'In Norwegen gibt es keine offizielle Standardaussprache.', why: '„Det finnes ikke noe …“ = es gibt kein …', cat: 'negation' }),
     ed.mc('Welches Wortpaar unterscheidet sich (z. B. im Ostnorwegischen) vor allem durch den Tonakzent?', ['bønder – bønner', 'hus – huset', 'bil – biler', 'stor – større'], 0, { why: '„bønder“ (Bauern) und „bønner“ (Bohnen) klingen fast gleich – der Tonakzent unterscheidet sie.' }),
     ed.mc('Eine Kollegin spricht starken Dialekt, und du verstehst sie nicht. Was ist eine höfliche Reaktion?', ['Kan du si det en gang til, litt saktere?', 'Snakk ordentlig norsk!', 'Dialekten din er stygg.', 'Jeg forstår ingenting av det dere sier.'], 0, { why: 'Freundlich um Wiederholung bitten – ohne den Dialekt zu bewerten.' }),

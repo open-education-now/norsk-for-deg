@@ -77,7 +77,7 @@ const drafts: Draft[] = [
   {
     id: 'h-a0-02',
     level: 'A0',
-    title: 'Tall og telefon',
+    title: 'På hotellet',
     topic: 'Zahlen',
     situation: 'Jemand nennt eine Zimmernummer und eine Uhrzeit.',
     lines: [
@@ -220,7 +220,7 @@ const drafts: Draft[] = [
     situation: 'Durchsage am Bahnhof und kurzes Gespräch.',
     lines: [
       ['Høyttaler', 'Toget til Bergen er dessverre forsinket med tjue minutter.', 'Der Zug nach Bergen hat leider zwanzig Minuten Verspätung.'],
-      ['Reisende', 'Unnskyld, betyr det at jeg ikke rekker bussen i Voss?', 'Entschuldigung, heißt das, dass ich den Bus in Voss nicht schaffe?'],
+      ['Reisende', 'Unnskyld, betyr det at jeg ikke rekker bussen på Voss?', 'Entschuldigung, heißt das, dass ich den Bus in Voss nicht schaffe?'],
       ['Konduktør', 'Bussen venter vanligvis på toget. Du kan spørre sjåføren.', 'Der Bus wartet normalerweise auf den Zug. Du kannst den Fahrer fragen.'],
       ['Reisende', 'Takk! Fra hvilket spor går toget?', 'Danke! Von welchem Gleis fährt der Zug?'],
       ['Konduktør', 'Spor fire.', 'Gleis vier.'],

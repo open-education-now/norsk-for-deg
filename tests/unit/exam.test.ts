@@ -18,8 +18,8 @@ test('Content: A2, B1, B2 with all four parts; every question has four options, 
   }
   assert.equal(new Set(allQuestions.map((q) => q.id)).size, allQuestions.length);
   assert.ok(STORIES.filter((s) => s.level === 'B1').length >= 2 && STORIES.filter((s) => s.level === 'B2').length >= 2 && STORIES.filter((s) => s.level === 'C1').length >= 2);
-  // model texts within (or close to) the word range of the task
-  for (const s of NORSKPROVE) for (const w of s.writing) assert.ok(countWords(w.model) >= w.minWords * 0.8 && countWords(w.model) <= w.maxWords * 1.25, `${w.id}: ${countWords(w.model)} Wörter`);
+  // model texts reach the full minimum of the task (review 2026-12-29: no 80 % allowance any more) and stay close to its maximum
+  for (const s of NORSKPROVE) for (const w of s.writing) assert.ok(countWords(w.model) >= w.minWords && countWords(w.model) <= w.maxWords * 1.25, `${w.id}: ${countWords(w.model)} Wörter`);
 });
 
 test('Views without solutions (rule 6); model text only via its own request', () => {

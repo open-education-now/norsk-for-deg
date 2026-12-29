@@ -211,7 +211,7 @@ export const lessonA0_02 = {
 const v3 = vocab('a0-03', 'A0', 'Zahlen');
 export const vocabA0_03: VocabItem[] = [
   v3('null', 'num', null, 'null'),
-  v3('en', 'num', null, 'eins', { id: 'v.en.num', note: 'Vor et-Wörtern: ett (ett år).' }),
+  v3('en', 'num', null, 'eins', { id: 'v.en.num', note: 'Als Zahl vor et-Wörtern: ett (ett år). Der Artikel heißt et.' }),
   v3('to', 'num', null, 'zwei'),
   v3('tre', 'num', null, 'drei'),
   v3('fire', 'num', null, 'vier', { note: 'Falscher Freund: nicht „Feuer“!' }),
@@ -244,7 +244,7 @@ export const lessonA0_03 = {
   intro: [
     { heading: '0 bis 12', body: 'null, en, to, tre, fire, fem, seks, sju (oder syv), åtte, ni, ti, elleve, tolv. Achtung: „fire“ heißt vier, nicht Feuer!' },
     { heading: '13 bis 20', body: 'tretten, fjorten, femten, seksten, sytten, atten, nitten, tjue. Die Endung -ten entspricht dem deutschen „-zehn“. „tjue“ (20) beginnt mit einem ich-Laut.' },
-    { heading: 'en oder ett?', body: 'Beim Zählen sagst du „en“. **Vor einem et-Wort (Neutrum) heißt es „ett“**: ett år (ein Jahr). Mehr zu en/et lernst du in der Lektion über Substantive.' },
+    { heading: 'en oder ett?', body: 'Beim Zählen sagst du „en“. **Vor einem et-Wort (Neutrum) heißt die Zahl „ett“** (zwei t): ett år = genau ein Jahr. Der Artikel „ein“ heißt bei diesen Wörtern „et“ (ein t): et år = ein Jahr. Mehr zu en/et lernst du in der Lektion über Substantive.' },
     { heading: 'Nach Mengen fragen', body: '„Hvor mange?“ heißt „Wie viele?“. Zum Alter: „Jeg er tjue år (gammel).“ – Ich bin zwanzig (Jahre alt).' },
   ],
   examples: [
@@ -256,7 +256,7 @@ export const lessonA0_03 = {
   reading: {
     title: 'Hotell Fjord',
     text: 'Velkommen til Hotell Fjord! Du har rom nummer elleve. Frokosten er fra sju til ti. Hotellet har tre etasjer og tjue rom. Ring ni for resepsjonen. Ha det bra!',
-    translation: 'Willkommen im Hotel Fjord! Du hast Zimmer Nummer elf. Frühstück gibt es von sieben bis zehn. Das Hotel hat drei Stockwerke und zwanzig Zimmer. Wähle die Neun für die Rezeption. Alles Gute!',
+    translation: 'Willkommen im Hotel Fjord! Du hast Zimmer Nummer elf. Frühstück gibt es von sieben bis zehn. Das Hotel hat drei Stockwerke und zwanzig Zimmer. Wähle die Neun für die Rezeption. Mach’s gut!',
   },
   vocabularyIds: vocabA0_03.map((v) => v.id),
   grammarTopicIds: [],

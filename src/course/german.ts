@@ -118,6 +118,7 @@ export const german: Course = {
   answerLangs: { learned: 'de', explained: ['en', 'no'] },
   lookup: { prefix: '', endings: ['esten', 'ester', 'estes', 'eren', 'erer', 'eres', 'sten', 'ste', 'ere', 'ern', 'ten', 'tet', 'est', 'en', 'em', 'er', 'es', 'et', 'st', 'te', 'e', 'n', 's', 't'] },
   nounHint: T('Answer with the article (der/die/das).', 'Svar med artikkel (der/die/das).'),
+  praise: { series: ['Gut gemacht!', 'Sehr gut!', 'Beeindruckend!', 'Ausgezeichnet!'], done: 'Gut gemacht!', sorry: 'Entschuldigung!' },
   radio: {
     title: T('German radio', 'Tysk radio'),
     stations: [

@@ -6,7 +6,7 @@
  * (anyone who is already further along is not sent back – see domain/next-lesson.ts).
  * Created editorially; a review by a Norwegian teacher is recommended.
  */
-import { exercises, vocab } from './builders.ts';
+import { exercises, vocab, WRONG_PLACE } from './builders.ts';
 import type { VocabItem } from './schema.ts';
 
 const READ = 'Leseverstehen: Wähle die richtige Antwort.';
@@ -278,7 +278,7 @@ export const lessonB1_06 = {
     eb1.toNo('Ich brauche einen Dolmetscher.', ['Jeg trenger en tolk.', 'Jeg trenger tolk.'], { why: 'Dolmetscher = tolk.' }),
     eb1.toDe('Alle som jobber i helsevesenet, har taushetsplikt.', ['Alle, die im Gesundheitswesen arbeiten, haben Schweigepflicht.', 'Alle, die im Gesundheitswesen arbeiten, unterliegen der Schweigepflicht.', 'Alle, die im Gesundheitswesen arbeiten, haben eine Schweigepflicht.'], { why: 'Relativsatz mit „som“ = die/der/das.', skill: 'g.relative', cat: 'subordinate_clause' }),
     eb1.order('Pasienten blir henvist til sykehuset', { also: ['Til sykehuset blir pasienten henvist'], translation: 'Der Patient wird ans Krankenhaus überwiesen.', why: 'Passiv mit „bli“ + Partizip: blir henvist.', skill: 'g.passive', cat: 'verb_past' }),
-    eb1.findError('Jeg ringte legevakten fordi fastlegen var ikke på kontoret', 5, 'ikke var (fordi fastlegen ikke var på kontoret)', { why: 'Im Nebensatz steht „ikke“ VOR dem Verb: „fordi fastlegen ikke var …“.', cat: 'subordinate_clause' }),
+    eb1.findError('Jeg ringte legevakten fordi fastlegen var ikke på kontoret', 5, 'ikke var (fordi fastlegen ikke var på kontoret)', { fixed: 'Jeg ringte legevakten fordi fastlegen ikke var på kontoret', alsoAt: [6], why: 'Im Nebensatz steht „ikke“ VOR dem Verb: „fordi fastlegen ikke var …“.', cat: 'subordinate_clause' }, WRONG_PLACE),
     eb1.mc('Lies „Slik fungerer helsevesenet“. Was passiert, wenn du im Jahr einen bestimmten Betrag an Eigenanteilen bezahlt hast?', ['Du bekommst automatisch eine Befreiungskarte (frikort).', 'Du musst einen Antrag stellen.', 'Du bekommst das Geld zurück.', 'Nichts – du zahlst weiter.'], 0, { why: '„… får du automatisk frikort.“', area: 'reading' }, READ),
     eb1.mc('Lies „Slik fungerer helsevesenet“. Wer bestellt und bezahlt den Dolmetscher?', ['du selbst', 'der Gesundheitsdienst', 'die Angehörigen', 'der Arbeitgeber'], 1, { why: '„Det er helsetjenesten som bestiller og betaler tolken, ikke du.“', area: 'reading' }, READ),
     eb1.mc('Lies „Slik fungerer helsevesenet“. Was kannst du tun, wenn die Wartezeit lang ist?', ['ein anderes Krankenhaus wählen', 'direkt zum Notdienst gehen', 'den Termin selbst verschieben', 'nichts – man muss warten'], 0, { why: '„… pasienter har fritt sykehusvalg og kan velge et annet sykehus med kortere ventetid.“', area: 'reading' }, READ),

@@ -11,6 +11,7 @@ import { LuArrowLeft, LuArrowRight, LuCalendarCheck, LuCheck, LuGraduationCap, L
 import type { UiLang } from '../../course/types.ts';
 import { InstallGuide } from '../components/InstallGuide.tsx';
 import { firstStepsDue, readFirstSteps, resumeAt, saveFirstSteps, stepsFor, type StepId } from '../lib/first-steps.ts';
+import { useFocusTrap } from '../lib/focus-trap.ts';
 import { cx } from '../lib/format.ts';
 import { installPossible } from '../lib/install.ts';
 import { deviceLang } from '../lib/start-choice.ts';
@@ -121,6 +122,8 @@ export function FirstSteps({ first, again = false, onClose }: { first: UiLang; a
   const notes = [...(text?.note ? [text.note] : []), ...(id === 'daily' && local ? [x.backup] : [])];
   const todo = [...(id === 'about-you' && !local ? [x.account] : []), ...(text?.todo ?? [])];
 
+  // before the effect that focuses the heading: remembers the control that opened the guide (settings) and keeps Tab inside
+  useFocusTrap(box, true, false);
   useEffect(() => {
     if (!again) saveFirstSteps(id, lang);
   }, [again, id, lang]);
@@ -177,9 +180,9 @@ export function FirstSteps({ first, again = false, onClose }: { first: UiLang; a
         </div>
         <div className="first-steps-nav flex items-center justify-between gap-3 bg-snow py-3 dark:bg-night">
           {index > 0 ? (
-            <button type="button" className={BUTTON} onClick={() => setIndex(index - 1)} data-testid="first-steps-back"><LuArrowLeft className="h-4 w-4" aria-hidden /> {x.back}</button>
+            <button type="button" className={cx(BUTTON, last && 'nav-tight')} onClick={() => setIndex(index - 1)} data-testid="first-steps-back"><LuArrowLeft className="h-4 w-4" aria-hidden /> {x.back}</button>
           ) : <span />}
-          <button type="button" className={cx(BUTTON, 'bg-fjord-strong px-6 text-white')} onClick={() => (last ? finish() : setIndex(index + 1))} data-testid="first-steps-next">
+          <button type="button" className={cx(BUTTON, 'bg-fjord-strong px-6 text-white', last && 'nav-finish')} onClick={() => (last ? finish() : setIndex(index + 1))} data-testid="first-steps-next">
             {last ? x.finish : x.next} {last ? <LuCheck className="h-4 w-4" aria-hidden /> : <LuArrowRight className="h-4 w-4" aria-hidden />}
           </button>
         </div>

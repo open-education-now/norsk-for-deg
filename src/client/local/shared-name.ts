@@ -17,6 +17,15 @@ export function rememberName(name: string | undefined): void {
   }
 }
 
+/** „Delete everything“ in a course: the name goes too. The other course still has it in its own data and brings it back when it is opened. */
+export function forgetName(): void {
+  try {
+    globalThis.localStorage?.removeItem(KEY);
+  } catch {
+    /* nothing stored then */
+  }
+}
+
 /** Name from the other course, if there is one. */
 export function sharedName(): string | null {
   try {

@@ -9,6 +9,7 @@ import { loadConfig } from './config.ts';
 import { createApp } from './app.ts';
 import { autoBackup } from './db/backup.ts';
 import { Db } from './db/database.ts';
+import { usageOfFile } from './ai/service.ts';
 
 const config = loadConfig();
 const dbFile = path.resolve(config.root, course().id === 'de' ? config.DATABASE_PATH_DE : config.DATABASE_PATH);
@@ -27,7 +28,10 @@ try {
 // 1.2.0: one account for both courses – the German course checks sign-ins in the database of the Norwegian course, which the
 // front door has started (and migrated) before it
 const accounts = course().id === 'de' ? new Db(path.resolve(config.root, config.DATABASE_PATH)) : undefined;
-const { handler, db, tts, sync } = createApp({ config, db: database, ...(accounts ? { accounts } : {}) });
+// budget of the whole PC (AI_BUDGET_TOTAL_USD): the Norwegian course also counts the AI usage of the German course (its file is
+// only read); the German course gets the usage of the Norwegian one through the shared accounts
+const otherUsage = course().id === 'de' ? [] : [usageOfFile(path.resolve(config.root, config.DATABASE_PATH_DE))];
+const { handler, db, tts, sync } = createApp({ config, db: database, otherUsage, ...(accounts ? { accounts } : {}) });
 const accountInfo = [
   sync.adopted.length ? `übernommen: ${sync.adopted.join(', ')}` : '',
   sync.renamed.length ? `umbenannt (Name schon vergeben): ${sync.renamed.join(', ')}` : '',

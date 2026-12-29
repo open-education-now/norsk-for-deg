@@ -61,6 +61,21 @@ test('Planner: due reviews are scheduled first and with priority', () => {
   assert.equal(reviews, 36);
 });
 
+test('Planner: new cards keep a third of the places when more is due than fits', () => {
+  const due = Array.from({ length: 200 }, (_, i) => `c${i}`);
+  const fresh = Array.from({ length: 40 }, (_, i) => `n${i}`);
+  const r = planSession(base({ minutes: 15, dueCardIds: due, newCardIds: fresh, maxNewCards: 15, applicationPool: pool('plural', 60, 'a') }));
+  const cards = r.steps.flatMap((s) => (s.kind === 'review' ? [s.cardId] : []));
+  // 40 % of 15 minutes at 20 s = 18 places: 12 due cards first, then 6 new ones
+  assert.equal(cards.length, 18);
+  assert.deepEqual(cards.slice(0, 12), due.slice(0, 12));
+  assert.deepEqual(cards.slice(12), fresh.slice(0, 6));
+  // the daily limit still counts, and without new cards the due ones take every place
+  const limited = planSession(base({ minutes: 15, dueCardIds: due, newCardIds: fresh, maxNewCards: 2, applicationPool: pool('plural', 60, 'a') }));
+  assert.equal(limited.steps.filter((s) => s.kind === 'review' && s.cardId.startsWith('n')).length, 2);
+  assert.equal(limited.steps.filter((s) => s.kind === 'review').length, 18);
+});
+
 test('Planner: the error journal influences the choice of grammar exercises (AC-06)', () => {
   const grammarPool = [...pool('plural', 50, 'p'), ...pool('word_order_v2', 50, 'v')];
   const without = planSession(base({ minutes: 15, grammarPool }));

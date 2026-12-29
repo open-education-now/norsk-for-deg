@@ -2,7 +2,7 @@ import { PrivacyPage, PrivacyRoutePage } from './pages/Privacy.tsx';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactElement, lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { configureServerTts } from './lib/tts.ts';
 import { ApiError, get, onUnauthorized, post, put } from './lib/api.ts';
-import { matchPath, navigate, usePath } from './lib/router.tsx';
+import { currentPath, matchPath, navigate, usePath } from './lib/router.tsx';
 import { AppContext, type Me } from './app-context.ts';
 import { Layout } from './components/Layout.tsx';
 import { PRODUCT_NAME, REDUCED_MOTION_KEY, Splash } from './components/Splash.tsx';
@@ -23,7 +23,7 @@ import { SessionPage } from './pages/Session.tsx';
 import { VocabularyPage } from './pages/Vocabulary.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { useScene } from './lib/scene.ts';
-import { isCourseGiven, setStartLang, startLang } from './lib/start-choice.ts';
+import { isCourseGiven, resumeIsStart, setStartLang, startLang } from './lib/start-choice.ts';
 import { course } from '../course/current.ts';
 import { switchCourse } from './components/CourseSwitch.tsx';
 import { StartPage } from './pages/Start.tsx';
@@ -42,9 +42,6 @@ function applySettings(me: Me | null): void {
     /* storage not available */
   }
 }
-
-/** Time in the background after which returning to the app counts as a new start (0.22.1). */
-const RESUME_AS_START_MS = 10_000;
 
 // 0.28.0: pages used less often load only when opened (own files; the phone app stores them for offline use)
 type PageProps = Record<string, string | undefined>;
@@ -158,12 +155,13 @@ export function App() {
   // 1.3.0: the start page has just asked for the language
   const [askedThisStart, setAskedThisStart] = useState(() => startLang() !== null);
   // 0.22.1: the phone keeps the app in the background – opening it again is a start for the person, but the page
-  // is not reloaded. After at least 10 seconds in the background the language page counts as not asked yet.
+  // is not reloaded. After at least 10 seconds in the background the language page counts as not asked yet –
+  // but never in the middle of a study session (lib/start-choice.ts, resumeIsStart).
   useEffect(() => {
     let hiddenAt = 0;
     const onVisibility = (): void => {
       if (document.visibilityState === 'hidden') hiddenAt = Date.now();
-      else if (hiddenAt && Date.now() - hiddenAt >= RESUME_AS_START_MS) setAskedThisStart(false);
+      else if (hiddenAt && resumeIsStart(Date.now() - hiddenAt, currentPath())) setAskedThisStart(false);
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);

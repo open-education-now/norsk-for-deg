@@ -58,7 +58,7 @@ export function LanguageChoicePage({ onChoose }: { onChoose: (lang: Lang) => voi
                 type="button"
                 lang={htmlLang(o.lang)}
                 onClick={() => onChoose(o.lang)}
-                className="flex min-h-16 w-full items-center gap-4 rounded-2xl border border-line bg-paper px-5 py-4 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line dark:bg-night-card dark:hover:bg-night-line"
+                className="flex min-h-16 w-full items-center gap-4 rounded-2xl border border-line-strong bg-paper px-5 py-4 text-left transition-colors hover:border-fjord-strong hover:bg-sage-soft focus-visible:outline-3 dark:border-night-line-strong dark:bg-night-card dark:hover:bg-night-line"
                 data-testid={`choose-lang-${o.lang}`}
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sage-soft text-sm font-semibold dark:bg-night-line" aria-hidden>{o.lang.toUpperCase()}</span>

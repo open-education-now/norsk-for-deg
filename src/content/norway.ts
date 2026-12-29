@@ -236,7 +236,7 @@ export const norwayWorlds: NorwayWorld[] = [
       },
     ],
     roleplays: [
-      { id: 'kontor', title: 'Am Schalter einer Behörde (fiktiv)', level: 'B1', prompt: rp('Fiktives Szenario: Ich bin am Schalter der Gemeinde und möchte meine neue Adresse melden. Erfinde keine echten Regeln oder Fristen, sondern bleib allgemein.', 'die Sachbearbeiterin Hanne', 'Mein Anliegen erklären, nach benötigten Unterlagen fragen und nachfragen, wenn ich etwas nicht verstehe.') },
+      { id: 'kontor', title: 'Am Schalter einer Behörde (fiktiv)', level: 'B1', prompt: rp('Fiktives Szenario: Ich bin im Servicebüro der Gemeinde (servicetorget) und möchte mein Kind für einen Kindergartenplatz anmelden. Erfinde keine echten Regeln oder Fristen, sondern bleib allgemein.', 'die Sachbearbeiterin Hanne', 'Mein Anliegen erklären, nach benötigten Unterlagen fragen und nachfragen, wenn ich etwas nicht verstehe.') },
       { id: 'brev', title: 'Einen Behördenbrief verstehen (fiktiv)', level: 'B1', prompt: 'Schreibe mir einen kurzen, fiktiven Brief einer norwegischen Gemeinde (5–6 Sätze, Niveau B1) mit einer Bitte um fehlende Unterlagen und einer Frist. Erfinde keine echten Vorschriften. Stelle mir danach drei Verständnisfragen auf Deutsch und warte auf meine Antworten.' },
     ],
     writingTasks: [

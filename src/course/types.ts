@@ -92,5 +92,10 @@ export interface Course {
   lookup: { prefix: string; endings: string[] };
   /** hint on a flashcard when a noun is asked */
   nounHint: string;
+  /**
+   * Praise and exclamations in the language being learned (shown with lang={tag}): `series` for 3, 5, 7 and 10 right answers in a
+   * row, `done` at the end of a session, `sorry` on a page that does not exist.
+   */
+  praise: { series: [string, string, string, string]; done: string; sorry: string };
   radio: { title: string; stations: RadioStation[] };
 }

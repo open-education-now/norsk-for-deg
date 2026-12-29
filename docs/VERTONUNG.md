@@ -28,7 +28,14 @@ Used for a course as soon as `scripts/eleven-voices.json` names six voices for i
 - The recordings must not be used as training data for other voice models (ElevenLabs use policy, section 12) – so new sentences are voiced there too.
 - Tests without ElevenLabs: `tests/unit/eleven.test.ts`.
 
-## German voices (2026-12)
+## Until 1.5.1: CosyVoice (no longer delivered)
+
+Everything from here on that names CosyVoice describes the recordings up to 1.5.1. They are not delivered any more (all recordings of both
+courses come from ElevenLabs since 1.6.0, and the app shows „ElevenLabs (elevenlabs.io), Eleven v4“ as `credits`), but they are still in the
+public Git history (0.23.0/0.24.0) – that is why the README keeps naming their licences. The route still exists in `scripts/vertonen.ts` for a
+course without voices in `scripts/eleven-voices.json`. Still current: „Recordings outside Git“ below.
+
+### German voices (2026-12)
 
 | Part | Source | Licence |
 |---|---|---|
@@ -47,9 +54,7 @@ words that a Windows voice gets across were still not recognised (`tools/hoerpro
 
 The folder of CosyVoice is taken from `COSY_ROOT`, `tools/cosyvoice` or the Norwegian project next door.
 
-## Norwegian voices
-
-## What is used (licences)
+### Norwegian voices – what was used (licences)
 
 | Part | Source | Licence |
 |---|---|---|
@@ -58,10 +63,11 @@ The folder of CosyVoice is taken from `COSY_ROOT`, `tools/cosyvoice` or the Norw
 | Norwegian fine-tune | huggingface.co/AlexKjes/cosy-norwegian, `model_31680_ema.pt` | CC BY-NC 4.0 (non-commercial, attribution) |
 | Reference voices | NST corpus, Nasjonalbiblioteket (huggingface.co/datasets/NbAiLab/NST, `nst_no_test_close-0003-of-0003`) | CC0 |
 
-The attribution is in `index.json` (`credits`) and is shown in the phone app under Settings → „Vorlesestimme“, and in
-the README. The CC BY-NC licence fits the non-commercial project licence (PolyForm Noncommercial).
+Up to 1.5.1 this attribution was in `index.json` (`credits`) and was shown in the phone app under Settings → „Vorlesestimme“; today
+it is only in the README (for the recordings in the Git history). The CC BY-NC licence fits the non-commercial project licence
+(PolyForm Noncommercial).
 
-## Voices (owner's choice 2026-12-10: standard references, medium speed 0.9)
+### Voices (owner's choice 2026-12-10: standard references, medium speed 0.9)
 
 Six speakers from the Oslo area, one sentence each as reference (`tools/cosyvoice/nst/clips/<Name>.wav` + `.json`
 with the transcript):
@@ -78,7 +84,7 @@ with the transcript):
 „Frau A“ reads single texts (words, example sentences); dialogues distribute the voices by gender
 (`domain/prerender.ts`, the same logic as in the app).
 
-## Setup (once, about 12 GB, everything in `tools/cosyvoice`, not in Git)
+### Setup of CosyVoice (once, about 12 GB, everything in `tools/cosyvoice`, not in Git)
 
 1. Python 3.10 next to the system Python (CosyVoice's packages do not exist for 3.13):
    `uv python install 3.10` and `uv venv --python 3.10 tools/cosyvoice/.venv`
@@ -92,7 +98,10 @@ with the transcript):
    `flow.pt`, `hift.pt`, `campplus.onnx`, `speech_tokenizer_v3.onnx`, `CosyVoice-BlankEN/*`).
 6. Reference clips: extract the sentences above from the NST package into `tools/cosyvoice/nst/clips`.
 
-## Running
+Security note: `scripts/cosy_render.py` loads the fine-tune `model_31680_ema.pt` with `torch.load(…, weights_only=False)`. Such a file can
+run code while it is loaded – take it only from the source in the table and do not replace it with a file from elsewhere.
+
+### Running (CosyVoice)
 
 `npm run vertonen` writes the jobs, `scripts/cosy_render.py` renders them on the graphics card (about 0.45 s per
 second of speech on an RTX 5070 Ti), the script converts to MP3 (48 kbit/s, lamejs) and writes `index.json`.
@@ -119,9 +128,10 @@ npm run audio:holen         # downloads the package named in audio-release.json,
 The Pages workflow runs `npm run audio:holen` before the build. Order when publishing: upload the package first,
 then push – otherwise the Pages build does not find it. Older recordings are still in the existing Git history.
 
-## How good are the German recordings? (2026-12-17)
+## Until 1.5.1: how good were the German CosyVoice recordings? (2026-12-17)
 
-Nobody has listened to them yet. What was measured:
+This is about the 2,880 CosyVoice recordings of that time, not about today's ElevenLabs recordings (of those the owner approved a sample;
+single words were not checked by ear – see `docs/BACKLOG.md`). Nobody had listened to the CosyVoice recordings. What was measured:
 
 - **Length:** every recording is compared with the usual pace of its voice (`RATE` in `cosy_render.py`). About 90 of 2,880 were too short (end cut
   off) or too long and were rendered again with a stricter check.

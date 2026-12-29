@@ -6,7 +6,7 @@
  * Nothing is recorded or stored – only the recognised text is used.
  */
 import { course } from '../../course/current.ts';
-import { getLang, t } from '../i18n/index.ts';
+import { getLang, locale, t } from '../i18n/index.ts';
 
 interface RecognitionResultList {
   length: number;
@@ -180,7 +180,7 @@ function speakCue(done: () => void): void {
   if (!w.speechSynthesis || !w.SpeechSynthesisUtterance) return once();
   try {
     const u = new w.SpeechSynthesisUtterance(t('Jetzt du.'));
-    u.lang = getLang() === 'en' ? 'en-GB' : 'de-DE';
+    u.lang = locale();
     u.rate = 1.1;
     u.onend = once;
     u.onerror = once;

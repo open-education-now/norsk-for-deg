@@ -44,7 +44,7 @@ function WeekChart({ weeks }: { weeks: Stats['weeks'] }) {
                 </text>
               ) : null}
               <text x={i * bw + bw / 2} y={H + 18} textAnchor="middle" className="fill-forest-soft text-xs dark:fill-night-muted">
-                {new Date(w.weekStart).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' })}
+                {new Date(`${w.weekStart}T00:00:00`).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' })}
               </text>
             </g>
           );

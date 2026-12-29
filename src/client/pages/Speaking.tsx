@@ -117,7 +117,7 @@ export function SpeakingPage() {
   return (
     <>
       <PageHeader eyebrow={t("Sprechtraining")} title={t("Sprechen")} subtitle={!aiReady ? t("Sätze nachsprechen und kurze Dialoge führen. Die App zeigt, welche Wörter erkannt wurden – sie bewertet nicht die Aussprache.") : t("Sätze nachsprechen, Dialoge mit dem KI-Tutor führen und eine mündliche Prüfung simulieren. Die Spracherkennung zeigt, was verstanden wurde – sie bewertet nicht die Aussprache.")} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-6 cols-main-side cols-side-360">
         <div className="min-w-0 space-y-6">
           {dialogueId && dialogueFor(dialogueId) ? (
             <GuidedDialogueView

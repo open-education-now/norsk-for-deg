@@ -594,7 +594,7 @@ export function TutorPage({ conversationId }: { conversationId?: string }) {
           </Link>
           <button
             type="button"
-            className="rounded-lg p-2.5 text-forest-soft hover:bg-danger-soft hover:text-danger lg:p-1.5 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100"
+            className="rounded-lg p-2.5 text-forest-soft hover:bg-danger-soft hover:text-danger dark:text-night-muted dark:hover:bg-danger/25 dark:hover:text-danger-bright lg:p-1.5 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100"
             aria-label={tr(`Gespräch „${c.title}“ löschen`)}
             onClick={async () => {
               await del(`/api/tutor/conversations/${c.id}`);

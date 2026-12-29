@@ -1,17 +1,18 @@
 /** Assembly of the application – separate from the start so that integration tests can use it. */
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import type { Config } from './config.ts';
 import { Db, migrate } from './db/database.ts';
 import { seedContent } from './db/seed.ts';
-import { requestUrl, securityHeaders, Router } from './http.ts';
+import { hostAllowed, requestUrl, securityHeaders, Router } from './http.ts';
 import { userFromRequest } from './auth.ts';
 import { joinCourse, syncAccounts, type Accounts } from './accounts.ts';
 import { registerRoutes } from './routes.ts';
 import { TtsService } from './tts.ts';
-import { AiService } from './ai/service.ts';
+import { AiService, usageOf, type UsageSource } from './ai/service.ts';
 import { AnthropicProvider, OpenAICompatibleProvider, type AiProvider } from '../ai/provider.ts';
 
 const MIME: Record<string, string> = {
@@ -34,6 +35,8 @@ export interface AppOptions {
   /** For tests: own (mock) provider. null = AI disabled. */
   aiProvider?: AiProvider | null;
   staticDir?: string;
+  /** AI usage of the other course for the budget of the whole PC (AI_BUDGET_TOTAL_USD); shared accounts are added by themselves */
+  otherUsage?: UsageSource[];
 }
 
 /** Chooses the AI provider from the configuration (exchangeable, TECH-03). */
@@ -50,8 +53,9 @@ export function createApp(opts: AppOptions) {
   migrate(db);
   seedContent(db);
   const provider = opts.aiProvider !== undefined ? opts.aiProvider : createProvider(opts.config);
-  const ai = new AiService(db, opts.config, provider);
   const accounts: Accounts = { db: opts.accounts ?? db, shared: Boolean(opts.accounts && opts.accounts !== db) };
+  // German course of the PC version: the shared accounts are the database of the Norwegian course, with its AI usage
+  const ai = new AiService(db, opts.config, provider, [...(accounts.shared ? [usageOf(accounts.db)] : []), ...(opts.otherUsage ?? [])]);
   const sync = syncAccounts(db, accounts);
   const router = new Router((req) => {
     const user = userFromRequest(accounts.db, req);
@@ -62,7 +66,14 @@ export function createApp(opts: AppOptions) {
   registerRoutes(router, db, opts.config, ai, tts, accounts);
   const staticDir = opts.staticDir ?? path.resolve(opts.config.root, 'dist/public');
 
+  const pcName = os.hostname();
   const handler = (req: http.IncomingMessage, res: http.ServerResponse): void => {
+    // the front door of the PC version passes the Host header on unchanged, so this covers both ways in
+    if (!hostAllowed(req.headers.host, pcName, opts.config.ALLOWED_HOSTS)) {
+      res.writeHead(421, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('Vennskap ist unter diesem Namen nicht erreichbar. Bitte localhost oder die Adresse des PCs (z. B. 192.168.x.x) benutzen – weitere Namen: ALLOWED_HOSTS in der Datei .env.');
+      return;
+    }
     void (async () => {
       if (await router.handle(req, res)) return;
       serveStatic(staticDir, req, res);

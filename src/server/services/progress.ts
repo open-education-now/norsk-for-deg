@@ -4,7 +4,7 @@
  */
 import { defaultUiLang } from '../../course/current.ts';
 import type { UiLang } from '../../course/types.ts';
-import { isOptionalExercise } from '../../content/lesson-audio.ts';
+import { isOptionalExercise } from '../../domain/optional-exercise.ts';
 import { course } from '../../course/current.ts';
 import type { Exercise, GradeResult } from '../../domain/exercise-schema.ts';
 import { grade, isCorrect, publicView, solutionDisplay, type GradeFeedback } from '../../domain/grading.ts';

@@ -5,7 +5,9 @@
  * Persistence: IndexedDB (see storage.ts). AI only with the person's own key (0.31.0, local/ai.ts, loaded on demand);
  * without a key the AI routes answer „not set up“.
  */
-import { DEFAULT_NAME, rememberName, sharedName } from './shared-name.ts';
+import { DEFAULT_NAME, forgetName, rememberName, sharedName } from './shared-name.ts';
+import { backupFileSchema } from './backup-schema.ts';
+import { isDeleteWord } from './delete-word.ts';
 import { chooseSwap } from '../../domain/swap-core.ts';
 import { assemblePlannerInput, PlanError, type PlanPort } from '../../domain/plan-input-core.ts';
 import { freePracticeCounts, parseFreeSelection, type FreeSelection } from '../../domain/free-practice.ts';
@@ -14,7 +16,7 @@ import { course } from '../../course/current.ts';
 import { displayLemma } from '../../domain/display-lemma.ts';
 import type { UiLang } from '../../course/types.ts';
 import { FORMS_PRACTICE } from '../../domain/forms.ts';
-import { isOptionalExercise } from '../../content/lesson-audio.ts';
+import { isOptionalExercise } from '../../domain/optional-exercise.ts';
 import { estimateLevel, pickNextLesson } from '../../domain/next-lesson.ts';
 import { parseVocabularyCsv, sameWord } from '../../domain/csv-import.ts';
 import type { Lesson, VocabItem } from '../../content/schema.ts';
@@ -26,7 +28,8 @@ import { lookupWord } from '../../domain/lookup.ts';
 import { evidenceWeight, masteryLabel, masteryScore, updateMastery, type MasteryState } from '../../domain/mastery.ts';
 import { estimateStepSeconds, MINUTE_OPTIONS, planSession, type CandidateExercise, type LessonCandidate, type PlannerInput, type PlanStep, queueCardRepeat } from '../../domain/planner.ts';
 import { ApiError } from '../lib/api.ts';
-import { dailyProgress } from '../../domain/streak.ts';
+import { dailyProgress, localDay } from '../../domain/streak.ts';
+import { lastWeeks } from '../../domain/weeks.ts';
 import { weekReview } from '../../domain/week-review.ts';
 import type { MistakeAttempt } from '../../domain/mistakes.ts';
 import { checkQuestion, examOverview, publicExam, publicStories, publicStory, writingModel } from '../../domain/exam.ts';
@@ -500,10 +503,11 @@ export class LocalBackend {
   private dueCardIds(now: Date): string[] {
     return this.data.cards.filter((c) => c.state !== 'new' && c.due <= endOfDay(now)).sort((a, b) => a.due.localeCompare(b.due)).map((c) => c.id);
   }
+  /** New cards: the words of the lesson finished last come first (while they are fresh), recognition before writing. */
   private newCardIds(limit: number): string[] {
     return this.data.cards
       .filter((c) => c.state === 'new')
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || (a.direction === 'no_de' ? -1 : 1) - (b.direction === 'no_de' ? -1 : 1) || a.id.localeCompare(b.id))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || (a.direction === 'no_de' ? -1 : 1) - (b.direction === 'no_de' ? -1 : 1) || a.id.localeCompare(b.id))
       .slice(0, limit)
       .map((c) => c.id);
   }
@@ -697,7 +701,7 @@ export class LocalBackend {
       .sort((a, b) => (a[1].checkDueAt ?? '').localeCompare(b[1].checkDueAt ?? ''))[0];
     const lesson = due ? lessonById.get(due[0]) : undefined;
     if (!lesson) return null;
-    const ids = pickCheckExercises(lesson.exercises.filter((e) => !exclude.has(e.id)).map((e) => ({ id: e.id, type: e.type })), `${lesson.id}:${now.toISOString().slice(0, 10)}`);
+    const ids = pickCheckExercises(lesson.exercises.filter((e) => !exclude.has(e.id)).map((e) => ({ id: e.id, type: e.type })), `${lesson.id}:${localDay(now)}`);
     if (!ids.length) return null;
     return { lessonId: lesson.id, title: lesson.title, exerciseIds: ids, types: ids.map((id) => exerciseById.get(id)?.type ?? 'cloze') };
   }
@@ -756,7 +760,33 @@ export class LocalBackend {
         return { kind: 'lesson_complete', index, block: step.block, lessonId: step.lessonId, evaluation: res?.evaluation ?? null, result: res };
     }
   }
+  /** A card step whose card is gone – its word was deleted from the dictionary while the session was open. */
+  private lostCardAt(s: Session, index: number): boolean {
+    const step = s.steps[index];
+    return step?.kind === 'review' && !this.data.cards.some((c) => c.id === step.cardId);
+  }
+  /** Steps over such cards instead of stopping with „Karte nicht gefunden“ (as services/sessions.ts skipLostCards). */
+  private skipLostCards(s: Session): void {
+    if (s.status === 'completed' || s.status === 'abandoned' || !this.lostCardAt(s, s.cursor)) return;
+    while (this.lostCardAt(s, s.cursor)) {
+      s.results[String(s.cursor)] ??= { status: 'skipped' };
+      s.cursor++;
+    }
+    if (s.cursor >= s.steps.length) {
+      s.status = 'completed';
+      s.completedAt = nowIso();
+    }
+    this.touch(s);
+  }
+  /** Whether `view` will change the learning data: it evaluates the lesson at the cursor or steps over a deleted card. */
+  private viewEvaluates(s: Session): boolean {
+    if (s.status === 'completed' || s.status === 'abandoned') return false;
+    let i = s.cursor;
+    while (this.lostCardAt(s, i)) i++;
+    return i !== s.cursor || (s.steps[i]?.kind === 'lesson_complete' && !s.results[String(i)]);
+  }
   private view(s: Session) {
+    this.skipLostCards(s);
     const cur = s.steps[s.cursor];
     if (cur?.kind === 'lesson_complete' && !s.results[String(s.cursor)] && s.status !== 'completed') {
       s.results[String(s.cursor)] = { status: 'done', evaluation: this.evaluateLesson(cur.lessonId) };
@@ -902,6 +932,7 @@ export class LocalBackend {
       isFirstUse: live.length === 0 && completed.size === 0,
       dueCards: this.dueCardIds(now).length,
       newCardsAvailable: Math.min(remainingNew, this.data.cards.filter((c) => c.state === 'new').length),
+      newCardsWaiting: this.data.cards.filter((c) => c.state === 'new').length,
       nextLesson: next ? { id: next.id, title: next.title, subtitle: next.subtitle, level: next.level, estimatedMinutes: next.estimatedMinutes, started: this.data.lessonProgress[next.id]?.status === 'in_progress' } : null,
       lessonsCompleted: completed.size,
       lessonsPlaced: this.placedCount(),
@@ -944,16 +975,12 @@ export class LocalBackend {
   }
   private statistics() {
     const now = new Date();
-    const monday = new Date(now);
-    monday.setHours(0, 0, 0, 0);
-    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
     const weeks = [];
-    for (let i = 7; i >= 0; i--) {
-      const start = nowIso(new Date(monday.getTime() - i * 7 * DAY));
-      const end = nowIso(new Date(monday.getTime() - (i - 1) * 7 * DAY));
+    // Monday as a local calendar date (domain/weeks.ts) – cut from the UTC time it was the Sunday before
+    for (const { weekStart, start, end } of lastWeeks(now, 8)) {
       const at = this.data.attempts.filter((a) => a.result !== 'revealed' && a.createdAt >= start && a.createdAt < end);
       weeks.push({
-        weekStart: start.slice(0, 10),
+        weekStart,
         minutes: Math.round(this.data.sessions.filter((s) => s.status !== 'abandoned' && s.createdAt >= start && s.createdAt < end).reduce((a, s) => a + s.activeSeconds, 0) / 60),
         attempts: at.length,
         correct: at.filter((a) => isCorrect(a.result)).length,
@@ -1121,8 +1148,9 @@ export class LocalBackend {
     }
 
     // Overview & learning path
-    if (is('GET', 'dashboard')) return R(this.dashboard(), true);
-    if (is('GET', 'nav-counts')) return R({ dueCards: this.dueCardIds(new Date()).length, openErrors: this.data.errors.filter((e) => e.status === 'open').length, lessonsDone: Object.values(this.data.lessonProgress).filter((x) => x.status === 'completed').length }, true);
+    // read only: nothing is stored anew for opening the overview or the menu
+    if (is('GET', 'dashboard')) return R(this.dashboard());
+    if (is('GET', 'nav-counts')) return R({ dueCards: this.dueCardIds(new Date()).length, openErrors: this.data.errors.filter((e) => e.status === 'open').length, lessonsDone: Object.values(this.data.lessonProgress).filter((x) => x.status === 'completed').length });
     if (is('GET', 'path')) {
       const completed = this.completed();
       return R({
@@ -1270,10 +1298,16 @@ export class LocalBackend {
       );
     }
     if (is('GET', 'sessions', 'active')) {
+      // looking at a session only changes something when the lesson at the cursor is evaluated by it
       const s = this.activeSession();
-      return R({ session: s ? this.view(s) : null }, true);
+      const evaluates = s ? this.viewEvaluates(s) : false;
+      return R({ session: s ? this.view(s) : null }, evaluates);
     }
-    if (is('GET', 'sessions', '*')) return R(this.view(this.session(p[1] as string)), true);
+    if (is('GET', 'sessions', '*')) {
+      const s = this.session(p[1] as string);
+      const evaluates = this.viewEvaluates(s);
+      return R(this.view(s), evaluates);
+    }
     if (is('GET', 'sessions', '*', 'summary')) return R(this.summary(this.session(p[1] as string)));
     if (is('GET', 'sessions', '*', 'steps', '*')) {
       // Looking back at earlier steps (0.16.1) – read only
@@ -1296,6 +1330,8 @@ export class LocalBackend {
           return R({ back: (ex.payload as { back: string }).back });
         }
         if (!step || step.kind !== 'review') fail(400, 'Falscher Schritttyp.', 'wrong_kind');
+        // as on the server (cardBackForStep): only the current card or one already rated, not a later one
+        if (index !== s.cursor && !s.results[String(index)]) fail(409, 'Dieser Schritt ist nicht der aktuelle.', 'wrong_step');
         return R(this.cardBack((step as Extract<PlanStep, { kind: 'review' }>).cardId, typeof b.typed === 'string' ? b.typed : null));
       }
       if (s.results[String(index)]) return R(this.view(s));
@@ -1590,7 +1626,8 @@ export class LocalBackend {
     if (is('GET', 'stats')) return R(this.statistics());
     if (is('GET', 'export')) return R(this.data);
     if (is('GET', 'vocabulary', 'export.csv')) {
-      const esc = (s: string): string => `"${s.replace(/"/g, '""')}"`;
+      // a field that starts with = + - @ would run as a formula in Excel/LibreOffice: a leading apostrophe makes it text (as server/routes.ts, csvSafe)
+      const esc = (s: string): string => `"${(/^[=+\-@\t\r\n]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
       const rows = Object.entries(this.data.userVocab)
         .map(([id, uv]) => ({ v: this.getVocab(id), uv }))
         .filter((x): x is { v: VocabItem; uv: { note: string; addedFrom: string; createdAt: string } } => !!x.v)
@@ -1598,8 +1635,10 @@ export class LocalBackend {
       return R('﻿' + ['lemma;wortart;genus;bedeutung;formen;notiz', ...rows.map(({ v, uv }) => [v.lemma, v.pos, v.gender ?? '', v.meaningDe, v.forms.join(' | '), uv.note].map((x) => esc(String(x))).join(';'))].join('\n'));
     }
     if (is('POST', 'account', 'delete')) {
-      if (b.confirm !== 'LÖSCHEN') fail(400, 'Ungültige Eingabe.', 'validation', );
+      if (!isDeleteWord(b.confirm)) fail(400, 'Bitte zur Bestätigung LÖSCHEN eingeben.', 'validation');
       const keep = { profile: this.data.profile, settings: this.data.settings };
+      // everything of this course: the name shared with the other course goes too, otherwise the empty profile takes it over again
+      if (b.scope === 'account') forgetName();
       this.data = { ...emptyData(), ...(b.scope === 'account' ? {} : keep) };
       return R({ ok: true }, true);
     }
@@ -1619,12 +1658,56 @@ export class LocalBackend {
   }
 }
 
-/** Roughly checks a backup file for format and required fields. */
+/**
+ * Roughly checks learning data for format and required fields – used for what the app itself has stored (start, other tab).
+ * A file somebody chose goes through `checkBackupFile`.
+ */
 export function validateBackup(x: unknown): LocalData {
   const d = x as Partial<LocalData>;
   if (!d || d.format !== BACKUP_FORMAT || d.version !== 1) throw new ApiError(400, 'Das ist keine Sicherungsdatei der HTML-Version.', 'bad_backup');
   for (const k of ['cards', 'reviews', 'sessions', 'attempts', 'errors', 'ownVocab'] as const) if (!Array.isArray(d[k])) throw new ApiError(400, `Sicherung unvollständig (${k}).`, 'bad_backup');
+  // without these two nothing works (every page asks for them) – better the rescue page at the start than an empty one
+  for (const k of ['profile', 'settings'] as const) if (!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) throw new ApiError(400, `Sicherung unvollständig (${k}).`, 'bad_backup');
   const { archive: _archive, ...rest } = d as Partial<LocalData> & { archive?: unknown }; // only the saved form knows pieces (archive.ts)
   void _archive;
   return { ...emptyData(), ...rest } as LocalData;
+}
+
+/** What a backup contains – shown before it replaces the learning data. */
+export interface BackupSummary {
+  createdAt: string | null;
+  lessons: number;
+  cards: number;
+  answers: number;
+}
+export const backupSummary = (d: LocalData): BackupSummary => ({
+  // the newest entry: `createdAt` of the data is the day the learning began
+  createdAt: [...d.attempts.map((a) => a.createdAt), ...d.reviews.map((r) => r.reviewedAt), ...d.sessions.map((s) => s.updatedAt)].reduce<string | null>((max, v) => (max === null || v > max ? v : max), null),
+  lessons: Object.values(d.lessonProgress).filter((p) => p.status === 'completed').length,
+  cards: d.cards.length,
+  answers: d.attempts.length,
+});
+
+const BROKEN_BACKUP = 'Diese Sicherung ist beschädigt oder unvollständig. Dein Lernstand wurde nicht verändert.';
+
+/**
+ * Checks a backup file somebody chose before it replaces the learning data: the format, the type of every part
+ * (backup-schema.ts) and – on a copy – whether the pages every start needs can be built from it. Throws an ApiError
+ * (`bad_backup`) and leaves everything as it is otherwise.
+ */
+export function checkBackupFile(x: unknown): LocalData {
+  const rough = validateBackup(x);
+  const parsed = backupFileSchema.safeParse(rough);
+  if (!parsed.success) {
+    // where it is wrong: only the name of the part, nothing from the file itself
+    const where = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? '')))].filter((k) => k in rough).slice(0, 3);
+    throw new ApiError(400, BROKEN_BACKUP, 'bad_backup', where.length ? [`(${where.join(', ')})`] : []);
+  }
+  try {
+    const trial = new LocalBackend(JSON.parse(JSON.stringify(rough)) as LocalData);
+    for (const path of ['/api/me', '/api/dashboard', '/api/nav-counts', '/api/path', '/api/stats']) trial.handle('GET', path, undefined);
+  } catch {
+    throw new ApiError(400, BROKEN_BACKUP, 'bad_backup');
+  }
+  return rough;
 }

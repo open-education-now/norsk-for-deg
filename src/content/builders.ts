@@ -49,7 +49,16 @@ export interface Opts {
   diff?: number;
   skill?: string;
   why: string;
+  /** „Find the mistake“: the whole right sentence, when replacing the one word does not give it. */
+  fixed?: string;
+  /** „Find the mistake“: further positions that count as right (the other swapped word, the other neighbour of a missing word). */
+  alsoAt?: number[];
 }
+
+/** „Find the mistake“ with swapped words: no single word is wrong, two are in the wrong place – both count (`alsoAt`). */
+export const WRONG_PLACE = 'Welches Wort steht an der falschen Stelle? Wähle es aus.';
+/** „Find the mistake“ with a missing word: both neighbours of the gap count (`alsoAt`). */
+export const WORD_MISSING = 'In diesem Satz fehlt ein Wort. Wähle ein Wort aus, neben dem es fehlt.';
 
 /** Creates typed exercise builders for a lesson or a grammar topic. */
 export function exercises(ctx: Ctx) {
@@ -113,8 +122,8 @@ export function exercises(ctx: Ctx) {
     pairs: (pairs: [string, string][], o: Opts, instruction = 'Ordne die Paare zu.') =>
       make('match_pairs', instruction, { pairs: pairs.map(([left, right]) => ({ left, right })) }, {}, o, 'vocabulary', 'vocabulary'),
     flash: (front: string, back: string, o: Opts) => make('flashcard', 'Erinnere dich an die Antwort und dreh dann die Karte um.', { front, back }, {}, o, 'vocabulary', 'vocabulary'),
-    findError: (sentence: string, errorIndex: number, correction: string, o: Opts) =>
-      make('error_detection', 'Welches Wort ist falsch? Wähle es aus.', { tokens: sentence.split(' ') }, { errorIndex, correction }, { diff: 2, ...o }, 'grammar', 'other'),
+    findError: (sentence: string, errorIndex: number, correction: string, o: Opts, instruction = 'Welches Wort ist falsch? Wähle es aus.') =>
+      make('error_detection', instruction, { tokens: sentence.split(' ') }, { errorIndex, correction, ...(o.fixed ? { sentence: o.fixed } : {}), ...(o.alsoAt?.length ? { also: o.alsoAt } : {}) }, { diff: 2, ...o }, 'grammar', 'other'),
     conj: (verb: string, meaning: string, cells: [string, ...string[]][], o: Opts) =>
       make(
         'conjugation',

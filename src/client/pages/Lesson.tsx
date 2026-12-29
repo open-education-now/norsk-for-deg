@@ -146,7 +146,7 @@ export function LessonPage({ id }: { id: string }) {
                 <p className="mb-2 text-sm font-medium">{t("Grammatik dazu")}</p>
                 <div className="flex flex-wrap gap-2">
                   {data.grammar.map((g) => (
-                    <Link key={g.id} to={`/grammatik/${g.id}`} className="rounded-full bg-sage-soft px-3 py-1 text-xs hover:bg-sage dark:bg-night-line">
+                    <Link key={g.id} to={`/grammatik/${g.id}`} className="tap-link rounded-full bg-sage-soft px-3 py-1 text-xs hover:bg-sage dark:bg-night-line">
                       {t(g.title)}
                     </Link>
                   ))}

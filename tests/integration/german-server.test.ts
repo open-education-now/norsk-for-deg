@@ -69,6 +69,14 @@ test('German course: 50 lessons, the first one free; a whole lesson gives cards 
   assert.ok(vocab.items.every((i: { cards: unknown[] }) => i.cards.length === 2));
 });
 
+test('German course: the levels of the learning path carry the texts of the German course', async () => {
+  const levels = (await c.get('/api/path')).data.levels as { level: string; title: string; description: string; available: boolean }[];
+  assert.deepEqual(levels.map((l) => [l.level, l.title, l.description]), german.levels.map((l) => [l.level, l.title, l.description]));
+  assert.doesNotMatch(JSON.stringify(levels), /æ|Einstieg/, 'no texts of the Norwegian course');
+  assert.match(loc(levels[0]!.description, 'en'), /Umlauts/);
+  assert.ok(levels.every((l) => l.available));
+});
+
 test('German course: culture, practice tests and grammar come from the German course', async () => {
   const k = (await c.get('/api/kultur')).data;
   assert.match(JSON.stringify(k), /Deutschland – kurz erzählt|Rhein|Bundesl/);

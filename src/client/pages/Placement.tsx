@@ -8,7 +8,7 @@ import { LuArrowRight, LuCheck, LuGauge, LuHeadphones, LuNewspaper, LuX } from '
 import { ApiError, errorMessage, get, post } from '../lib/api.ts';
 import { useDocumentTitle } from '../lib/hooks.ts';
 import { navigate } from '../lib/router.tsx';
-import { Alert, Badge, Button, Card, ErrorBlock, No, ProgressBar, Spinner } from '../components/ui.tsx';
+import { Alert, Badge, Button, Card, Emph, ErrorBlock, No, ProgressBar, Spinner } from '../components/ui.tsx';
 import { ExerciseInput, type PublicExercise } from '../components/exercises/ExerciseInput.tsx';
 import { t } from '../i18n/index.ts';
 
@@ -120,8 +120,8 @@ export function PlacementPage() {
           <p className="mb-1 text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">{t("Ergebnis")}</p>
           {test.resultLevel ? (
             <>
-              <h1 className="mb-2 text-3xl font-semibold">{t("Niveau ")}{test.resultLevel}{t(" sitzt")}</h1>
-              <p className="text-sm leading-relaxed">{t("Wenn du das Ergebnis übernimmst, werden ")}<strong>{test.unlockCount}{t(" Lektionen")}</strong>{t(" bis einschließlich ")}{test.resultLevel}{t(" als „per Einstufung übersprungen“ markiert und die nächste Lektion wird freigeschaltet.")}</p>
+              <h1 className="mb-2 text-3xl font-semibold">{t("Niveau {0} sitzt", { 0: test.resultLevel })}</h1>
+              <p className="text-sm leading-relaxed"><Emph text={test.unlockCount === 1 ? t("Wenn du das Ergebnis übernimmst, wird **1 Lektion** bis einschließlich {1} als „per Einstufung übersprungen“ markiert und die nächste Lektion wird freigeschaltet.", { 1: test.resultLevel }) : t("Wenn du das Ergebnis übernimmst, werden **{0} Lektionen** bis einschließlich {1} als „per Einstufung übersprungen“ markiert und die nächste Lektion wird freigeschaltet.", { 0: test.unlockCount, 1: test.resultLevel })} /></p>
               <p className="mt-2 text-sm text-forest-soft dark:text-night-muted">{t("Übersprungene Lektionen kannst du jederzeit öffnen und üben. Ihre Wörter kommen nicht automatisch in die Wiederholung – das passiert erst, wenn du eine Lektion selbst abschließt.")}</p>
             </>
           ) : (
@@ -204,7 +204,7 @@ export function PlacementPage() {
                 <LuHeadphones className="h-4 w-4 text-fjord-strong dark:text-sage" aria-hidden />{t(" Hörsituation: ")}<No>{test.context.title}</No>
               </p>
               <p>{test.context.situation}</p>
-              <p className="mt-1 text-forest-soft dark:text-night-muted">{t("Es sprechen nacheinander: ")}{test.context.speakers.join(', dann ')}{t(". Du kannst den Text mehrmals anhören.")}</p>
+              <p className="mt-1 text-forest-soft dark:text-night-muted">{t("Es sprechen nacheinander: ")}{test.context.speakers.join(t(', dann '))}{t(". Du kannst den Text mehrmals anhören.")}</p>
             </div>
           ) : null}
           <ExerciseInput key={ex.id} ex={ex} disabled={busy} submitLabel="Weiter" onSubmit={(a) => void answer(ex.id, a)} />

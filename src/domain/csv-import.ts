@@ -135,7 +135,8 @@ export function parseVocabularyCsv(raw: string, learned: 'no' | 'de' = 'no'): Im
     }
     const get = (k: string): string => {
       const idx = cols.indexOf(k as never);
-      return idx >= 0 ? (r[idx] ?? '').trim() : '';
+      // the export puts an apostrophe before a field that a spreadsheet would read as a formula – take it away again
+      return idx >= 0 ? (r[idx] ?? '').trim().replace(/^'(?=[=+\-@])/, '') : '';
     };
     const lemmaRaw = get('lemma').slice(0, 80);
     const meaningDe = get('meaningDe').slice(0, 160);

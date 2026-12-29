@@ -56,8 +56,8 @@ test('Advent calendar: today’s door in December, all doors until 6 January, ot
 test('Greetings: Christmas until 26.12., New Year until 6.1., winter until the end of February', () => {
   assert.equal(seasonalGreeting(d(2026, 12, 1)), 'God jul');
   assert.equal(seasonalGreeting(d(2026, 12, 26)), 'God jul');
-  assert.equal(seasonalGreeting(d(2026, 12, 27)), 'Godt nyttår');
-  assert.equal(seasonalGreeting(d(2027, 1, 6)), 'Godt nyttår');
+  assert.equal(seasonalGreeting(d(2026, 12, 27)), 'Godt nytt år');
+  assert.equal(seasonalGreeting(d(2027, 1, 6)), 'Godt nytt år');
   assert.equal(seasonalGreeting(d(2027, 1, 7)), 'God vinter');
   assert.equal(seasonalGreeting(d(2027, 3, 1)), null);
 });

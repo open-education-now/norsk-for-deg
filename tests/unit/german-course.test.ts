@@ -230,3 +230,82 @@ test('word lists from Excel: German first, articles give noun and gender', () =>
   const own = parseVocabularyCsv('lemma;wortart;genus;bedeutung;formen;notiz\n"Tür";"subst";"f";"door";"die Tür | die Türen";"x"\n', 'de').items[0]!;
   assert.deepEqual([own.lemma, own.forms, own.note], ['Tür', ['die Tür', 'die Türen'], 'x']);
 });
+
+test('German lessons: every exercise that has a rule behind it says why (1.9.1) – only reading questions and word pairs may go without', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dir = new URL('../../src/content-de/', import.meta.url);
+  const open: string[] = [];
+  for (const file of readdirSync(dir).filter((f) => /^lessons-.+\.ts$/.test(f))) {
+    for (const line of readFileSync(new URL(file, dir), 'utf8').split(/\r?\n/)) {
+      if (/^(gap|err|mc|ord|conj|de|to)(\[\w+\])?:/.test(line) && !/ :: \S/.test(line)) open.push(`${file}: ${line.slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(open, []);
+});
+
+test('generated grammar drills only ask words known when the topic opens, and no modal verbs under vowel change or perfect (review 2026-12-29)', () => {
+  const at = new Map(c.lessons.map((l) => [l.id, l.order]));
+  const texts = (id: string): string[] => c.grammar.find((g) => g.id === id)!.exercises.map((e) => {
+    const p = (locDeep(e, 'en') as Exercise).payload as { text?: string; question?: string };
+    return p.text ?? p.question ?? '';
+  });
+  const lessonOf = (lemma: string, pos: string): number => {
+    const v = c.vocabulary.find((x) => x.lemma === lemma && x.pos === pos && x.lessonId);
+    assert.ok(v, lemma);
+    return at.get(v.lessonId!)!;
+  };
+  // enough words exist before these topics open: nothing from a later lesson
+  const strict: [string, RegExp, string, number][] = [
+    ['g-genus', /^___ (\S+)$/, 'subst', 16],
+    ['g-plural', /^(?:der|die|das) (\S+) – zwei ___$/, 'subst', 16],
+    ['g-perfekt', /^Perfect of „(\S+)“/, 'verb', 12],
+    ['g-partizip', /^(\S+) – er (?:hat|ist) ___$/, 'verb', 16],
+    ['g-praeteritum', /^(\S+) – er ___ \(Präteritum\)$/, 'verb', 16],
+  ];
+  for (const [id, pattern, pos, n] of strict) {
+    const topic = c.grammar.find((g) => g.id === id)!;
+    // the generated exercises are the last ones of a topic; their number (and with it their ids) stays the same
+    const words = texts(id).slice(-n).map((x) => pattern.exec(x)?.[1]).filter((x): x is string => !!x);
+    assert.equal(words.length, n, id);
+    for (const w of words) assert.ok(lessonOf(w, pos) <= at.get(topic.unlockLessonId)!, `${id}: „${w}“ comes after ${topic.unlockLessonId}`);
+  }
+  const present = (id: string): string[] => texts(id).map((x) => /^(\S+) – er ___ \(Präsens\)$/.exec(x)?.[1]).filter((x): x is string => !!x);
+  assert.equal(present('g-praesens').length, 8);
+  const changing = present('g-vokalwechsel');
+  assert.equal(changing.length, 10);
+  const modal = ['können', 'müssen', 'dürfen', 'wollen', 'sollen', 'mögen', 'möchten'];
+  for (const w of [...modal, 'wissen', 'werden']) assert.ok(!changing.includes(w), `g-vokalwechsel: ${w}`);
+  for (const id of ['g-perfekt', 'g-partizip']) for (const w of modal) assert.ok(!texts(id).some((x) => x.includes(`„${w}“`) || x.startsWith(`${w} –`)), `${id}: ${w}`);
+  // every verb with a vowel change known at a1-08 is used before later ones fill up
+  for (const w of ['sprechen', 'treffen', 'nehmen', 'essen', 'schlafen', 'tragen']) assert.ok(changing.includes(w), w);
+});
+
+test('corrections of the review 2026-12-29: one right answer, floors and flatmates in Norwegian', () => {
+  const all = (lang: 'en' | 'no'): string => JSON.stringify(locDeep({ lessons: c.lessons, grammar: c.grammar, vocabulary: c.vocabulary, exercises: c.exercises, listening: c.listening, writing: german.writing }, lang));
+  const no = all('no');
+  const en = all('en');
+  // „Wir treffen euch um acht.“ is correct German as well
+  const meet = c.exercises.filter((e) => (e.payload as { text?: string }).text === 'Wir treffen ___ um acht.');
+  assert.equal(meet.length, 2);
+  for (const e of meet) assert.ok(!(e.payload as { wordBank: string[] }).wordBank.includes('euch'), e.id);
+  // weil or denn: the position of the verb has to show it
+  assert.ok(!c.exercises.some((e) => (e.payload as { text?: string }).text === 'Wir bleiben hier, ___ es regnet.'));
+  assert.ok(c.exercises.some((e) => (e.payload as { text?: string }).text === 'Wir bleiben hier, ___ es draußen kalt ist.'));
+  // a „samboer“ is a partner, not a flatmate
+  assert.ok(!/samboer/i.test(no));
+  // the ground floor is „første etasje“ in Norway: dritter Stock = fjerde etasje
+  assert.ok(!no.includes('tredje etasje') && !no.includes('(2. etasje'));
+  assert.ok(no.includes('herr Brandt i fjerde etasje') && no.includes('(3. etasje til venstre)'));
+  // the greeting is „Guten Tag, Herr Müller“
+  assert.ok(!en.includes('Guten Tag, **Herrn**') && en.includes('Guten Tag, Herr Müller'));
+  // matching: München lies in Bavaria – no place may fit two words
+  for (const e of c.exercises.filter((x) => x.type === 'match_pairs')) {
+    const right = (e.payload as { pairs: { right: string }[] }).pairs.map((p) => p.right);
+    assert.ok(!(right.some((r) => /München/.test(r)) && right.some((r) => /Bayern|Österreich/.test(r))), e.id);
+  }
+  // „die Semmel“ is said in Bavaria and Austria too: beside it no right side may be a region alone
+  const dialect = (locDeep(c.exercises.find((x) => x.id === 'c1-05.1')!, 'en') as Exercise).payload as { pairs: { left: string; right: string }[] };
+  assert.ok(dialect.pairs.some((p) => p.left === 'die Semmel'));
+  assert.deepEqual(dialect.pairs.filter((p) => /^(northern Germany|Bavaria and Austria|Bavaria|Austria|Switzerland)$/.test(p.right)), []);
+  assert.equal(dialect.pairs.find((p) => p.left === 'servus')!.right, 'hello, bye (Bavaria, Austria)');
+});

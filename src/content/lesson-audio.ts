@@ -84,4 +84,4 @@ export function withAudio<L extends LessonDraft>(lesson: L, spare: Example[]): L
 }
 
 /** Sound exercises of a lesson: not necessary for completing it. */
-export const isOptionalExercise = (id: string): boolean => /^[abc][0-9]-[0-9]{2}\.(h|s|d)[0-9]+$/.test(id);
+export { isOptionalExercise } from '../domain/optional-exercise.ts';

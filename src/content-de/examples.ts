@@ -128,8 +128,8 @@ subst.grosseltern | Am Sonntag besuchen wir meine [Großeltern]. | On Sunday we 
 subst.onkel | Mein [Onkel] hat drei Söhne. | My uncle has three sons. | Onkelen min har tre sønner.
 subst.hund | Der [Hund] von Oma und Opa heißt Waldi. | Grandma and Grandpa’s dog is called Waldi. | Hunden til bestemor og bestefar heter Waldi.
 det.mein | [Mein] Opa ist 82 und arbeitet noch viel im Garten. | My grandpa is 82 and still works a lot in the garden. | Bestefaren min er 82 og jobber fortsatt mye i hagen.
-det.dein | Und, wie war [dein] Wochenende? | So, how was your weekend? | Nå, hvordan var helga?
-det.sein | Um Viertel nach sieben fährt [sein] Bus. | His bus leaves at a quarter past seven. | Bussen går kvart over sju.
+det.dein | Und, wie war [dein] Wochenende? | So, how was your weekend? | Nå, hvordan var helga di?
+det.sein | Um Viertel nach sieben fährt [sein] Bus. | His bus leaves at a quarter past seven. | Bussen hans går kvart over sju.
 det.ihr | Anna ist hier, und [ihr] Bruder kommt auch. | Anna is here, and her brother is coming too. | Anna er her, og broren hennes kommer også.
 adj.nett | Ihre Eltern sind sehr [nett]. | Her parents are very nice. | Foreldrene hennes er veldig hyggelige.
 subst.tochter | Unsere [Tochter] geht schon in die Schule. | Our daughter already goes to school. | Datteren vår går allerede på skolen.
@@ -623,7 +623,7 @@ subst.problem | Wir haben ein kleines [Problem]. | We have a small problem. | Vi
 subst.techniker | Unsere [Techniker] arbeiten schon daran. | Our technicians are already working on it. | Teknikerne våre jobber allerede med den.
 verb.bekommen | Und für den Ausfall [bekommen] Sie fünf Euro zurück. | And you’ll get five euros back for the outage. | Og du får fem euro tilbake for avbruddet.
 konj.ob | Wissen Sie, [ob] das Museum offen ist? | Do you know if the museum is open? | Vet du om museet er åpent?
-adj.besetzt | Alle Plätze sind [besetzt]. | All lines are busy. | Alle linjer er opptatt.
+adj.besetzt | Alle Plätze sind [besetzt]. | All seats are taken. | Alle plassene er opptatt.
 adj.erreichbar | Ich bin telefonisch unter 0171 5523 [erreichbar]. | I can be reached by phone on 0171 5523. | Jeg kan nås på telefon 0171 5523.
 subst.passwort | Ich habe mein [Passwort] vergessen. | I have forgotten my password. | Jeg har glemt passordet mitt.
 subst.ladekabel | Kannst du mir dein [Ladekabel] leihen? | Can you lend me your charging cable? | Kan du låne meg ladekabelen din?
@@ -812,7 +812,7 @@ konj.waehrend | Ich höre Musik, [während] ich koche. | I listen to music while
 adj.dunkel | Der Film fängt um halb zehn an, wenn es [dunkel] ist. | The film starts at half past nine when it’s dark. | Filmen begynner halv ti, når det er mørkt.
 subst.maerchen | Die Kinder hören gern [Märchen]. | The children like listening to fairy tales. | Barna liker å høre på eventyr.
 subst.hexe | Die [Hexe] wohnt im Wald. | The witch lives in the forest. | Heksa bor i skogen.
-subst.held | Am Ende rettet der [Held] das Dorf. | In the end the hero saved the village. | Til slutt reddet helten landsbyen.
+subst.held | Am Ende rettet der [Held] das Dorf. | In the end the hero saves the village. | Til slutt redder helten landsbyen.
 subst.schloss | Der König lebte in einem [Schloss]. | The king lived in a castle. | Kongen bodde på et slott.
 subst.schatten | Im Garten bewegte sich ein [Schatten]. | A shadow moved in the garden. | En skygge beveget seg i hagen.
 subst.angst | Das Kind hat [Angst] vor dem Hund. | The child is afraid of the dog. | Barnet er redd for hunden.
@@ -823,7 +823,7 @@ verb.fliehen | Viele Menschen mussten aus dem Land [fliehen]. | Many people had 
 verb.sterben | Mein Großvater ist 2010 [gestorben]. | My grandfather died in 2010. | Bestefaren min døde i 2010.
 verb.lachen | Wir haben den ganzen Abend [gelacht]. | We laughed all evening. | Vi lo hele kvelden.
 adv.schliesslich | Wir suchten lange und fanden [schließlich] den Weg. | We searched for a long time and finally found the way. | Vi lette lenge og fant til slutt veien.
-subst.krankenwagen | Seine Mitbewohnerin Carla wusste nicht, ob sie den [Krankenwagen] rufen sollte. | His flatmate Carla didn’t know whether she should call an ambulance. | Samboeren Carla visste ikke om hun skulle ringe etter ambulanse.
+subst.krankenwagen | Seine Mitbewohnerin Carla wusste nicht, ob sie den [Krankenwagen] rufen sollte. | His flatmate Carla didn’t know whether she should call an ambulance. | Carla, som han bor i kollektiv med, visste ikke om hun skulle ringe etter ambulanse.
 subst.untersuchung | Während der [Untersuchung] war er ruhig. | During the examination he was calm. | Under undersøkelsen var han rolig.
 subst.ergebnis | Am Ende des Monats bekomme ich die [Ergebnisse]. | At the end of the month I’ll get the results. | I slutten av måneden får jeg resultatene.
 subst.operation | Wegen der [Operation] musste sie drei Tage bleiben. | Because of the operation she had to stay three days. | På grunn av operasjonen måtte hun bli i tre dager.

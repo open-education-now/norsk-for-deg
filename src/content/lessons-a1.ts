@@ -2,7 +2,7 @@
  * A1 lessons: introducing yourself, family, nouns, time, shopping, everyday life/V2, questions.
  * Created editorially; a review by a Norwegian teacher is recommended.
  */
-import { exercises, vocab } from './builders.ts';
+import { exercises, vocab, WRONG_PLACE } from './builders.ts';
 import type { VocabItem } from './schema.ts';
 
 // ───────────────────────── a1-01 Introducing yourself ─────────────────────────
@@ -152,7 +152,7 @@ export const lessonA1_02 = {
   reading: {
     title: 'Familien til Ingrid',
     text: 'Ingrid bor i Trondheim med samboeren sin, Ola. De har to barn: en sønn og ei datter. Sønnen heter Emil og er sju år. Dattera heter Sofie og er fire år. Foreldrene til Ingrid bor i Ålesund. Ingrid har også en bror. Han heter Lars og er gift med Nina. De har ingen barn ennå. Hver sommer besøker familien besteforeldrene i Ålesund. Bestemor lager god mat, og bestefar fisker med Emil. Sofie leker med katten deres.',
-    translation: 'Ingrid wohnt in Trondheim mit ihrem Lebensgefährten Ola. Sie haben zwei Kinder: einen Sohn und eine Tochter. Der Sohn heißt Emil und ist sieben Jahre alt. Die Tochter heißt Sofie und ist vier. Ingrids Eltern wohnen in Ålesund. Ingrid hat auch einen Bruder. Er heißt Lars und ist mit Nina verheiratet. Sie haben noch keine Kinder. Jeden Sommer besucht die Familie die Großeltern in Ålesund. Die Oma kocht gutes Essen, und der Opa angelt mit Emil. Sofie spielt mit ihrer Katze.',
+    translation: 'Ingrid wohnt in Trondheim mit ihrem Lebensgefährten Ola. Sie haben zwei Kinder: einen Sohn und eine Tochter. Der Sohn heißt Emil und ist sieben Jahre alt. Die Tochter heißt Sofie und ist vier. Ingrids Eltern wohnen in Ålesund. Ingrid hat auch einen Bruder. Er heißt Lars und ist mit Nina verheiratet. Sie haben noch keine Kinder. Jeden Sommer besucht die Familie die Großeltern in Ålesund. Die Oma kocht gutes Essen, und der Opa angelt mit Emil. Sofie spielt mit der Katze der Großeltern.',
   },
   vocabularyIds: vocabA1_02.map((v) => v.id),
   grammarTopicIds: ['g-possessiv'],
@@ -291,7 +291,7 @@ export const vocabA1_04: VocabItem[] = [
   v4('i morgen', 'adv', null, 'morgen'),
   v4('i går', 'adv', null, 'gestern'),
   v4('halv', 'adj', null, 'halb', { note: '„halv fire“ = 3:30 – wie im Deutschen!' }),
-  v4('kvart', 'subst', 'n', 'Viertel', { note: 'kvart over = Viertel nach, kvart på = Viertel vor' }),
+  v4('kvart', 'subst', 'm', 'Viertel', { note: 'kvart over = Viertel nach, kvart på = Viertel vor' }),
   v4('over', 'prep', null, 'über; nach (bei Uhrzeit)'),
   v4('på', 'prep', null, 'auf; vor (bei Uhrzeit); am (Wochentag)'),
   v4('uke', 'subst', 'f', 'Woche', { forms: ['ei uke / en uke', 'uka / uken', 'uker', 'ukene'] }),
@@ -444,7 +444,7 @@ export const lessonA1_05 = {
     e5.toDe('Det er for dyrt.', ['Das ist zu teuer.', 'Es ist zu teuer.'], { why: '„for“ vor einem Adjektiv = zu. „dyrt“ ist die Form nach „det“.' }),
     e5.order('Kan jeg få en pose', { translation: 'Kann ich eine Tüte bekommen?', why: 'Ja/Nein-Frage: Modalverb zuerst, dann Subjekt.', cat: 'question' }),
     e5.noun('eple', 'Apfel', [['et eple'], ['eplet'], ['epler'], ['eplene']], { why: 'Auf -e endende Wörter: eple → eplet, epler, eplene.', cat: 'definite_form', skill: 'g.definite' }),
-    e5.findError('Jeg vil å kjøpe melk', 2, 'streichen (Jeg vil kjøpe melk)', { why: 'Nach Modalverben (vil, kan, må, skal) **steht der Infinitiv ohne „å“**.', cat: 'modal_verb', skill: 'g.modal' }),
+    e5.findError('Jeg vil å kjøpe melk', 2, 'streichen (Jeg vil kjøpe melk)', { fixed: 'Jeg vil kjøpe melk', why: 'Nach Modalverben (vil, kan, må, skal) **steht der Infinitiv ohne „å“**.', cat: 'modal_verb', skill: 'g.modal' }),
     e5.mc('Lies „I butikken“. Warum kauft Lise einen kleinen Käse?', ['Sie mag keinen Käse.', 'Der Käse ist heute teuer.', 'Der Laden hat nur kleine.', 'Sie hat keine Karte.'], 1, { why: '„Osten er dyr i dag, så hun kjøper en liten ost.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.mc('Lies „I butikken“. Wie bezahlt Lise?', ['mit Bargeld', 'mit Karte', 'mit einer App', 'gar nicht'], 1, { why: '„Lise betaler med kort.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e5.toNo('Ich brauche Butter.', ['Jeg trenger smør.'], { why: 'brauchen = å trenge → trenger; Butter = smør.' }),
@@ -494,7 +494,7 @@ export const lessonA1_06 = {
   intro: [
     { heading: 'Präsens', body: 'Infinitiv + r: å spise → spiser, å lese → leser, å trene → trener. Endet der Infinitiv nicht auf -e, kommt nur -r dazu: å gå → går, å bo → bor. Ausnahmen musst du lernen: å være → er, å gjøre → gjør, å si → sier, å vite → vet.' },
     { heading: 'Die V2-Regel', body: '**Im Hauptsatz steht das konjugierte Verb immer an zweiter Stelle** – genau wie im Deutschen: „Jeg står opp klokka sju.“ → „Klokka sju står jeg opp.“ (Um sieben stehe ich auf.) Was vorne steht, kann ein Wort oder eine ganze Wortgruppe sein.' },
-    { heading: 'Unterschied zum Deutschen', body: '**Trennbare Verben bleiben zusammen hinter dem Subjekt**: „Jeg står opp“, nicht „Jeg står klokka sju opp“. Und: Norwegisch hat kein Verb am Satzende im Nebensatz – das lernst du später.' },
+    { heading: 'Unterschied zum Deutschen', body: '**Das kleine Wort (opp, av, på …) wandert nicht ans Satzende wie im Deutschen**, sondern bleibt vorn beim Verb: „Jeg står opp klokka sju“, nicht „Jeg står klokka sju opp“. Nur kurze Wörter wie das Subjekt oder „ikke“ können dazwischen stehen: „Klokka sju står jeg opp“, „Jeg står ikke opp“. Und: Norwegisch hat kein Verb am Satzende im Nebensatz – das lernst du später.' },
     { heading: 'Imperativ', body: '**Der Imperativ ist der Infinitiv ohne -e**: spis! (iss!), les! (lies!), gå! (geh!). Diese Formen siehst du oft in Arbeitsanweisungen.' },
   ],
   examples: [
@@ -516,7 +516,7 @@ export const lessonA1_06 = {
     e6.conj('å gjøre', 'machen, tun', [['Infinitiv', 'gjøre', 'å gjøre'], ['Präsens', 'gjør'], ['Imperativ', 'gjør']], { why: '„gjøre“ ist unregelmäßig: Präsens „gjør“.', skill: 'g.verb_present' }),
     e6.cloze('Jeg ___ opp klokka sju.', [['står']], { why: '„å stå opp“ → „står opp“; „opp“ bleibt beim Verb.', cat: 'verb_present', skill: 'g.verb_present' }),
     e6.order('Klokka sju står jeg opp', { translation: 'Um sieben stehe ich auf.', why: 'Zeitangabe vorne → Verb an Position 2 → Subjekt.', skill: 'g.v2', also: ['Jeg står opp klokka sju'] }),
-    e6.findError('I dag jeg jobber hjemme', 2, 'jobber (I dag jobber jeg hjemme)', { why: 'V2: Nach „I dag“ muss sofort das Verb kommen.', cat: 'word_order_v2', skill: 'g.v2' }),
+    e6.findError('I dag jeg jobber hjemme', 2, 'jobber (I dag jobber jeg hjemme)', { fixed: 'I dag jobber jeg hjemme', alsoAt: [3], why: 'V2: Nach „I dag“ muss sofort das Verb kommen.', cat: 'word_order_v2', skill: 'g.v2' }, WRONG_PLACE),
     e6.toNo('Nach dem Frühstück lese ich.', ['Etter frokost leser jeg.', 'Etter frokosten leser jeg.'], { why: '„Etter frokost“ steht vorne → Verb „leser“ an Position 2.', cat: 'word_order_v2', skill: 'g.v2', diff: 3 }),
     e6.mc('Welcher Satz ist richtig?', ['I kveld jeg trener.', 'I kveld trener jeg.', 'Trener i kveld jeg.', 'Jeg i kveld trener.'], 1, { why: 'V2: „I kveld“ (Pos. 1) – „trener“ (Pos. 2) – „jeg“.', area: 'grammar', cat: 'word_order_v2', skill: 'g.v2' }),
     e6.mc('Lies „En vanlig dag“. Was macht die Person nach der Arbeit?', ['Sie liest.', 'Sie trainiert.', 'Sie schläft.', 'Sie frühstückt.'], 1, { why: '„Etter jobb trener jeg“ – nach der Arbeit trainiere ich.', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
@@ -531,8 +531,8 @@ export const lessonA1_06 = {
       ],
       { why: 'Wörter für den Tagesablauf.' },
     ),
-    e6.toNo('Dann dusche ich.', ['Så dusjer jeg.'], { why: '„Så“ steht vorne → Verb an Position 2: „Så dusjer jeg.“', cat: 'word_order_v2', skill: 'g.v2', diff: 3 }),
-    e6.findError('Om kvelden vi lager middag', 2, 'lager (Om kvelden lager vi middag)', { why: 'V2: Nach „Om kvelden“ kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.v2' }),
+    e6.toNo('Dann dusche ich.', ['Så dusjer jeg.', 'Deretter dusjer jeg.', 'Etterpå dusjer jeg.', 'Da dusjer jeg.'], { why: '„Så“ steht vorne → Verb an Position 2: „Så dusjer jeg.“', cat: 'word_order_v2', skill: 'g.v2', diff: 3 }),
+    e6.findError('Om kvelden vi lager middag', 2, 'lager (Om kvelden lager vi middag)', { fixed: 'Om kvelden lager vi middag', alsoAt: [3], why: 'V2: Nach „Om kvelden“ kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.v2' }, WRONG_PLACE),
   ],
   summary: 'Du kannst deinen Alltag beschreiben und kennst die V2-Regel – eine der wichtigsten Regeln überhaupt, und für Deutschsprachige zum Glück vertraut.',
 };
@@ -613,7 +613,7 @@ export const lessonA1_07 = {
     e7.toNo('Wann kommst du?', ['Når kommer du?'], { why: 'wann = når; **Fragewort – Verb – Subjekt**.', cat: 'question' }),
     e7.cloze('___ heter du? – Jeg heter Ola.', [['Hva']], { why: '„Hva heter du?“ – Wie heißt du?', cat: 'question' }, ['Hva', 'Hvem', 'Hvor']),
     e7.toNo('Ich spreche kein Norwegisch.', ['Jeg snakker ikke norsk.'], { why: '„kein“ vor Sprachen = „ikke“ nach dem Verb.', cat: 'negation', skill: 'g.negation' }),
-    e7.findError('Hvor du bor', 1, 'bor (Hvor bor du?)', { why: 'Nach dem Fragewort kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.questions' }),
+    e7.findError('Hvor du bor', 1, 'bor (Hvor bor du?)', { fixed: 'Hvor bor du?', alsoAt: [2], why: 'Nach dem Fragewort kommt sofort das Verb.', cat: 'word_order_v2', skill: 'g.questions' }, WRONG_PLACE),
     e7.mc('Lies das Interview auf dem Norwegischkurs. Warum lernt Amir Norwegisch?', ['Er will studieren.', 'Er will als Elektriker arbeiten.', 'Seine Frau ist Norwegerin.', 'Er mag Sprachen.'], 1, { why: '„Fordi jeg vil jobbe som elektriker.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e7.mc('Lies das Interview auf dem Norwegischkurs. Wann macht Amir Hausaufgaben?', ['morgens', 'abends, wenn die Kinder schlafen', 'in der Mittagspause', 'am Wochenende'], 1, { why: '„Om kvelden, når barna sover.“', area: 'reading' }, 'Leseverstehen: Wähle die richtige Antwort.'),
     e7.toNo('Weißt du, wann der Bus kommt?', ['Vet du når bussen kommer?'], { why: 'wissen = å vite → vet. Im Nebensatz bleibt die Wortstellung „når bussen kommer“.', cat: 'question', diff: 3 }),

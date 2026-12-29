@@ -307,6 +307,9 @@ test('Export contains actual learning data; deletion requires confirmation (DATA
   assert.ok(!JSON.stringify(exp).includes('password_hash'));
   assert.equal((await c.post('/api/account/delete', { scope: 'learning', confirm: 'ja' })).status, 400);
   assert.equal((await c.post('/api/account/delete', { scope: 'learning', confirm: 'LÖSCHEN' })).status, 200);
+  // the word of every interface language counts, upper or lower case (no Ö on an English or Norwegian keyboard)
+  for (const word of ['DELETE', 'slett', ' Löschen ']) assert.equal((await c.post('/api/account/delete', { scope: 'learning', confirm: word })).status, 200, word);
+  assert.equal((await c.post('/api/account/delete', { scope: 'learning', confirm: 'LOSCHEN' })).status, 400);
   const d = (await c.get('/api/dashboard')).data;
   assert.equal(d.lessonsCompleted, 0);
   assert.equal((await c.get('/api/me')).status, 200);

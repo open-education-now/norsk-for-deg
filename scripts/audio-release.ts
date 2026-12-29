@@ -38,6 +38,22 @@ const tar = (args: string[]): void => {
   execFileSync('tar', args, { cwd: root, stdio: 'inherit' });
 };
 
+/**
+ * Terms of the recordings, put into the package itself (1.9.1): they are not under the licence of the software. Wording after the
+ * ElevenLabs terms and use policy as read on 2026-12-29 (README, „Licence“); not legal advice.
+ */
+export const RECORDINGS_NOTICE = `Recordings of „Vennskap – Learn together“ (https://github.com/${REPO})
+
+These recordings were generated with ElevenLabs text-to-speech (AI-generated voices).
+They are NOT covered by the PolyForm Noncommercial licence of the software and are not released under any open or
+Creative Commons licence. They may be used and passed on together with this app for noncommercial learning.
+They must not be used to develop, train, fine-tune or improve AI or voice models, must not be included in datasets for
+that purpose, and must not be used to build competing speech products.
+Use is subject to the ElevenLabs Terms of Service and Prohibited Use Policy
+(https://elevenlabs.io/terms-of-use-eu, https://elevenlabs.io/use-policy). All other rights reserved.
+`;
+const NOTICE_FILE = 'RECORDINGS-NOTICE.txt';
+
 function pack(): void {
   for (const d of audioDirs) if (!fs.existsSync(path.join(d, 'index.json'))) throw new Error(`${path.relative(root, d)}/index.json fehlt – zuerst npm run vertonen -- de|no.`);
   const files = audioDirs.flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.mp3')));
@@ -45,6 +61,7 @@ function pack(): void {
   const manifest = Buffer.concat(audioDirs.map((d) => fs.readFileSync(path.join(d, 'index.json'))));
   const tag = `audio-${crypto.createHash('sha256').update(manifest).digest('hex').slice(0, 12)}`;
   fs.rmSync(pkgFile, { force: true });
+  for (const d of audioDirs) fs.writeFileSync(path.join(d, NOTICE_FILE), RECORDINGS_NOTICE);
   tar(['-czf', ASSET, '--exclude=.release', '-C', 'public', ...FOLDERS]);
   const info: AudioRelease = { tag, asset: ASSET, sha256: sha256(pkgFile), files: files.length, bytes: fs.statSync(pkgFile).size };
   fs.writeFileSync(infoFile, `${JSON.stringify(info, null, 2)}\n`);

@@ -102,7 +102,7 @@ export function GrammarListPage() {
   return (
     <>
       <PageHeader eyebrow={tr("Grammatikakademie")} title={tr("Grammatik")} subtitle={tr("Regeln mit deutscher Erklärung, kontrastiven Hinweisen und typischen Fehlern. Themen werden mit der passenden Lektion freigeschaltet.")} />
-      <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+      <div className="mb-6 grid gap-3 cols-filter">
         <div className="relative">
           <LuSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-forest-soft" aria-hidden />
           <Input value={q} onChange={(e: { target: { value: string } }) => setQ(e.target.value)} placeholder={tr("Thema suchen, z. B. „V2“ oder „Plural“")} className="pl-9" aria-label={tr("Grammatik durchsuchen")} />

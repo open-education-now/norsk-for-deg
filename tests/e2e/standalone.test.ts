@@ -307,6 +307,9 @@ test('HTML version: download backup, delete learning data, restore backup', asyn
   assert.equal(await page.getByRole('button', { name: 'Fortsetzen' }).count(), 0);
   await page.goto(`${url}#/einstellungen/daten`);
   await page.locator('input[type=file]').setInputFiles(backupPath);
+  // the file is checked first; it only replaces the learning data after the confirmation (review 2026-12-29)
+  await page.getByText('Jetzigen Lernstand ersetzen?').waitFor();
+  await page.getByRole('button', { name: 'Jetzt ersetzen' }).click();
   await page.getByText('Backup wiederhergestellt.').waitFor();
   await page.goto(`${url}#/`);
   await page.getByRole('button', { name: 'Fortsetzen' }).waitFor();

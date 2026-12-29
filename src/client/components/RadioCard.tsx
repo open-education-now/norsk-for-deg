@@ -2,7 +2,8 @@
  * Norwegian radio (feedback 2026-12-06): NRK live streams directly in the browser.
  * - Only on click (design rule „audio never automatic“), `preload="none"` – no connection to NRK before that.
  * - The browser loads the stream directly from NRK; the app stores and forwards nothing.
- *   With `Referrer-Policy: same-origin` NRK does not learn from which page it is being listened to.
+ *   The broadcaster does not learn from which page it is being listened to: the PC version sends `Referrer-Policy: same-origin`,
+ *   the phone app and the HTML file carry `<meta name="referrer" content="no-referrer">`.
  * - The allowed source is in the CSP (`media-src`, `server/http.ts` → `RADIO_SOURCES` in domain/radio.ts).
  * - AAC first, MP3 only if that fails: Microsoft Edge (159) receives endless MP3 streams but never starts to play them.
  * Addresses checked on 2026-12-22 (official streaming servers).

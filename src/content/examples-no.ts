@@ -161,7 +161,7 @@ halv.adj | På torsdager begynner han klokka to og jobber til [halv] elleve om k
 kvart.subst | Bussen går [kvart] over sju. | The bus leaves at a quarter past seven. | Der Bus fährt um Viertel nach sieben.
 over.prep | Bussen går kvart [over] sju. | The bus leaves at a quarter past seven. | Der Bus fährt um Viertel nach sieben.
 på.prep | Mehmet jobber [på] et hotell i Oslo. | Mehmet works in a hotel in Oslo. | Mehmet arbeitet in einem Hotel in Oslo.
-uke.subst | Har dere noe ledig i neste [uke]? | Do you have some time off next week? | Haben Sie nächste Woche etwas frei?
+uke.subst | Har dere noe ledig i neste [uke]? | Do you have anything available next week? | Haben Sie nächste Woche etwas frei?
 måned.subst | Hver [måned] overfører Ingrid penger til sparekontoen. | Every month, Ingrid transfers money to the savings account. | Jeden Monat überweist Ingrid Geld auf das Sparkonto.
 helg.subst | I [helgen] jobber jeg ikke. | I don't work at the weekend. | Am Wochenende arbeite ich nicht.
 minutt.subst | Jeg kommer ti [minutter] senere. | I am coming ten minutes later. | Ich komme zehn Minuten später.
@@ -197,7 +197,7 @@ trene.verb | Om kvelden [trener] jeg. | In the evening, I train. | Abends traini
 frokost.subst | Etter [frokost] går jeg på jobb. | After breakfast, I go to work. | Nach dem Frühstück gehe ich zur Arbeit.
 middag.subst | Om kvelden lager vi [middag] sammen og ser en film. | In the evening we cook together and watch a movie. | Am Abend kochen wir zusammen und sehen einen Film.
 jobb.subst | Klokka åtte går jeg på [jobb]. | At eight I go to work. | Um acht gehe ich zur Arbeit.
-morgen.subst | I [morgen] blåser det mye. | It will be very windy tomorrow. | Morgen ist es sehr windig.
+morgen.subst | Det var en kald [morgen]. | It was a cold morning. | Es war ein kalter Morgen.
 kveld.subst | Etter jobb trener jeg, og om [kvelden] leser jeg en bok. | After work I train, and in the evening I read a book. | Nach der Arbeit trainiere ich, und abends lese ich ein Buch.
 etter.prep | Lise handler [etter] jobb. | Lise shops after work. | Lise kauft nach der Arbeit ein.
 før.prep | Jeg dusjer [før] frokost. | I shower before breakfast. | Ich dusche vor dem Frühstück.
@@ -583,7 +583,7 @@ rabatt.subst | Den var på salg med tretti prosent [rabatt]. | It was on sale wi
 trang.adj | Buksa er for [trang]. | The pants are too tight. | Die Hose ist zu eng.
 lex.adj.lang | Hvor [lang] tid tar det? | How long does it take? | Wie lange dauert es?
 lex.adj.pen | [Pen] og lys 3-roms leilighet på Møhlenpris. | Beautiful, bright 3-room apartment in Møhlenpris. | Schöne, helle 3-Zimmer-Wohnung in Møhlenpris.
-lex.verb.velge | David [valgte] den svarte. | David took the black ones. | David nahm die schwarze.
+lex.verb.velge | David [valgte] den svarte. | David chose the black one. | David wählte die schwarze.
 farge.subst | Hvilken [farge] liker du best? | Which colour do you like best? | Welche Farbe magst du am liebsten?
 lex.adj.grønn | Gresset er [grønt]. | The grass is green. | Das Gras ist grün.
 brun.adj | Han har [brune] øyne. | He has brown eyes. | Er hat braune Augen.

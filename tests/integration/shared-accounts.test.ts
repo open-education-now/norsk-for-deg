@@ -10,6 +10,7 @@ import { createApp } from '../../src/server/app.ts';
 import { hashPassword } from '../../src/server/auth.ts';
 import { loadConfig } from '../../src/server/config.ts';
 import { Db, migrate } from '../../src/server/db/database.ts';
+import { HttpError } from '../../src/server/http.ts';
 import { Client } from '../server-helpers.ts';
 
 const config = loadConfig({ DATABASE_PATH: ':memory:', ANTHROPIC_API_KEY: '', AI_RATE_LIMIT_PER_MINUTE: '100' });
@@ -140,5 +141,60 @@ test('first start with shared accounts: German accounts from before are taken ov
     assert.ok(local.get("SELECT id FROM users WHERE id = 'g2'"), 'the others stay');
   } finally {
     await app.close();
+  }
+});
+
+test('deleting the own account from the German course checks the password of the shared account (2026-12-29)', async () => {
+  const accounts = accountsWith(['u1', 'kari', 'Kari'], ['u2', 'ola', 'Ola']);
+  const app = await start(accounts);
+  try {
+    const ola = new Client(app.base);
+    await ola.post('/api/auth/login', { username: 'ola', password: 'geheim123' });
+    assert.equal((await ola.get('/api/me')).status, 200);
+    assert.equal((await ola.post('/api/account/delete', { scope: 'account', confirm: 'LÖSCHEN' })).data.code, 'password_required');
+    assert.equal((await ola.post('/api/account/delete', { scope: 'account', confirm: 'LÖSCHEN', password: 'falsch123' })).data.code, 'bad_password');
+    assert.ok(accounts.get("SELECT id FROM users WHERE id = 'u2'"), 'still there');
+    assert.equal((await ola.post('/api/account/delete', { scope: 'account', confirm: 'LÖSCHEN', password: 'geheim123' })).status, 200);
+    assert.equal(accounts.get("SELECT id FROM users WHERE id = 'u2'"), undefined);
+    assert.equal(app.db.get("SELECT id FROM users WHERE id = 'u2'"), undefined);
+  } finally {
+    await app.close();
+  }
+});
+
+test('„Überall abmelden“ in the German course ends the sign-ins of the shared account (2026-12-29)', async () => {
+  const accounts = accountsWith(['u1', 'kari', 'Kari']);
+  const app = await start(accounts);
+  try {
+    const a = new Client(app.base);
+    const b = new Client(app.base);
+    for (const c of [a, b]) await c.post('/api/auth/login', { username: 'kari', password: 'geheim123' });
+    assert.equal((await a.post('/api/account/sign-out-everywhere')).data.ended, 2);
+    assert.equal(accounts.get<{ n: number }>("SELECT COUNT(*) AS n FROM auth_sessions WHERE user_id = 'u1'")!.n, 0);
+    assert.equal((await b.get('/api/me')).status, 401);
+  } finally {
+    await app.close();
+  }
+});
+
+test('budget of the whole PC: the German course also counts the AI usage of the Norwegian course (2026-12-29)', async () => {
+  const accounts = accountsWith(['u1', 'kari', 'Kari']);
+  // TEST MOCK provider that is never reached; paid provider simulated
+  const paid = loadConfig({ DATABASE_PATH: ':memory:', AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'test-key-not-used', AI_RATE_LIMIT_PER_MINUTE: '100', AI_BUDGET_MAX_USD: undefined, AI_BUDGET_TOTAL_USD: '2' });
+  const app = createApp({ config: paid, db: new Db(':memory:'), accounts, aiProvider: { name: 'test-mock', complete: () => Promise.reject(new Error('not called')) }, staticDir: '/nonexistent' });
+  const spend = (db: Db, id: string, usd: number): void => {
+    db.run("INSERT INTO usage_events (id, user_id, feature, model, input_tokens, output_tokens, est_cost_usd, status, created_at) VALUES (?, 'u1', 'tutor', 'm', 1, 1, ?, 'ok', ?)", id, usd, new Date().toISOString());
+  };
+  try {
+    spend(accounts, 'n1', 1.5); // in the Norwegian course
+    assert.doesNotThrow(() => app.ai.assertAvailable('u1'));
+    assert.equal(app.ai.status('u1').totalBudgetReached, false);
+    // the German course needs the person in its own database before it can log usage for them
+    app.db.run("INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES ('u1', 'kari', '!shared', '2026-12-01', 1)");
+    spend(app.db, 'd1', 0.5); // in the German course
+    assert.equal(app.ai.status('u1').totalBudgetReached, true);
+    assert.throws(() => app.ai.assertAvailable('u1'), (e: unknown) => e instanceof HttpError && e.code === 'ai_budget_total' && e.status === 402);
+  } finally {
+    app.server.close();
   }
 });

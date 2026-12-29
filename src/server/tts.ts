@@ -45,6 +45,17 @@ const MODEL_VOICES: Record<string, { label: string; speaker?: number; rank: numb
 };
 
 export const MAX_TTS_CHARS = 800;
+/** At most this many texts wait for one of the two Piper processes; more are refused (the route answers 429). */
+export const MAX_TTS_WAITING = 20;
+/** The cache is limited again after this many new files (before: only at the start of the server). */
+const PRUNE_EVERY = 50;
+
+/** Too many texts are waiting for Piper. */
+export class TtsBusyError extends Error {
+  constructor() {
+    super('Sprachausgabe ausgelastet');
+  }
+}
 
 /** Normal speed in the client is 0.9 → Piper default speed (length_scale 1). */
 export function lengthScale(rate: number): number {
@@ -72,6 +83,7 @@ export class TtsService {
   readonly cacheDir: string;
   private readonly maxBytes: number;
   private running = 0;
+  private created = 0;
   private readonly waiting: (() => void)[] = [];
   private readonly inflight = new Map<string, Promise<string>>();
 
@@ -124,18 +136,31 @@ export class TtsService {
     try {
       return await this.synthesizeWith(voice, rawText, rate);
     } catch (e) {
-      if (voice === fallback) throw e;
+      if (voice === fallback || e instanceof TtsBusyError) throw e;
       this.broken.add(voice.id);
       process.stderr.write(`[tts] Stimme ${voice.id} funktioniert nicht – nutze ${fallback.id}\n`);
       return this.synthesizeWith(fallback, rawText, rate);
     }
   }
 
+  private cacheKey(voice: TtsVoice, text: string, scale: number): string {
+    return crypto.createHash('sha256').update(`${voice.id}|${scale}|${text}`).digest('hex').slice(0, 40);
+  }
+
+  /** True if the text needs no new work from Piper (file in the cache or already being generated) – such requests are not limited. */
+  cached(rawText: string, voiceIndex = 0, rate = 0.9): boolean {
+    const chosen = this.voices[Math.abs(voiceIndex) % Math.max(1, this.voices.length)];
+    const voice = chosen && this.broken.has(chosen.id) ? this.voices[0] : chosen;
+    if (!voice) return false;
+    const key = this.cacheKey(voice, normalizeTtsText(rawText), lengthScale(rate));
+    return this.inflight.has(key) || fs.existsSync(path.join(this.cacheDir, `${key}.wav`));
+  }
+
   private async synthesizeWith(voice: TtsVoice, rawText: string, rate: number): Promise<string> {
     const text = normalizeTtsText(rawText);
     if (!text) throw new Error('leer');
     const scale = lengthScale(rate);
-    const key = crypto.createHash('sha256').update(`${voice.id}|${scale}|${text}`).digest('hex').slice(0, 40);
+    const key = this.cacheKey(voice, text, scale);
     const file = path.join(this.cacheDir, `${key}.wav`);
     if (fs.existsSync(file)) {
       const now = new Date();
@@ -151,13 +176,18 @@ export class TtsService {
 
   private async limited<T>(fn: () => Promise<T>): Promise<T> {
     // At most two Piper processes at the same time (the language model also needs CPU)
-    if (this.running >= 2) await new Promise<void>((r) => this.waiting.push(r));
+    if (this.running >= 2) {
+      if (this.waiting.length >= MAX_TTS_WAITING) throw new TtsBusyError();
+      await new Promise<void>((r) => this.waiting.push(r));
+    }
     this.running++;
     try {
       return await fn();
     } finally {
       this.running--;
       this.waiting.shift()?.();
+      // keep the cache below its limit while the server runs, not only at the next start
+      if (++this.created % PRUNE_EVERY === 0) this.pruneCache(true);
     }
   }
 
@@ -202,8 +232,11 @@ export class TtsService {
     });
   }
 
-  /** Limit the cache: delete the oldest files until it is below the limit. */
-  pruneCache(): void {
+  /**
+   * Limit the cache: delete the oldest files until it is below the limit. `running`: called while Piper may be writing –
+   * unfinished files are then left alone (at the start they are leftovers and are removed).
+   */
+  pruneCache(running = false): void {
     try {
       if (!fs.existsSync(this.cacheDir)) return;
       const files = fs
@@ -214,7 +247,7 @@ export class TtsService {
           const st = fs.statSync(p);
           return { p, size: st.size, t: st.mtimeMs, tmp: f.includes('.tmp.') };
         });
-      for (const f of files.filter((x) => x.tmp)) fs.rmSync(f.p, { force: true });
+      if (!running) for (const f of files.filter((x) => x.tmp)) fs.rmSync(f.p, { force: true });
       let total = files.filter((x) => !x.tmp).reduce((a, f) => a + f.size, 0);
       for (const f of files.filter((x) => !x.tmp).sort((a, b) => a.t - b.t)) {
         if (total <= this.maxBytes) break;

@@ -93,6 +93,15 @@ export function certIps(certPem: string): string[] {
   }
 }
 
+/** SHA-256 fingerprint of a certificate as phones show it (AA:BB:…); empty if it cannot be read. */
+export function caFingerprint(certPem: string | Buffer): string {
+  try {
+    return new crypto.X509Certificate(certPem).fingerprint256;
+  } catch {
+    return '';
+  }
+}
+
 /** Addresses for a new server certificate: the current ones plus earlier ones from the existing certificate. */
 export function wantedIps(current: string[], existingPem: string): string[] {
   const merged = [...new Set([...current, ...certIps(existingPem)])].filter(isPrivateIPv4);

@@ -203,7 +203,7 @@ export function WritingPage() {
                   ))}
                 </dl>
               ) : null}
-              {res.result.uncertainty ? <p className="mt-2 text-xs text-sand-strong">{tr("Unsicherheit: ")}{res.result.uncertainty}</p> : null}
+              {res.result.uncertainty ? <p className="mt-2 text-xs text-sand-strong dark:text-sand">{tr("Unsicherheit: ")}{res.result.uncertainty}</p> : null}
               <p className="mt-2 text-xs text-forest-soft dark:text-night-muted">
                 {tr(res.result.label)} {res.result.loggedErrors ? tr(`${res.result.loggedErrors} Fehler wurden ins Fehlerjournal übernommen.`) : ''}
               </p>

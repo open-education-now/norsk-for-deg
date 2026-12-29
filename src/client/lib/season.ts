@@ -80,8 +80,8 @@ export function seasonalGreeting(d: Date = new Date()): SeasonalGreeting | null 
     if (m === 11) return day <= 23 ? 'Schöne Adventszeit' : day <= 26 ? 'Frohe Weihnachten' : 'Guten Rutsch';
     return m === 0 && day <= 6 ? 'Frohes neues Jahr' : null;
   }
-  if (m === 11) return day <= 26 ? 'God jul' : 'Godt nyttår';
-  if (m === 0 && day <= 6) return 'Godt nyttår';
+  if (m === 11) return day <= 26 ? 'God jul' : 'Godt nytt år';
+  if (m === 0 && day <= 6) return 'Godt nytt år';
   if (m <= 1) return 'God vinter';
   return null;
 }

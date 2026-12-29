@@ -7,6 +7,6 @@ import { t } from '../i18n/index.ts';
 export function NotFoundPage() {
   return (
     <EmptyState icon={LuCompass} title={t("Seite nicht gefunden")} action={<Button onClick={() => navigate('/')}>{t("Zur Übersicht")}</Button>}>
-      <span lang={course().tag}>Beklager!</span>{t(" Diese Seite gibt es nicht.")}</EmptyState>
+      <span lang={course().tag}>{course().praise.sorry}</span>{t(" Diese Seite gibt es nicht.")}</EmptyState>
   );
 }

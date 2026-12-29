@@ -15,7 +15,8 @@ built in (Settings → „Erinnerungen“).
 
 ## What is built in
 
-- **Calendar reminder** (`src/client/lib/reminder.ts`): time and days → file „norsk-erinnerung.ics“. The calendar of the device
+- **Calendar reminder** (`src/client/lib/reminder.ts`): time and days → file „norsk-erinnerung.ics“ (Norwegian course) or
+  „deutsch-erinnerung.ics“ (German course; the name is the storage prefix of the course). The calendar of the device
   reminds, also with the app closed. Works everywhere, also on the PC.
 - **Notice from the app** (service worker in `scripts/build-lib.ts`, `remind()`): only shown where the browser supports it.
   About once a day, between 8 and 22 o'clock, only if nothing was practised that day. The check runs on the device; no data

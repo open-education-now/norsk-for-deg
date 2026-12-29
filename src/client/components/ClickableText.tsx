@@ -106,7 +106,7 @@ function WordPanel({ word, sentence, onClose }: { word: string; sentence: string
           <LuX className="h-4 w-4" aria-hidden />
         </button>
       </div>
-      {state.loading ? <p className="text-sm text-forest-soft">{tr("Suche im Wörterbuch …")}</p> : null}
+      {state.loading ? <p className="text-sm text-forest-soft dark:text-night-muted">{tr("Suche im Wörterbuch …")}</p> : null}
       {state.matches?.map((m) => (
         <div key={m.id} className="mb-2 rounded-lg bg-white p-3 dark:bg-night-line">
           <p>
@@ -134,11 +134,11 @@ function WordPanel({ word, sentence, onClose }: { word: string; sentence: string
       {explain ? (
         <div className="rounded-lg bg-white p-3 text-sm dark:bg-night-line">
           <p>
-            <No className="font-medium">{explain.lemma}</No> <span className="text-xs text-forest-soft">({explain.pos})</span> – {explain.meaning_de}
+            <No className="font-medium">{explain.lemma}</No> <span className="text-xs text-forest-soft dark:text-night-muted">({explain.pos})</span> – {explain.meaning_de}
           </p>
           <p className="mt-1">{tr("Hier: ")}{explain.meaning_in_context}</p>
           {explain.forms.length ? <No className="block text-xs text-forest-soft dark:text-night-muted">{explain.forms.join(' · ')}</No> : null}
-          {explain.uncertainty ? <p className="mt-1 text-xs text-forest-soft">{tr("Unsicher: ")}{explain.uncertainty}</p> : null}
+          {explain.uncertainty ? <p className="mt-1 text-xs text-forest-soft dark:text-night-muted">{tr("Unsicher: ")}{explain.uncertainty}</p> : null}
           <p className="mt-1 text-xs text-forest-soft dark:text-night-muted">{tr(explain.label)}</p>
           <div className="mt-2">
             {added.ai ? (

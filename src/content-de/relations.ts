@@ -1,4 +1,7 @@
-/** Similar words and opposites of the German course. Key = lemma in the vocabulary: „lemma: similar, … | opposite, …“. */
+/**
+ * Similar words and opposites of the German course. Key = lemma in the vocabulary: „lemma: similar, … | opposite, …“.
+ * „lemma#adj“ limits a line to one part of speech when the same word exists twice („laut“: adjective and preposition).
+ */
 const DATA = `
 schön: hübsch, wunderschön | hässlich
 müde: erschöpft, schläfrig | wach
@@ -34,7 +37,7 @@ weit: | nah
 hell: | dunkel
 dunkel: finster | hell
 ruhig: still | laut
-laut: | leise, ruhig
+laut#adj: | leise, ruhig
 leise: | laut
 leer: | voll
 voll: | leer

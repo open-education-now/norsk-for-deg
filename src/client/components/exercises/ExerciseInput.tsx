@@ -30,6 +30,8 @@ export interface GradedAnswer {
   answer: unknown;
   result: string;
   correctAnswers: string[];
+  /** word pairs: right or wrong per pair of the left column (review 2026-12-29) */
+  details?: { ok: boolean }[] | undefined;
 }
 
 interface Props {
@@ -55,6 +57,26 @@ function isTypingTarget(t: EventTarget | null): boolean {
 const chip = 'rounded-xl border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-3';
 const chipIdle = 'border-line-strong bg-white hover:bg-sage-soft dark:border-night-line-strong dark:bg-night dark:hover:bg-night-line';
 const chipActive = 'border-fjord-strong bg-sage text-forest dark:bg-fjord/40 dark:text-night-text';
+
+/**
+ * Option groups announce themselves as radio groups, so the arrow keys move between the options (review 2026-12-29).
+ * Only the focus moves: choosing stays with Enter/Space/click, because a choice may be checked at once.
+ */
+export function arrowTarget(key: string, current: number, count: number): number | null {
+  if (count < 1) return null;
+  if (key === 'ArrowRight' || key === 'ArrowDown') return (current + 1 + count) % count;
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return current < 0 ? count - 1 : (current - 1 + count) % count;
+  if (key === 'Home') return 0;
+  if (key === 'End') return count - 1;
+  return null;
+}
+function onGroupKey(e: KeyboardEvent<HTMLDivElement>): void {
+  const options = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)')];
+  const next = arrowTarget(e.key, options.indexOf(document.activeElement as HTMLButtonElement), options.length);
+  if (next === null) return;
+  e.preventDefault();
+  options[next]?.focus();
+}
 
 function SubmitRow({ disabled, canSubmit, onReset }: { disabled: boolean; canSubmit: boolean; onReset?: () => void }) {
   const label = tr(useContext(SubmitLabel));
@@ -133,7 +155,7 @@ function MultipleChoice({ ex, disabled, onSubmit, graded }: Props) {
           </button>
         ) : null}
       </div>
-      <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={tr(`Antwortmöglichkeiten (Tasten 1 bis ${v.options.length})`)}>
+      <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" onKeyDown={onGroupKey} aria-label={tr(`Antwortmöglichkeiten (Tasten 1 bis ${v.options.length})`)}>
         {v.options.map((o, i) => {
           const st = stateOf(i);
           return (
@@ -304,9 +326,24 @@ function WordOrder({ ex, disabled, onSubmit }: Props) {
   );
 }
 
-function MatchPairs({ ex, disabled, onSubmit }: Props) {
+/** Sign and text for a checked pair – never the colour alone. */
+function PairMark({ ok }: { ok: boolean }) {
+  return (
+    <span className="inline-flex shrink-0 items-center" data-testid={ok ? 'pair-right' : 'pair-wrong'}>
+      {ok ? <LuCheck className="h-4 w-4" aria-hidden /> : <LuX className="h-4 w-4" aria-hidden />}
+      <span className="sr-only">({ok ? tr('richtig') : tr('falsch')})</span>
+    </span>
+  );
+}
+const pairChecked = (ok: boolean): string => (ok ? 'border-success bg-success-soft text-forest dark:bg-success/25 dark:text-night-text' : 'border-danger bg-danger-soft text-forest dark:border-danger-bright dark:bg-danger/25 dark:text-night-text');
+
+function MatchPairs({ ex, disabled, onSubmit, graded }: Props) {
   const v = ex.view as { left: string[]; right: string[] };
-  const [mapping, setMapping] = useState<number[]>(() => v.left.map(() => -1));
+  // after checking (also after reloading from the attempt) the answered pairs are shown again
+  const answered = (graded?.answer as { mapping?: unknown } | null)?.mapping;
+  const [mapping, setMapping] = useState<number[]>(() => (Array.isArray(answered) && answered.length === v.left.length ? (answered as number[]) : v.left.map(() => -1)));
+  /** Result of the pair of left word i, null before checking. */
+  const pairOk = (li: number): boolean | null => (graded?.details && li >= 0 ? (graded.details[li]?.ok ?? null) : null);
   const [activeLeft, setActiveLeft] = useState<number | null>(0);
   const pairNo = (li: number): number => li + 1;
   const assign = (ri: number): void => {
@@ -329,9 +366,12 @@ function MatchPairs({ ex, disabled, onSubmit }: Props) {
         <ul className="space-y-2" aria-label={tr("Norwegisch")}>
           {v.left.map((l, i) => (
             <li key={i}>
-              <button type="button" disabled={disabled} aria-pressed={activeLeft === i} onClick={() => setActiveLeft(i)} className={cx(chip, 'flex w-full items-center justify-between gap-2', activeLeft === i ? 'border-fjord-strong ring-2 ring-fjord/30' : '', mapping[i]! >= 0 ? chipActive : chipIdle)}>
+              <button type="button" disabled={disabled} aria-pressed={activeLeft === i} onClick={() => setActiveLeft(i)} className={cx(chip, 'flex w-full items-center justify-between gap-2 disabled:cursor-default', pairOk(i) !== null ? pairChecked(pairOk(i)!) : cx(activeLeft === i ? 'border-fjord-strong ring-2 ring-fjord/30' : '', mapping[i]! >= 0 ? chipActive : chipIdle))}>
                 <No>{l}</No>
-                {mapping[i]! >= 0 ? <span className="text-xs">{pairNo(i)}</span> : null}
+                <span className="inline-flex items-center gap-1.5">
+                  {mapping[i]! >= 0 ? <span className="text-xs">{pairNo(i)}</span> : null}
+                  {pairOk(i) !== null ? <PairMark ok={pairOk(i)!} /> : null}
+                </span>
               </button>
             </li>
           ))}
@@ -341,23 +381,28 @@ function MatchPairs({ ex, disabled, onSubmit }: Props) {
             const li = mapping.indexOf(ri);
             return (
               <li key={ri}>
-                <button type="button" disabled={disabled || activeLeft === null} onClick={() => assign(ri)} className={cx(chip, 'flex w-full items-center justify-between gap-2', li >= 0 ? chipActive : chipIdle)}>
+                <button type="button" disabled={disabled || activeLeft === null} onClick={() => assign(ri)} className={cx(chip, 'flex w-full items-center justify-between gap-2 disabled:cursor-default', pairOk(li) !== null ? pairChecked(pairOk(li)!) : li >= 0 ? chipActive : chipIdle)}>
                   <span>{r}</span>
-                  {li >= 0 ? <span className="text-xs">{pairNo(li)}</span> : null}
+                  <span className="inline-flex items-center gap-1.5">
+                    {li >= 0 ? <span className="text-xs">{pairNo(li)}</span> : null}
+                    {pairOk(li) !== null ? <PairMark ok={pairOk(li)!} /> : null}
+                  </span>
                 </button>
               </li>
             );
           })}
         </ul>
       </div>
-      <SubmitRow
-        disabled={disabled}
-        canSubmit={mapping.every((m) => m >= 0)}
-        onReset={() => {
-          setMapping(v.left.map(() => -1));
-          setActiveLeft(0);
-        }}
-      />
+      {graded ? null : (
+        <SubmitRow
+          disabled={disabled}
+          canSubmit={mapping.every((m) => m >= 0)}
+          onReset={() => {
+            setMapping(v.left.map(() => -1));
+            setActiveLeft(0);
+          }}
+        />
+      )}
     </form>
   );
 }
@@ -454,9 +499,9 @@ function ErrorDetection({ ex, disabled, onSubmit }: Props) {
         if (sel !== null) onSubmit({ index: sel });
       }}
     >
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tr("Wörter des Satzes")}>
+      <div className="flex flex-wrap gap-2" role="radiogroup" onKeyDown={onGroupKey} aria-label={tr("Wörter des Satzes")}>
         {v.tokens.map((t, i) => (
-          <button key={i} type="button" role="radio" aria-checked={sel === i} disabled={disabled} onClick={() => setSel(i)} className={cx(chip, sel === i ? 'border-danger bg-danger-soft text-danger' : chipIdle)}>
+          <button key={i} type="button" role="radio" aria-checked={sel === i} disabled={disabled} onClick={() => setSel(i)} className={cx(chip, sel === i ? 'border-danger bg-danger-soft text-danger dark:border-danger-bright dark:bg-danger/25' : chipIdle)}>
             <No>{t}</No>
           </button>
         ))}
@@ -617,7 +662,7 @@ export const HOW_TO: Record<string, string> = {
   word_order: 'Tippe die Wörter nacheinander in der richtigen Reihenfolge an. Ein Wort im Satz antippen nimmt es wieder heraus.',
   match_pairs: 'Tippe links ein norwegisches Wort an und dann rechts die passende Bedeutung – so lange, bis alle Paare stehen.',
   flashcard: 'Überlege dir die Antwort, dreh die Karte um und sag ehrlich, ob du es gewusst hast.',
-  error_detection: 'Genau ein Wort im Satz ist falsch. Tippe es an und dann auf „Prüfen“ – die Korrektur siehst du danach.',
+  error_detection: 'Ein Wort im Satz ist falsch, steht an der falschen Stelle oder fehlt. Tippe die Stelle an und dann auf „Prüfen“ – die Korrektur siehst du danach.',
   conjugation: 'Trage in jedes Feld die passende Verbform ein (z. B. Präsens, Präteritum, Perfekt).',
   noun_inflection: 'Trage die vier Formen ein: unbestimmt und bestimmt, jeweils Einzahl und Mehrzahl.',
   dictation: 'Spiel den Satz ab (gern mehrmals) und schreibe genau auf, was du hörst – auf Norwegisch.',

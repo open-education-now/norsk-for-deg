@@ -1,5 +1,78 @@
 # Changelog
 
+## 1.9.1 – 2026-12-29
+
+After a review of the whole project (217 findings; the detailed report is not in the repository) its four findings of the level „hoch“:
+
+- **„Find the mistake“ showed a broken sentence as the solution** (Norwegian course, 13 exercises, e.g. „Jeg snakker ikke snakker norsk“): only the one
+  word was replaced, also when the fix was a different word order or a note in brackets. Such an exercise now names the whole right sentence
+  (`fixed` in the builders → `solution.sentence`, `correctedSentence` in `domain/text.ts`); the translations of these sentences were moved to the
+  right sentences. A test reads every solution of this kind. `CONTENT_VERSION` 22.
+- **German course: 296 exercises of the lessons A0–C1 say why** (English and Norwegian). Before, the „explanation“ of most exercises from B1 on was
+  only the solution once more. Written with Claude and read a second time by an editor pass (24 corrected); not checked by a teacher. Reading
+  questions and word pairs stay without. A test demands an explanation for every other lesson exercise. `CONTENT_VERSION` 5. The 661 exercises of the grammar topics
+  followed the same day (17 corrected by the editor pass).
+- **Flashcards: new words came up too late or never** when more cards were due than fit into the session. A third of the places for cards now stays
+  free for new cards (within the daily limit), and the words of the lesson finished last come first. The overview says how many new cards are
+  waiting in total when that is more than today's limit. This eases the backlog, it does not remove it: a lesson creates 40–50 cards, a session
+  of 15 minutes holds 18.
+Findings of the level „mittel“ (39 of 59; the others need a decision of the owner or are content projects, see `docs/BACKLOG.md`):
+
+- **PC version, sign-in**: the sign-in cookie is marked „Secure“ when the request came over https (header of the front door, trusted only from this
+  PC). Changing the password signs out every other device and can no longer be tried without limit. Sign-in over http in the network still works.
+- **PC version**: the learning path of the German course shows its own level texts; a phone backup with a plural-only word is accepted.
+- **Phone app, data**: no cookie any more (the privacy notice said so already). Restoring a backup checks the file, says what it contains and asks
+  before it replaces anything. Stored data that cannot be read: a page in three languages with ways out (save what is there, restore a backup,
+  start empty after confirmation) instead of a German sentence about missing storage. „Delete everything from this course on this device“ says what
+  it does, forgets the name and stays in the app. Deleting accepts LÖSCHEN, DELETE or SLETT.
+- **Typing tolerance**: another word of the course is no typing mistake any more („Hand“ for „Hund“, „kjøper“ for „kjører“). In words of four or
+  five letters one changed letter is no longer forgiven (a missing, extra or swapped one still is).
+- **„Find the mistake“ with swapped words**: both swapped words count; the instruction says „in the wrong place“ or „a word is missing“.
+- **Norwegian course**: „når“ no longer means „als“ – „da“ is explained (lesson, grammar, table); „Når“ is accepted for „(wenn)“; the adjective
+  „agrees with“ the noun; author of the Advent song; several English explanations („them“, word order without „do“).
+- **German course**: gaps with two right answers (uns/euch, weil/denn), unambiguous pairs (regional words), „Mitbewohnerin“ is not „samboer“,
+  floors in Norwegian, „Herr Müller“ in the greeting, generated drills use words known when the topic opens (as far as there are enough).
+- **Interface**: the German course praises in German; dark mode contrast (selected word, hints, hover); „reduce motion“ stops the landscape;
+  no return to the course choice in the middle of a session; focus stays inside the side menu and the guide; two-column layouts on the PC and
+  the soft shadow of cards exist now (their classes produced no CSS before); texts of the English interface in the Norwegian course no longer say
+  „German“; whole sentences instead of fragments in the placement settings.
+Findings of the level „niedrig“ (each one checked first; 141 fixed, 55 left for a decision or as a project of their own, 4 were not true,
+4 were fixed already) – the most important ones:
+
+- **PC version**: answers only under `localhost`, an IP address, the PC name or a name from `ALLOWED_HOSTS` (new setting); limits for reading
+  aloud with Piper, for phone imports and for sign-in attempts per address; the AI limit counts once per request; the CSV export no longer hands
+  formulas to a spreadsheet (and the import takes the apostrophe away again); the server window shows the fingerprint of the certificate.
+- **Phone app**: browser rules (CSP) and `no-referrer` in the page; the publishing workflow gives the right to publish only to the deploy job;
+  the licence is named under „Version und Rechtliches“; home-screen title „Vennskap“.
+- **Learning logic**: the week starts on Monday in the statistics; reading no longer saves; a deleted word in an open session is stepped over.
+- **Interface**: word pairs show which pairs were right and wrong; the course opening follows the dark design; the learning card stays above the
+  backup notice; „Godt nytt år“; landscape mode of the installed app; borders of buttons; many texts of the English and Norwegian interface.
+- **Content of both courses**: about 100 corrections of meanings, translations, accepted answers and explanations (list in the report). 16
+  recordings are missing for changed sentences (9 German, 7 Norwegian, about 0.41 US dollars with ElevenLabs) – **not made, the owner decides**
+  (what the app plays for these sentences until then was not tried).
+- Changed on purpose and to be confirmed by the owner: the role play at the authority (Norwegian course) is now about a kindergarten place instead
+  of a change of address; at the checkout (German course) „Ich brauche keine Tüte, danke.“ replaces „Stimmt so!“.
+
+Open points the owner asked to implement directly:
+
+- **Network mode**: `netzwerk.bat` asks, before it shares, whether new people may create an account themselves (default: no,
+  `ALLOW_REGISTRATION`). An account for somebody else cannot be created by the admin yet – open the registration for that moment.
+- **AI budget** (PC version): `AI_BUDGET_MAX_USD` (highest monthly budget an account may choose, default 500 as before) and
+  `AI_BUDGET_TOTAL_USD` (all accounts together, default 0 = no limit).
+- **PC version**: deleting the own account asks for the password; „Überall abmelden“ ends every sign-in of the account.
+- **Phone app**: „delete everything of this course“ also removes the other entries of the course on the device; the text says that the AI
+  key belongs to both courses and that recordings and the reminder stay.
+- **Learning path**: the reason of the lock is shown at the first locked lesson only. **Tutor**: up to A2 at most three corrections per
+  message; no medical, legal or official advice (instruction to the model, not tried with a real model).
+- **Lint**: no runtime import of course content in the client, no Tailwind bracket values with brackets or commas.
+- **Piper** (`scripts/setup-stimmen.ps1`): fixed commit of the voices and SHA-256 checksums for the program package and the four voice
+  files; a download that is not exactly this file is refused. The script was checked for syntax, not run.
+- **Imprint**: shown under „Datenschutz und Impressum“ when the build gets `IMPRESSUM_NAME`, `IMPRESSUM_ADDRESS` and `IMPRESSUM_EMAIL`
+  (repository variables on GitHub, `.env` on the PC) – not in the source code. Not set yet: the owner enters them.
+- **Licences** (owner's decision): the learning content stands under the licence of the software. The recordings do not: only together with
+  the app, noncommercial, not for training AI models (README, settings, and a notice file in the next recordings package).
+
+
 ## 1.9.0 – 2026-12-23
 
 - **Guide „first steps“** (owner's wish) at the first opening, in both versions: home screen (phone only), language and course, introducing yourself, first

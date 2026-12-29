@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.9.0 (2026-12-23)
+## Status of 1.9.1 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -30,6 +30,24 @@ and Norwegian; tutor prompts contain nothing Norwegian; feasts by date. Browser 
 Phone tests by the owner (marked as done in the owner's dashboard by 2026-12-23; only the check marks are known, no details or problems were reported):
 real iPhone and Android phone with the fused app; 1.8.0 week review looked at on the phone, also in the German course and with English interface,
 „Als Bild teilen“ tried; 1.7.0–1.7.2 on a real iPhone: „Nach Updates suchen“, the returning update notice and taking over the existing data.
+
+1.9.1 (2026-12-29): typecheck, lint, 620 unit/integration tests, 82 browser tests, build passed. The browser tests ran with the Chromium
+that was on the PC (headless shell 1260) instead of the one Playwright 1.63.0 names (1243, not installed) – by a link in a temporary folder, nothing
+was downloaded. Not looked at by hand in a browser: the changes of this version (only the phone app of 1.9.0 was walked through before the work).
+Not run: `netzwerk.bat`, `setup-stimmen.ps1` (syntax checked), the front door over https with a phone, Piper, a real AI model. The new
+explanations and corrections of both courses were read by a second pass of Claude, not by a teacher. Review of the whole project:
+the detailed report, kept on the owner's PC and not in the repository (217 findings and what the authors noticed on the way).
+
+Open after 1.9.1:
+- **Recordings**: 16 are missing for corrected sentences (9 German, 7 Norwegian, about 5,200 characters); the ElevenLabs credit was used up on
+  2026-12-29 (the script reported 2,215 characters spent without a finished file). Then `npm run vertonen -- de|no`, `--check`, `audio:paket`.
+- **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package; the two changed scenes (role
+  play at the authority, phrase at the checkout); the stricter typing tolerance; http sign-in in the network; firewall profile of
+  `netzwerk.bat`; number of steps at the first start; typed answers in speaking exercises; placement test; pass mark; British or American
+  English; CLAUDE.md rule 13 (attributions in the settings); a way to report mistakes; an admin function to create accounts.
+- **Projects**: card „da = als“ (needs a recording), more listening texts, Norwegian grammar from B2, longer German reading texts, exam
+  training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
+  in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.
 
 1.9.0 (2026-12-23): typecheck, lint, 482 unit/integration tests, 82 browser tests, build passed. The guide was looked at in Chromium with the
 identification of an iPhone, an Android phone and Instagram; the install offer of the browser was imitated. The guide „first steps“ was looked at in Chromium (phone, German; PC, first step in Norwegian). Not tried: a real iPhone or Android

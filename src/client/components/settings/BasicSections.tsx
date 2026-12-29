@@ -158,6 +158,10 @@ function UpdateSearch() {
   );
 }
 
+/** Address of the licence terms and the „Required Notice“ line of LICENSE.md (kept equal by tests/unit/low-client-release.test.ts). */
+export const LICENCE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0';
+export const LICENCE_NOTICE = 'Copyright 2026 The Norsk for Deg authors';
+
 export function AboutSection() {
   const { me, refreshMe } = useApp();
   const newVersion = useUpdateReady();
@@ -195,6 +199,13 @@ export function AboutSection() {
         <p className="flex flex-wrap gap-4 text-sm">
           <PrivacyLink className="text-fjord-strong underline underline-offset-2 dark:text-sage" />
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-fjord-strong underline underline-offset-2 dark:text-sage">{t('Projektseite auf GitHub')}</a>
+        </p>
+        {/* the licence asks that every copy names its terms and the notice line (LICENSE.md) – also the phone app and the HTML file */}
+        <p className="text-sm text-forest-soft dark:text-night-muted" data-testid="app-licence">
+          {t('Lizenz der App: PolyForm Noncommercial 1.0.0 – frei für nicht-kommerzielle Zwecke.')}{' '}
+          <a href={LICENCE_URL} target="_blank" rel="noopener noreferrer" className="text-fjord-strong underline underline-offset-2 dark:text-sage">{t('Lizenztext')}</a>
+          <span className="block">{LICENCE_NOTICE}</span>
+          <span className="block">{t('Die Lerninhalte stehen unter derselben Lizenz. Die Aufnahmen nicht: Sie sind mit ElevenLabs erzeugt, dürfen nur zusammen mit dieser App für nicht-kommerzielles Lernen genutzt und weitergegeben werden und nicht zum Trainieren von KI-Modellen dienen.')}</span>
         </p>
       </Group>
     </>

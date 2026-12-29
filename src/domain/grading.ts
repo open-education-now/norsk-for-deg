@@ -30,7 +30,7 @@ import {
   wordOrderSolution,
 } from './exercise-schema.ts';
 import { course } from '../course/current.ts';
-import { correctedTokens, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
+import { correctedSentence, levenshtein, normalizeAnswer, seededPermutation } from './text.ts';
 import { otherNumbers, writeLike } from './written-forms.ts';
 
 export interface CellFeedback {
@@ -180,8 +180,7 @@ export function solutionDisplay(ex: Exercise): string[] {
     case 'error_detection': {
       const p = errorDetectionPayload.parse(ex.payload);
       const s = errorDetectionSolution.parse(ex.solution);
-      const fixed = correctedTokens(p.tokens, s.errorIndex, s.correction);
-      return [`„${p.tokens[s.errorIndex]?.replace(/,$/, '')}“ → „${s.correction}“: ${fixed.join(' ')}`];
+      return [`„${p.tokens[s.errorIndex]?.replace(/,$/, '')}“ → „${s.correction}“: ${correctedSentence(p.tokens, s)}`];
     }
     case 'conjugation':
       return conjugationSolution.parse(ex.solution).cells.map((c) => `${c.label}: ${c.accepted.join(' / ')}`);
@@ -219,10 +218,11 @@ export type MatchKind = 'exact' | 'typo' | 'special' | 'written' | 'none';
 
 /**
  * Typo tolerance (0.27.0, owner's request „weis“ → right, show „weiß“):
- * - 'de': German/English answers – ß/ss/s and ä/ae spellings are the same; per word one wrong, missing, extra or
- *   swapped letter from 4 letters, two from 9 letters. Endings do not matter here.
+ * - 'de': German/English answers – ß/ss/s and ä/ae spellings are the same; per word one missing, extra or swapped
+ *   letter from 4 letters, one wrong letter from 6 letters, two slips from 9 letters. Endings do not matter here.
  * - 'no': Norwegian answers – one letter from 6 letters, never at the word ending (huset/husene) and never æ/ø/å.
  * - false: no tolerance (gaps, word order – the form itself is being practised).
+ * Never a typo: an answer that is itself another word the course knows („Hand“ for „Hund“, „kjøper“ for „kjører“).
  */
 export type Tolerance = false | 'no' | 'de';
 
@@ -246,6 +246,45 @@ function editDistance(a: string, b: string, max: number): number {
   return d[a.length]![b.length]!;
 }
 
+/**
+ * Words the course knows, per course: `learned` = words and forms of the language being learned (vocabulary, example
+ * sentences), `meanings` = the words of all meanings in the languages of the explanations. An answer that differs from
+ * the solution by one letter but is one of these words is another word, not a typo (review 2026-12-29: „Hand“ counted
+ * for „Hund“, „kjøper“ for „kjører“). Built on first use – only when an answer is within the tolerance at all.
+ */
+const knownWords = new Map<string, { learned: Set<string>; meanings: Set<string> }>();
+function known(): { learned: Set<string>; meanings: Set<string> } {
+  const c = course();
+  const ready = knownWords.get(c.id);
+  if (ready) return ready;
+  const k = { learned: new Set<string>(), meanings: new Set<string>() };
+  const add = (set: Set<string>, text: string): void => {
+    for (const w of normalizeAnswer(text).split(' ')) {
+      if (!w) continue;
+      set.add(w);
+      set.add(foldGerman(w));
+    }
+  };
+  const content = c.loadContent();
+  for (const v of content.vocabulary) {
+    add(k.learned, v.lemma);
+    for (const f of v.forms) add(k.learned, f);
+    for (const e of v.examples) add(k.learned, e.no);
+    for (const lang of c.uiLangs) for (const m of c.meaningAnswers(v.meaningDe, lang)) add(k.meanings, m);
+  }
+  for (const l of content.lessons) for (const e of l.examples) add(k.learned, e.no);
+  for (const g of content.grammar) for (const e of g.examples) add(k.learned, e.no);
+  knownWords.set(c.id, k);
+  return k;
+}
+
+/** The answer in the language being learned has, where it differs from the solution, another word the course knows. */
+function otherKnownWord(expected: string, given: string): boolean {
+  const e = expected.split(' ');
+  const g = given.split(' ');
+  return e.length === g.length && g.some((w, i) => w !== e[i] && known().learned.has(w));
+}
+
 /** German answer within the tolerance: word by word, the same number of words. */
 function germanTypo(expected: string, given: string): boolean {
   const e = foldGerman(expected).split(' ');
@@ -262,6 +301,10 @@ function germanTypo(expected: string, given: string): boolean {
     const allowed = len >= 9 ? 2 : len >= 4 ? 1 : 0;
     const dist = editDistance(x, y, allowed);
     if (dist > allowed) return false;
+    // short words: one changed letter mostly gives another word (Maus/Haus, then/than) – only a missing, extra or swapped letter is a slip
+    if (len < 6 && x.length === y.length && [...x].filter((ch, k) => ch !== y[k]).length === 1) return false;
+    // the answer is another word of the course (lesen/leben, kaufen/laufen): a wrong meaning, not a typo
+    if (known().meanings.has(y)) return false;
     errors += dist;
   }
   // a long answer may contain a few slips, a short one only one
@@ -323,7 +366,7 @@ function compareTexts(given: string, accepted: string[], allowTypo: boolean | To
       if (n.length >= 6 && levenshtein(n, g, 1) === 1) {
         // the deviation must not involve special letters and must not be a word ending
         const diffInvolvesSpecial = course().spelling.special.test(diffChars(n, g));
-        if (!diffInvolvesSpecial && !endingChanged(n, g) && !course().spelling.otherWord?.(n, g)) return { kind: 'typo', best: a };
+        if (!diffInvolvesSpecial && !endingChanged(n, g) && !course().spelling.otherWord?.(n, g) && !otherKnownWord(n, g)) return { kind: 'typo', best: a };
       }
     }
   }
@@ -489,7 +532,9 @@ export function grade(ex: Exercise, rawAnswer: unknown): GradeFeedback {
     }
     case 'error_detection': {
       const a = answerSchemas.error_detection.parse(rawAnswer);
-      const ok = a.index === errorDetectionSolution.parse(ex.solution).errorIndex;
+      const s = errorDetectionSolution.parse(ex.solution);
+      // swapped words: either one is in the wrong place (`also`)
+      const ok = a.index === s.errorIndex || (s.also ?? []).includes(a.index);
       return build(ok ? 'correct' : 'incorrect', ok ? 1 : 0, ex);
     }
     case 'conjugation': {

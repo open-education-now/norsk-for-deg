@@ -48,7 +48,7 @@ export const grammarTopicsPlus: RawTopic[] = [
       x.conj('å gå', 'gehen', [['Präsens', 'går'], ['Präteritum', 'gikk'], ['Perfekt', 'har gått']], { why: 'gå ist unregelmäßig: går – gikk – har gått.', cat: 'verb_past' }),
       x.cloze('I fjor ___ vi i Tyskland.', [['bodde']], { why: 'Mit Zeitpunkt „i fjor“ → Präteritum; bo → bodde.', cat: 'verb_past' }, ['bor', 'bodde', 'har bodd']),
       x.mc('Was ist richtig? „Ich wohne seit drei Jahren in Oslo.“', ['Jeg bodde i Oslo i tre år.', 'Jeg har bodd i Oslo i tre år.', 'Jeg bor i Oslo for tre år.', 'Jeg bodde i Oslo for tre år siden.'], 1, { why: 'Die Handlung dauert bis heute an → Perfekt: „har bodd … i tre år“.', cat: 'verb_past', area: 'grammar', diff: 3 }),
-      x.findError('I går har jeg spist fisk', 2, 'spiste (I går spiste jeg fisk)', { why: 'Mit „i går“ steht das Präteritum: „I går spiste jeg fisk.“', cat: 'verb_past' }),
+      x.findError('I går har jeg spist fisk', 2, 'spiste (I går spiste jeg fisk)', { fixed: 'I går spiste jeg fisk', alsoAt: [4], why: 'Mit „i går“ steht das Präteritum: „I går spiste jeg fisk.“', cat: 'verb_past' }),
     ],
   ),
   topic(
@@ -82,7 +82,7 @@ export const grammarTopicsPlus: RawTopic[] = [
       x.cloze('Dere må skynde ___!', [['dere']], { why: '„dere“ → Reflexivpronomen „dere“.', cat: 'pronoun' }, ['dere', 'seg', 'oss']),
       x.cloze('I dag føler jeg ___ mye bedre.', [['meg']], { why: 'Bei Inversion bleibt „meg“ nach dem Subjekt.', cat: 'pronoun' }, ['meg', 'seg', 'jeg']),
       x.toNo('Wir heiraten im Sommer.', ['Vi gifter oss i sommer.', 'Vi skal gifte oss i sommer.'], { why: 'heiraten = å gifte seg → vi gifter oss.', cat: 'pronoun', area: 'writing' }),
-      x.findError('Han setter meg ved vinduet', 2, 'seg', { why: 'Bezieht sich auf „han“ → „seg“.', cat: 'pronoun' }),
+      x.findError('Han setter meg ved vinduet', 2, 'seg', { why: 'Bezieht sich auf „han“ → „seg“.', cat: 'pronoun' }, 'Er setzt sich selbst ans Fenster. Welches Wort ist falsch? Wähle es aus.'),
     ],
   ),
   topic(
@@ -142,7 +142,7 @@ export const grammarTopicsPlus: RawTopic[] = [
         { no: 'Vi ses i morgen.', de: 'Wir sehen uns morgen.' },
       ],
       commonErrors: [
-        { wrong: 'Det vil regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Im Alltag nimmt man für Vorhersagen „kommer til å“; „vil“ heißt meist „wollen“ und klingt hier förmlich.' },
+        { wrong: 'Det kommer til regne i morgen.', right: 'Det kommer til å regne i morgen.', note: 'Nach „kommer til“ steht immer „å“ + Infinitiv. („Det vil regne i morgen.“ ist auch richtig, klingt aber förmlich.)' },
         { wrong: 'I morgen jeg skal reise.', right: 'I morgen skal jeg reise.', note: 'Auch in der Zukunft: Das Verb steht an zweiter Stelle.' },
       ],
     },
@@ -281,7 +281,7 @@ export const grammarTopicsPlus: RawTopic[] = [
     (x) => [
       x.cloze('Hvis jeg ___ mer penger, ville jeg kjøpt en hytte.', [['hadde']], { why: 'Hypothetisch → Präteritum im hvis-Satz.', cat: 'verb_past' }, ['har', 'hadde', 'ville']),
       // 0.15.4: own sentences – previously identical to lesson b2-04 (duplicate exercises in mixed sessions)
-      x.order('Hvis vi hadde mer tid, ville vi reist til Lofoten', { also: ['Vi ville reist til Lofoten hvis vi hadde mer tid'], translation: 'Wenn wir mehr Zeit hätten, würden wir nach Lofoten reisen.', why: 'Nebensatz vorn → „ville“ direkt danach (V2).', cat: 'word_order_v2', diff: 3 }),
+      x.order('Hvis vi hadde mer tid, ville vi reist til Lofoten', { also: ['Vi ville reist til Lofoten hvis vi hadde mer tid'], translation: 'Wenn wir mehr Zeit hätten, würden wir auf die Lofoten reisen.', why: 'Nebensatz vorn → „ville“ direkt danach (V2).', cat: 'word_order_v2', diff: 3 }),
       x.toNo('Es wäre besser, mit der Chefin zu sprechen.', ['Det ville vært bedre å snakke med sjefen.', 'Det hadde vært bedre å snakke med sjefen.', 'Det kunne vært bedre å snakke med sjefen.', 'Det ville ha vært bedre å snakke med sjefen.', 'Det ville vært bedre å snakke med lederen.', 'Det hadde vært bedre å snakke med lederen.'], { why: 'Höflicher Vorschlag: „Det ville/hadde vært bedre å …“.', cat: 'verb_past', area: 'writing', diff: 3 }),
     ],
   ),

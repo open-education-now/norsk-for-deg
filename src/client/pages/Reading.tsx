@@ -109,7 +109,7 @@ export function ReadingPage() {
   return (
     <>
       <PageHeader eyebrow={tr("Leseverstehen")} title={tr("Lesen")} subtitle={tr("Texte aus deinen Lektionen und eigene Texte. Klick auf ein Wort für Bedeutung und Formen – und übernimm es mit einem Klick in deinen Wortschatz.")} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-6 cols-main-side cols-side-340">
         <div className="space-y-8">
           {available.length === 0 ? (
             <EmptyState icon={LuFileText} title={tr("Noch keine Lesetexte freigeschaltet")}>{tr("Lesetexte gehören zu den Lektionen. Starte im Lernpfad – oder lies unten einen eigenen Text.")}</EmptyState>
@@ -215,7 +215,7 @@ export function OwnTextPage({ id }: { id: string }) {
   return (
     <>
       <PageHeader eyebrow={tr("Eigener Text")} title={data.title} subtitle={tr("Klick auf ein Wort, um es nachzuschlagen. Mit KI bekommst du eine satzweise Übersetzung, eine Zusammenfassung und Verständnisfragen.")} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-6 cols-main-side cols-side-340">
         <Card>
           <div className="mb-3 flex justify-end">
             <ReadAloud text={data.body} />
@@ -229,7 +229,7 @@ export function OwnTextPage({ id }: { id: string }) {
             {aiReady && !a ? (
               <Button icon={LuSparkles} loading={busy === 'analyze'} onClick={() => void analyze()}>{tr("Übersetzen & Fragen erstellen")}</Button>
             ) : null}
-            {busy === 'analyze' ? <p className="mt-2 text-xs text-forest-soft">{tr("Bei längeren Texten dauert das etwas …")}</p> : null}
+            {busy === 'analyze' ? <p className="mt-2 text-xs text-forest-soft dark:text-night-muted">{tr("Bei längeren Texten dauert das etwas …")}</p> : null}
             {a ? (
               <div className="space-y-2 text-sm">
                 <p>

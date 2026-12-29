@@ -300,7 +300,7 @@ function ExerciseStep({ sessionId, cur, busy, act, onNext, elapsed, reload, read
         <h2 className="mb-5 text-lg font-semibold">
           <RichText text={t(ex.instruction)} />
         </h2>
-        <ExerciseInput key={ex.id + String(cur.index)} ex={ex} disabled={done || busy} graded={cur.attempt ? { answer: cur.attempt.answer, result: cur.attempt.result, correctAnswers: cur.attempt.feedback.correctAnswers } : undefined} onSubmit={(answer) => void act(`steps/${cur.index}/answer`, { requestId: requestId(), answer, durationMs: elapsed() })} onFlip={ex.type === 'flashcard' ? () => post<{ back: string }>(`/api/sessions/${sessionId}/steps/${cur.index}/card-back`, {}).then((r) => r.back) : undefined} />
+        <ExerciseInput key={ex.id + String(cur.index)} ex={ex} disabled={done || busy} graded={cur.attempt ? { answer: cur.attempt.answer, result: cur.attempt.result, correctAnswers: cur.attempt.feedback.correctAnswers, details: cur.attempt.feedback.details } : undefined} onSubmit={(answer) => void act(`steps/${cur.index}/answer`, { requestId: requestId(), answer, durationMs: elapsed() })} onFlip={ex.type === 'flashcard' ? () => post<{ back: string }>(`/api/sessions/${sessionId}/steps/${cur.index}/card-back`, {}).then((r) => r.back) : undefined} />
         {!done ? (
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4 dark:border-night-line">
             {ex.hints.length > 0 && hints < ex.hints.length ? (
@@ -452,7 +452,7 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
               {back.answer}
             </p>
             {back.check ? (
-              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : back.check.kind === 'written' ? t('fast – hier ist das Wort gefragt') : back.check.kind === 'form' ? t('fast – richtiges Wort, der Satz braucht eine andere Form') : t("falsch")}
+              <p className={cx('mt-1 text-sm', back.check.kind === 'exact' ? 'text-success' : back.check.kind === 'none' ? 'text-danger' : 'text-sand-strong dark:text-sand')}>{t('Deine Eingabe „{0}“:', { 0: typed })} {back.check.kind === 'exact' ? t('richtig') : back.check.kind === 'typo' ? t("fast – Tippfehler") : back.check.kind === 'special' ? t('fast – achte auf æ, ø, å') : back.check.kind === 'written' ? t('fast – hier ist das Wort gefragt') : back.check.kind === 'form' ? t('fast – richtiges Wort, der Satz braucht eine andere Form') : t("falsch")}
               </p>
             ) : (
               <p className="mt-1 text-sm text-danger">{t("Keine Antwort eingegeben – zählt als nicht gewusst.")}</p>
@@ -492,13 +492,13 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
           {!correct ? (
             <div className="flex flex-wrap items-center gap-3" data-testid="card-wrong">
               <Button ref={retryRef} icon={LuRotateCcw} onClick={retry} disabled={busy} data-testid="card-retry">
-                {/* „Wiederholen“ is „Review“ elsewhere in English – here it means trying the same card again */}
-                {getLang() === 'en' ? 'Try again' : 'Wiederholen'}
+                {/* not „Wiederholen“: that is „Review“ elsewhere – here it means trying the same card again */}
+                {t("Noch einmal versuchen")}
               </Button>
               <Button variant="secondary" icon={LuArrowRight} onClick={() => void rate(1)} loading={busy}>
                 {t("Weiter")}
               </Button>
-              <p className="w-full text-xs text-forest-soft dark:text-night-muted">{t("„Wiederholen“ zeigt dieselbe Karte noch einmal. Die Karte kommt bald wieder dran.")}</p>
+              <p className="w-full text-xs text-forest-soft dark:text-night-muted">{t("„Noch einmal versuchen“ zeigt dieselbe Karte noch einmal. Die Karte kommt bald wieder dran.")}</p>
             </div>
           ) : missed ? (
             <div className="space-y-2" data-testid="card-second-try">
@@ -521,8 +521,8 @@ function ReviewStep({ sessionId, cur, busy, act, elapsed }: { sessionId: string;
                   onClick={() => void rate(iv.rating)}
                   className={cx(
                     'rounded-xl border px-3 py-2.5 text-sm transition-colors',
-                    back.check?.suggestion === iv.rating ? 'border-fjord-strong ring-2 ring-fjord/30' : 'border-line dark:border-night-line',
-                    iv.rating === 1 ? 'hover:bg-danger-soft' : 'hover:bg-sage-soft dark:hover:bg-night-line',
+                    back.check?.suggestion === iv.rating ? 'border-fjord-strong ring-2 ring-fjord/30' : 'border-line-strong dark:border-night-line-strong',
+                    iv.rating === 1 ? 'hover:bg-danger-soft dark:hover:bg-danger/25' : 'hover:bg-sage-soft dark:hover:bg-night-line',
                   )}
                 >
                   <span className="block font-semibold">
@@ -656,7 +656,7 @@ function SessionSummary({ id, view, onExtended }: { id: string; view: SessionVie
       <Card className="-mt-6 rounded-t-none border-t-0 p-7">
         <p className="text-xs font-semibold tracking-[0.14em] text-fjord-strong uppercase dark:text-sage">{t("Sitzung beendet")}</p>
         <h1 lang={course().tag} className="mt-1 text-3xl font-semibold">
-          Bra jobba!
+          {course().praise.done}
         </h1>
         <p className="text-forest-soft dark:text-night-muted">{t("Gut gemacht – hier ist dein Ergebnis.")}</p>
         <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-4">

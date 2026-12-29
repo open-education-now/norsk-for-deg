@@ -281,7 +281,7 @@ export const CULTURE: CultureCard[] = [
     no: 'russen',
     de: 'die Abschlussschüler',
     text: 'Im Frühling feiern Schulabgänger wochenlang in roten oder blauen Overalls – bis zum großen Umzug am 17. Mai.',
-    example: { no: 'Russen feirer hele mai.', de: 'Die Abschlussschüler feiern den ganzen Mai.' },
+    example: { no: 'Russen feirer fram til 17. mai.', de: 'Die Abschlussschüler feiern bis zum 17. Mai.' },
   },
 ];
 

@@ -4,7 +4,7 @@
  * 2. A Viking helmet (comic style) drops gently onto the „g“ of „Deg“ and stays there.
  * 3. At the same time a comic figure fades in to the right, walks a few steps, crouches,
  *    takes the helmet from the „g“ and puts it on.
- * Background white or dark depending on the device time (dark from 7 pm to 7 am).
+ * Background white or dark depending on the device time (dark from 7 pm to 7 am); always dark in the dark design.
  *    Helmet and figure are drawn in the same three-quarter view (looking left).
  *
  * The figure is moved by code (not with fixed keyframes): the steps follow the
@@ -164,8 +164,8 @@ function FeltHat() {
 
 export function Splash() {
   const [phase, setPhase] = useState<'show' | 'out' | 'done'>(() => (shouldShow() ? 'show' : 'done'));
-  // Background by device time (not by the app colour scheme)
-  const [night] = useState(() => isNightTime());
+  // Background by device time; in the dark design always dark (a white page would flash, review 2026-12-29)
+  const [night] = useState(() => isNightTime() || document.documentElement.classList.contains('dark'));
   const gRef = useRef<HTMLSpanElement>(null);
   const baseRef = useRef<HTMLSpanElement>(null);
   const parts = useRef<Record<string, SVGElement | null>>({});

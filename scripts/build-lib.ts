@@ -9,8 +9,39 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
+import { AI_PROVIDERS } from '../src/client/local/ai-settings.ts';
+import { RADIO_SOURCES } from '../src/domain/radio.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
+
+/**
+ * Imprint (name, address, e-mail of the person responsible) for the pages the build makes. It is NOT in the source code (the
+ * repository is public): the build takes it from the settings IMPRESSUM_NAME, IMPRESSUM_ADDRESS (lines separated by „;“) and
+ * IMPRESSUM_EMAIL – variables of the repository on GitHub for the public phone app, the file .env on the PC. Only complete
+ * details are shown; without them the app has no imprint (no invented data).
+ */
+export function imprintFrom(get: (key: string) => string | undefined): { name: string; address: string[]; email: string } | null {
+  const name = (get('IMPRESSUM_NAME') ?? '').trim();
+  const address = (get('IMPRESSUM_ADDRESS') ?? '').split(';').map((l) => l.trim()).filter(Boolean);
+  const email = (get('IMPRESSUM_EMAIL') ?? '').trim();
+  if (!name && !address.length && !email) return null;
+  if (!name || !address.length || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    process.stderr.write('Impressum: IMPRESSUM_NAME, IMPRESSUM_ADDRESS und IMPRESSUM_EMAIL müssen alle drei gesetzt sein – die App wird ohne Impressum gebaut.\n');
+    return null;
+  }
+  return { name, address, email };
+}
+
+function imprintFromSettings(): ReturnType<typeof imprintFrom> {
+  const file = path.join(root, '.env');
+  // only the lines of these three names are used from .env – nothing else of the file
+  const lines = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split(/\r?\n/) : [];
+  const fromFile = (key: string): string | undefined => {
+    const line = lines.find((l) => l.startsWith(key) && /^\s*=/.test(l.slice(key.length)));
+    return line?.slice(line.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '');
+  };
+  return imprintFrom((key) => process.env[key] || fromFile(key));
+}
 export const outDir = path.join(root, 'dist');
 export const publicOut = path.join(outDir, 'public');
 const require = createRequire(import.meta.url);
@@ -23,6 +54,41 @@ function walk(dir: string, exts: string[]): string[] {
     else if (exts.some((e) => entry.name.endsWith(e))) out.push(p);
   }
   return out;
+}
+
+/**
+ * Licence line for the delivered files: the licence asks that everyone who gets a copy also gets the address of its terms and the
+ * „Required Notice“ line (LICENSE.md). It stands at the top of app.js, of every chunk and inside vennskap.html.
+ */
+export function licenceBanner(): string {
+  const first = fs.readFileSync(path.join(root, 'LICENSE.md'), 'utf8').split('\n')[0]!.trim().replace(/\*\//g, '');
+  return `/*! Vennskap – Learn together. ${first} Licence: PolyForm Noncommercial 1.0.0. Third-party components keep their own licences (THIRD-PARTY-NOTICES.txt). */`;
+}
+
+/** Copyright and licence texts of the libraries inside the bundle (MIT/ISC ask for them with every copy). */
+export function thirdPartyNotices(): string {
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { dependencies?: Record<string, string> };
+  // scheduler comes with react-dom, the base styles of Tailwind are part of app.css
+  const names = [...Object.keys(pkg.dependencies ?? {}), 'scheduler', 'tailwindcss'];
+  const parts: string[] = ['Vennskap – Learn together: third-party components in this app and their licences.', ''];
+  for (const name of names) {
+    const dir = path.join(root, 'node_modules', name);
+    const file = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license'].map((n) => path.join(dir, n)).find((p) => fs.existsSync(p));
+    if (!file) continue;
+    const info = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as { version?: string; license?: string };
+    parts.push('='.repeat(72), `${name} ${info.version ?? ''} (${info.license ?? 'see below'})`, '='.repeat(72), fs.readFileSync(file, 'utf8').trim(), '');
+  }
+  return parts.join('\n');
+}
+
+/**
+ * Rules of the browser for the phone app on GitHub Pages (no server there that could send them as a header): the same as the PC
+ * version sends for /app/ (server/http.ts, `securityHeaders`) – own scripts only, connections only to the app itself and the four
+ * AI providers, media only from the app and the radio stations. `frame-ancestors` is left out: browsers ignore it in a meta tag.
+ */
+export function phoneAppCsp(): string {
+  const ai = AI_PROVIDERS.map((p) => new URL(p.baseUrl).origin).join(' ');
+  return `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${ai}; media-src 'self' ${RADIO_SOURCES.join(' ')}; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'`;
 }
 
 /** CSS of the PC version (dist/public/app.css). */
@@ -74,8 +140,9 @@ export const clientOptions: BuildOptions = {
   sourcemap: true,
   minify: true,
   // 0.18.2: app version for the settings and the update notice
-  define: { 'process.env.NODE_ENV': '"production"', __APP_VERSION__: JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }).version) },
+  define: { 'process.env.NODE_ENV': '"production"', __APP_VERSION__: JSON.stringify((JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }).version), __IMPRINT__: JSON.stringify(imprintFromSettings()) },
   logLevel: 'warning',
+  banner: { js: licenceBanner() },
 };
 
 /** PC version (1.1.0, as before 1.0.0): server for both courses, see src/server/main.ts. */
@@ -127,6 +194,7 @@ export async function buildStandalone(): Promise<string> {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
 <meta name="google" content="notranslate" />
+<meta name="referrer" content="no-referrer" />
 <title>Vennskap – Learn together</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}" />
 <style>${css}</style>
@@ -179,10 +247,11 @@ export async function buildMobileApp(): Promise<string> {
     short_name: 'Vennskap',
     description: 'Learn German or Norwegian: lessons, exercises, flashcards, listening and reading. Works offline on your phone.',
     lang: 'en',
+    categories: ['education'],
     start_url: './',
     scope: './',
     display: 'standalone',
-    orientation: 'portrait',
+    orientation: 'any',
     background_color: '#FAF6EC',
     theme_color: '#24365C',
     icons: [
@@ -192,6 +261,7 @@ export async function buildMobileApp(): Promise<string> {
     ],
   };
   fs.writeFileSync(path.join(appDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(appDir, 'THIRD-PARTY-NOTICES.txt'), thirdPartyNotices());
   // 0.23.0: recordings (scripts/vertonen.ts) – not part of the install, stored when first played or via the settings
   for (const [from, to] of [['public/app-audio', 'audio'], ['public/app-audio-de', 'audio-de']] as const) {
     const src = path.join(root, from);
@@ -324,9 +394,11 @@ self.addEventListener('fetch', (e) => {
 `,
   );
   const html = `<!doctype html>
-<html lang="de" translate="no" data-app="mobile">
+<html lang="en" translate="no" data-app="mobile">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="${phoneAppCsp()}" />
+<meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="google" content="notranslate" />
@@ -334,7 +406,8 @@ self.addEventListener('fetch', (e) => {
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Deutsch &amp; Norsk" />
+<meta name="apple-mobile-web-app-title" content="Vennskap" />
+<meta name="description" content="Learn German or Norwegian: lessons, exercises, flashcards, listening and reading. Works offline on your phone." />
 <title>Vennskap – Learn together</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -342,7 +415,7 @@ self.addEventListener('fetch', (e) => {
 <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
-<noscript>Diese App benötigt JavaScript.</noscript>
+<noscript>This app needs JavaScript. · Denne appen trenger JavaScript. · Diese App benötigt JavaScript.</noscript>
 <div id="root"></div>
 <script type="module" src="./app.js"></script>
 </body>

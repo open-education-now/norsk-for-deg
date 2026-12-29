@@ -62,7 +62,8 @@ export function wrongAnswer(ex: Exercise, view: PublicExercise): unknown {
     case 'flashcard':
       return { knew: false };
     case 'error_detection':
-      return { index: ((ex.solution as any).errorIndex + 1) % (v.tokens as string[]).length };
+      // swapped words: the other one counts too (`also`) – take a place that is really wrong
+      return { index: (v.tokens as string[]).findIndex((_, i) => i !== (ex.solution as any).errorIndex && !((ex.solution as any).also ?? []).includes(i)) };
     case 'conjugation':
     case 'noun_inflection':
       return { cells: (v.labels as string[]).map(() => 'xyz') };

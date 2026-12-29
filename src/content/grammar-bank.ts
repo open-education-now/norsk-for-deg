@@ -5,7 +5,7 @@
  * Appended AFTER the existing exercises of a topic (IDs continue, progress stays valid). Never reorder.
  * Rules: exactly one correct option for multiple choice/word lists, all correct variants in `accepted`/`blanks`.
  */
-import type { exercises } from './builders.ts';
+import { WORD_MISSING, type exercises } from './builders.ts';
 
 type X = ReturnType<typeof exercises>;
 
@@ -195,7 +195,7 @@ export const GRAMMAR_BANK: Record<string, (x: X) => unknown[]> = {
   'g-leddsetning': (x) => [
     x.cloze('Jeg kommer ikke, ___ jeg er syk. (weil)', [['fordi']], { why: 'weil = fordi.', cat: 'subordinate_clause' }),
     x.cloze('Hun sier ___ hun er trøtt. (dass)', [['at']], { why: 'dass = at.', cat: 'subordinate_clause' }),
-    x.cloze('___ det regner, blir vi hjemme. (wenn)', [['Hvis', 'Om', 'Dersom']], { why: 'Bedingung: hvis (auch om, dersom).', cat: 'subordinate_clause' }),
+    x.cloze('___ det regner, blir vi hjemme. (wenn)', [['Hvis', 'Om', 'Dersom', 'Når']], { why: 'Bedingung: hvis (auch om, dersom). Zeitlich gemeint (immer wenn) passt auch „når“.', cat: 'subordinate_clause' }),
     x.order('Jeg tror at han ikke kommer', { also: ['At han ikke kommer, tror jeg'], translation: 'Ich glaube, dass er nicht kommt.', why: 'Im Nebensatz steht „ikke“ vor dem Verb.', cat: 'subordinate_clause', diff: 3 }),
     x.order('Hun er glad fordi hun har ferie', { also: ['Fordi hun har ferie, er hun glad'], translation: 'Sie ist froh, weil sie Urlaub hat.', why: 'Nebensatz: Subjekt – Verb – Rest (kein Verb am Ende).', cat: 'subordinate_clause' }),
     x.mc('Welcher Nebensatz ist richtig?', ['… hvis du kan ikke komme.', '… hvis du ikke kan komme.', '… hvis ikke du kan komme.', '… hvis kan du ikke komme.'], 1, { why: 'Im Nebensatz: „ikke“ vor dem finiten Verb.', cat: 'subordinate_clause', area: 'grammar', diff: 2 }),
@@ -203,7 +203,7 @@ export const GRAMMAR_BANK: Record<string, (x: X) => unknown[]> = {
     x.cloze('Hun sier at hun ___ ___ tid.', [['ikke'], ['har']], { why: 'Im Nebensatz: ikke vor dem Verb.', cat: 'subordinate_clause', diff: 2 }, ['har', 'ikke']),
     x.cloze('Han er sur fordi han ___ ___ fått svar.', [['ikke'], ['har']], { why: 'Im Nebensatz: ikke vor dem finiten Verb.', cat: 'subordinate_clause', diff: 2 }, ['har', 'ikke']),
     x.toNo('Ich weiß, dass du recht hast.', ['Jeg vet at du har rett.'], { why: 'dass = at; recht haben = ha rett.', cat: 'subordinate_clause', area: 'writing' }),
-    x.toNo('Wenn du Zeit hast, komm!', ['Hvis du har tid, kom!', 'Om du har tid, kom!', 'Dersom du har tid, kom!'], { why: 'wenn (Bedingung) = hvis.', cat: 'subordinate_clause', area: 'writing' }),
+    x.toNo('Wenn du Zeit hast, komm!', ['Hvis du har tid, kom!', 'Om du har tid, kom!', 'Dersom du har tid, kom!', 'Når du har tid, kom!'], { why: 'wenn (Bedingung) = hvis.', cat: 'subordinate_clause', area: 'writing' }),
     x.order('Når jeg er ferdig, ringer jeg deg', { translation: 'Wenn ich fertig bin, rufe ich dich an.', also: ['jeg ringer deg når jeg er ferdig'], why: 'Nebensatz zuerst → im Hauptsatz Verb vor Subjekt.', cat: 'subordinate_clause', diff: 3 }),
   ],
   'g-preteritum': (x) => [
@@ -257,7 +257,7 @@ export const GRAMMAR_BANK: Record<string, (x: X) => unknown[]> = {
     x.order('Vi skal besøke mormor i helgen', { translation: 'Wir besuchen am Wochenende Oma (geplant).', also: ['i helgen skal vi besøke mormor', 'Mormor skal vi besøke i helgen'], why: 'Plan: skal + Infinitiv.', cat: 'time' }),
     x.order('Det kommer til å bli kaldt', { also: ['Kaldt kommer det til å bli'], translation: 'Es wird kalt werden.', why: 'kommer til å + Infinitiv.', cat: 'time' }),
     x.findError('Jeg skal reiser til Oslo', 2, 'reise', { why: 'skal + Infinitiv.', cat: 'time' }),
-    x.findError('Det kommer til regne', 2, 'til å', { why: 'kommer til å + Infinitiv.', cat: 'time' }),
+    x.findError('Det kommer til regne', 2, 'til å', { alsoAt: [3], why: 'kommer til å + Infinitiv.', cat: 'time' }, WORD_MISSING),
     x.toNo('Ich werde morgen arbeiten. (Plan)', ['Jeg skal jobbe i morgen.', 'I morgen skal jeg jobbe.', 'Jeg skal arbeide i morgen.', 'I morgen skal jeg arbeide.'], { why: 'Plan: skal + Infinitiv.', cat: 'time', area: 'writing' }),
     x.toNo('Was machst du am Wochenende? (Plan)', ['Hva skal du gjøre i helgen?'], { why: 'Plan: skal + Infinitiv.', cat: 'time', area: 'writing' }),
     x.cloze('Hva ___ du gjøre i sommer?', [['skal']], { why: 'Plan: skal.', cat: 'time' }),

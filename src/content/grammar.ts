@@ -2,7 +2,7 @@
  * Grammar academy (G-01, G-02): rule, German explanation, contrastive notes,
  * examples, typical mistakes and exercises. Unlocked via the linked lesson.
  */
-import { exercises } from './builders.ts';
+import { exercises, WRONG_PLACE } from './builders.ts';
 import { GRAMMAR_BANK } from './grammar-bank.ts';
 import type { GrammarTopic } from './schema.ts';
 
@@ -104,7 +104,7 @@ export const grammarTopics: RawTopic[] = [
     },
     (x) => [
       x.order('Jeg forstår ikke norsk', { also: ['Norsk forstår jeg ikke'], translation: 'Ich verstehe kein Norwegisch.', why: 'Verb – dann „ikke“.', cat: 'negation' }),
-      x.findError('Jeg ikke snakker norsk', 1, 'snakker ikke', { why: 'Im Hauptsatz: Verb vor „ikke“.', cat: 'negation' }),
+      x.findError('Jeg ikke snakker norsk', 1, 'snakker ikke', { fixed: 'Jeg snakker ikke norsk', alsoAt: [2], why: 'Im Hauptsatz: Verb vor „ikke“.', cat: 'negation' }, WRONG_PLACE),
       x.toNo('Ich habe keine Zeit.', ['Jeg har ikke tid.', 'Jeg har ingen tid.'], { why: '„keine Zeit“ = „ikke tid“ (häufig) oder „ingen tid“.', cat: 'negation', area: 'writing' }),
     ],
   ),
@@ -336,7 +336,7 @@ export const grammarTopics: RawTopic[] = [
     },
     (x) => [
       x.order('I morgen går jeg på jobb', { translation: 'Morgen gehe ich zur Arbeit.', why: 'Zeitangabe – Verb – Subjekt.', cat: 'word_order_v2', also: ['Jeg går på jobb i morgen', 'På jobb går jeg i morgen'] }),
-      x.findError('Nå jeg spiser frokost', 1, 'spiser (Nå spiser jeg frokost)', { why: 'Nach „Nå“ (jetzt) folgt das Verb.', cat: 'word_order_v2' }),
+      x.findError('Nå jeg spiser frokost', 1, 'spiser (Nå spiser jeg frokost)', { fixed: 'Nå spiser jeg frokost', alsoAt: [2], why: 'Nach „Nå“ (jetzt) folgt das Verb.', cat: 'word_order_v2' }, WRONG_PLACE),
       x.toNo('Heute arbeite ich nicht.', ['I dag jobber jeg ikke.', 'Jeg jobber ikke i dag.'], { why: 'V2: „I dag jobber jeg …“; „ikke“ nach dem Subjekt.', cat: 'word_order_v2', area: 'writing', diff: 3 }),
     ],
   ),
@@ -409,9 +409,10 @@ export const grammarTopics: RawTopic[] = [
       unlockLessonId: 'a1-07',
       rule: 'Kein Verb am Satzende. Satzadverbien wie „ikke“ stehen im Nebensatz vor dem finiten Verb.',
       explanation: [
-        'Nebensätze werden mit at (dass), fordi (weil), når (wenn/als), hvis (falls), som (der/die/das) eingeleitet.',
+        'Nebensätze werden mit at (dass), fordi (weil), når (wenn), da (als), hvis (falls), som (der/die/das) eingeleitet.',
         'Die Wortstellung ist wie im Hauptsatz ohne Inversion: „… fordi jeg vil bo i Norge.“',
         'Aber: „ikke“, „alltid“, „aldri“ rücken vor das Verb: „… fordi jeg ikke har tid.“',
+        'Merksatz: „den gang da – hver gang når“. Einmal in der Vergangenheit steht „da“: „Da jeg kom til Norge, snakket jeg ikke norsk.“ (Als ich nach Norwegen kam, sprach ich kein Norwegisch.) Immer wenn, jetzt oder in der Zukunft steht „når“: „Når jeg kommer hjem, lager jeg mat.“ (Wenn ich nach Hause komme, koche ich.)',
       ],
       contrast: 'Deutsch: „weil ich keine Zeit habe“ (Verb am Ende). Norwegisch: „fordi jeg ikke har tid“ – Verb direkt nach Subjekt und „ikke“.',
       examples: [

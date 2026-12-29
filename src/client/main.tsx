@@ -123,10 +123,12 @@ async function start(): Promise<void> {
       /* then the language page comes */
     }
   }
-  // 1.1.0: the PC version passes requests on to the course this cookie names (src/server/front.ts) – set before the first request
-  document.cookie = `vennskap_course=${id}; Path=/; Max-Age=31536000; SameSite=Lax`;
-  if (document.documentElement.dataset.app === 'server') await import('./main-server.tsx');
-  else await import('./main-local.tsx');
+  if (document.documentElement.dataset.app === 'server') {
+    // 1.1.0: the PC version passes requests on to the course this cookie names (src/server/front.ts) – set before the first request.
+    // Only there: the phone app and the HTML file set no cookie (privacy notice, pages/Privacy.tsx).
+    document.cookie = `vennskap_course=${id}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    await import('./main-server.tsx');
+  } else await import('./main-local.tsx');
 }
 
 start().catch(() => {

@@ -42,7 +42,7 @@ export function ReviewNotice({ userId, due, starter }: { userId: string; due: nu
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{t('Heute ist Wiederholung dran')}</p>
         <p className="mt-1 text-sm text-forest-soft dark:text-night-muted">
-          {t('{0} Wörter warten auf dich. Ein paar Minuten reichen – genau jetzt bleiben sie am besten im Gedächtnis.', { 0: due })}
+          {due === 1 ? t('1 Wort wartet auf dich. Ein paar Minuten reichen – genau jetzt bleibt es am besten im Gedächtnis.') : t('{0} Wörter warten auf dich. Ein paar Minuten reichen – genau jetzt bleiben sie am besten im Gedächtnis.', { 0: due })}
         </p>
         <Button size="sm" icon={LuPlay} className="mt-3" loading={starter.busy} onClick={() => void starter.start(10, { mode: 'reviews' })}>{t('Wortschatz wiederholen')}</Button>
       </div>

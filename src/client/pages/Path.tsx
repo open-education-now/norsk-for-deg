@@ -40,7 +40,8 @@ function statusBadge(l: PathLesson) {
 
 const STATUS_TEXT: Record<string, string> = { completed: 'abgeschlossen', in_progress: 'begonnen', available: 'verfügbar', locked: 'gesperrt' };
 
-function Station({ l, next }: { l: PathLesson; next: boolean }) {
+/** `reason`: the first locked lesson of the list shows why it is locked; the ones after it say it to screen readers only (one line instead of one per lesson). */
+function Station({ l, next, reason }: { l: PathLesson; next: boolean; reason: boolean }) {
   const locked = l.status === 'locked';
   const done = finished(l);
   const details = l.placed ? t('per Einstufung') : l.accuracy !== null ? pct(l.accuracy) : t(`~${l.estimatedMinutes} Min.`);
@@ -51,20 +52,23 @@ function Station({ l, next }: { l: PathLesson; next: boolean }) {
       </span>
       <span className="min-w-0 flex-1">
         {next ? <span className="block text-xs font-bold tracking-wide text-barn uppercase dark:text-sand">{t('Hier geht es weiter')}</span> : null}
-        <span lang={course().tag} className="block font-display font-semibold break-words">{l.title}</span>
+        <span lang={course().tag} className={cx('block font-display font-semibold break-words', locked && 'text-forest-soft dark:text-night-muted')}>{l.title}</span>
         <span className="block text-sm text-forest-soft dark:text-night-muted">{t(l.subtitle)}</span>
         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-forest-soft dark:text-night-muted">
           <span className="sr-only">{t('Lektion {0}', { 0: l.order })}, {t(STATUS_TEXT[l.status] ?? '')}</span>
           <span>{details}</span>
           {statusBadge(l)}
         </span>
+        {locked ? <span className={reason ? 'mt-0.5 block text-xs text-forest-soft dark:text-night-muted' : 'sr-only'} data-testid={reason ? 'path-locked-reason' : undefined}>{t('Erst vorherige Lektion abschließen')}</span> : null}
       </span>
       {locked ? null : <LuChevronRight className="h-5 w-5 shrink-0 text-forest-soft dark:text-night-muted" aria-hidden />}
     </>
   );
   if (locked)
     return (
-      <div className="path-item is-locked" aria-label={t(`${l.title} – gesperrt, erst vorherige Lektion abschließen`)}>
+      // the reason is written out: a label on a plain block is not read aloud, and nothing happens on a tap (review 2026-12-29);
+      // visible on the first locked lesson only, for screen readers on all of them
+      <div className="path-item is-locked" data-testid="path-locked">
         {body}
       </div>
     );
@@ -89,6 +93,8 @@ export function PathPage() {
   const open = (l: PathLesson): boolean => !finished(l) && l.status !== 'locked';
   const nextId = (data.lessons.slice(furthest + 1).find(open) ?? data.lessons.find(open))?.id;
   const doneAll = data.lessons.filter(finished).length;
+  // the first locked lesson that is shown carries the visible reason
+  const firstLockedId = data.lessons.find((l) => l.status === 'locked' && matches(l))?.id;
   return (
     <>
       <PageHeader title={t('Lernpfad')} subtitle={t('Schritt für Schritt von den ersten Wörtern bis zum Beruf. Die nächste Lektion öffnet sich, sobald du die vorherige geschafft hast.')} actions={doneAll ? <Button variant="secondary" icon={LuDumbbell} className="min-h-11" onClick={() => navigate('/pfad/ueben')} data-testid="free-practice">{t('Freies Üben')}</Button> : undefined} />
@@ -138,7 +144,7 @@ export function PathPage() {
                   <ul className="path-list">
                     {lessons.map((l) => (
                       <li key={l.id}>
-                        <Station l={l} next={l.id === nextId} />
+                        <Station l={l} next={l.id === nextId} reason={l.id === firstLockedId} />
                       </li>
                     ))}
                   </ul>

@@ -76,6 +76,8 @@ export class AnthropicProvider implements AiProvider {
           ...(takesEffort(req.model) ? { output_config: { effort: 'low' } } : {}),
         }),
         signal: controller.signal,
+        // from the browser: no cookies and no address of the page, as for the other providers (client/local/ai-provider.ts)
+        ...(this.fromBrowser ? ({ credentials: 'omit', referrerPolicy: 'no-referrer' } as const) : {}),
       });
     } catch (err) {
       clearTimeout(timer);

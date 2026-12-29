@@ -10,7 +10,7 @@ import type { AiProvider } from '../src/ai/provider.ts';
 export * from './helpers.ts';
 
 export async function startTestApp(opts: { aiProvider?: AiProvider | null; env?: Record<string, string>; staticDir?: string } = {}) {
-  const config = loadConfig({ DATABASE_PATH: ':memory:', ANTHROPIC_API_KEY: '', AI_RATE_LIMIT_PER_MINUTE: '100', ...opts.env });
+  const config = loadConfig({ DATABASE_PATH: ':memory:', ANTHROPIC_API_KEY: '', AI_RATE_LIMIT_PER_MINUTE: '100', ALLOW_REGISTRATION: 'true', ...opts.env });
   const db = new Db(':memory:');
   const app = createApp({ config, db, aiProvider: 'aiProvider' in opts ? opts.aiProvider : null, staticDir: opts.staticDir ?? '/nonexistent' });
   await new Promise<void>((resolve) => app.server.listen(0, '127.0.0.1', resolve));

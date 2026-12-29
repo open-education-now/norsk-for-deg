@@ -33,6 +33,9 @@ const db = (): Promise<IDBDatabase> =>
 /** Stands for „the browser could not store it“ – in contrast to an error of the request itself. */
 export class StorageError extends Error {}
 
+/** The stored learning data are there but cannot be read (a piece is missing, wrong format) – nothing was changed. */
+export class UnreadableError extends Error {}
+
 /** Number of the last saved state; every save gets a new one, so another open tab notices the change (1.5.1). */
 const REVISION = 'revision';
 /** Revision this tab has in memory; undefined = nothing read yet. */
@@ -107,7 +110,7 @@ export async function onState<T>(adopt: (stored: unknown) => object, job: () => 
             }
             known = current;
           } catch (error) {
-            failed = { error };
+            failed = { error: new UnreadableError(error instanceof Error ? error.message : String(error)) };
             return;
           }
           run();
@@ -141,6 +144,51 @@ export async function onState<T>(adopt: (stored: unknown) => object, job: () => 
   });
 }
 
+/** Everything the browser has stored for this course, as it is – to save it as a file when it cannot be read (rescue page). */
+export async function readRaw(): Promise<Record<string, unknown>> {
+  const d = await db();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(STORE, 'readonly');
+    const store = tx.objectStore(STORE);
+    const keys = store.getAllKeys();
+    const values = store.getAll();
+    tx.oncomplete = () => resolve(Object.fromEntries(keys.result.map((k, i) => [String(k), (values.result as unknown[])[i]])));
+    tx.onerror = () => reject(tx.error ?? new Error('Lesen fehlgeschlagen'));
+    tx.onabort = () => reject(tx.error ?? new Error('Lesen fehlgeschlagen'));
+  });
+}
+
+/**
+ * Replaces the stored learning data without reading them first – only for the rescue page, when they cannot be read and
+ * the person has decided so. One transaction: either everything is replaced or nothing.
+ */
+export async function overwriteState(state: object): Promise<void> {
+  const d = await db();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    try {
+      const packed = pack(state as Record<string, unknown>, []);
+      for (const w of packed.write) store.put(w.items, w.key);
+      store.put(packed.data, KEY);
+      store.put(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`, REVISION);
+      removeOtherPieces(store, packed.pieces);
+    } catch (error) {
+      tx.abort();
+      reject(new StorageError(String(error)));
+      return;
+    }
+    tx.oncomplete = () => {
+      // this tab reads everything anew with the next step
+      known = undefined;
+      putAway = new WeakMap();
+      pieceCache = new Map();
+      resolve();
+    };
+    tx.onabort = () => reject(new StorageError(tx.error?.message ?? 'Speichern fehlgeschlagen'));
+  });
+}
+
 /** After everything was written anew: pieces nobody refers to any more. Part of the same transaction. */
 function removeOtherPieces(store: IDBObjectStore, keep: Piece[]): void {
   const wanted = new Set(keep.map((p) => p.key));
@@ -153,6 +201,18 @@ function removeOtherPieces(store: IDBObjectStore, keep: Piece[]): void {
 /** Switch and texts of the app's own reminder (lib/reminder.ts) – read by the service worker (0.31.0). */
 export const saveReminderState = (value: { on: boolean; title: string; body: string }): Promise<void> => put('reminder', value);
 
+/** „Delete everything of this course“: the reminder record of this course goes too (the service worker then shows nothing for it). */
+export async function forgetReminderState(): Promise<void> {
+  const d = await db();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete('reminder');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('Löschen fehlgeschlagen'));
+    tx.onabort = () => reject(tx.error ?? new Error('Löschen fehlgeschlagen'));
+  });
+}
+
 async function put(key: string, value: unknown): Promise<void> {
   const d = await db();
   return new Promise((resolve, reject) => {
@@ -160,6 +220,8 @@ async function put(key: string, value: unknown): Promise<void> {
     tx.objectStore(STORE).put(value, key);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error ?? new Error('Speichern fehlgeschlagen'));
+    // a full storage ends the transaction with „abort“ – without this the promise would never settle
+    tx.onabort = () => reject(tx.error ?? new Error('Speichern fehlgeschlagen'));
   });
 }
 

@@ -62,6 +62,7 @@ export const norwegian: Course = {
   answerLangs: { learned: 'no', explained: ['de', 'en'] },
   lookup: { prefix: 'å ', endings: ['este', 'ere', 'ene', 'ane', 'ste', 'est', 'en', 'et', 'er', 'te', 'de', 'a', 'e', 'r', 't', 's'] },
   nounHint: 'Mit Artikel (en/ei/et) antworten.',
+  praise: { series: ['Bra jobba!', 'Kjempebra!', 'Imponerende!', 'Helt fantastisk!'], done: 'Bra jobba!', sorry: 'Beklager!' },
   radio: {
     title: 'Norwegisches Radio',
     stations: [

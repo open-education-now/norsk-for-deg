@@ -3,6 +3,7 @@ import { course } from '../../course/current.ts';
 import { AREAS } from '../../domain/exercise-schema.ts';
 import { masteryLabel, masteryScore } from '../../domain/mastery.ts';
 import { dailyProgress } from '../../domain/streak.ts';
+import { lastWeeks } from '../../domain/weeks.ts';
 import { weekReview } from '../../domain/week-review.ts';
 import type { Db } from '../db/database.ts';
 import { startOfDay } from '../../domain/day.ts';
@@ -79,6 +80,7 @@ export function dashboard(db: Db, userId: string, now = new Date()) {
     isFirstUse: (time?.n ?? 0) === 0 && completed.size === 0,
     dueCards: dueCardIds(db, userId, now).length,
     newCardsAvailable: Math.min(remainingNew, newCardIds(db, userId, 1000).length),
+    newCardsWaiting: db.get<{ n: number }>("SELECT COUNT(*) AS n FROM cards WHERE user_id = ? AND suspended = 0 AND state = 'new'", userId)?.n ?? 0,
     nextLesson: next ? { id: next.id, title: next.title, subtitle: next.subtitle, level: next.level, estimatedMinutes: next.estimatedMinutes, started: nextProgress?.status === 'in_progress' } : null,
     lessonsCompleted: completed.size,
     lessonsPlaced: placedLessonCount(db, userId),
@@ -98,19 +100,15 @@ export function dashboard(db: Db, userId: string, now = new Date()) {
 export function statistics(db: Db, userId: string, now = new Date()) {
   // Weekly history of the last 8 weeks (Monday as start of the week)
   const weeks: { weekStart: string; minutes: number; attempts: number; correct: number; reviews: number }[] = [];
-  const monday = new Date(now);
-  monday.setHours(0, 0, 0, 0);
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  for (let i = 7; i >= 0; i--) {
-    const start = new Date(monday.getTime() - i * 7 * DAY);
-    const end = new Date(start.getTime() + 7 * DAY);
+  // the Monday is a local calendar date (domain/weeks.ts) – cut from the UTC time it was the Sunday before
+  for (const { weekStart, start, end } of lastWeeks(now, 8)) {
     const a = db.get<{ n: number; ok: number | null }>(
       "SELECT COUNT(*) AS n, SUM(CASE WHEN result IN ('correct','correct_with_typo') THEN 1 ELSE 0 END) AS ok FROM attempts WHERE user_id = ? AND result != 'revealed' AND created_at >= ? AND created_at < ?",
-      userId, start.toISOString(), end.toISOString(),
+      userId, start, end,
     );
-    const r = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM reviews WHERE user_id = ? AND reviewed_at >= ? AND reviewed_at < ?', userId, start.toISOString(), end.toISOString());
-    const t = db.get<{ s: number | null }>("SELECT SUM(active_seconds) AS s FROM learning_sessions WHERE user_id = ? AND status != 'abandoned' AND created_at >= ? AND created_at < ?", userId, start.toISOString(), end.toISOString());
-    weeks.push({ weekStart: start.toISOString().slice(0, 10), minutes: Math.round((t?.s ?? 0) / 60), attempts: a?.n ?? 0, correct: a?.ok ?? 0, reviews: r?.n ?? 0 });
+    const r = db.get<{ n: number }>('SELECT COUNT(*) AS n FROM reviews WHERE user_id = ? AND reviewed_at >= ? AND reviewed_at < ?', userId, start, end);
+    const t = db.get<{ s: number | null }>("SELECT SUM(active_seconds) AS s FROM learning_sessions WHERE user_id = ? AND status != 'abandoned' AND created_at >= ? AND created_at < ?", userId, start, end);
+    weeks.push({ weekStart, minutes: Math.round((t?.s ?? 0) / 60), attempts: a?.n ?? 0, correct: a?.ok ?? 0, reviews: r?.n ?? 0 });
   }
   // Vocabulary: active = direction DE→NO last recalled successfully (≥ „Hard“), passive = NO→DE
   const vocabState = (direction: string) =>

@@ -4,7 +4,7 @@
  */
 import { course } from '../../course/current.ts';
 import { PrivacyLink } from '../pages/Privacy.tsx';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 import { LuCastle, LuScrollText, LuGraduationCap,
   LuBookOpen,
@@ -35,6 +35,7 @@ import { CourseSwitch } from './CourseSwitch.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 import { useApi } from '../lib/hooks.ts';
+import { useFocusTrap } from '../lib/focus-trap.ts';
 import { useKeyboardOpen } from '../lib/keyboard.ts';
 import { t } from '../i18n/index.ts';
 import { FULL_MENU_FROM, inShortMenu, isBeginner, lastCounts, menuOpened, rememberCounts, setMenuOpened, type Counts } from '../lib/menu.ts';
@@ -114,9 +115,9 @@ const isActive = (item: NavItem, path: string): boolean => (item.match ? item.ma
 function CountBadge({ item, counts }: { item: NavItem; counts: Counts | null }) {
   const n = item.count && counts ? counts[item.count] : 0;
   if (!n) return null;
-  const label = item.count === 'dueCards' ? t('{0} Karten fällig', { 0: n }) : t('{0} offene Fehler', { 0: n });
+  const label = item.count === 'dueCards' ? (n === 1 ? t('1 Karte fällig') : t('{0} Karten fällig', { 0: n })) : n === 1 ? t('1 offener Fehler') : t('{0} offene Fehler', { 0: n });
   return (
-    <span className="min-w-6 rounded-full bg-sand-soft px-1.5 py-0.5 text-center text-xs font-semibold text-sand-strong dark:bg-sand/20 dark:text-sand" title={label} aria-label={label}>
+    <span className="min-w-6 rounded-full bg-sand-soft px-1.5 py-0.5 text-center text-xs font-semibold text-sand-strong dark:bg-sand/15 dark:text-sand" title={label} aria-label={label}>
       {n > 99 ? '99+' : n}
     </span>
   );
@@ -143,7 +144,7 @@ function NavLink({ item, path, counts, large, onNavigate }: { item: NavItem; pat
       <span className="flex-1">{t(item.label)}</span>
       <CountBadge item={item} counts={counts} />
       {item.status ? (
-        <span className={cx('rounded-full px-2 py-0.5 text-xs font-medium', item.status === 'geplant' ? 'bg-sand-soft text-sand-strong dark:bg-sand/20 dark:text-sand' : 'border border-line text-forest-soft dark:border-night-line dark:text-night-muted')}>
+        <span className={cx('rounded-full px-2 py-0.5 text-xs font-medium', item.status === 'geplant' ? 'bg-sand-soft text-sand-strong dark:bg-sand/15 dark:text-sand' : 'border border-line text-forest-soft dark:border-night-line dark:text-night-muted')}>
           {item.status}
         </span>
       ) : null}
@@ -312,6 +313,9 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
+  // the menu is a dialog: focus goes to its close button, Tab stays inside, closing returns the focus to „Mehr“
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(menuRef, open);
   // Menu counters (due cards, open mistakes) – refreshed on every page change
   const countsApi = useApi<Counts>('/api/nav-counts');
   const reloadCounts = countsApi.reload;
@@ -368,12 +372,12 @@ function MainLayout({ path, children }: { path: string; children: ReactNode }) {
         </div>
       </div>
       {open ? (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t("Navigation")}>
+        <div ref={menuRef} className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t("Navigation")}>
           <div className="absolute inset-0 bg-forest/40 dark:bg-black/60" onClick={() => setOpen(false)} aria-hidden />
           <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-paper px-4 py-5 shadow-xl animate-fade-in dark:bg-night-card">
             <div className="flex items-center justify-between">
               <Brand />
-              <button type="button" onClick={() => setOpen(false)} className="rounded-xl p-2 hover:bg-sage-soft dark:hover:bg-night-line" aria-label={t("Menü schließen")}>
+              <button type="button" data-autofocus onClick={() => setOpen(false)} className="rounded-xl p-2 hover:bg-sage-soft dark:hover:bg-night-line" aria-label={t("Menü schließen")}>
                 <LuX className="h-5 w-5" aria-hidden />
               </button>
             </div>

@@ -126,7 +126,7 @@ export function SessionTutor({ sessionId, open, onClose }: { sessionId: string; 
           <SpecialChars onInsert={(ch) => insertAtCursor(ref.current, text, ch, setText)} />
           <div className="flex items-center gap-2">
             {conversationId ? (
-              <Link to={`/tutor/${conversationId}`} className="text-xs text-fjord-strong underline dark:text-sage">
+              <Link to={`/tutor/${conversationId}`} className="tap-link text-xs text-fjord-strong underline dark:text-sage">
                 {t('Im Tutor öffnen')}
               </Link>
             ) : null}
