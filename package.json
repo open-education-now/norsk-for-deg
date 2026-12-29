@@ -30,7 +30,7 @@
     "audio:hochladen": "tsx scripts/audio-release.ts upload",
     "audio:holen": "tsx scripts/audio-release.ts fetch",
     "test": "node --disable-warning=ExperimentalWarning --import tsx --test tests/unit/*.test.ts tests/integration/*.test.ts",
-    "test:e2e": "node --disable-warning=ExperimentalWarning --import tsx --test --test-concurrency=2 tests/e2e/*.test.ts",
+    "test:e2e": "node --disable-warning=ExperimentalWarning --import tsx --test --test-reporter=spec --test-concurrency=2 tests/e2e/*.test.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
