@@ -8,9 +8,10 @@ import { isDual, loc, locDeep, T_CLOSE, T_MID, T_OPEN } from '../../src/course/t
 import { seededPermutation } from '../../src/domain/text.ts';
 import { grade, isCorrect, matchAgainst, needsLessonReading, publicView } from '../../src/domain/grading.ts';
 import { exerciseSchema, type Exercise } from '../../src/domain/exercise-schema.ts';
-import { wordCount } from '../../src/content/standards.ts';
+import { LEVEL_STANDARDS, wordCount } from '../../src/content/standards.ts';
 import { grammarDrills, mixed, strong, weak } from '../../src/content-de/drills.ts';
 import { lookupWord } from '../../src/domain/lookup.ts';
+import { readingParts } from '../../src/domain/reading.ts';
 import { NO } from '../../src/client/i18n/no.ts';
 import { NO_PACK } from '../../src/client/i18n/no-pack.ts';
 import { EN_DE_PACK } from '../../src/client/i18n/en-de-pack.ts';
@@ -32,12 +33,12 @@ test('scope: lessons, grammar topics, words and exercises', () => {
   assert.ok(c.grammar.length >= 60, `${c.grammar.length} Grammatikthemen`);
   assert.ok(c.vocabulary.length >= 2000, `${c.vocabulary.length} Wörter`);
   for (const g of c.grammar) assert.ok(g.exercises.length >= 14, `${g.id}: ${g.exercises.length} Übungen`);
-  const READING: Record<string, [number, number]> = { A0: [20, 80], A1: [60, 130], A2: [100, 200], B1: [160, 300], B2: [230, 420], C1: [240, 560] };
   for (const l of c.lessons) {
     assert.ok(l.exercises.length >= 12, `${l.id}: ${l.exercises.length} Übungen`);
     assert.ok(l.vocabularyIds.length >= 14, `${l.id}: ${l.vocabularyIds.length} Wörter`);
-    const [min, max] = READING[l.level]!;
-    const n = wordCount(l.reading!.text);
+    // 1.14.0: the documented standard of docs/NIVEAUSTANDARDS.md holds for both courses
+    const [min, max] = LEVEL_STANDARDS[l.level].readingWords;
+    const n = readingParts(l.reading!).reduce((sum, p) => sum + wordCount(p.text), 0);
     assert.ok(n >= min && n <= max, `${l.id}: Lesetext ${n} Wörter`);
     assert.ok(l.exercises.filter((e) => needsLessonReading(e)).length >= 1, `${l.id}: keine Frage zum Lesetext`);
   }
@@ -61,7 +62,7 @@ test('every explanation exists in English and Norwegian, no marker is left over'
   assert.deepEqual(problems, []);
   // meanings and translations must really be there in both languages
   for (const v of c.vocabulary) assert.ok(isDual(v.meaningDe), v.id);
-  for (const l of c.lessons) for (const e of [...l.examples, { de: l.summary, no: l.id }, { de: l.reading!.translation, no: l.id }]) assert.ok(isDual(e.de), `${l.id}: ${e.no}`);
+  for (const l of c.lessons) for (const e of [...l.examples, { de: l.summary, no: l.id }, ...readingParts(l.reading!).map((p) => ({ de: p.translation, no: `${l.id} ${p.title}` }))]) assert.ok(isDual(e.de), `${l.id}: ${e.no}`);
 });
 
 /** The answer the app itself calls right. */

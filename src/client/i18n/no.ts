@@ -722,6 +722,7 @@ export const NO: Record<string, string> = {
   "Lesen": "Lese",
   "Lesen: {0}": "Lesing: {0}",
   "Lesetext:": "Lesetekst:",
+  "Zweiter Teil:": "Andre del:",
   "Lesetexte gehören zu den Lektionen. Starte im Lernpfad – oder lies unten einen eigenen Text.": "Lesetekstene hører til leksjonene. Begynn i læringsstien – eller les en egen tekst nedenfor.",
   "Leseverstehen": "Leseforståelse",
   "Lieber bei A0 anfangen": "Begynn heller på A0",

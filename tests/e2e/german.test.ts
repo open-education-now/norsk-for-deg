@@ -162,7 +162,8 @@ test('people who already learn Norwegian are not asked and keep their progress',
   const { ctx, page } = await phone();
   await page.addInitScript(() => window.localStorage.setItem('norsk.langChosen', '1'));
   await page.goto(app.url);
-  await page.waitForFunction("document.documentElement.dataset.course === 'no'");
+  // a function, not a string: a string is evaluated in the page as soon as it has to wait, and the content security policy forbids that
+  await page.waitForFunction(() => document.documentElement.dataset.course === 'no');
   assert.equal(await page.getByTestId('choose-course-no').count(), 0);
   await ctx.close();
 });
@@ -202,4 +203,30 @@ test('German course: own word list in and out again', async () => {
   assert.match(csv, /"Apfel";"subst";"m";"apple"/);
   assert.doesNotMatch(csv, /[\u2062-\u2064]/, 'no hidden language marks in the file');
   await ctx.close();
+});
+
+test('1.14.0: reading text in two parts – own title, clickable words and translation for each', async () => {
+  for (const lang of ['en', 'no'] as const) {
+    const { ctx, page, errors } = await phone();
+    await begin(page, lang);
+    const W = { en: { second: 'Second part: Ein halbes Jahr später', show: 'Show translation', line: /Presenter:\s*Six months have passed/ }, no: { second: 'Andre del: Ein halbes Jahr später', show: 'Vis oversettelse', line: /Programleder:\s*Seks måneder har gått/ } }[lang];
+    await go(page, '/lektion/c1-04');
+    const second = page.getByRole('heading', { name: W.second });
+    await second.scrollIntoViewIfNeeded();
+    const show = page.getByRole('button', { name: W.show, exact: true });
+    assert.equal(await show.count(), 2);
+    await show.nth(1).click();
+    assert.match(await main(page), W.line);
+    assert.equal(await show.count(), 1, 'the first translation stays closed');
+    await second.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(shots, `reading-two-parts-${lang}.png`) });
+    assert.equal(await page.evaluate('document.documentElement.scrollWidth - window.innerWidth'), 0);
+    await go(page, '/lektion/c1-03');
+    await page.getByRole('heading', { name: /Aushang am Kaffeeautomaten/ }).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(shots, `reading-notice-${lang}.png`) });
+    await page.getByRole('button', { name: /^(Look up|Slå opp).*Belegschaft/ }).first().click();
+    await page.getByText(lang === 'en' ? /\bstaff\b/ : /\bansatte\b/).first().waitFor();
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
 });

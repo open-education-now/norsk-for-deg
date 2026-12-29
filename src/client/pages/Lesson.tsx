@@ -7,6 +7,7 @@ import { pct, POS_LABELS } from '../lib/format.ts';
 import { Alert, Badge, Button, Card, ErrorBlock, No, PageHeader, SpeakButton, Spinner } from '../components/ui.tsx';
 import { useStarter } from '../components/StartSession.tsx';
 import { ReadingText } from '../components/ReadingText.tsx';
+import type { LessonReading } from '../../domain/reading.ts';
 import { t } from '../i18n/index.ts';
 
 interface LessonData {
@@ -19,7 +20,7 @@ interface LessonData {
   estimatedMinutes: number;
   intro: { heading: string; body: string }[];
   examples: { no: string; de: string; note?: string }[];
-  reading: { title: string; text: string; translation: string } | null;
+  reading: LessonReading | null;
   unlocked: boolean;
   status: string | null;
   accuracy: number | null;

@@ -1,6 +1,7 @@
 /** Read access to content (lessons, exercises, grammar, vocabulary). */
 import { exerciseSchema, type Exercise } from '../../domain/exercise-schema.ts';
 import type { Example } from '../../content/schema.ts';
+import type { LessonReading } from '../../domain/reading.ts';
 import { type Db, json, type Row } from '../db/database.ts';
 import { HttpError } from '../http.ts';
 
@@ -115,7 +116,7 @@ export interface LessonDto {
   estimatedMinutes: number;
   intro: { heading: string; body: string }[];
   examples: Example[];
-  reading: { title: string; text: string; translation: string } | null;
+  reading: LessonReading | null;
   vocabularyIds: string[];
   grammarTopicIds: string[];
   exerciseIds: string[];

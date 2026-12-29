@@ -6,6 +6,7 @@ import { canSpeakLines, isPhoneApp, onVoicesChanged, speakLines, ttsSupported } 
 import { Button, Card, No, SpeakButton } from './ui.tsx';
 import { ClickableText } from './ClickableText.tsx';
 import { parseDialogue, readingSpeech, speakerOrder, withoutSpeakers, type ReadingLine } from '../../domain/dialogue.ts';
+import { readingParts, type LessonReading, type ReadingPart } from '../../domain/reading.ts';
 import { cx } from '../lib/format.ts';
 import { t } from '../i18n/index.ts';
 
@@ -79,26 +80,40 @@ export function ReadAloud({ text }: { text: string }) {
   );
 }
 
-export function ReadingText({ reading }: { reading: { title: string; text: string; translation: string } }) {
+/** One part of a reading text: title, read-aloud, clickable text and translation on request. */
+function Part({ part, second }: { part: ReadingPart; second: boolean }) {
   const [show, setShow] = useState(false);
-  const translationLines = parseDialogue(reading.translation);
+  const translationLines = parseDialogue(part.translation);
+  const Heading = second ? 'h3' : 'h2';
   return (
-    <Card>
+    <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="font-semibold">{t("Lesetext: ")}<No>{reading.title}</No>
-        </h2>
-        <ReadAloud text={reading.text} />
+        <Heading className="font-semibold">{second ? t('Zweiter Teil: ') : t("Lesetext: ")}<No>{part.title}</No>
+        </Heading>
+        <ReadAloud text={part.text} />
       </div>
-      <ReadingBody text={reading.text} />
-      <p className="mt-1 text-xs text-forest-soft dark:text-night-muted">{t("Tipp: Klick auf ein Wort, um es nachzuschlagen.")}</p>
+      <ReadingBody text={part.text} />
+      {second ? null : <p className="mt-1 text-xs text-forest-soft dark:text-night-muted">{t("Tipp: Klick auf ein Wort, um es nachzuschlagen.")}</p>}
       <Button variant="ghost" size="sm" className="mt-3 -ml-2" icon={show ? LuEyeOff : LuEye} onClick={() => setShow(!show)} aria-expanded={show}>
         {show ? t("Übersetzung ausblenden") : t("Übersetzung anzeigen")}
       </Button>
       {show ? (
         <div className="mt-2 border-l-2 border-sage pl-3 text-sm text-forest-soft dark:text-night-muted">
-          {translationLines ? <DialogueLines lines={translationLines} clickable={false} lang="de" /> : <p className="whitespace-pre-line">{reading.translation}</p>}
+          {translationLines ? <DialogueLines lines={translationLines} clickable={false} lang="de" /> : <p className="whitespace-pre-line">{part.translation}</p>}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+export function ReadingText({ reading }: { reading: LessonReading }) {
+  return (
+    <Card className={reading.more ? 'space-y-5' : ''}>
+      {readingParts(reading).map((p, i) => (
+        <div key={p.title} className={i ? 'border-t border-line pt-5 dark:border-night-line' : ''}>
+          <Part part={p} second={i > 0} />
+        </div>
+      ))}
     </Card>
   );
 }

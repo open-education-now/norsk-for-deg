@@ -7,6 +7,7 @@ import { course } from '../../course/current.ts';
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowLeft, LuArrowRight, LuCheck, LuX } from 'react-icons/lu';
 import { introParts, type IntroSource, type QuickCheck } from '../../domain/intro-parts.ts';
+import type { LessonReading } from '../../domain/reading.ts';
 import { cx } from '../lib/format.ts';
 import { t } from '../i18n/index.ts';
 import { ReadingText } from './ReadingText.tsx';
@@ -19,7 +20,7 @@ export interface IntroLesson extends IntroSource {
   title: string;
   subtitle: string;
   objectives: string[];
-  reading: { title: string; text: string; translation: string } | null;
+  reading: LessonReading | null;
 }
 
 function Examples({ items }: { items: IntroLesson['examples'] }) {

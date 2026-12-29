@@ -13,6 +13,7 @@
  *   + oft #adv = {often|ofte}                    other words with part of speech
  *   R Titel = text ( \n for line breaks )
  *   r {translation of the text}
+ *   R2 Titel = text, r2 {translation}        second part of another text type with its own recording (optional)
  *   (exercises, see below)
  *   = {summary}
  * Grammar block:
@@ -27,6 +28,7 @@
  */
 import { T } from '../course/text.ts';
 import type { ErrorCategory, Level } from '../domain/exercise-schema.ts';
+import type { LessonReading } from '../domain/reading.ts';
 import { correctedTokens, seededPermutation } from '../domain/text.ts';
 import { exercises, type Opts, type RawExercise } from '../content/builders.ts';
 import type { Example, VocabItem } from '../content/schema.ts';
@@ -239,7 +241,7 @@ export interface RawLesson {
   estimatedMinutes: number;
   intro: { heading: string; body: string }[];
   examples: Example[];
-  reading: { title: string; text: string; translation: string } | null;
+  reading: LessonReading | null;
   vocabularyIds: string[];
   grammarTopicIds: string[];
   exercises: RawExercise[];
@@ -279,6 +281,10 @@ export function parseLessons(level: Level, source: string, previous: string | nu
           const [t, x] = two(rest, '=');
           l.reading = { title: t, text: unescape(x), translation: '' };
         } else if (line.startsWith('r ') && l.reading) l.reading.translation = text(rest);
+        else if (line.startsWith('R2 ') && l.reading) {
+          const [t, x] = two(line.slice(3), '=');
+          l.reading.more = { title: t, text: unescape(x), translation: '' };
+        } else if (line.startsWith('r2 ') && l.reading?.more) l.reading.more.translation = text(line.slice(3).trim());
         else if (line.startsWith('= ')) l.summary = text(rest);
         else raw.push(line);
       }

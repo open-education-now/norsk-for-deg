@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.14.0 – 2026-12-29
+
+- **Longer reading texts in the German course**: twelve lessons of B2 and C1 have a second part of another text type (reply to the application, minutes,
+  questions from the audience, frequent questions, readers’ comments, notice, beginning of a story …) with its own title, translation and one more question. All
+  lessons of the German course now reach the documented length (`docs/NIVEAUSTANDARDS.md`: B2 from 300, C1 from 400 words); before, C1 texts had 261 to 304 words
+  and the test used softer limits. The placement test shows both parts.
+- **Dictionary of the German course**: about 185 entries more. Clicking the most frequent words („die“, „im“, „sind“, „schrieb“, „wäre“) often found nothing; the share
+  of words without an entry in the lesson texts and stories fell from 22 to 9 per cent, most of the rest are names. `CONTENT_VERSION` 8 (German).
+- Written with Claude and read by a second, independent pass of Claude; not checked by a teacher. 219 new recordings (ElevenLabs, 11,743 characters); the older ones stay valid.
+
 ## 1.13.0 – 2026-12-29
 
 - **Twelve new listening texts, six per course** (now 19 each instead of 13): one for A2, two for B1, one for B2 and two for C1, each with two questions and a

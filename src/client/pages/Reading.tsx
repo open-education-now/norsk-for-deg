@@ -14,10 +14,11 @@ import { Link, navigate } from '../lib/router.tsx';
 import { Alert, Badge, Button, Card, EmptyState, ErrorBlock, Field, Input, No, PageHeader, Spinner, Textarea } from '../components/ui.tsx';
 import { ReadAloud, ReadingBody, ReadingText } from '../components/ReadingText.tsx';
 import { LevelSection } from '../components/LevelSection.tsx';
+import type { LessonReading } from '../../domain/reading.ts';
 import { t as tr } from '../i18n/index.ts';
 
 interface Overview {
-  lessonTexts: { lessonId: string; level: string; lessonTitle: string; available: boolean; reading: { title: string; text: string; translation: string } | null }[];
+  lessonTexts: { lessonId: string; level: string; lessonTitle: string; available: boolean; reading: LessonReading | null }[];
   ownTexts: { id: string; title: string; preview: string; analyzed: boolean; createdAt: string }[];
 }
 interface Analysis {

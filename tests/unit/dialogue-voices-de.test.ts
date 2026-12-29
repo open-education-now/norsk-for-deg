@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { course } from '../../src/course/current.ts';
 import { dialogueSpeech, guidedCast, LEARNER, parseDialogue, readingSpeech } from '../../src/domain/dialogue.ts';
 import { audioKey, dialogueKeys, prerenderAssignment, prerenderGender } from '../../src/domain/prerender.ts';
+import { readingParts } from '../../src/domain/reading.ts';
 import { speakerGender } from '../../src/domain/voice-gender.ts';
 
 const voices = ['Frau A', 'Mann A', 'Frau B', 'Mann B', 'Frau C', 'Mann C'].map((label) => ({ id: label, label }));
@@ -14,7 +15,7 @@ test('every speaker of the German course is known as a woman or a man and gets a
   const dialogues: [string, string[]][] = [
     ...c.listening.map((s): [string, string[]] => [s.id, s.lines.map((l) => l.speaker)]),
     ...course().exams.flatMap((e) => e.listening.map((l): [string, string[]] => [l.title, l.lines.map((x) => x.speaker)])),
-    ...[...c.lessons.map((l) => ({ id: l.id, text: l.reading?.text ?? '' })), ...course().stories].flatMap((x): [string, string[]][] => {
+    ...[...c.lessons.flatMap((l) => readingParts(l.reading!).map((p) => ({ id: `${l.id} ${p.title}`, text: p.text }))), ...course().stories].flatMap((x): [string, string[]][] => {
       const lines = parseDialogue(x.text);
       return lines ? [[x.id, readingSpeech(lines).map((l) => l.speaker)]] : [];
     }),

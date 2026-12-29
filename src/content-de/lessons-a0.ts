@@ -29,8 +29,8 @@ export const a0 = parseLessons('A0', String.raw`
 + nein #interj = {no|nei}
 + und #konj = {and|og}
 + willkommen #interj = {welcome|velkommen}
-R Im Café = Anna: Guten Morgen!\nPaul: Guten Morgen! Ein Kaffee?\nAnna: Ja, bitte.\nPaul: Bitte!\nAnna: Danke! Tschüss!\nPaul: Tschüss, bis morgen!
-r {Anna: Good morning!\nPaul: Good morning! A coffee?\nAnna: Yes, please.\nPaul: Here you are!\nAnna: Thank you! Bye!\nPaul: Bye, see you tomorrow!|Anna: God morgen!\nPaul: God morgen! En kaffe?\nAnna: Ja takk.\nPaul: Vær så god!\nAnna: Takk! Ha det!\nPaul: Ha det, vi ses i morgen!}
+R Im Café = Anna: Guten Morgen!\nPaul: Guten Morgen! Ein Kaffee?\nAnna: Ja, bitte.\nPaul: Bitte!\nAnna: Danke! Tschüss!\nPaul: Tschüss, bis morgen!\nAnna: Ja, bis morgen, Paul!
+r {Anna: Good morning!\nPaul: Good morning! A coffee?\nAnna: Yes, please.\nPaul: Here you are!\nAnna: Thank you! Bye!\nPaul: Bye, see you tomorrow!\nAnna: Yes, see you tomorrow, Paul!|Anna: God morgen!\nPaul: God morgen! En kaffe?\nAnna: Ja takk.\nPaul: Vær så god!\nAnna: Takk! Ha det!\nPaul: Ha det, vi ses i morgen!\nAnna: Ja, vi ses i morgen, Paul!}
 mc[voc]: {It is 8 in the morning. What do you say?|Klokka er 8 om morgenen. Hva sier du?} = Guten Morgen ; Gute Nacht ; Guten Abend ; Tschüss :: {„Guten Morgen“ is used in the morning, usually until about 10 or 11 am.|„Guten Morgen“ brukes om morgenen, vanligvis til rundt klokka 10 eller 11.}
 mc[voc]: {Someone thanks you. What do you answer?|Noen takker deg. Hva svarer du?} = Bitte! ; Hallo! ; Danke! ; Gute Nacht! :: {„Bitte“ also means “you’re welcome”.|„Bitte“ betyr også «bare hyggelig».}
 gap[voc]: Guten ___! = Tag / Morgen / Abend & Tag, Nacht, Danke :: {It is „Guten Tag“, but „Gute Nacht“.|Det heter „Guten Tag“, men „Gute Nacht“.}

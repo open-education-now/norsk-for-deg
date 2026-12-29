@@ -4,6 +4,7 @@
  */
 import { course } from '../../course/current.ts';
 import { RichText } from '../components/RichText.tsx';
+import type { LessonReading } from '../../domain/reading.ts';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { LuArrowLeft, LuArrowRight, LuClock, LuEllipsis, LuEye, LuFlag, LuHeadphoneOff, LuHouse, LuLightbulb, LuMessageCircleQuestion, LuMinus, LuPause, LuPlay, LuPlus, LuRotateCcw, LuShuffle } from 'react-icons/lu';
 import { SessionTutor } from '../components/SessionTutor.tsx';
@@ -45,7 +46,7 @@ interface Evaluation {
 }
 type Current =
   | { kind: 'intro'; index: number; block: string; lesson: IntroLesson }
-  | { kind: 'exercise'; index: number; block: string; exercise: PublicExercise; attempt: Attempt | null; result: { status: string } | null; /** Reading comprehension: reading text of the lesson (0.15.0) */ reading?: { title: string; text: string; translation: string } | null }
+  | { kind: 'exercise'; index: number; block: string; exercise: PublicExercise; attempt: Attempt | null; result: { status: string } | null; /** Reading comprehension: reading text of the lesson (0.15.0) */ reading?: LessonReading | null }
   | { kind: 'review'; index: number; block: string; card: { cardId: string; direction: string; isNew: boolean; prompt: string; promptLang: string; pos: string; hint: string | null; gap?: { before: string; after: string; de: string } | null }; back: CardBack | null; result: { status: string; rating?: number; scheduledDays?: number } | null }
   | { kind: 'lesson_complete'; index: number; block: string; lessonId: string; evaluation: Evaluation | null };
 

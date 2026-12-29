@@ -13,6 +13,7 @@
  */
 import type { Exercise } from './exercise-schema.ts';
 import { grade, isCorrect, publicView, type PublicExercise } from './grading.ts';
+import { wholeReading } from './reading.ts';
 import { seededPermutation } from './text.ts';
 
 export const PLACEMENT_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'] as const;
@@ -39,12 +40,12 @@ export interface PlacementSources {
 
 export function buildPlacementSources(
   exercises: Exercise[],
-  lessons: { id: string; reading?: { title: string; text: string } | null }[],
+  lessons: { id: string; reading?: Parameters<typeof wholeReading>[0] | null }[],
   listening: { id: string; title: string; situation: string; lines: { speaker: string }[] }[],
 ): PlacementSources {
   return {
     exercises,
-    readings: new Map(lessons.filter((l) => l.reading).map((l) => [l.id, { title: l.reading!.title, text: l.reading!.text }])),
+    readings: new Map(lessons.filter((l) => l.reading).map((l) => [l.id, wholeReading(l.reading!)])),
     listening: new Map(listening.map((l) => [l.id, { title: l.title, situation: l.situation, speakers: [...new Set(l.lines.map((x) => x.speaker))] }])),
   };
 }

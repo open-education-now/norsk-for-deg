@@ -2,6 +2,8 @@
 
 As of 2026-12-02 · applies from version 0.7.0
 
+Since 1.14.0 the length of the reading texts is checked for the German course as well (`tests/unit/german-course.test.ts`); a text may have two parts, both count.
+
 The target values for the scope of every lesson are in `src/content/standards.ts` and are checked for all lessons by
 `tests/unit/content-levels.test.ts`. This document explains where they come from.
 

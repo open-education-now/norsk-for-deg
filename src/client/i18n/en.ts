@@ -852,6 +852,7 @@ export const EN: Record<string, string> = {
   Lesen: 'Reading',
   'Lesen: {0}': 'Reading: {0}',
   'Lesetext:': 'Reading text:',
+  'Zweiter Teil:': 'Second part:',
   'Lesetexte gehören zu den Lektionen. Starte im Lernpfad – oder lies unten einen eigenen Text.': 'Reading texts belong to the lessons. Start in the learning path – or read your own text below.',
   Leseverstehen: 'Reading comprehension',
   'Lieber bei A0 anfangen': 'Start at A0 instead',

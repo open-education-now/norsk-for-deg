@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.13.0 (2026-12-29)
+## Status of 1.14.0 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -58,7 +58,15 @@ affected. Not looked at in the browser, not read by a teacher.
 pass of Claude. Looked at in screenshots of the phone app (English interface, both courses): list and one C1 text with transcript and translation; the exercises of the new texts
 were not looked at in the browser. Not read by a teacher.
 
-Open after 1.13.0:
+1.14.0 (2026-12-29): typecheck, lint, 638 unit/integration tests, 87 browser tests, build passed. Second parts of twelve reading texts (B2, C1) and about 185
+dictionary entries, read by a second pass of Claude; its findings are corrected. Looked at in screenshots of the phone app (English interface): two of the twelve texts. Not
+read by a teacher; the legal notes in b2-06 were not checked by a lawyer.
+
+A browser test that sometimes failed (a condition given as a string, forbidden by the content security policy) was repaired.
+
+Open after 1.14.0:
+- **Recordings of 1.14.0**: 219 made on 2026-12-29 (11,743 characters, about 0.94 $), length check of all 4,311 German recordings passed. Confirmed
+  by the owner on 2026-12-29. The public recordings package does not contain them.
 - **Recordings of 1.13.0**: made on 2026-12-29 with the owner's okay (229 texts, 9,526 characters, about 0.76 US dollars before tax); `--check`: 7,888 of 7,888 plausible,
   every speaker keeps one voice. Listened to and confirmed by the owner on 2026-12-29; not in the public package yet.
 - **Recordings up to 1.12.1**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
@@ -67,7 +75,7 @@ Open after 1.13.0:
 - **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package. (The two changed scenes – role play at the
   authority, phrase at the checkout – were confirmed by the owner on 2026-12-29.)
 - **To watch**: the stricter typing tolerance (1.9.1) and the second round of the placement test – change them when learners complain.
-- **Projects**: card „da = als“ (needs a recording), longer German reading texts, exam
+- **Projects**: card „da = als“ (needs a recording), exam
   training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
   in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.
 

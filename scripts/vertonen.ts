@@ -26,6 +26,7 @@ import { charsOf, joinParts, planRequests, PRICE, RATE as ELEVEN_RATE, sampleOf,
 import { germanSpeech } from './german-speech.ts';
 import { displayLemma } from '../src/domain/display-lemma.ts';
 import { dialogueSpeech, guidedCast, LEARNER, parseDialogue, readingSpeech, withoutSpeakers } from '../src/domain/dialogue.ts';
+import { readingParts } from '../src/domain/reading.ts';
 import { LEARNER_NAME } from '../src/domain/personalize.ts';
 import { audioKey, DEFAULT_PRERENDER_VOICE, prerenderAssignment, spokenText, type PrerenderManifest, type PrerenderVoice } from '../src/domain/prerender.ts';
 
@@ -111,10 +112,12 @@ for (const set of c.listening) {
   dialogue(set.lines.map((l) => ({ text: l.no, speaker: l.speaker })));
 }
 for (const l of c.lessons) {
-  if (!l.reading) continue;
-  const lines = parseDialogue(l.reading.text);
-  if (lines) dialogue(readingSpeech(lines));
-  else single(withoutSpeakers(l.reading.text));
+  // 1.14.0: a second part has its own recording
+  for (const part of l.reading ? readingParts(l.reading) : []) {
+    const lines = parseDialogue(part.text);
+    if (lines) dialogue(readingSpeech(lines));
+    else single(withoutSpeakers(part.text));
+  }
 }
 for (const e of c.exercises) {
   const listen = (e.payload as { listen?: unknown }).listen;

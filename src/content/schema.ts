@@ -63,7 +63,8 @@ export const lessonSchema = z.object({
   estimatedMinutes: z.number().int().positive(),
   intro: z.array(z.object({ heading: t, body: t })).min(1),
   examples: z.array(example).min(3),
-  reading: z.object({ title: t, text: t, translation: t }).nullable().default(null),
+  // more: second part of another text type (domain/reading.ts)
+  reading: z.object({ title: t, text: t, translation: t, more: z.object({ title: t, text: t, translation: t }).optional() }).nullable().default(null),
   vocabularyIds: z.array(t),
   grammarTopicIds: z.array(t).default([]),
   exercises: z.array(exerciseSchema).min(4),
