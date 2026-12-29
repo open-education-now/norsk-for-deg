@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.12.0 (2026-12-29)
+## Status of 1.12.1 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -50,7 +50,11 @@ screenshots (phone size, light, Norwegian course in German; welcome and report a
 two new topics (phone size, light, German), one topic and one exercise (PC size, dark, English). The twelve topics were read by two further passes of Claude (28 clear
 corrections, all applied), not by a teacher. Not tried: a real phone; not every exercise was clicked through by hand.
 
-Open after 1.12.0:
+1.12.1 (2026-12-29): typecheck, lint, 634 unit/integration tests, 86 browser tests, build passed. The notes of the review about the German course were gone through
+one by one: 31 lines corrected in exercises, translations and explanations; the others were corrected before or left on purpose (harmless extra answers, matters of taste). No recording is
+affected. Not looked at in the browser, not read by a teacher.
+
+Open after 1.12.1:
 - **Recordings**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
   7,659 plausible; the 126 new ones were listened to and confirmed by the owner). Six German recordings that said a number
   at the end of a sentence wrongly („fünfzigster Aber“ for „50. Aber“) were made again on the same day after the rule in `scripts/german-speech.ts` was corrected. Open: `audio:paket` and the new public package – only after the owner's okay.

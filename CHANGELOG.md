@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.1 – 2026-12-29
+
+- **German course, notes of the review worked off**: exercises in which a second answer was also right have clearer wrong options or sentences (for example
+  „Kannst du mir ___ das Salz geben?“, „Was ist ___ passiert?“); right answers are now accepted that were marked wrong („leserlich“, „Ich hätte Ihnen
+  geholfen.“); four word orders that nobody says are no longer accepted; several translations and explanations are more exact. `CONTENT_VERSION` 6 (German).
+
 ## 1.12.0 – 2026-12-29
 
 - **Norwegian course: twelve new grammar topics**, six for B2 and six for C1 (before: one and none), each with rule, table, examples, typical mistakes and
