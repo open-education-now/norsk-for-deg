@@ -280,7 +280,13 @@ test('HTML version: navigation via hash routes incl. reload', async () => {
   await page.reload();
   await page.getByText('Deutsch ↔ Norwegisch').waitFor();
   // 0.31.0: without a key the tutor page leads to the set-up
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /^KI-Tutor/ }).click();
+  const tutor = page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /^KI-Tutor/ });
+  // failed once on GitHub (2026-12-29, link missing, cause unknown): say what the menu looked like
+  await tutor.waitFor({ timeout: 15_000 }).catch(async () => {
+    const state = await page.evaluate(() => JSON.stringify({ stored: window.localStorage.getItem('norsk.menu.alles'), address: window.location.hash, menu: document.querySelector('aside')?.innerText ?? null }));
+    assert.fail(`the menu has no link to the tutor: ${state}`);
+  });
+  await tutor.click();
   await page.getByRole('button', { name: 'KI-Tutor einrichten' }).waitFor();
 });
 

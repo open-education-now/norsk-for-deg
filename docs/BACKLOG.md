@@ -64,6 +64,9 @@ read by a teacher; the legal notes in b2-06 were not checked by a lawyer.
 
 A browser test that sometimes failed (a condition given as a string, forbidden by the content security policy) was repaired.
 
+The GitHub run of 551d78a failed in one browser test (`standalone.test.ts`, navigation: link „KI-Tutor“ missing after a reload), so that nothing was published. The same
+code had passed before; 45 repetitions on the PC, also with a slowed browser, did not show it. Cause unknown; the test now reports the state of the menu.
+
 Open after 1.14.0:
 - **Recordings of 1.14.0**: 219 made on 2026-12-29 (11,743 characters, about 0.94 $), length check of all 4,311 German recordings passed. Confirmed
   by the owner on 2026-12-29. Part of the package `audio-0e64c42b6504`.
