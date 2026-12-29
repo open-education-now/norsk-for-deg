@@ -1040,4 +1040,60 @@ salat|subst|m|Salat|salad, lettuce|en salat;salaten;salater;salatene|A2
 trådløs|adj||kabellos, drahtlos|wireless|trådløs;trådløst;trådløse|A2
 ubehagelig|adj||unangenehm|unpleasant|ubehagelig;ubehagelige|A2
 vakrere|adj||schöner (Komparativ von vakker)|more beautiful (comparative of vakker)|vakrere;vakrest|A2
+hit|adv||hierher|here (to this place)||A2
+å signere|verb||unterschreiben, signieren|to sign|å signere;signerer;signerte;har signert|B2
+utland|subst|n|Ausland|foreign countries, abroad|et utland;utlandet|B1
+nervøs|adj||nervös|nervous|nervøs;nervøst;nervøse|B1
+sittende|adj||sitzend|sitting, seated|sittende|B2
+til tross for|prep||trotz|despite, in spite of|til tross for;tross|B2
+sannsynligvis|adv||wahrscheinlich|probably||B2
+avhengig|adj||abhängig, angewiesen (av: auf)|dependent (av: on)|avhengig;avhengige|B2
+å bestå|verb||bestehen (av: aus)|to consist (av: of); to pass|å bestå;består;besto;har bestått|B2
+modul|subst|m|Modul|module|en modul;modulen;moduler;modulene|B2
+interessert|adj||interessiert (i: an)|interested (i: in)|interessert;interesserte|B1
+historie|subst|m|Geschichte|history; story|en historie;historien;historier;historiene|A2
+å knuse|verb||zerbrechen, zerschlagen|to break, to smash|å knuse;knuser;knuste;har knust|B1
+maskin|subst|m|Maschine|machine|en maskin;maskinen;maskiner;maskinene|B1
+å undertegne|verb||unterzeichnen|to sign (a document)|å undertegne;undertegner;undertegnet;har undertegnet|B2
+å stjele|verb||stehlen|to steal|å stjele;stjeler;stjal;har stjålet;stjålne|B1
+sovende|adj||schlafend|sleeping|sovende|B2
+hund|subst|m|Hund|dog|en hund;hunden;hunder;hundene|A1
+løpende|adj||laufend, rennend|running|løpende|B2
+å forlenge|verb||verlängern|to extend|å forlenge;forlenger;forlenget;har forlenget|B2
+overraskende|adj||überraschend|surprising|overraskende|B2
+nymalt|adj||frisch gestrichen|freshly painted|nymalt;nymalte|B2
+vegg|subst|m|Wand|wall|en vegg;veggen;vegger;veggene|A2
+verken|konj||weder (verken … eller: weder … noch)|neither (verken … eller: neither … nor)|verken;hverken|B2
+nord|adv||nördlich, im Norden|north||B1
+desto|adv||desto (jo … desto: je … desto)|the (jo … desto: the … the)||B2
+sommernatt|subst|f|Sommernacht|summer night|ei/en sommernatt;sommernatta;sommernatten;sommernetter;sommernettene|B1
+enten|konj||entweder (enten … eller: entweder … oder)|either (enten … eller: either … or)||B1
+flytende|adj||fließend, flüssig|fluent; liquid|flytende|B2
+risikabel|adj||riskant|risky|risikabel;risikabelt;risikable|C1
+plan|subst|m|Plan|plan|en plan;planen;planer;planene|A2
+streik|subst|m|Streik|strike|en streik;streiken;streiker;streikene|B2
+trolig|adv||vermutlich|probably, presumably||C1
+defekt|adj||defekt, kaputt|defective, faulty|defekt;defekte|C1
+kartlegging|subst|f|Erfassung, Bestandsaufnahme|mapping, survey|ei/en kartlegging;kartlegginga;kartleggingen;kartlegginger;kartleggingene|C1
+kontroll|subst|m|Kontrolle, Prüfung|check, inspection|en kontroll;kontrollen;kontroller;kontrollene|B2
+anlegg|subst|n|Anlage|plant, installation|et anlegg;anlegget;anlegg;anleggene|C1
+økning|subst|f|Zunahme, Anstieg|increase|ei/en økning;økninga;økningen;økninger;økningene|C1
+beskrivelse|subst|m|Beschreibung|description|en beskrivelse;beskrivelsen;beskrivelser;beskrivelsene|B2
+utvikling|subst|f|Entwicklung|development|ei/en utvikling;utviklinga;utviklingen;utviklinger;utviklingene|B2
+programvare|subst|f|Software|software|ei/en programvare;programvara;programvaren;programvarer;programvarene|C1
+gjennomføring|subst|f|Durchführung|carrying out, implementation|ei/en gjennomføring;gjennomføringa;gjennomføringen|C1
+å foreta|verb||vornehmen, durchführen|to carry out, to undertake|å foreta;foretar;foretok;har foretatt|C1
+å låse|verb||abschließen (mit dem Schlüssel)|to lock|å låse;låser;låste;har låst|B1
+å fullføre|verb||abschließen, fertigstellen|to complete|å fullføre;fullfører;fullførte;har fullført;fullføres|B2
+å lykkes|verb||gelingen, Erfolg haben|to succeed|å lykkes;lykkes;lyktes;har lyktes|C1
+å tape|verb||verlieren (Spiel, Geld)|to lose (a match, money)|å tape;taper;tapte;har tapt|B1
+million|subst|m|Million|million|en million;millionen;millioner;millionene|B1
+å misforstå|verb||missverstehen|to misunderstand|å misforstå;misforstår;misforsto;har misforstått|B1
+minister|subst|m|Minister, Ministerin|minister (government)|en minister;ministeren;ministre;ministrene|B2
+båt|subst|m|Boot, Schiff|boat|en båt;båten;båter;båtene|A2
+å elske|verb||lieben|to love|å elske;elsker;elsket;har elsket|A2
+å avslå|verb||ablehnen|to reject, to turn down|å avslå;avslår;avslo;har avslått|B2
+å selge|verb||verkaufen|to sell|å selge;selger;solgte;har solgt|A2
+å finnes|verb||es geben, existieren|to exist, there is/are|å finnes;finnes;fantes|A2
+Stortinget|subst|n|das norwegische Parlament|the Norwegian parliament|Stortinget;storting|B1
 `;

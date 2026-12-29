@@ -29,13 +29,13 @@ There are three ways to use it:
 | | Deutsch für Dich | Norsk for Deg |
 | --- | --- | --- |
 | lessons A0–C1 | 50 | 46 |
-| grammar topics | 60, each with 14–30 exercises | 28 |
-| exercises | about 3,000 (plus form training) | about 1,900 |
-| dictionary | about 2,050 words | about 1,980 words |
+| grammar topics | 60, each with 14–30 exercises | 40, each with 14–15 exercises |
+| exercises | about 3,000 (plus form training) | about 2,100 |
+| dictionary | about 2,050 words | about 2,040 words |
 | practice tests | A2, B1, B2 in the style of the usual German certificates | A2, B1, B2 in the style of the Norskprøve |
 | picture on the overview | Rhine with castle and half-timbered houses; carnival, Easter, harvest, St Martin, Christmas market | fjord with cabins; winter and Norwegian Christmas |
 | radio | Deutschlandfunk, Kultur, Nova | NRK |
-| recordings | 3,978 with six voices | 3,573 with six voices |
+| recordings | 3,979 with six voices | 3,680 with six voices |
 
 ## What you can do with it
 

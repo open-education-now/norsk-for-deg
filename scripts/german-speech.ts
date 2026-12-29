@@ -26,11 +26,14 @@ const ABBREVIATIONS: [RegExp, string][] = [
   [/\bqm\b|m²/g, 'Quadratmeter'], [/(\d)\s?km\b/g, '$1 Kilometer'], [/(\d)\s?kg\b/g, '$1 Kilo'], [/(\d)\s?g\b/g, '$1 Gramm'], [/(\d)\s?ml\b/g, '$1 Milliliter'], [/(\d)\s?cm\b/g, '$1 Zentimeter'], [/(\d)\s?m\b/g, '$1 Meter'],
 ];
 
+/** Nouns that follow an ordinal number: „der 40. Geburtstag“, „2. Stock“. */
+const COUNTED = /^(Jahrhundert|Jahrestag|Geburtstag|Stock|Etage|Klasse|Platz|Tag|Woche|Monat|Mal|Weltkrieg|Advent|Weihnachts|Kapitel|Teil|Lektion|Person|Bezirk|Auflage|Bundes)/;
+
 export function germanSpeech(text: string): string {
   let s = text.replace(/\*\*/g, '').replace(/[„“”«»]/g, '').replace(/\s+/g, ' ');
   for (const [re, to] of ABBREVIATIONS) s = s.replace(re, to);
   // emergency numbers, levels (C1), numbered points („1. Umzug“), phone numbers digit by digit
-  s = s.replace(/\b(112|110|116117)\b/g, (m) => [...m].map((c) => ONES[Number(c)]).join(' ')).replace(/\b([ABC])([0-2])\b/g, (_m, l: string, d: string) => `${l} ${ONES[Number(d)]}`).replace(/(\p{Ll})(\d{4})\b/gu, '$1 $2');
+  s = s.replace(/(?<!(?:Seite|Raum|Zimmer|Hausnummer) )\b(112|110|116117)\b/g, (m) => [...m].map((c) => ONES[Number(c)]).join(' ')).replace(/\b([ABC])([0-2])\b/g, (_m, l: string, d: string) => `${l} ${ONES[Number(d)]}`).replace(/(\p{Ll})(\d{4})\b/gu, '$1 $2');
   s = s.replace(/(^|[.:!?] )([1-9])\. (?=\p{Lu})/gu, (m, b: string, d: string, at: number) => (MONTHS.some((x) => s.startsWith(x, at + m.length)) ? m : `${b}${['', 'Erstens', 'Zweitens', 'Drittens', 'Viertens', 'Fünftens'][Number(d)] ?? germanNumber(Number(d))}: `));
   s = s.replace(/\b0\d{2,5}(?:[ /-]\d{2,})+\b/g, (m) => [...m].map((c) => (/\d/.test(c) ? ONES[Number(c)] : ',')).join(' ').replace(/ ,/g, ','));
   // times: 9:40 Uhr, 18.30 Uhr
@@ -38,11 +41,13 @@ export function germanSpeech(text: string): string {
   s = s.replace(/\b(\d{1,2}) Uhr/g, (_m, h: string) => `${germanNumber(Number(h), false)} Uhr`);
   // dates: „am 3. Mai“, „der 17. Mai“, „12.5.“
   s = s.replace(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})?/g, (m, d: string, mo: string, y: string | undefined) => (MONTHS[Number(mo) - 1] ? `${d}. ${MONTHS[Number(mo) - 1]}${y ? ` ${y}` : ''}` : m));
-  s = s.replace(/\b(?:(\p{L}+) )?(\d{1,2})\.(?= \p{L})/gu, (m, before: string | undefined, d: string) => {
+  s = s.replace(/\b(?:(\p{L}+) )?(\d{1,2})\.(?= (\p{L}+))/gu, (m, before: string | undefined, d: string, next: string) => {
     const n = Number(d);
     if (n < 1 || n > 99) return m;
+    // „Ich glaube, 50. Aber …“: the full stop ends the sentence – an ordinal only before a small letter or a noun that is counted
+    if (/^\p{Lu}/u.test(next) && !MONTHS.includes(next) && !COUNTED.test(next)) return m;
     const weak = before ? /^(am|vom|zum|beim|dem|den|im|bis|seit|ab|des|meinen|deinen|seinen)$/i.test(before) : false;
-    return `${before ? `${before} ` : ''}${ordinal(n, before && /^(der|die|das|diese[rs]?)$/i.test(before) ? 'e' : weak ? 'en' : 'er')}`;
+    return `${before ? `${before} ` : ''}${ordinal(n, before && /^(der|die|das|ins|diese[rs]?)$/i.test(before) ? 'e' : weak ? 'en' : 'er')}`;
   });
   // thousands and decimals
   s = s.replace(/\b\d{1,3}(?:[. ]\d{3})+\b/g, (m) => m.replace(/[. ]/g, ''));

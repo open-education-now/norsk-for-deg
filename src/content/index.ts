@@ -4,6 +4,8 @@
  */
 import { withMore } from './grammar-more.ts';
 import { grammarTopicsNew } from './grammar-new.ts';
+import { grammarTopicsB2 } from './grammar-b2.ts';
+import { grammarTopicsC1 } from './grammar-c1.ts';
 import { lexiconVocabulary } from './lexicon.ts';
 import { buildFormDrills } from './form-drills.ts';
 import type { RawExercise } from './builders.ts';
@@ -31,7 +33,7 @@ import { grammarTopicSchema, lessonSchema, skillSchema, vocabSchema, type Gramma
 import { exerciseSchema, type Exercise } from '../domain/exercise-schema.ts';
 
 /** Increase on content changes – the seed then updates the content (user data stays). */
-export const CONTENT_VERSION = 23;
+export const CONTENT_VERSION = 24;
 export const CONTENT_SOURCE = 'Redaktionell erstellt mit Claude (Anthropic), Stand 2026-12; Prüfung durch eine norwegische Lehrkraft empfohlen.';
 
 const rawSkills: Skill[] = [
@@ -101,6 +103,12 @@ const rawSkills: Skill[] = [
   { id: 'b2.society', level: 'B2', area: 'reading', title: 'Politik & Gesellschaft', prerequisiteIds: ['b2.presentation'] },
   { id: 'b2.worklife', level: 'B2', area: 'reading', title: 'Arbeitsleben & Rechte', prerequisiteIds: ['b2.society'] },
   { id: 'g.hypothetical', level: 'B2', area: 'grammar', title: 'Hypothetische Sätze', prerequisiteIds: ['g.preterite'] },
+  { id: 'g.past_perfect', level: 'B2', area: 'grammar', title: 'Plusquamperfekt', prerequisiteIds: ['g.perfect', 'g.preterite'] },
+  { id: 'g.connectors', level: 'B2', area: 'grammar', title: 'Genaue Bindewörter', prerequisiteIds: ['g.subordinate'] },
+  { id: 'g.sentence_adverbs', level: 'B2', area: 'grammar', title: 'Stellung der Satzadverbien', prerequisiteIds: ['g.subordinate'] },
+  { id: 'g.fixed_prepositions', level: 'B2', area: 'grammar', title: 'Feste Präpositionen', prerequisiteIds: ['g.prepositions'] },
+  { id: 'g.cleft', level: 'B2', area: 'grammar', title: 'Hervorheben mit „det er … som“', prerequisiteIds: ['g.relative'] },
+  { id: 'g.participles', level: 'B2', area: 'grammar', title: 'Partizipien als Adjektive', prerequisiteIds: ['g.perfect', 'g.adjectives'] },
   // Listening & speaking (practice sets)
   { id: 'listen.basic', level: 'A1', area: 'listening', title: 'Hören: Grundlagen', prerequisiteIds: [] },
   { id: 'listen.everyday', level: 'A2', area: 'listening', title: 'Hören: Alltag', prerequisiteIds: ['listen.basic'] },
@@ -115,6 +123,12 @@ const rawSkills: Skill[] = [
   { id: 'c1.professional', level: 'C1', area: 'reading', title: 'Fachsprache', prerequisiteIds: ['c1.register'] },
   { id: 'c1.debate', level: 'C1', area: 'speaking', title: 'Debatte & Argumentation', prerequisiteIds: ['c1.professional'] },
   { id: 'c1.dialects', level: 'C1', area: 'listening', title: 'Dialekte & Schriftsprachen', prerequisiteIds: ['c1.debate'] },
+  { id: 'g.correlatives', level: 'C1', area: 'grammar', title: 'Zweiteilige Bindewörter', prerequisiteIds: ['g.connectors'] },
+  { id: 'g.particles', level: 'C1', area: 'grammar', title: 'Partikeln: jo, vel, nok, visst', prerequisiteIds: ['g.sentence_adverbs'] },
+  { id: 'g.noun_style', level: 'C1', area: 'grammar', title: 'Nominalstil', prerequisiteIds: ['g.passive'] },
+  { id: 'g.s_verbs', level: 'C1', area: 'grammar', title: 's-Verben & Passiv', prerequisiteIds: ['g.passive'] },
+  { id: 'g.assumptions', level: 'C1', area: 'grammar', title: 'Vermutung & Hörensagen', prerequisiteIds: ['g.modal', 'g.perfect'] },
+  { id: 'g.reflexive_possessive', level: 'C1', area: 'grammar', title: '„sin“ in langen Sätzen', prerequisiteIds: ['g.possessive', 'g.subordinate'] },
 ];
 
 export interface Content {
@@ -168,7 +182,7 @@ export function loadContent(): Content {
   // 0.27.0: fuller explanations (grammar-more.ts), new topics (grammar-new.ts), sorted like the learning path
   const lessonOrder = new Map(lessons.map((l) => [l.id, l.order]));
   const LEVEL_RANK = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
-  const grammar = [...grammarTopics, ...grammarTopicsPlus, ...grammarTopicsNew]
+  const grammar = [...grammarTopics, ...grammarTopicsPlus, ...grammarTopicsNew, ...grammarTopicsB2, ...grammarTopicsC1]
     .map((g) => withMore(g))
     .map((g) => parse(grammarTopicSchema, g, `Grammatik ${g.id}`))
     .filter((x): x is GrammarTopic => !!x)

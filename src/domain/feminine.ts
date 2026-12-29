@@ -21,6 +21,8 @@ const LEMMAS = [
   'værmelding', 'fagforening', 'avdeling', 'utdanning', 'regning', 'ordning', 'melding', 'kunngjøring', 'bestilling',
   // 0.27.0: basic dictionary (content/lexicon-data.ts)
   'arbeidsuke', 'firedagersuke', 'barnevogn', 'bestevenninne', 'bokhylle', 'bønne', 'elgjakt', 'fjellbygd', 'nabobygd', 'fredagskake', 'lysløype', 'postkasse',
+  // 1.12.0: words of the B2 and C1 grammar
+  'sommernatt', 'kartlegging', 'økning', 'utvikling', 'programvare', 'gjennomføring',
 ];
 
 /** irregular definite forms (stressed ending -e) */

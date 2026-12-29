@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.11.0 (2026-12-29)
+## Status of 1.12.0 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | Comprehension questions from B1 in the language itself | done before; no translation button | done, 67 questions with translation |
 | Interface languages | English, Norwegian | English, German |
 | AI tutor with the person's own key | prompts and checks done, **not tried with a real provider** | as in 0.32.1 |
-| Recordings | 3,978 with ElevenLabs, length checked (`docs/VERTONUNG.md`) | 3,573 with ElevenLabs, length checked |
+| Recordings | 3,979 with ElevenLabs, length checked (`docs/VERTONUNG.md`) | 3,680 with ElevenLabs, length checked |
 | PC version (accounts, Ollama, network, user management) | done, tested in the browser; Piper: no German voices (recordings instead) | as in 0.32.1 |
 
 ## Tested
@@ -46,13 +46,18 @@ the detailed report, kept on the owner's PC and not in the repository (217 findi
 1.11.0 (2026-12-29): typecheck, lint, 634 unit/integration tests, 86 browser tests, build passed (Chromium as for 1.9.1). New pages looked at in
 screenshots (phone size, light, Norwegian course in German; welcome and report also in the German course in English, dark). Not tried: a real phone, sending a report on GitHub or by mail, a real microphone.
 
-Open after 1.11.0:
-- **Recordings**: 16 are missing for corrected sentences (9 German, 7 Norwegian, about 5,200 characters); the ElevenLabs credit was used up on
-  2026-12-29 (the script reported 2,215 characters spent without a finished file). Then `npm run vertonen -- de|no`, `--check`, `audio:paket`.
-- **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package; the two changed scenes (role
-  play at the authority, phrase at the checkout).
+1.12.0 (2026-12-29): typecheck, lint, 634 unit/integration tests, 86 browser tests, build passed (Chromium as for 1.9.1). Looked at in screenshots: grammar list and
+two new topics (phone size, light, German), one topic and one exercise (PC size, dark, English). The twelve topics were read by two further passes of Claude (28 clear
+corrections, all applied), not by a teacher. Not tried: a real phone; not every exercise was clicked through by hand.
+
+Open after 1.12.0:
+- **Recordings**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
+  7,659 plausible; the 126 new ones were listened to and confirmed by the owner). Six German recordings that said a number
+  at the end of a sentence wrongly („fünfzigster Aber“ for „50. Aber“) were made again on the same day after the rule in `scripts/german-speech.ts` was corrected. Open: `audio:paket` and the new public package – only after the owner's okay.
+- **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package. (The two changed scenes – role play at the
+  authority, phrase at the checkout – were confirmed by the owner on 2026-12-29.)
 - **To watch**: the stricter typing tolerance (1.9.1) and the second round of the placement test – change them when learners complain.
-- **Projects**: card „da = als“ (needs a recording), more listening texts, Norwegian grammar from B2, longer German reading texts, exam
+- **Projects**: card „da = als“ (needs a recording), more listening texts, longer German reading texts, exam
   training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
   in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.0 – 2026-12-29
+
+- **Norwegian course: twelve new grammar topics**, six for B2 and six for C1 (before: one and none), each with rule, table, examples, typical mistakes and
+  15 exercises in German and English. B2: past perfect; precise linking words; position of sentence adverbs; fixed prepositions; „det er … som“;
+  participles as adjectives. C1: two-part linking words; the particles jo, vel, nok, visst, da; noun style; -s verbs and passive; assumptions and
+  hearsay (må ha, kan ha, skal ha); „sin“ in long sentences. A topic opens with a lesson of its level; who has completed the lesson can use it at once.
+- 56 words of these sentences were missing in the dictionary and were added. `CONTENT_VERSION` 24.
+- Written with Claude and read by a second, independent pass of Claude; not checked by a teacher. The recordings of the new sentences and of the
+  16 sentences corrected before were made with ElevenLabs (120 texts); the public package of recordings does not contain them yet.
+- German recordings: a number at the end of a sentence was read as an ordinal number („fünfzigster Aber“ for „50. Aber“). The rule is corrected and six
+  recordings were made again.
+
 ## 1.11.0 – 2026-12-29
 
 The decisions that were open after the review:

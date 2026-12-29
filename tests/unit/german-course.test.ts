@@ -215,6 +215,10 @@ test('numbers are written out for the voices', () => {
   assert.equal(germanSpeech('Das kostet 2,50 €.'), 'Das kostet zwei Euro fünfzig.');
   assert.equal(germanSpeech('Wählen Sie die 112!'), 'Wählen Sie die eins eins zwei!');
   assert.equal(germanSpeech('Der 17. Mai ist ein Feiertag.'), 'Der siebzehnte Mai ist ein Feiertag.');
+  // 1.12.0: a number at the end of a sentence is no ordinal number
+  assert.equal(germanSpeech('Ich glaube, 50. Aber in England ist das anders.'), 'Ich glaube, fünfzig. Aber in England ist das anders.');
+  assert.equal(germanSpeech('Bis ins 19. Jahrhundert, bis zum 28. Geburtstag.'), 'Bis ins neunzehnte Jahrhundert, bis zum achtundzwanzigsten Geburtstag.');
+  assert.equal(germanSpeech('Die Suppe von Seite 112. Danach Kuchen.'), 'Die Suppe von Seite einhundertzwölf. Danach Kuchen.');
 });
 
 test('word lists from Excel: German first, articles give noun and gender', () => {
