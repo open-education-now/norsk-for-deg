@@ -363,6 +363,19 @@ export const EN_CONTENT: Record<string, string> = {
   'Ausschnitt aus einem Vorstellungsgespräch.': 'Extract from a job interview.',
   'Teambesprechung über einen neuen Schichtplan.': 'Team meeting about a new shift plan.',
   'Zwei Freunde unterhalten sich über einen Neuanfang.': 'Two friends talk about a fresh start.',
+  // 1.13.0: new listening texts (topic and situation)
+  "Einladung": "Invitation",
+  "Nina lädt Erik zum Essen ein.": "Nina invites Erik to dinner.",
+  "Bankgeschäfte": "Banking",
+  "Ingrid ruft den Kundenservice ihrer Bank an.": "Ingrid rings her bank’s customer service.",
+  "Medien": "Media",
+  "Lokalnachrichten im Radio.": "Local news on the radio.",
+  "Schule & Gesellschaft": "School & society",
+  "Eine Journalistin spricht mit einem Schulleiter.": "A journalist talks to a head teacher.",
+  "Familie": "Family",
+  "Zwei Geschwister sprechen über die geerbte Hütte.": "A brother and sister talk about the cabin they have inherited.",
+  "Sprache & Behörden": "Language & public authorities",
+  "Ein Gespräch über verständliche Briefe von Behörden.": "A conversation about easy-to-understand letters from public authorities.",
 
   // ── Speaking: repeat-aloud sentences and conversation exercises ──
   'Erste Wörter': 'First words',

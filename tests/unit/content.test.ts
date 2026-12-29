@@ -40,7 +40,7 @@ test('Norway: five topic worlds with lessons, phrases, role plays and writing ta
 
 test('Listening & speaking: sets complete, solutions never in the public view of a dictation', () => {
   const c = loadContent();
-  assert.equal(c.listening.length, 13);
+  assert.equal(c.listening.length, 19);
   assert.ok(c.speaking.length >= 8);
   for (const ex of c.exercises.filter((e) => e.type === 'dictation')) {
     const v = publicView(ex).view;

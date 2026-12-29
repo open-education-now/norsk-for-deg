@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.13.0 – 2026-12-29
+
+- **Twelve new listening texts, six per course** (now 19 each instead of 13): one for A2, two for B1, one for B2 and two for C1, each with two questions and a
+  dictation. Norwegian: an invitation, a lost bank card, local news, a school without mobile phones, the inherited cabin, plain letters from public
+  authorities. German: a barbecue, a broken lamp, a repair café, a tenants’ meeting, the boss’s feedback, an exhibition of forgeries.
+- About 60 words of these texts were missing in the dictionaries and were added. `CONTENT_VERSION` 25 (Norwegian) and 7 (German).
+- Written with Claude and read by a second, independent pass of Claude; not checked by a teacher. The recordings were made with ElevenLabs (229 texts); the public
+  package of recordings does not contain them yet.
+
 ## 1.12.1 – 2026-12-29
 
 - **German course, notes of the review worked off**: exercises in which a second answer was also right have clearer wrong options or sentences (for example

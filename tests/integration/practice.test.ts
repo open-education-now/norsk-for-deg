@@ -38,9 +38,9 @@ interface Step {
   exercise?: { id: string; type: string; view: Record<string, unknown> };
 }
 
-test('Listening: overview with 13 dialogues, practice set as session, dictation graded, progress saved', async () => {
+test('Listening: overview with 19 dialogues, practice set as session, dictation graded, progress saved', async () => {
   const list = (await c.get('/api/listening')).data.items as { id: string; level: string; exerciseIds: string[]; stats: { done: number } }[];
-  assert.equal(list.length, 13);
+  assert.equal(list.length, 19);
   assert.deepEqual([...new Set(list.map((i) => i.level))], ['A0', 'A1', 'A2', 'B1', 'B2', 'C1']);
   const item = list.find((i) => i.id === 'h-a1-01')!;
   assert.equal(item.stats.done, 0);

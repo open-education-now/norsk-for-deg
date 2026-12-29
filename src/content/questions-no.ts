@@ -76,6 +76,16 @@ h-b2-02.1 | Hva er Ola bekymret for? | For lite penger ; *At mange blir for slit
 h-b2-02.2 | Hva blir bestemt? | Ingenting blir bestemt. ; Planen blir avvist. ; Planen gjelder fast fra nå av. ; *Planen skal prøves ut i fire uker.
 h-c1-01.1 | Hva mener Maja med «det er ikke bare bare»? | *Det er ikke så enkelt. ; Det er allerede ordnet. ; Det er kjempelett. ; Det spiller ingen rolle.
 h-c1-01.2 | Hva sier Per om Maja? | *Hun beholder alltid roen. ; Hun gir fort opp. ; Hun er ofte nervøs. ; Hun liker ikke fjellet.
+h-b1-03.1 | Hvorfor er fem dager et problem for Ingrid? | Hun får ikke post. ; *Hun skal reise bort allerede dagen etter. ; Noen har brukt kortet hennes. ; Hun har ingen konto lenger.
+h-b1-03.2 | Hvordan kan hun betale i mellomtiden? | bare kontant ; med det gamle kortet ; ikke i det hele tatt ; *med telefonen
+h-b1-04.1 | Hvorfor var biblioteket stengt? | på grunn av streik ; på grunn av ferien ; fordi det manglet penger ; *på grunn av en vannskade
+h-b1-04.2 | Hva er nytt? | *Man kan også låne verktøy og ski. ; Det er stengt om kvelden. ; Man må betale nå. ; Det finnes ikke bøker lenger.
+h-b2-03.1 | Hva var mange foreldre redde for? | mer krangling i friminuttene ; dårligere karakterer ; *ikke å få tak i barna sine ; høyere kostnader
+h-b2-03.2 | Hva ville Anders ha gjort annerledes? | innført forbudet tidligere ; tillatt mobiler igjen ; *spurt elevene først ; ikke informert foreldrene
+h-c1-02.1 | Hva tror Lars først? | At faren ikke vil at de skal bo der. ; At taket allerede er reparert. ; *At Silje vil selge hytta. ; At Silje vil bruke hytta alene.
+h-c1-02.2 | Hva foreslår Silje? | *å leie ut hytta deler av året ; å rive hytta ; å flytte inn der ; å la alt være som det er
+h-c1-03.1 | Hva var problemet med brevet? | Det inneholdt et avslag. ; *Den gode nyheten kom først på side to. ; Det kom fram for sent. ; Det var fullt av skrivefeil.
+h-c1-03.2 | Hva endret seg etter at brevet var skrevet om? | Det kom flere søknader. ; Brevene ble lengre. ; *Bare halvparten så mange ringte. ; Reglene ble enklere.
 `;
 
 interface Entry {

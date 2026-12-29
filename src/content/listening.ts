@@ -6,6 +6,8 @@
 import * as z from 'zod';
 import { levelSchema, type Level } from '../domain/exercise-schema.ts';
 import { exercises } from './builders.ts';
+import { tr } from './grammar-more.ts';
+import { newListeningDrafts } from './listening-new.ts';
 
 const t = z.string().trim().min(1);
 
@@ -21,7 +23,7 @@ export const listeningItemSchema = z.object({
 });
 export type ListeningItem = z.infer<typeof listeningItemSchema>;
 
-interface Draft {
+export interface ListeningDraft {
   id: string;
   level: Level;
   title: string;
@@ -34,28 +36,34 @@ interface Draft {
 
 const skillFor = (level: Level): string => (level === 'A0' || level === 'A1' ? 'listen.basic' : level === 'A2' ? 'listen.everyday' : level === 'B1' ? 'listen.social' : 'listen.work');
 
-function build(d: Draft, order: number) {
+/** „Deutsch ¦ English“ → German text, English registered (1.13.0); older texts have their English in the lists of the interface. */
+function both(s: string, wrap = (x: string, _en: boolean): string => x): string {
+  const [de, en] = s.split(' ¦ ') as [string, string?];
+  return en && en !== de ? tr(wrap(de, false), wrap(en, true)) : wrap(de, false);
+}
+
+function build(d: ListeningDraft, order: number) {
   const x = exercises({ prefix: d.id, level: d.level, skillId: skillFor(d.level), objective: `Hörverstehen: ${d.title}`, practiceId: d.id });
   // 0.15.4: with names per line so that the dialogue is played with distributed voices (previously continuous text, one voice)
   const listen = d.lines.map((l) => `${l[0]}: ${l[1]}`).join('\n');
   const ex = [
-    ...d.questions.map(([q, opts, i, why]) => x.listenMc(listen, q, opts, i, { why, diff: d.level === 'A0' || d.level === 'A1' ? 1 : 2 })),
-    ...d.dictation.map(([s, de, also]) => x.dictation(s, de, { why: `Der Satz lautet: „${s}“ – ${de}` }, also ?? [])),
+    ...d.questions.map(([q, opts, i, why]) => x.listenMc(listen, both(q), opts.map((o) => both(o)), i, { why: both(why), diff: d.level === 'A0' || d.level === 'A1' ? 1 : 2 })),
+    ...d.dictation.map(([s, de, also]) => x.dictation(s, both(de), { why: both(de, (y, en) => `${en ? 'The sentence is' : 'Der Satz lautet'}: „${s}“ – ${y}`) }, also ?? [])),
   ];
   const item: ListeningItem = {
     id: d.id,
     level: d.level,
     order,
     title: d.title,
-    topic: d.topic,
-    situation: d.situation,
-    lines: d.lines.map(([speaker, no, de]) => ({ speaker, no, de })),
+    topic: both(d.topic),
+    situation: both(d.situation),
+    lines: d.lines.map(([speaker, no, de]) => ({ speaker, no, de: both(de) })),
     exerciseIds: ex.map((e) => e.id),
   };
   return { item, exercises: ex };
 }
 
-const drafts: Draft[] = [
+const drafts: ListeningDraft[] = [
   {
     id: 'h-a0-01',
     level: 'A0',
@@ -339,6 +347,6 @@ const drafts: Draft[] = [
   },
 ];
 
-const built = drafts.map((d, i) => build(d, i + 1));
+const built = [...drafts, ...newListeningDrafts].map((d, i) => build(d, i + 1));
 export const listeningItems: ListeningItem[] = built.map((b) => b.item);
 export const listeningExercises = built.flatMap((b) => b.exercises);

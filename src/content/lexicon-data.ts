@@ -1096,4 +1096,34 @@ båt|subst|m|Boot, Schiff|boat|en båt;båten;båter;båtene|A2
 å selge|verb||verkaufen|to sell|å selge;selger;solgte;har solgt|A2
 å finnes|verb||es geben, existieren|to exist, there is/are|å finnes;finnes;fantes|A2
 Stortinget|subst|n|das norwegische Parlament|the Norwegian parliament|Stortinget;storting|B1
+fiskesuppe|subst|f|Fischsuppe|fish soup|ei/en fiskesuppe;fiskesuppa;fiskesuppen;fiskesupper;fiskesuppene|A2
+å tåle|verb||vertragen, aushalten|to tolerate, to stand|å tåle;tåler;tålte;har tålt|A2
+reke|subst|f|Garnele|prawn|ei/en reke;reka;reken;reker;rekene|A2
+dessert|subst|m|Nachtisch|dessert|en dessert;desserten;desserter;dessertene|A2
+antakelig|adv||vermutlich|probably||B1
+å sperre|verb||sperren|to block|å sperre;sperrer;sperret;har sperret|B1
+app|subst|m|App|app|en app;appen;apper;appene|A2
+vannskade|subst|m|Wasserschaden|water damage|en vannskade;vannskaden;vannskader;vannskadene|B1
+verktøy|subst|n|Werkzeug|tool|et verktøy;verktøyet;verktøy;verktøyene|B1
+mobilforbud|subst|n|Handyverbot|mobile phone ban|et mobilforbud;mobilforbudet;mobilforbud;mobilforbudene|B2
+liv|subst|n|Leben|life|et liv;livet;liv;livene|A2
+skeptisk|adj||skeptisch|sceptical|skeptisk;skeptiske|B2
+kritikk|subst|m|Kritik|criticism|en kritikk;kritikken;kritikker;kritikkene|B2
+redd|adj||ängstlich; være redd for: Angst haben vor|afraid|redd;redde|A2
+tak|subst|n|Dach; Zimmerdecke (få tak i: erreichen, bekommen)|roof; ceiling (få tak i: to get hold of)|et tak;taket;tak;takene|A2
+slett ikke|adv||überhaupt nicht|not at all|slett ikke;slett|B2
+tom|adj||leer|empty|tom;tomt;tomme|A2
+mesteparten|subst|m|der größte Teil|most of|mesteparten|B2
+å snu|verb||umdrehen, wenden|to turn|å snu;snur;snudde;har snudd|B1
+grav|subst|f|Grab|grave|ei/en grav;grava;graven;graver;gravene|B1
+avsnitt|subst|n|Absatz, Abschnitt|paragraph, section|et avsnitt;avsnittet;avsnitt;avsnittene|B2
+lovverk|subst|n|Gesetze, Rechtslage|legislation|et lovverk;lovverket;lovverk;lovverkene|C1
+å innvilge|verb||bewilligen, genehmigen|to approve, to grant|å innvilge;innvilger;innvilget;har innvilget|C1
+avslag|subst|n|Ablehnung|refusal, rejection|et avslag;avslaget;avslag;avslagene|B2
+linje|subst|f|Zeile; Linie|line|ei/en linje;linja;linjen;linjer;linjene|B1
+å halvere|verb||halbieren|to halve|å halvere;halverer;halverte;har halvert|C1
+fattig|adj||arm|poor|fattig;fattige;fattigere;fattigst|B1
+tvert imot|adv||im Gegenteil|on the contrary|tvert imot;tvert|B2
+innviklet|adj||kompliziert|complicated|innviklet;innviklede|C1
+omvendt|adj||umgekehrt|the other way round, reversed|omvendt;omvendte|B2
 `;

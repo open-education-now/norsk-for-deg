@@ -150,6 +150,75 @@ d: Das kam bisher genau viermal vor. = {That has happened exactly four times so 
 mc: Warum schweigt die Figur? = Der Lektor hatte ihre Sätze gestrichen. ; Es war von Anfang an geplant. ; Die Autorin mochte sie nicht.
 mc: Was meint die Autorin am Ende? = Weglassen gehört zum Schreiben. ; Schreiben ist leicht. ; Lektoren stören nur. ; Figuren müssen viel reden.
 d: Das klingt schmerzhaft. = {That sounds painful.|Det høres smertefullt ut.}
+@ h-a2-04 | A2 | Grillen im Garten | {Invitations|Invitasjoner} | {Paul invites Lea to a barbecue.|Paul inviterer Lea på grilling.}
+- Paul: Hallo, Lea! Wir grillen am Samstag im Garten. Kommst du auch? = {Hi, Lea! We’re having a barbecue in the garden on Saturday. Will you come too?|Hei, Lea! Vi griller i hagen på lørdag. Kommer du også?}
+- Lea: Gern! Um wie viel Uhr fangt ihr an? = {I’d love to! What time do you start?|Gjerne! Når begynner dere?}
+- Paul: Um fünf. Bring bitte einen Salat mit, Fleisch haben wir genug. = {At five. Please bring a salad, we’ve got enough meat.|Klokka fem. Ta med en salat, er du snill, kjøtt har vi nok av.}
+- Lea: Ich esse kein Fleisch mehr. Kann ich Gemüse auf den Grill legen? = {I don’t eat meat any more. Can I put vegetables on the barbecue?|Jeg spiser ikke kjøtt lenger. Kan jeg legge grønnsaker på grillen?}
+- Paul: Natürlich! Und wenn es regnet, essen wir in der Küche. = {Of course! And if it rains, we’ll eat in the kitchen.|Selvfølgelig! Og hvis det regner, spiser vi på kjøkkenet.}
+- Lea: Super, dann bis Samstag! = {Great, see you on Saturday then!|Supert, da ses vi på lørdag!}
+mc: {What does Paul ask Lea to bring?|Hva ber Paul Lea om å ta med?} = {a salad|en salat} ; {meat|kjøtt} ; {drinks|drikke} ; {a cake|en kake}
+mc: {What happens if it rains?|Hva skjer hvis det regner?} = {They eat in the kitchen.|De spiser på kjøkkenet.} ; {They meet on Sunday.|De møtes på søndag.} ; {They go to a restaurant.|De går på restaurant.} :: „… wenn es regnet, essen wir in der Küche.“
+d: Super, dann bis Samstag! = {Great, see you on Saturday then!|Supert, da ses vi på lørdag!}
+@ h-b1-03 | B1 | Die kaputte Lampe | {Shopping|Handel} | {A customer rings an online shop.|En kunde ringer til en nettbutikk.}
+- Tobias: Kundenservice, mein Name ist Tobias Reuter. Was kann ich für Sie tun? = {Customer service, my name is Tobias Reuter. What can I do for you?|Kundeservice, mitt navn er Tobias Reuter. Hva kan jeg gjøre for deg?}
+- Frau Albrecht: Ich habe eine Lampe bestellt, aber sie ist kaputt angekommen. = {I ordered a lamp, but it was broken when it arrived.|Jeg har bestilt en lampe, men den var ødelagt da den kom.}
+- Tobias: Das tut mir leid. War das Paket beschädigt? = {I’m sorry about that. Was the parcel damaged?|Det var leit. Var pakken skadet?}
+- Frau Albrecht: Nein, von außen sah alles gut aus. Nur der Schirm hat einen Riss. = {No, everything looked fine from the outside. It’s only the shade that has a crack.|Nei, utenpå så alt fint ut. Det er bare skjermen som har en sprekk.}
+- Tobias: Dann schicken wir Ihnen einen neuen Schirm. Die Lampe selbst können Sie behalten. = {Then we’ll send you a new shade. You can keep the lamp itself.|Da sender vi deg en ny skjerm. Selve lampa kan du beholde.}
+- Frau Albrecht: Muss ich den alten zurückschicken? = {Do I have to send the old one back?|Må jeg sende tilbake den gamle?}
+- Tobias: Nein, den dürfen Sie wegwerfen. Ich brauche nur ein Foto davon. = {No, you may throw it away. I just need a photo of it.|Nei, den kan du kaste. Jeg trenger bare et bilde av den.}
+- Frau Albrecht: Das schicke ich Ihnen heute noch. = {I’ll send it to you today.|Det sender jeg deg i løpet av dagen.}
+mc: Was genau ist kaputt? = der Lampenschirm ; das Paket ; das Kabel ; die ganze Lampe
+mc: Was soll Frau Albrecht schicken? = ein Foto ; die ganze Lampe ; den alten Schirm ; die Rechnung
+d: Muss ich den alten zurückschicken? = {Do I have to send the old one back?|Må jeg sende tilbake den gamle?}
+@ h-b1-04 | B1 | Reparieren statt wegwerfen | {Media|Medier} | {A radio report about a repair café.|Et radioinnslag om en reparasjonskafé.}
+- Moderatorin: Ihr Toaster ist kaputt? Im Repair-Café in Kassel wird er repariert. Herr Vogt, wie funktioniert das? = {Your toaster is broken? At the repair café in Kassel, they’ll repair it. Mr Vogt, how does it work?|Er brødristeren din ødelagt? På reparasjonskafeen i Kassel blir den reparert. Herr Vogt, hvordan fungerer det?}
+- Herr Vogt: Die Leute bringen ihre Geräte mit, und wir reparieren sie gemeinsam. = {People bring their appliances, and we repair them together.|Folk tar med seg apparatene sine, og vi reparerer dem sammen.}
+- Moderatorin: Und was kostet das? = {And what does it cost?|Og hva koster det?}
+- Herr Vogt: Die Hilfe ist kostenlos. Man bezahlt nur die Ersatzteile. = {The help is free. You only pay for the spare parts.|Hjelpen er gratis. Man betaler bare for reservedelene.}
+- Moderatorin: Klappt es denn immer? = {And does it always work?|Går det alltid bra?}
+- Herr Vogt: Leider nicht. Etwa jedes dritte Gerät können wir nicht retten. = {Unfortunately not. We can’t save about one appliance in three.|Dessverre ikke. Omtrent hvert tredje apparat klarer vi ikke å redde.}
+- Moderatorin: Wann kann man vorbeikommen? = {When can people drop in?|Når kan man komme innom?}
+- Herr Vogt: Jeden ersten Samstag im Monat, ab zehn Uhr. = {On the first Saturday of every month, from ten o’clock.|Den første lørdagen i hver måned, fra klokka ti.}
+mc: Was muss man bezahlen? = nur die Ersatzteile ; die Arbeitszeit ; den Eintritt ; gar nichts
+mc: Wie oft klappt die Reparatur nicht? = ungefähr bei einem von drei Geräten ; bei fast allen Geräten ; nie ; bei einem von zehn Geräten
+d: Wann kann man vorbeikommen? = {When can people drop in?|Når kan man komme innom?}
+@ h-b2-03 | B2 | Die Mieterversammlung | {Housing|Bolig} | {A landlord and a tenant discuss building work.|En utleier og en leietaker diskuterer byggearbeid.}
+- Herr Sommer: Die Fassade muss gedämmt werden, daran führt kein Weg vorbei. = {The façade has to be insulated, there’s no way round it.|Fasaden må isoleres, det er ingen vei utenom.}
+- Frau Yilmaz: Das mag sein. Aber wer garantiert uns, dass die Miete danach bezahlbar bleibt? = {That may be so. But who can guarantee that the rent will still be affordable afterwards?|Det kan så være. Men hvem garanterer oss at vi har råd til leia etterpå?}
+- Herr Sommer: Sie steigt um höchstens fünfzig Euro im Monat. Dafür sinken die Heizkosten. = {It will go up by fifty euros a month at most. In return, heating costs will go down.|Den stiger med høyst femti euro i måneden. Til gjengjeld synker oppvarmingskostnadene.}
+- Frau Yilmaz: Um wie viel denn? = {By how much?|Med hvor mye da?}
+- Herr Sommer: Genau lässt sich das noch nicht sagen. = {It’s not possible to say exactly yet.|Det er ikke mulig å si nøyaktig ennå.}
+- Frau Yilmaz: Dann hätten wir Ihre Schätzung gern schriftlich, bevor die Bauarbeiten beginnen. = {Then we’d like to have your estimate in writing before the building work starts.|Da vil vi gjerne ha anslaget ditt skriftlig før byggearbeidet begynner.}
+- Herr Sommer: Das ist nur fair. Die bekommen Sie bis Ende des Monats. = {That’s only fair. You’ll have it by the end of the month.|Det er ikke mer enn rimelig. Dere får det innen utgangen av måneden.}
+mc: Welche Sorge hat Frau Yilmaz? = dass die Miete zu hoch wird ; dass die Bauarbeiten zu laut sind ; dass die Heizung ausfällt ; dass sie ausziehen muss
+mc: Was fordert sie? = eine schriftliche Schätzung vor Baubeginn ; eine neue Heizung ; fünfzig Euro im Monat ; einen anderen Vermieter
+d: Genau lässt sich das noch nicht sagen. = {It’s not possible to say exactly yet.|Det er ikke mulig å si nøyaktig ennå.}
+@ h-c1-02 | C1 | Durchaus interessant | {Language & nuances|Språk og nyanser} | {Two colleagues interpret the boss’s feedback.|To kolleger tolker tilbakemeldingen fra sjefen.}
+- Nina: Und, wie fand die Chefin deinen Entwurf? = {So, what did the boss think of your draft?|Nå, hva syntes sjefen om utkastet ditt?}
+- Felix: Sie sagte, er sei „durchaus interessant“. = {She said it was “quite interesting, really”.|Hun sa at det var «absolutt interessant».}
+- Nina: Oje. Das heißt bei ihr so viel wie: Fang noch mal von vorne an. = {Oh dear. Coming from her, that means something like: start again from scratch.|Å nei. Når hun sier det, betyr det omtrent: Begynn på nytt.}
+- Felix: Meinst du? Ich hatte mich schon gefreut. = {Do you think so? I was already feeling pleased.|Tror du? Jeg hadde allerede rukket å glede meg.}
+- Nina: Wäre sie begeistert gewesen, hätte sie dir sofort die nächste Aufgabe gegeben. = {If she had been delighted, she would have given you the next task straight away.|Hadde hun vært begeistret, ville hun ha gitt deg neste oppgave med en gang.}
+- Felix: Na toll. Und warum sagt sie das nicht einfach? = {Oh, great. And why doesn’t she just say so?|Å, flott. Og hvorfor sier hun ikke det rett ut?}
+- Nina: Weil sie niemanden vor den Kopf stoßen will. Frag sie doch, was sie konkret ändern würde. = {Because she doesn’t want to offend anyone. Why don’t you ask her what exactly she would change?|Fordi hun ikke vil støte noen. Spør henne heller hva hun konkret ville endret.}
+- Felix: Das wird wohl das Beste sein. = {That’s probably the best thing to do.|Det er nok det beste.}
+mc: Wie versteht Nina das Lob der Chefin? = als versteckte Kritik ; als echte Begeisterung ; als Witz ; als neue Aufgabe
+mc: Was rät sie Felix? = nach konkreten Änderungen zu fragen ; sich zu beschweren ; nichts zu tun ; den Entwurf anderen zu zeigen
+d: Das wird wohl das Beste sein. = {That’s probably the best thing to do.|Det er nok det beste.}
+@ h-c1-03 | C1 | Die schönsten Fälschungen | {Culture|Kultur} | {A museum director talks about an unusual exhibition.|En museumsdirektør forteller om en uvanlig utstilling.}
+- Moderator: Frau Adler, Ihr Museum zeigt absichtlich Fälschungen. Was versprechen Sie sich davon? = {Mrs Adler, your museum is showing forgeries on purpose. What do you hope to achieve?|Fru Adler, museet ditt viser forfalskninger med vilje. Hva håper du å oppnå med det?}
+- Frau Adler: Eine Fälschung verrät oft mehr über ihre Zeit als ein Original. = {A forgery often reveals more about its time than an original.|En forfalskning røper ofte mer om sin tid enn en original.}
+- Moderator: Inwiefern? = {In what way?|På hvilken måte?}
+- Frau Adler: Sie zeigt, was man damals sehen wollte. Jahrzehnte später fällt sie auf, weil sich der Geschmack gewandelt hat. = {It shows what people wanted to see back then. Decades later it stands out because tastes have changed.|Den viser hva man ønsket å se den gangen. Flere tiår senere blir den lagt merke til fordi smaken har endret seg.}
+- Moderator: Demnach haben sich auch Fachleute täuschen lassen? = {So experts were taken in as well?|Så selv fagfolk har latt seg lure?}
+- Frau Adler: Selbstverständlich, mich eingeschlossen. Eines der Bilder hielt ich jahrelang für echt. = {Of course, myself included. For years I thought one of the pictures was genuine.|Selvsagt, meg selv inkludert. Et av bildene trodde jeg i årevis var ekte.}
+- Moderator: Das geben Sie offen zu? = {You admit that openly?|Det innrømmer du åpent?}
+- Frau Adler: Warum nicht? Wer sich nie irrt, hat sich nie festgelegt. = {Why not? Anyone who is never wrong has never committed themselves.|Hvorfor ikke? Den som aldri tar feil, har aldri våget å mene noe bestemt.}
+mc: Warum fallen Fälschungen später auf? = weil sich der Geschmack ändert ; weil die Farben verblassen ; weil die Fälscher gestehen ; weil Originale verschwinden
+mc: Was erzählt Frau Adler über sich selbst? = Sie hat sich selbst einmal täuschen lassen. ; Sie hat früher Bilder gefälscht. ; Sie erkennt jede Fälschung sofort. ; Sie sammelt nur Originale.
+d: Das geben Sie offen zu? = {You admit that openly?|Det innrømmer du åpent?}
 `;
 
 const listening = LISTENING.split(/^@ /m).slice(1).map((block, n) => {

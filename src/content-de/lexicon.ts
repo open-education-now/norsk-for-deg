@@ -913,6 +913,43 @@ umstimmen, stimmt um, stimmte um, hat umgestimmt = to change someone’s mind | 
 verschweigen, verschweigt, verschwieg, hat verschwiegen = to conceal | å fortie
 zitieren, zitiert, zitierte, hat zitiert = to quote | å sitere
 es nicht übers Herz bringen #phrase = not to have the heart to | ikke å få seg til
+@ A2
+bis #prep = until, by | til, innen
+von #prep = from, of | fra, av
+der Geschmack #subst = taste | smak
+der Toaster, Toaster = toaster | brødrister
+toll, toller, am tollsten = great | flott
+zurückschicken, schickt zurück, schickte zurück, hat zurückgeschickt = to send back | å sende tilbake
+@ B1
+vorbeikommen, kommt vorbei, kam vorbei, ist vorbeigekommen = to drop in | å komme innom
+beschädigt #adj = damaged | skadet
+außen #adv = on the outside | utenpå, ute
+der Schirm, Schirme = shade; umbrella | skjerm; paraply
+der Riss, Risse = crack | sprekk
+der Kundenservice #subst = customer service | kundeservice
+das Ersatzteil, Ersatzteile = spare part | reservedel
+klappen, klappt, klappte, hat geklappt = to work out | å gå bra, å lykkes
+das Jahrzehnt, Jahrzehnte = decade | tiår
+begeistert #adj = delighted, enthusiastic | begeistret
+wohl #adv = probably | nok, trolig
+absichtlich #adj = on purpose | med vilje
+@ B2
+die Fassade, Fassaden = façade | fasade
+dämmen, dämmt, dämmte, hat gedämmt = to insulate | å isolere
+garantieren, garantiert, garantierte, hat garantiert = to guarantee | å garantere
+bezahlbar #adj = affordable | overkommelig i pris
+die Schätzung, Schätzungen = estimate | anslag
+der Entwurf, Entwürfe = draft | utkast
+stoßen, stößt, stieß, hat gestoßen = to push, to bump | å støte, å dytte
+konkret #adj = specific, concrete | konkret
+das Original, Originale = original | original
+jahrelang #adv = for years | i årevis
+@ C1
+die Fälschung, Fälschungen = forgery | forfalskning
+verraten, verrät, verriet, hat verraten = to reveal, to betray | å røpe, å forråde
+inwiefern #adv = in what way | på hvilken måte
+täuschen, täuscht, täuschte, hat getäuscht = to deceive | å lure, å villede
+festlegen, legt fest, legte fest, hat festgelegt = to commit, to fix | å binde seg, å fastsette
 `;
 
 export function lexiconVocabulary(lessonVocab: VocabItem[]): VocabItem[] {

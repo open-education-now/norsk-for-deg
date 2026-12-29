@@ -70,7 +70,7 @@ test('unreadable or unknown lines are reported', () => {
 test('comprehension questions from B1 upwards are in Norwegian, with the translation next to them', () => {
   const c = norwegian.loadContent();
   const translated = c.exercises.filter((e) => 'translation' in e.payload && typeof e.payload.translation === 'object');
-  assert.equal(translated.length, 67);
+  assert.equal(translated.length, 77);
   for (const e of translated) {
     const p = e.payload as { question: string; options: string[]; translation: { question: string; options: string[] } };
     assert.equal(p.options.length, p.translation.options.length, e.id);

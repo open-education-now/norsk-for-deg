@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.12.1 (2026-12-29)
+## Status of 1.13.0 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 | Arrange the overview by drag and drop | done | done |
 | Example sentence for every lesson word, flashcards with a gap | done | done |
 | Check of a text without AI (simple rules) | done | done |
-| Comprehension questions from B1 in the language itself | done before; no translation button | done, 67 questions with translation |
+| Comprehension questions from B1 in the language itself | done before; no translation button | done, 77 questions with translation |
 | Interface languages | English, Norwegian | English, German |
 | AI tutor with the person's own key | prompts and checks done, **not tried with a real provider** | as in 0.32.1 |
 | Recordings | 3,979 with ElevenLabs, length checked (`docs/VERTONUNG.md`) | 3,680 with ElevenLabs, length checked |
@@ -54,14 +54,20 @@ corrections, all applied), not by a teacher. Not tried: a real phone; not every 
 one by one: 31 lines corrected in exercises, translations and explanations; the others were corrected before or left on purpose (harmless extra answers, matters of taste). No recording is
 affected. Not looked at in the browser, not read by a teacher.
 
-Open after 1.12.1:
-- **Recordings**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
+1.13.0 (2026-12-29): typecheck, lint, 634 unit/integration tests, 86 browser tests, build passed. Twelve new listening texts (six per course), read by a second
+pass of Claude. Looked at in screenshots of the phone app (English interface, both courses): list and one C1 text with transcript and translation; the exercises of the new texts
+were not looked at in the browser. Not read by a teacher.
+
+Open after 1.13.0:
+- **Recordings of 1.13.0**: made on 2026-12-29 with the owner's okay (229 texts, 9,526 characters, about 0.76 US dollars before tax); `--check`: 7,888 of 7,888 plausible,
+  every speaker keeps one voice. Listened to and confirmed by the owner on 2026-12-29; not in the public package yet.
+- **Recordings up to 1.12.1**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
   7,659 plausible; the 126 new ones were listened to and confirmed by the owner). Six German recordings that said a number
   at the end of a sentence wrongly („fünfzigster Aber“ for „50. Aber“) were made again on the same day after the rule in `scripts/german-speech.ts` was corrected. Open: `audio:paket` and the new public package – only after the owner's okay.
 - **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package. (The two changed scenes – role play at the
   authority, phrase at the checkout – were confirmed by the owner on 2026-12-29.)
 - **To watch**: the stricter typing tolerance (1.9.1) and the second round of the placement test – change them when learners complain.
-- **Projects**: card „da = als“ (needs a recording), more listening texts, longer German reading texts, exam
+- **Projects**: card „da = als“ (needs a recording), longer German reading texts, exam
   training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
   in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.
 

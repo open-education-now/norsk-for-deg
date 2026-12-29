@@ -117,7 +117,7 @@ test('HTML version: listening/speaking as practice set, word look-up, own texts 
   const fresh = new LocalBackend(emptyData());
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const f = (m: string, p: string, b?: unknown): any => fresh.handle(m, p, b).data;
-  assert.equal(f('GET', '/api/listening').items.length, 13);
+  assert.equal(f('GET', '/api/listening').items.length, 19);
   assert.ok(f('GET', '/api/speaking').sets.length >= 8);
   const s = f('POST', '/api/sessions', { minutes: 10, mode: 'practice', practiceId: 'h-a0-01' });
   assert.equal(s.steps.length, 3);
