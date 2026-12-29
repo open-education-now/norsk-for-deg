@@ -9,6 +9,7 @@
 - **Dictionary of the German course**: about 185 entries more. Clicking the most frequent words („die“, „im“, „sind“, „schrieb“, „wäre“) often found nothing; the share
   of words without an entry in the lesson texts and stories fell from 22 to 9 per cent, most of the rest are names. `CONTENT_VERSION` 8 (German).
 - Written with Claude and read by a second, independent pass of Claude; not checked by a teacher. 219 new recordings (ElevenLabs, 11,743 characters); the older ones stay valid.
+- **New public package of recordings** (`audio-0e64c42b6504`, 8,107 files): the phone app now has all recordings up to 1.14.0, also those of 1.9.1 to 1.13.0.
 
 ## 1.13.0 – 2026-12-29
 

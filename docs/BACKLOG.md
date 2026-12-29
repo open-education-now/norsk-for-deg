@@ -66,13 +66,15 @@ A browser test that sometimes failed (a condition given as a string, forbidden b
 
 Open after 1.14.0:
 - **Recordings of 1.14.0**: 219 made on 2026-12-29 (11,743 characters, about 0.94 $), length check of all 4,311 German recordings passed. Confirmed
-  by the owner on 2026-12-29. The public recordings package does not contain them.
+  by the owner on 2026-12-29. Part of the package `audio-0e64c42b6504`.
+- **Public recordings package**: `audio-0e64c42b6504` packed and published on 2026-12-29 (8,107 recordings of both courses, 127.8 MB, everything up to 1.14.0; unpacked and compared:
+  identical with the folders). The owner decided on 2026-12-29 not to wait for the written confirmation of ElevenLabs; README and the notice in the package keep naming the terms.
 - **Recordings of 1.13.0**: made on 2026-12-29 with the owner's okay (229 texts, 9,526 characters, about 0.76 US dollars before tax); `--check`: 7,888 of 7,888 plausible,
-  every speaker keeps one voice. Listened to and confirmed by the owner on 2026-12-29; not in the public package yet.
+  every speaker keeps one voice. Listened to and confirmed by the owner on 2026-12-29; part of the package named above.
 - **Recordings up to 1.12.1**: complete on the owner's PC since 2026-12-29 (120 texts made again or new, 7,435 characters, about 0.59 US dollars before tax; `--check`: 7,659 of
   7,659 plausible; the 126 new ones were listened to and confirmed by the owner). Six German recordings that said a number
-  at the end of a sentence wrongly („fünfzigster Aber“ for „50. Aber“) were made again on the same day after the rule in `scripts/german-speech.ts` was corrected. Open: `audio:paket` and the new public package – only after the owner's okay.
-- **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package. (The two changed scenes – role play at the
+  at the end of a sentence wrongly („fünfzigster Aber“ for „50. Aber“) were made again on the same day after the rule in `scripts/german-speech.ts` was corrected.
+- **Owner's decisions**: imprint details. (The two changed scenes – role play at the
   authority, phrase at the checkout – were confirmed by the owner on 2026-12-29.)
 - **To watch**: the stricter typing tolerance (1.9.1) and the second round of the placement test – change them when learners complain.
 - **Projects**: card „da = als“ (needs a recording), exam
