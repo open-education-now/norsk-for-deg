@@ -12,6 +12,7 @@ import { loadConfig } from './config.ts';
 import { CA_NAME, caFingerprint, ensureCertificates, lanAddresses, watchCertificates, type Certificates } from './certs.ts';
 import { keepRunning } from './course-process.ts';
 import { parseCookies } from './http.ts';
+import { plainHttpAllowed, refusePlainHttp } from './http-gate.ts';
 
 export const COURSE_COOKIE = 'vennskap_course';
 type CourseId = 'no' | 'de';
@@ -100,6 +101,9 @@ if ((lanMode && config.HTTPS === 'auto') || config.HTTPS === 'on') {
   if ('error' in r) httpsInfo = r.error;
   else certs = r;
 }
+// 1.10.0: other devices only over https (src/server/http-gate.ts); port of the running https server, null = not available
+const lanHttp = config.LAN_HTTP || config.HTTPS === 'off';
+let httpsPort: number | null = null;
 // Public certificate of the local certificate authority to install on the phone (no key)
 const handle =
   (isSecure: boolean) =>
@@ -107,6 +111,10 @@ const handle =
     if (certs && req.method === 'GET' && req.url === '/zertifikat.crt') {
       res.writeHead(200, { 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="vennskap-lokal.crt"', 'Cache-Control': 'no-store' });
       res.end(certs.caCert);
+      return;
+    }
+    if (!isSecure && !plainHttpAllowed(req, lanHttp)) {
+      refusePlainHttp(req, res, httpsPort);
       return;
     }
     proxy(req, res, isSecure);
@@ -118,10 +126,12 @@ if (certs) {
   // Errors of single connections (e.g. the phone does not know the certificate yet) must not stop the server
   secure.on('tlsClientError', () => undefined);
   secure.on('error', (err: NodeJS.ErrnoException) => {
-    // https is an extra: if it fails, http keeps running
-    process.stderr.write(`  https auf Port ${config.HTTPS_PORT} nicht verfügbar: ${err.code === 'EADDRINUSE' ? 'Port belegt' : err.message} – http läuft weiter.\n`);
+    // if it fails, http keeps running for this PC; other devices see on their page that https is missing
+    process.stderr.write(`  https auf Port ${config.HTTPS_PORT} nicht verfügbar: ${err.code === 'EADDRINUSE' ? 'Port belegt' : err.message} – am PC läuft Vennskap weiter${lanHttp ? '' : ', andere Geräte können sich nicht anmelden'}.\n`);
   });
-  secure.listen(config.HTTPS_PORT, config.HOST);
+  secure.listen(config.HTTPS_PORT, config.HOST, () => {
+    httpsPort = config.HTTPS_PORT;
+  });
   // 0.16.4: network change while running (Wi-Fi ↔ hotspot) → matching certificate without a restart
   const secureServer = secure;
   watchCertificates({
@@ -163,9 +173,9 @@ try {
     if (lanMode) {
       // Sharing in the local network: show addresses for phones/other devices
       const lan = lanAddresses().filter((ip) => !ip.startsWith('127.'));
-      if (lan.length) process.stdout.write(`  Im lokalen Netz: ${lan.map((ip) => `http://${ip}:${config.PORT}`).join('  ')}\n`);
+      if (lan.length && lanHttp) process.stdout.write(`  Im lokalen Netz (unverschlüsselt – Passwörter sind im WLAN mitlesbar): ${lan.map((ip) => `http://${ip}:${config.PORT}`).join('  ')}\n`);
       if (certs && lan.length) {
-        process.stdout.write(`  Mit Mikrofon (https): ${lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}`).join('  ')}\n`);
+        process.stdout.write(`  Im lokalen Netz (verschlüsselt, mit Mikrofon): ${lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}`).join('  ')}\n`);
         process.stdout.write(`  Handy-App (installierbar, offline): ${lan.map((ip) => `https://${ip}:${config.HTTPS_PORT}/app/`).join('  ')}\n`);
         process.stdout.write(`  Einmalig aufs Handy: http://${lan[0]}:${config.PORT}/zertifikat.crt installieren und „${CA_NAME}“ vertrauen (Anleitung: README)\n`);
         // the phone loads the certificate over plain http: comparing the fingerprint shows that nobody in the Wi-Fi swapped it
@@ -173,7 +183,7 @@ try {
         if (print) process.stdout.write(`    Fingerabdruck (SHA-256) – vor dem Vertrauen am Handy vergleichen: ${print}\n`);
         if (certs.created) process.stdout.write('  Zertifikat für die aktuellen Adressen neu erstellt (data/certs)\n');
       } else if (lan.length) {
-        process.stdout.write(`  Mikrofon nur direkt am PC${httpsInfo ? ` – ${httpsInfo}` : ''}\n`);
+        process.stdout.write(`  ${lanHttp ? 'Mikrofon nur direkt am PC' : 'Andere Geräte können sich nicht anmelden: Die verschlüsselte Verbindung fehlt'}${httpsInfo ? ` – ${httpsInfo}` : ''}\n`);
       }
     } else if (certs) {
       process.stdout.write(`  https: https://${config.HOST}:${config.HTTPS_PORT}\n`);

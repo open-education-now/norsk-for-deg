@@ -33,7 +33,20 @@ test('Sharing asks about new accounts; only a clear yes opens the registration',
   // it says how somebody is added later and where accounts are managed
   assert.match(share, /So kommt spaeter eine weitere Person dazu/);
   assert.match(share, /benutzer\.bat/);
-  assert.match(share, /Benutzerverwaltung/);
+  assert.match(share, /Benutzerverwaltung legst du als Admin/);
+});
+
+test('1.10.0: the firewall rule applies in private networks only; a public network is changed only after a clear yes', () => {
+  assert.match(share, /-RemoteAddress LocalSubnet -Action Allow -Profile Private /);
+  assert.doesNotMatch(script, /-Profile Any/);
+  // exactly one place changes a network, and only inside the answer „J“
+  assert.equal(script.match(/Set-NetConnectionProfile/g)?.length, 1);
+  assert.match(share, /\(J\/N, Eingabetaste = Nein\)'\n    if \(\$own -match '\^\[jJyY\]'\) \{\n      try \{\n        Set-NetConnectionProfile /);
+  // the addresses for other devices are the encrypted ones; plain http only for the certificate
+  assert.match(share, /"https:\/\/" \+ \$a\.Ip \+ ":\$httpsPort/);
+  assert.deepEqual([...share.matchAll(/"[^"]*http:\/\/" \+ [^+]+ \+ "([^"]*)/g)].map((m) => m[1]), [':$port/zertifikat.crt  -> Erlauben']);
+  // the status recognises the rule of an older version
+  assert.match(script, /-ne 'Private'/);
 });
 
 test('Stopping the share leaves the setting alone and says so', () => {

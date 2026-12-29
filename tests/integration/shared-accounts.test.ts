@@ -198,3 +198,21 @@ test('budget of the whole PC: the German course also counts the AI usage of the 
     app.server.close();
   }
 });
+
+test('an admin creates an account in the German course: it is in the shared accounts and works at once (1.10.0)', async () => {
+  const accounts = accountsWith(['u1', 'kari', 'Kari']);
+  const app = await start(accounts);
+  try {
+    const admin = new Client(app.base);
+    await admin.post('/api/auth/login', { username: 'kari', password: 'geheim123' });
+    assert.equal((await admin.post('/api/admin/users', { username: 'ola', password: 'startwort1', displayName: 'Ola', uiLanguage: 'no' })).status, 200);
+    const row = accounts.get<{ id: string; is_admin: number }>("SELECT id, is_admin FROM users WHERE username = 'ola'")!;
+    assert.equal(row.is_admin, 0);
+    assert.equal(app.db.get<{ password_hash: string }>('SELECT password_hash FROM users WHERE id = ?', row.id)?.password_hash, '!shared');
+    const ola = new Client(app.base);
+    assert.equal((await ola.post('/api/auth/login', { username: 'ola', password: 'startwort1' })).status, 200);
+    assert.equal((await ola.get('/api/me')).data.profile.displayName, 'Ola');
+  } finally {
+    await app.close();
+  }
+});

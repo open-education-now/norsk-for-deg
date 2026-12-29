@@ -68,6 +68,33 @@ test('Grant admin right and delete an account with all its data', async () => {
   assert.deepEqual(left, ['chef']);
 });
 
+test('An admin creates an account, also while the registration is closed (1.10.0)', async () => {
+  const own = await startTestApp({ env: { ALLOW_REGISTRATION: 'false' } });
+  try {
+    const admin = new Client(own.base);
+    await admin.post('/api/auth/register', { username: 'chef', password: 'geheim123', displayName: 'Chef' });
+    const person = { username: 'kari', password: 'startwort1', displayName: 'Kari', uiLanguage: 'en' };
+    assert.equal((await new Client(own.base).post('/api/admin/users', person)).status, 401);
+    const before = admin.cookie;
+    assert.equal((await admin.post('/api/admin/users', person)).status, 200);
+    assert.equal(admin.cookie, before, 'the admin stays signed in as themselves');
+    const kari = new Client(own.base);
+    assert.equal((await kari.post('/api/auth/login', { username: 'kari', password: 'startwort1' })).status, 200);
+    const me = (await kari.get('/api/me')).data;
+    assert.deepEqual([me.user.isAdmin, me.profile.displayName, me.settings.uiLanguage, me.profile.onboarded], [false, 'Kari', 'en', false]);
+    // others may not, and the rules of the registration apply
+    assert.equal((await kari.post('/api/admin/users', { ...person, username: 'ola' })).status, 403);
+    assert.equal((await admin.post('/api/admin/users', person)).data.code, 'username_taken');
+    assert.equal((await admin.post('/api/admin/users', { ...person, username: 'ola', password: 'kurz' })).status, 400);
+    assert.equal((await admin.post('/api/admin/users', { ...person, username: 'o la' })).status, 400);
+    assert.equal(((await admin.get('/api/admin/users')).data as unknown[]).length, 2);
+    // the created account is not signed in anywhere until the person does it
+    assert.equal(own.db.get<{ n: number }>("SELECT COUNT(*) AS n FROM auth_sessions s JOIN users u ON u.id = s.user_id WHERE u.username = 'kari'")!.n, 1);
+  } finally {
+    await own.close();
+  }
+});
+
 test('Migration 3 makes the oldest account admin in an existing database; tool functions', () => {
   const db = new Db(':memory:');
   // State before migration 3: only apply migrations 1 and 2

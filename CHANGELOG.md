@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.10.0 – 2026-12-29
+
+PC version, safer sharing in the Wi-Fi (three points from the review that needed the owner's decision):
+
+- **Other devices sign in only encrypted.** Over plain http (port 3000) they now get only a page in German, English or Norwegian with the
+  steps to the https address, the certificate and the files of the phone app; everything else is refused by the front door
+  (`src/server/http-gate.ts`), and a sign-in cookie from before is removed. On the PC itself `http://localhost:3000` works as before. If https is
+  not available (no OpenSSL, port in use), other devices cannot sign in; `LAN_HTTP=true` or `HTTPS=off` in `.env` allows plain http on purpose.
+- **`netzwerk.bat`: the firewall rule applies in private networks only**, no longer in public Wi-Fi. If Windows treats the current network as
+  public, the script asks whether it is one's own and only then marks it as private. The status names a rule of an older version; choosing
+  „1“ replaces it.
+- **Admins create accounts** (Settings → User management), also while the registration is closed. The sign-in page says so.
+
 ## 1.9.1 – 2026-12-29
 
 After a review of the whole project (217 findings; the detailed report is not in the repository) its four findings of the level „hoch“:

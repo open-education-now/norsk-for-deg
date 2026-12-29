@@ -1,12 +1,12 @@
-/** User management for admins: see accounts, reset password, admin right, delete account. */
+/** User management for admins: create an account for somebody (1.10.0), see accounts, reset password, admin right, delete account. */
 import { useState, type FormEvent } from 'react';
-import { LuKeyRound, LuShield, LuShieldOff, LuTrash2 } from 'react-icons/lu';
+import { LuKeyRound, LuShield, LuShieldOff, LuTrash2, LuUserPlus } from 'react-icons/lu';
 import { errorMessage, post } from '../lib/api.ts';
 import { useApi } from '../lib/hooks.ts';
 import { dateLabel } from '../lib/format.ts';
 import { isDeleteWord } from '../local/delete-word.ts';
-import { Alert, Badge, Button, Card, ErrorBlock, Input, Spinner } from './ui.tsx';
-import { t } from '../i18n/index.ts';
+import { Alert, Badge, Button, Card, ErrorBlock, Field, Input, Spinner } from './ui.tsx';
+import { getLang, t } from '../i18n/index.ts';
 
 interface AdminUser {
   id: string;
@@ -26,6 +26,23 @@ export function UserAdmin() {
   const [value, setValue] = useState('');
   const [msg, setMsg] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
 
+  const [adding, setAdding] = useState(false);
+  const [person, setPerson] = useState({ username: '', displayName: '', password: '' });
+  const [busy, setBusy] = useState(false);
+
+  const add = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    const username = person.username.trim();
+    await run(async () => {
+      await post('/api/admin/users', { username, displayName: person.displayName.trim() || username, password: person.password, uiLanguage: getLang() });
+      setAdding(false);
+      setPerson({ username: '', displayName: '', password: '' });
+      return t(`Konto „${username}“ angelegt. Gib den Benutzernamen und das Startpasswort persönlich weiter.`);
+    });
+    setBusy(false);
+  };
   const open = (id: string, kind: 'password' | 'delete'): void => {
     setAction(action?.id === id && action.kind === kind ? null : { id, kind });
     setValue('');
@@ -62,6 +79,21 @@ export function UserAdmin() {
       <h2 className="mb-1 font-semibold">{t("Benutzerverwaltung")}</h2>
       <p className="mb-4 text-sm text-forest-soft dark:text-night-muted">{t("Nur für Admins sichtbar. Passwörter werden nur als Prüfwert (Hash) gespeichert und können nicht angezeigt, nur neu gesetzt werden.")}</p>
       {msg ? <Alert tone={msg.tone} className="mb-3">{msg.text}</Alert> : null}
+      <Button size="sm" variant="secondary" icon={LuUserPlus} aria-expanded={adding} onClick={() => { setAdding(!adding); setMsg(null); }}>{t("Konto für jemanden anlegen")}</Button>
+      {adding ? (
+        <form className="mt-3 mb-4 max-w-md space-y-3" onSubmit={(e: FormEvent<HTMLFormElement>) => void add(e)}>
+          <Field label={t("Benutzername")} htmlFor="new-username" hint={t("Buchstaben, Zahlen, Punkt, Unter- und Bindestrich.")}>
+            <Input id="new-username" value={person.username} onChange={(e: { target: { value: string } }) => setPerson({ ...person, username: e.target.value })} autoComplete="off" autoCapitalize="none" required minLength={2} maxLength={40} />
+          </Field>
+          <Field label={t("Anzeigename")} htmlFor="new-displayname">
+            <Input id="new-displayname" value={person.displayName} onChange={(e: { target: { value: string } }) => setPerson({ ...person, displayName: e.target.value })} autoComplete="off" maxLength={60} />
+          </Field>
+          <Field label={t("Startpasswort")} htmlFor="new-password" hint={t("Mindestens 8 Zeichen. Die Person kann es danach in ihren Einstellungen ändern.")}>
+            <Input id="new-password" type="password" value={person.password} onChange={(e: { target: { value: string } }) => setPerson({ ...person, password: e.target.value })} autoComplete="new-password" required minLength={8} maxLength={200} />
+          </Field>
+          <Button type="submit" size="sm" loading={busy}>{t("Konto anlegen")}</Button>
+        </form>
+      ) : null}
       {users.error ? <ErrorBlock error={users.error} onRetry={users.reload} /> : null}
       {users.loading && !users.data ? <Spinner /> : null}
       <ul className="divide-y divide-line dark:divide-night-line">

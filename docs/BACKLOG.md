@@ -1,6 +1,6 @@
 # Status and open points
 
-## Status of 1.9.1 (2026-12-29)
+## Status of 1.10.0 (2026-12-29)
 
 | Area | German | Norwegian |
 | --- | --- | --- |
@@ -38,13 +38,16 @@ Not run: `netzwerk.bat`, `setup-stimmen.ps1` (syntax checked), the front door ov
 explanations and corrections of both courses were read by a second pass of Claude, not by a teacher. Review of the whole project:
 the detailed report, kept on the owner's PC and not in the repository (217 findings and what the authors noticed on the way).
 
-Open after 1.9.1:
+1.10.0 (2026-12-29): typecheck, lint, 627 unit/integration tests, 83 browser tests, build passed (Chromium as for 1.9.1). The other device was a connection from
+127.0.0.2 to the built PC server with http, https and its own certificate; the pages were looked at in screenshots (light). Not run: `netzwerk.bat`
+(syntax and text checked; it changes the firewall), a real phone in the Wi-Fi, installing the certificate on iPhone or Android.
+
+Open after 1.10.0:
 - **Recordings**: 16 are missing for corrected sentences (9 German, 7 Norwegian, about 5,200 characters); the ElevenLabs credit was used up on
   2026-12-29 (the script reported 2,215 characters spent without a finished file). Then `npm run vertonen -- de|no`, `--check`, `audio:paket`.
 - **Owner's decisions**: imprint details; written confirmation of ElevenLabs for the public recordings package; the two changed scenes (role
-  play at the authority, phrase at the checkout); the stricter typing tolerance; http sign-in in the network; firewall profile of
-  `netzwerk.bat`; number of steps at the first start; typed answers in speaking exercises; placement test; pass mark; British or American
-  English; CLAUDE.md rule 13 (attributions in the settings); a way to report mistakes; an admin function to create accounts.
+  play at the authority, phrase at the checkout); the stricter typing tolerance; number of steps at the first start; typed answers in speaking exercises; placement test; pass mark; British or American
+  English; CLAUDE.md rule 13 (attributions in the settings); a way to report mistakes.
 - **Projects**: card „da = als“ (needs a recording), more listening texts, Norwegian grammar from B2, longer German reading texts, exam
   training, pronunciation, a language pass of the German course by a teacher, splitting `backend.ts`/`routes.ts`/`Session.tsx`, zod imports
   in four files before the lint rule for them can be switched on, arrow keys for the remaining radio groups.

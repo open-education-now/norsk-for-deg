@@ -1,5 +1,6 @@
 ﻿# Vennskap: Zugriff aus dem lokalen Netz (WLAN/Handy-Hotspot) freigeben oder aufheben.
-# Share:   HOST=0.0.0.0 in .env + firewall rule "local subnet only" for the port.
+# Share:   HOST=0.0.0.0 in .env + firewall rule "local subnet only" for the ports, only in networks marked as private (1.10.0).
+#          A network that Windows calls public is only changed to private after a question (default answer: no).
 # Unshare: HOST=127.0.0.1 + remove the rule.
 # Sharing also asks whether new people may create an account themselves (ALLOW_REGISTRATION in .env, default answer: no).
 # Unsharing leaves that setting as it is.
@@ -71,14 +72,20 @@ function Get-LanAddresses {
     }
 }
 
+# Networks this PC is connected to right now and that Windows treats as public: there the firewall rule does not apply.
+function Get-PublicNetworks {
+  @(Get-NetConnectionProfile -ErrorAction SilentlyContinue |
+    Where-Object { $_.NetworkCategory -eq 'Public' -and $_.IPv4Connectivity -notin @('Disconnected', 'NoTraffic') })
+}
+
 Write-Host ''
 Write-Host '  Vennskap im lokalen Netz (WLAN oder Handy-Hotspot)' -ForegroundColor Cyan
 Write-Host ''
-Write-Host "  [1] Freigeben: Andere Geraete im selben Netz koennen Vennskap unter http://<PC-Adresse>:$port oeffnen."
+Write-Host "  [1] Freigeben: Andere Geraete im selben Netz koennen Vennskap unter https://<PC-Adresse>:$httpsPort oeffnen."
 Write-Host '      Sie muessen sich trotzdem mit einem eigenen Konto anmelden. Du wirst gefragt, ob sich neue Personen'
 Write-Host '      selbst ein Konto anlegen duerfen (Vorgabe: Nein).'
-Write-Host '      Achtung: Die Freigabe gilt in JEDEM Netz, mit dem dieser PC verbunden ist - auch in einem fremden WLAN'
-Write-Host '      (Hotel, Schule, Cafe). Dort erreichen alle im selben WLAN die Anmeldeseite. Sie bleibt, bis du [2] waehlst.'
+Write-Host '      Die Freigabe gilt nur in Netzen, die Windows als "Privat" fuehrt (dein Zuhause, dein Hotspot) - nicht in'
+Write-Host '      oeffentlichen WLANs (Hotel, Schule, Cafe). Sie bleibt, bis du [2] waehlst.'
 Write-Host '  [2] Freigabe aufheben: Vennskap ist nur noch an diesem PC erreichbar. (Ob neue Konten erlaubt sind, bleibt wie es ist.)'
 Write-Host '  [3] Nur Status anzeigen'
 Write-Host ''
@@ -99,10 +106,9 @@ if ($choice -eq '1') {
   } else {
     Set-EnvValue 'ALLOW_REGISTRATION' 'false'
     Ok 'Neue Konten sind gesperrt (.env: ALLOW_REGISTRATION=false). Bestehende Konten koennen sich weiter anmelden.'
-    Ok 'So kommt spaeter eine weitere Person dazu: netzwerk.bat noch einmal starten, [1] waehlen, hier mit J antworten'
-    Ok 'und Vennskap neu starten. Die Person legt ihr Konto auf der Anmeldeseite an. Danach wieder mit N sperren.'
-    Ok 'Bestehende Konten verwaltest du mit benutzer.bat oder in Vennskap unter Einstellungen -> Benutzerverwaltung'
-    Ok '(Passwort neu setzen, Admin-Rechte, Konto loeschen). Ein Konto fuer jemand anderen anlegen geht dort noch nicht.'
+    Ok 'So kommt spaeter eine weitere Person dazu: In Vennskap unter Einstellungen -> Benutzerverwaltung legst du als Admin'
+    Ok 'ein Konto fuer sie an. Die Sperre kann dabei bestehen bleiben.'
+    Ok 'Bestehende Konten verwaltest du dort oder mit benutzer.bat (Passwort neu setzen, Admin-Rechte, Konto loeschen).'
     Warn 'Gibt es noch gar kein Konto, laesst sich das erste trotzdem anlegen und wird Admin - lege deins an, bevor du freigibst.'
   }
 
@@ -110,14 +116,32 @@ if ($choice -eq '1') {
   Set-Host '0.0.0.0'
   Ok 'Server nimmt nach dem naechsten Start Verbindungen aus dem Netz an.'
 
-  Info "Firewall: Port $port (http) und $httpsPort (https, Mikrofon) fuer das lokale Subnetz erlauben"
+  Info "Firewall: Port $httpsPort (verschluesselt) und $port (Zertifikat, Hinweisseite) fuer das lokale Subnetz erlauben"
   Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue | Remove-NetFirewallRule
   New-NetFirewallRule -DisplayName $ruleName -Direction Inbound -Protocol TCP -LocalPort @($port, $httpsPort) `
-    -RemoteAddress LocalSubnet -Action Allow -Profile Any `
-    -Description 'Von Vennskap / Norsk for Deg (netzwerk.bat) angelegt. Erlaubt nur Geraete im selben Netz.' | Out-Null
-  Ok 'Regel angelegt (gilt auch, wenn Windows den Hotspot als "Oeffentliches Netzwerk" einstuft).'
-  Warn "Die Regel gilt fuer die Ports $port und $httpsPort in allen Netzen (auch oeffentlichen WLANs) und fuer jedes Programm,"
-  Warn 'das dort lauscht - nicht nur fuer Vennskap. Vor fremden WLANs: netzwerk.bat -> [2] Freigabe aufheben.'
+    -RemoteAddress LocalSubnet -Action Allow -Profile Private `
+    -Description 'Von Vennskap / Norsk for Deg (netzwerk.bat) angelegt. Erlaubt nur Geraete im selben Netz, nur in privaten Netzen.' | Out-Null
+  Ok 'Regel angelegt: nur in privaten Netzen, nur fuer Geraete im selben Netz.'
+  Warn "Die Regel gilt fuer die Ports $port und $httpsPort und fuer jedes Programm, das dort lauscht - nicht nur fuer Vennskap."
+
+  # In a public network the rule has no effect. Private is right for one's own Wi-Fi or hotspot only - so ask, one by one.
+  foreach ($net in (Get-PublicNetworks)) {
+    Warn ('Das Netz "' + $net.Name + '" (' + $net.InterfaceAlias + ') fuehrt Windows als OEFFENTLICH. Dort kommen andere Geraete nicht durch.')
+    Warn 'Als "Privat" einstufen nur, wenn es dein eigenes Netz ist (Zuhause, eigener Hotspot). In privaten Netzen ist der PC'
+    Warn 'auch fuer andere Windows-Funktionen sichtbar, z. B. Datei- und Druckerfreigabe, falls eingeschaltet.'
+    $own = Read-Host '   Ist das dein eigenes Netz und soll es privat werden? (J/N, Eingabetaste = Nein)'
+    if ($own -match '^[jJyY]') {
+      try {
+        Set-NetConnectionProfile -InterfaceIndex $net.InterfaceIndex -NetworkCategory Private -ErrorAction Stop
+        Ok 'Das Netz ist jetzt privat. Zurueck: Windows-Einstellungen -> Netzwerk und Internet -> Eigenschaften des Netzes.'
+      } catch {
+        Warn ('Das hat nicht geklappt: ' + $_.Exception.Message)
+        Warn 'Von Hand: Windows-Einstellungen -> Netzwerk und Internet -> Eigenschaften des Netzes -> Privates Netzwerk.'
+      }
+    } else {
+      Ok 'Nicht geaendert. In diesem Netz ist Vennskap nur an diesem PC erreichbar.'
+    }
+  }
 
   # Block rules for node.exe take precedence over any allow rule. They are created
   # when the Windows Firewall prompt was cancelled on the first start.
@@ -142,18 +166,20 @@ if ($choice -eq '1') {
   Info 'So erreichen andere Geraete Vennskap'
   $addrs = @(Get-LanAddresses)
   if ($addrs.Count -eq 0) { Warn 'Keine Netzwerkadresse gefunden. Ist der PC mit dem Hotspot verbunden?' }
-  foreach ($a in $addrs) { Ok ("http://" + $a.Ip + ":$port   (" + $a.Adapter + ", Profil: " + $a.Profil + ")") }
+  foreach ($a in $addrs) { Ok ("https://" + $a.Ip + ":$httpsPort   (" + $a.Adapter + ", Profil: " + $a.Profil + ")") }
   Write-Host ''
   Warn 'Jetzt Vennskap neu starten: das Fenster mit "npm start" schliessen und start.bat doppelklicken.'
   Write-Host ''
-  Info 'Mikrofon am Handy (einmalig)'
+  Info 'Zertifikat auf jedem anderen Geraet installieren (einmalig, noetig fuer die Anmeldung und das Mikrofon)'
   Ok 'Vennskap erstellt beim Start ein eigenes Zertifikat nur fuer dein Heimnetz (data\certs).'
   if ($addrs.Count -gt 0) { Ok ("1. Am iPhone in Safari oeffnen: http://" + $addrs[0].Ip + ":$port/zertifikat.crt  -> Erlauben") }
   Ok '2. Einstellungen -> Profil geladen -> Installieren'
   Ok '   Vorher vergleichen: Der Fingerabdruck (SHA-256) im Profil muss der sein, den Vennskap beim Start im Fenster zeigt.'
   Ok '3. Einstellungen -> Allgemein -> Info -> Zertifikatsvertrauenseinstellungen ->'
   Ok '   "Norsk for Deg lokal" einschalten'
-  if ($addrs.Count -gt 0) { Ok ("4. Fuer das Mikrofon Vennskap ueber https://" + $addrs[0].Ip + ":$httpsPort oeffnen.") }
+  if ($addrs.Count -gt 0) { Ok ("4. Vennskap immer ueber https://" + $addrs[0].Ip + ":$httpsPort oeffnen.") }
+  Ok "Die Adresse mit http und :$port zeigt anderen Geraeten nur noch diese Anleitung. An diesem PC bleibt http://localhost:$port."
+  Ok 'Handys und Tablets mit Android: in den Einstellungen nach "CA-Zertifikat" suchen und die geladene Datei installieren.'
 }
 elseif ($choice -eq '2') {
   Info ".env: HOST=127.0.0.1"
@@ -163,6 +189,7 @@ elseif ($choice -eq '2') {
   Info 'Neue Konten (unveraendert)'
   Show-Registration
   Ok 'Das Aufheben der Freigabe aendert diese Einstellung nicht. Aendern: netzwerk.bat -> [1] oder ALLOW_REGISTRATION in .env.'
+  Ok 'Netze, die du als privat eingestuft hast, bleiben privat (Windows-Einstellungen -> Netzwerk und Internet).'
   Warn 'Zuvor deaktivierte Blockierregeln fuer Node.js bleiben deaktiviert (in der Windows-Firewall wieder einschaltbar).'
   Warn 'Vennskap neu starten (start.bat), damit es gilt.'
 }
@@ -170,8 +197,14 @@ else {
   Info 'Status'
   $h = '127.0.0.1'
   foreach ($l in [IO.File]::ReadAllLines($envPath)) { if ($l -match '^\s*HOST\s*=\s*(\S+)') { $h = $Matches[1] } }
-  if ($h -eq '0.0.0.0') { Ok "HOST=$h (aus dem Netz erreichbar - in jedem Netz, mit dem der PC verbunden ist)" } else { Warn "HOST=$h (nur an diesem PC erreichbar)" }
-  if (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue) { Ok 'Firewall-Regel vorhanden.' } else { Warn 'Keine Firewall-Regel von Vennskap.' }
+  if ($h -eq '0.0.0.0') { Ok "HOST=$h (aus dem Netz erreichbar, soweit die Firewall es erlaubt)" } else { Warn "HOST=$h (nur an diesem PC erreichbar)" }
+  $rules = @(Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue)
+  if ($rules.Count -eq 0) { Warn 'Keine Firewall-Regel von Vennskap.' }
+  elseif (@($rules | Where-Object { "$($_.Profile)" -ne 'Private' }).Count -gt 0) {
+    Warn 'Die Firewall-Regel stammt aus einer aelteren Version und gilt auch in oeffentlichen WLANs.'
+    Warn 'Auf private Netze begrenzen: netzwerk.bat noch einmal starten und [1] waehlen.'
+  } else { Ok 'Firewall-Regel vorhanden (nur private Netze).' }
+  foreach ($net in (Get-PublicNetworks)) { Warn ('Netz "' + $net.Name + '" ist oeffentlich: Dort ist Vennskap nur an diesem PC erreichbar.') }
   Show-Registration
   foreach ($a in @(Get-LanAddresses)) { Ok ("PC-Adresse: " + $a.Ip + " (" + $a.Adapter + ", Profil: " + $a.Profil + ")") }
 }

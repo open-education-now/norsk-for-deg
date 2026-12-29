@@ -105,6 +105,29 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     return isExplainLang(stored) ? stored : defaultUiLang();
   };
 
+  const newAccount = z.object({
+    username: z.string().trim().min(2).max(40).regex(/^[\p{L}\p{N}._-]+$/u, 'Nur Buchstaben, Zahlen, Punkt, Unter- und Bindestrich'),
+    password: z.string().min(MIN_PASSWORD, `Mindestens ${MIN_PASSWORD} Zeichen`).max(200),
+    displayName: z.string().trim().min(1).max(60),
+    // language chosen on the first start (0.17.0) becomes the account default
+    uiLanguage: z.enum(['de', 'en', 'no']).optional(),
+  });
+  /** New account with profile and settings – by the person (sign-in page) or by an admin (user management). */
+  const createAccount = (a: z.output<typeof newAccount>, isAdmin: boolean): string => {
+    if (adb.get('SELECT id FROM users WHERE username = ?', a.username)) throw new HttpError(409, 'Dieser Benutzername ist bereits vergeben.', 'username_taken');
+    const id = newId();
+    const now = nowIso();
+    const hash = hashPassword(a.password);
+    // German course: the account goes into the shared accounts, this course gets its entry right away
+    if (accounts.shared) createSharedAccount(adb, id, a.username, hash, isAdmin, a.displayName, a.uiLanguage);
+    db.tx(() => {
+      db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, a.username, accounts.shared ? '!shared' : hash, now, isAdmin ? 1 : 0);
+      db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, ?, ?, ?)", id, a.displayName, course().defaultGoal, now, now);
+      db.run('INSERT INTO user_settings (user_id, updated_at, ui_language, theme) VALUES (?, ?, ?, \'system\')', id, now, uiLang(a.uiLanguage));
+    });
+    return id;
+  };
+
   // ───────────── Auth ─────────────
   r.public('GET', '/api/auth/status', () => ({
     hasUsers: (adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0,
@@ -115,26 +138,9 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
     const hasUsers = (adb.get<{ n: number }>('SELECT COUNT(*) AS n FROM users')?.n ?? 0) > 0;
     if (!config.ALLOW_REGISTRATION && hasUsers) throw new HttpError(403, 'Die Registrierung ist deaktiviert.', 'registration_closed');
     loginLimiter.check(`reg:${clientAddress(ctx.req)}`);
-    const body = await ctx.body(
-      z.object({
-        username: z.string().trim().min(2).max(40).regex(/^[\p{L}\p{N}._-]+$/u, 'Nur Buchstaben, Zahlen, Punkt, Unter- und Bindestrich'),
-        password: z.string().min(8, 'Mindestens 8 Zeichen').max(200),
-        displayName: z.string().trim().min(1).max(60),
-        // language chosen on the first start (0.17.0) becomes the account default
-        uiLanguage: z.enum(['de', 'en', 'no']).optional(),
-      }),
-    );
-    if (adb.get('SELECT id FROM users WHERE username = ?', body.username)) throw new HttpError(409, 'Dieser Benutzername ist bereits vergeben.', 'username_taken');
-    const id = newId();
-    const now = nowIso();
-    // German course: the account goes into the shared accounts, this course gets its entry right away
-    if (accounts.shared) createSharedAccount(adb, id, body.username, hashPassword(body.password), !hasUsers, body.displayName, body.uiLanguage);
-    db.tx(() => {
-      // The first account becomes admin (user management)
-      db.run('INSERT INTO users (id, username, password_hash, created_at, is_admin) VALUES (?, ?, ?, ?, ?)', id, body.username, accounts.shared ? '!shared' : hashPassword(body.password), now, hasUsers ? 0 : 1);
-      db.run("INSERT INTO profiles (user_id, display_name, goal, created_at, updated_at) VALUES (?, ?, ?, ?, ?)", id, body.displayName, course().defaultGoal, now, now);
-      db.run('INSERT INTO user_settings (user_id, updated_at, ui_language, theme) VALUES (?, ?, ?, \'system\')', id, now, uiLang(body.uiLanguage));
-    });
+    const body = await ctx.body(newAccount);
+    // The first account becomes admin (user management)
+    const id = createAccount(body, !hasUsers);
     const s = createAuthSession(adb, id, config.SESSION_TTL_DAYS);
     ctx.setCookie(sessionCookie(s.token, s.expires, secureCookie(ctx.req)));
     return { user: { id, username: body.username } };
@@ -848,6 +854,12 @@ export function registerRoutes(r: Router, db: Db, config: Config, ai: AiService,
   r.get('/api/admin/users', ({ user }) => {
     requireAdmin(user);
     return listUsers(adb).map((u) => ({ ...u, isSelf: u.id === user.id }));
+  });
+  // 1.10.0: works with ALLOW_REGISTRATION=false too – the registration can stay closed
+  r.post('/api/admin/users', async ({ user, body }) => {
+    requireAdmin(user);
+    const b = await body(newAccount);
+    return { ok: true, id: createAccount(b, false), username: b.username };
   });
   r.post('/api/admin/users/:id/password', async ({ user, params, body }) => {
     requireAdmin(user);

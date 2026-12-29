@@ -8,7 +8,8 @@
  *    or it expires soon; valid for at most 397 days, as Apple requires). Since 0.16.4 the running server also notices
  *    a network change (Wi-Fi ↔ hotspot) and swaps the certificate without a restart (`watchCertificates`);
  *    earlier addresses stay in the certificate so that switching back needs no new one.
- * Created with OpenSSL (comes with Git for Windows). Without OpenSSL everything runs over http as before.
+ * Created with OpenSSL (comes with Git for Windows). Without OpenSSL only this PC can use the app (http);
+ * other devices are let in over http only with LAN_HTTP=true or HTTPS=off (http-gate.ts).
  * The phone has to install and trust the certificate authority once (instructions in the README).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -130,7 +131,7 @@ export interface Certificates {
 
 /**
  * Provides the certificate authority and server certificate (creates/renews them when needed).
- * Returns null if OpenSSL is missing or creation fails (then it stays with http).
+ * Returns null if OpenSSL is missing or creation fails (then there is no https).
  */
 export function ensureCertificates(dir: string, ips: string[], openssl: string | null = findOpenssl()): Certificates | { error: string } {
   if (!openssl) return { error: 'OpenSSL nicht gefunden (kommt mit Git für Windows mit)' };

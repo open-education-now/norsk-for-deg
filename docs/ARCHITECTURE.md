@@ -55,6 +55,8 @@ start.bat / npm start → dist/server.mjs (src/server/main.ts → front.ts)
 - The front door passes every request on to the course named by the cookie `vennskap_course` (set by `main.tsx` before the first request;
   without it Norwegian, so accounts from before 1.1.0 keep working). It adds `x-vennskap-client` with the real address for the limit of
   sign-in attempts (`clientAddress` in auth.ts, only trusted from 127.0.0.1).
+- 1.10.0: over plain http only this PC reaches a course (`http-gate.ts`: decided by the addresses of the connection, never by a header). Other
+  devices get the page with the steps to https, `/zertifikat.crt` and the files under `/app/` (phone app: its progress belongs to the address).
 - 1.5.1: `course-process.ts` keeps each course running – after an unexpected end it is started again (0.5 to 30 s pause, at most five ends in
   ten minutes); meanwhile the front door answers 503 for this course only.
 - 1.6.0, shared rules without database or interface: `domain/gap-cards.ts` (example sentences `content/examples-no.ts`, `content-de/examples.ts`; the gap is

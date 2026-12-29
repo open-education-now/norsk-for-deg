@@ -109,6 +109,9 @@ export function LoginPage({ onDone }: { onDone: () => void }) {
               ) : null}
             </p>
           ) : null}
+          {status?.hasUsers && !status.registrationOpen && mode === 'login' ? (
+            <p className="mt-6 text-center text-sm text-forest-soft dark:text-night-muted">{t("Noch kein Konto? Ein Admin kann dir eins anlegen (Einstellungen → Benutzerverwaltung).")}</p>
+          ) : null}
         </Card>
       </div>
     </div>

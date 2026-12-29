@@ -133,7 +133,7 @@ The Windows helpers in the project folder:
 | File | What it does |
 | --- | --- |
 | `start.bat` | installs, builds, starts and opens the browser |
-| `netzwerk.bat` | shares the app in your Wi-Fi/hotspot (firewall only for the local network) or stops sharing |
+| `netzwerk.bat` | shares the app in your Wi-Fi/hotspot (firewall only for private networks) or stops sharing |
 | `benutzer.bat` | manages accounts without signing in (forgotten password, admin rights, delete) – one list for both courses |
 | `setup-ki.bat` | installs the free local AI (Ollama + Gemma 3) |
 
@@ -146,6 +146,7 @@ All settings are in `.env` (template: [`.env.example`](.env.example)).
 | `HOST`, `PORT` | Server address. `127.0.0.1` = only this computer, `0.0.0.0` = also other devices in the same Wi-Fi/hotspot (on Windows simply use `netzwerk.bat`) | `127.0.0.1`, `3000` |
 | `ALLOWED_HOSTS` | The PC version answers only under `localhost`, an IP address or the name of this PC. Other names you use for it (own entry in the router), separated by commas | empty |
 | `HTTPS`, `HTTPS_PORT` | `auto` = in network mode additionally https with an own local certificate on `HTTPS_PORT` (for the microphone and the phone app), `on` = also on the PC only, `off` = http only | `auto`, `3443` |
+| `LAN_HTTP` | `true` = other devices may also sign in over plain http (passwords can then be read in the Wi-Fi; `HTTPS=off` implies it) | `false` |
 | `DATABASE_PATH` / `DATABASE_PATH_DE` | SQLite file of „Norsk for Deg“ / of „Deutsch für Dich“ | `./data/norsk.db` / `./data/deutsch.db` |
 | `BACKUP_KEEP` | number of automatic daily backups in `data/backups/` (0 = off) | `7` |
 | `AI_PROVIDER` | `ollama` (free, local), `openai_compatible`, `anthropic` or `none` | `none` |
@@ -154,7 +155,7 @@ All settings are in `.env` (template: [`.env.example`](.env.example)).
 | `ANTHROPIC_API_KEY` | only for Claude – **stays on the server** | empty |
 | `AI_PRICE_*_PER_MTOK` | prices for the cost estimate (USD per million tokens) | local 0 |
 | `AI_TIMEOUT_MS`, `AI_RATE_LIMIT_PER_MINUTE` | protection against hanging/too many requests | local 180000 / Claude 30000, `12` |
-| `ALLOW_REGISTRATION` | allow further accounts | `true` |
+| `ALLOW_REGISTRATION` | people may create an account themselves; `false` = only an admin creates accounts | `true` |
 
 ### Enabling AI – free with an open-source model (recommended)
 
@@ -199,7 +200,7 @@ Without AI (or on an outage/timeout), lessons, reviews and the rule-based plan w
 
 ### Managing users
 
-- **In the app (admins):** Settings → *User management*: see accounts, reset passwords, grant admin rights, delete accounts.
+- **In the app (admins):** Settings → *User management*: create an account for somebody (also while the registration is closed), see accounts, reset passwords, grant admin rights, delete accounts.
 - **Without signing in** (e.g. forgotten password): double-click `benutzer.bat`, or use `npm run users`, `npm run user:admin -- <name>`,
   `npm run user:delete -- <name> --yes` (deletes the account with its learning data of both courses); a new password via the environment
   variable `NORSK_NEW_PASSWORD` and `npm run user:password -- <name>`.
@@ -208,18 +209,21 @@ Without AI (or on an outage/timeout), lessons, reviews and the rule-based plan w
 ### Other devices in the same network (Wi-Fi, phone hotspot)
 
 On Windows double-click `netzwerk.bat` (asks for administrator rights) and choose „1“. The script sets `HOST=0.0.0.0` in `.env`, allows
-the port in the Windows Firewall **only for the local subnet** and shows the addresses (e.g. `http://192.168.1.20:3000`). Then restart the
-app. „2“ undoes everything.
+the ports in the Windows Firewall **only for the local subnet and only in private networks** and shows the addresses (e.g.
+`https://192.168.1.20:3443`). If Windows treats your own Wi-Fi or hotspot as public, the script asks before it marks it as private. Then
+restart the app. „2“ stops sharing. A rule from before 1.10.0 also applies in public networks: choose „1“ once more to replace it.
 
 - Every person signs in with their own account – the same for both courses.
-- Browsers only allow the microphone over an encrypted connection. In network mode the app therefore additionally offers **https on its own
-  port (3443)**; port 3000 stays plain http.
+- **Other devices sign in only over https on port 3443** (since 1.10.0; the microphone needs it too). Each device installs the certificate
+  once, see below. Port 3000 is plain http: other devices only get a page with these steps, the certificate and the files of the phone app
+  there. On the PC itself `http://localhost:3000` works as before. Without OpenSSL there is no https, and other devices cannot sign in
+  unless you set `LAN_HTTP=true`.
 - **Phone app from your PC:** open `https://<PC address>:3443/app/` on the phone (shown in the start window and under Settings → „Phone
   app“), add it to the home screen and open it once with Wi-Fi. Its progress stays on the phone; take it over into your account with a
   backup (Settings → Data & backup).
 - Some phone hotspots isolate connected devices from each other. Then no connection is possible.
 
-#### Microphone on the phone (https)
+#### Certificate on other devices (https)
 
 When starting in network mode the app creates its own certificate only for your home network (`data/certs`, never uploaded or shared) and
 shows the https addresses, e.g. `https://192.168.1.20:3443`. OpenSSL is used for this, which comes with Git for Windows. The certificate
@@ -233,6 +237,8 @@ Once on the iPhone:
    compare it with the one the iPhone shows before you install it. Never pass on or sync the folder `data/certs`.
 3. **Settings → General → About → Certificate Trust Settings** → switch on „Norsk for Deg lokal“.
 4. Open the app via the **https address with :3443** – now the microphone works too.
+
+On Android: search the settings for „CA certificate“ and install the downloaded file.
 
 If the PC changes networks (Wi-Fi ↔ hotspot), the running app renews the server certificate by itself within about 30 seconds. To switch
 off: `HTTPS=off` in `.env`. To remove on the iPhone: Settings → General → VPN & Device Management → delete the profile.

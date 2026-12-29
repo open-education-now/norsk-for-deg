@@ -47,6 +47,8 @@ const schema = z.object({
   HTTPS: z.enum(['auto', 'on', 'off']).default('auto'),
   // Own port for https (0.14.4) – PORT stays plain http so that phone browsers do not get stuck on the certificate
   HTTPS_PORT: num(3443),
+  // 1.10.0: other devices may also sign in over plain http (their passwords can then be read in the Wi-Fi). HTTPS=off implies it.
+  LAN_HTTP: bool(false),
   CERTS_DIR: z.string().default('./data/certs'),
   // AI provider: 'ollama' (local, open source, free), 'openai_compatible' (e.g. LM Studio,
   // llama.cpp server, vLLM), 'anthropic' (Claude, paid) or 'none'.
